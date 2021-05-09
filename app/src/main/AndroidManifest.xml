@@ -20,6 +20,8 @@
         <activity android:name=".SearchActivity"/>
         <activity android:name=".AboutActivity"/>
         <activity android:name=".CollectionActivity"/>
+        <activity android:name=".searchlist.MikanActivity"/>
+        <activity android:name=".searchlist.MikanDetailsActivity"/>
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>

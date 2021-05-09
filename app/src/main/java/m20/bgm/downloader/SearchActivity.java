@@ -13,6 +13,7 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 
+import m20.bgm.downloader.searchlist.MikanActivity;
 import m20.bgm.downloader.utils.CollectionUtils;
 
 public class SearchActivity extends Activity {
@@ -52,5 +53,27 @@ public class SearchActivity extends Activity {
                 }
             }
         });
+
+        // 蜜柑计划
+        ((LinearLayout) findViewById(R.id.search_mikan)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startListActivity(1, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
+            }
+        });
+    }
+
+    // 启动搜索源，传参搜索源代号、关键词、Activity
+    public void startListActivity(int searchCode, String keyword, Activity activity) {
+        if (TextUtils.isEmpty(keyword)) {
+            Toast.makeText(activity, "您当前没有输入内容", Toast.LENGTH_SHORT).show();
+        } else {
+            switch (searchCode) {
+                case 1:
+                    // Mikan Project
+                    startActivity(new Intent(activity, MikanActivity.class).putExtra("keyword", keyword)); // 跳转页面
+                    break;
+            }
+        }
     }
 }

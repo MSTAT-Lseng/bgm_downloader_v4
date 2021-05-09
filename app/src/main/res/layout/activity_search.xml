@@ -77,6 +77,36 @@
                     android:text="快速搜索关键词"/>
             </LinearLayout>
 
+            <!-- 分割线 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="1px"
+                android:background="@color/grey_300"/>
+
+            <!-- Mikan Project -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingLeft="20dp"
+                android:paddingRight="20dp"
+                android:orientation="vertical"
+                android:id="@+id/search_mikan"
+                android:paddingTop="15dp"
+                android:paddingBottom="15dp"
+                android:background="?attr/selectableItemBackground">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="15sp"
+                    android:textColor="@color/black"
+                    android:text="Mikan Project"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:textSize="13sp"
+                    android:text="磁力搜索"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+
         </LinearLayout>
     </ScrollView>
 
