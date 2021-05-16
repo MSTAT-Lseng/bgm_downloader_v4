@@ -6,9 +6,11 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Shader;
 import android.graphics.drawable.BitmapDrawable;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -23,6 +25,9 @@ import com.google.android.flexbox.FlexboxLayout;
 
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
+import org.jsoup.safety.Whitelist;
+import org.xutils.common.util.DensityUtil;
+import org.xutils.image.ImageOptions;
 import org.xutils.x;
 
 import java.io.IOException;
@@ -61,7 +66,7 @@ public class SilisiliDetailsActivity extends Activity {
         ((TextView) findViewById(R.id.details_bgmtitle)).setText(bgm_name); // 设置名称
         ((TextView) findViewById(R.id.details_bgminfo)).setText(bgm_info); // 设置详细信息
 
-        x.image().bind(((ImageView) findViewById(R.id.details_bgmimage)), bgm_image); // 设置番剧图像
+        x.image().bind(((ImageView) findViewById(R.id.details_bgmimage)), bgm_image, new ImageOptions.Builder().setRadius(DensityUtil.dip2px(5)).build()); // 设置番剧图像
         OkHttpClient imageHttpClient = new OkHttpClient();
         final Request imageRequest = new Request.Builder()
                 .url(bgm_image)
@@ -80,7 +85,7 @@ public class SilisiliDetailsActivity extends Activity {
                     @Override
                     public void run() {
                         float scaleFactor = 1; // 采样值
-                        float blur = 100; // 模糊度
+                        float blur = 75; // 模糊度
                         Bitmap bitmap = BitmapFactory.decodeByteArray(imageData, 0, imageData.length);
                         //创建一个长宽等比缩小的Bitmap
                         int bitmap_width = bitmap.getWidth();
@@ -94,7 +99,15 @@ public class SilisiliDetailsActivity extends Activity {
                         //对采样后的bitmap进行模糊处理，缩放采样后的图片处理比原图处理要省很多时间和内存开销
                         overlay = FastBlur.doBlur(overlay, (int) blur, false);
                         //模糊处理后的图片设置为头部布局背景图
-                        ((LinearLayout) findViewById(R.id.details_bgminfo_frame)).setBackground(new BitmapDrawable(getResources(), overlay));
+                        BitmapDrawable bitmapDrawable = new BitmapDrawable(getResources(), overlay);
+                        // 判断图像的高度是否小于番剧详情范围的高度，如果小于则全部填充，如果大于则只填充宽度
+                        if (bitmapDrawable.getIntrinsicHeight() < DensityUtil.dip2px(120)) {
+                            bitmapDrawable.setGravity(Gravity.FILL);
+                        } else {
+                            bitmapDrawable.setGravity(Gravity.FILL_HORIZONTAL);
+                        }
+                        bitmapDrawable.setDither(true);
+                        ((LinearLayout) findViewById(R.id.details_bgminfo_frame)).setBackground(bitmapDrawable);
                     }
                 });
             }
@@ -125,10 +138,9 @@ public class SilisiliDetailsActivity extends Activity {
                         ((TextView) findViewById(R.id.details_loading)).setVisibility(View.GONE); // 隐藏加载提示
                         ((LinearLayout) findViewById(R.id.details_bgminfo_frame)).setVisibility(View.VISIBLE); // 显示番剧信息
 
-                        Document document = Jsoup.parse(data);
                         // 番剧介绍加载
                         try {
-                            String bgm_introduce = document.getElementById("content").text().replace("简介：", ""); // 番剧介绍
+                            String bgm_introduce = Jsoup.clean(Jsoup.parse(data).getElementById("content").html(), "", Whitelist.none(), new Document.OutputSettings().prettyPrint(false)/* 保留换行符设置 */).replace("简介：", ""); // 番剧介绍
                             ((TextView) findViewById(R.id.details_introduce_content)).setText(bgm_introduce); // 设置文本
                             ((LinearLayout) findViewById(R.id.details_introduce)).setVisibility(View.VISIBLE);
                         } catch (Exception e) {
