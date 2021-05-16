@@ -22,8 +22,15 @@
         <activity android:name=".CollectionActivity"/>
         <activity android:name=".searchlist.MikanActivity"/>
         <activity android:name=".searchlist.MikanDetailsActivity"/>
+        <activity android:name=".searchlist.SilisiliActivity"/>
+        <activity android:name=".BrowserActivity"/>
+        <activity android:name=".searchlist.SilisiliDetailsActivity"/>
+        <activity android:name=".searchlist.SilisiliViewActivity"/>
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
 
 </manifest>

@@ -116,7 +116,7 @@ public class MainActivity extends AppCompatActivity {
         ((LinearLayout) findViewById(R.id.main_tutorials)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                IntentUtils.openUrl("http://b.mstat.top/forum/?tid=12", MainActivity.this); // 打开使用教程
+                startActivity(new Intent(MainActivity.this, BrowserActivity.class).putExtra("title", "使用教程").putExtra("url", "http://b.mstat.top/forum/?tid=12")); // 打开使用教程
             }
         });
 

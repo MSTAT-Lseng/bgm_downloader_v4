@@ -3,6 +3,7 @@ package m20.bgm.downloader;
 import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -47,7 +48,7 @@ public class AboutActivity extends Activity {
         ((TextView) findViewById(R.id.app_private_info)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                IntentUtils.openUrl("http://b.mstat.top/bgm_downloader/private", AboutActivity.this); // 打开页面
+                startActivity(new Intent(AboutActivity.this, BrowserActivity.class).putExtra("title", "隐私声明").putExtra("url", "http://b.mstat.top/bgm_downloader/private")); // 打开隐私声明
             }
         });
 

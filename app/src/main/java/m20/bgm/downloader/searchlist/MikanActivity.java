@@ -120,6 +120,13 @@ public class MikanActivity extends Activity {
                                                     startActivity(new Intent(MikanActivity.this, MikanDetailsActivity.class).putExtra("url", bgm_url)); // 打开详细信息页
                                                 }
                                             });
+                                            ((LinearLayout) recommend_view.findViewById(R.id.mikan_recommend_widget)).setOnLongClickListener(new View.OnLongClickListener() {
+                                                @Override
+                                                public boolean onLongClick(View v) {
+                                                    IntentUtils.openUrl(bgm_url, MikanActivity.this);
+                                                    return true;
+                                                }
+                                            });
 
                                             ((FlexboxLayout) findViewById(R.id.mikan_recommend_content)).addView(recommend_view); // 添加 View
                                             if (i == 1) {

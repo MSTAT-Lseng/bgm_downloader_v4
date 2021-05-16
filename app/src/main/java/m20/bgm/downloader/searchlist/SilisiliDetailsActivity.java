@@ -1,0 +1,198 @@
+package m20.bgm.downloader.searchlist;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.BitmapDrawable;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.Nullable;
+import androidx.appcompat.widget.Toolbar;
+
+import com.google.android.flexbox.FlexboxLayout;
+
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.xutils.x;
+
+import java.io.IOException;
+
+import m20.bgm.downloader.Config;
+import m20.bgm.downloader.MainActivity;
+import m20.bgm.downloader.R;
+import m20.bgm.downloader.utils.FastBlur;
+import m20.bgm.downloader.utils.IntentUtils;
+import m20.bgm.downloader.utils.UrlUtils;
+import okhttp3.Call;
+import okhttp3.Callback;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
+
+public class SilisiliDetailsActivity extends Activity {
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_silisili_details);
+
+        ((Toolbar) findViewById(R.id.main_toolbar)).setNavigationOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish(); // 返回页面
+            }
+        });
+
+        // 获取番剧信息传参
+        String bgm_name = getIntent().getStringExtra("name"); // 番剧名称
+        String bgm_image = getIntent().getStringExtra("image"); // 番剧图像
+        String bgm_info = getIntent().getStringExtra("info"); // 番剧详细信息
+        String bgm_url = getIntent().getStringExtra("url"); // 番剧链接
+
+        ((TextView) findViewById(R.id.details_bgmtitle)).setText(bgm_name); // 设置名称
+        ((TextView) findViewById(R.id.details_bgminfo)).setText(bgm_info); // 设置详细信息
+
+        x.image().bind(((ImageView) findViewById(R.id.details_bgmimage)), bgm_image); // 设置番剧图像
+        OkHttpClient imageHttpClient = new OkHttpClient();
+        final Request imageRequest = new Request.Builder()
+                .url(bgm_image)
+                .build();
+        Call imageCall = imageHttpClient.newCall(imageRequest);
+        imageCall.enqueue(new Callback() {
+            @Override
+            public void onFailure(Call call, IOException e) {
+                Log.e("image_load", e.toString());
+            }
+
+            @Override
+            public void onResponse(Call call, Response response) throws IOException {
+                byte[] imageData = response.body().bytes(); // 图像 byte
+                SilisiliDetailsActivity.this.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        float scaleFactor = 1; // 采样值
+                        float blur = 100; // 模糊度
+                        Bitmap bitmap = BitmapFactory.decodeByteArray(imageData, 0, imageData.length);
+                        //创建一个长宽等比缩小的Bitmap
+                        int bitmap_width = bitmap.getWidth();
+                        int bitmap_hight = bitmap.getHeight();
+                        Bitmap overlay = Bitmap.createBitmap((int) (bitmap_width / scaleFactor), (int) (bitmap_hight / scaleFactor), Bitmap.Config.ARGB_8888);
+                        Canvas canvas = new Canvas(overlay);
+                        //将canvas按照bitmap等量缩放，模糊处理的图片才能显示正常
+                        canvas.scale(1 / scaleFactor, 1 / scaleFactor);
+                        Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
+                        canvas.drawBitmap(bitmap, 0, 0, paint);
+                        //对采样后的bitmap进行模糊处理，缩放采样后的图片处理比原图处理要省很多时间和内存开销
+                        overlay = FastBlur.doBlur(overlay, (int) blur, false);
+                        //模糊处理后的图片设置为头部布局背景图
+                        ((LinearLayout) findViewById(R.id.details_bgminfo_frame)).setBackground(new BitmapDrawable(getResources(), overlay));
+                    }
+                });
+            }
+        });
+
+        OkHttpClient okHttpClient = new OkHttpClient();
+        final Request request = new Request.Builder()
+                .url(bgm_url)
+                .build();
+        Call call = okHttpClient.newCall(request);
+        call.enqueue(new Callback() {
+            @Override
+            public void onFailure(Call call, IOException e) {
+                SilisiliDetailsActivity.this.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        ((TextView) findViewById(R.id.details_loading)).setText("加载失败：" + e.toString());
+                    }
+                });
+            }
+
+            @Override
+            public void onResponse(Call call, Response response) throws IOException {
+                final String data = response.body().string(); // 获取的数据
+                SilisiliDetailsActivity.this.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        ((TextView) findViewById(R.id.details_loading)).setVisibility(View.GONE); // 隐藏加载提示
+                        ((LinearLayout) findViewById(R.id.details_bgminfo_frame)).setVisibility(View.VISIBLE); // 显示番剧信息
+
+                        Document document = Jsoup.parse(data);
+                        // 番剧介绍加载
+                        try {
+                            String bgm_introduce = document.getElementById("content").text().replace("简介：", ""); // 番剧介绍
+                            ((TextView) findViewById(R.id.details_introduce_content)).setText(bgm_introduce); // 设置文本
+                            ((LinearLayout) findViewById(R.id.details_introduce)).setVisibility(View.VISIBLE);
+                        } catch (Exception e) {
+                            Log.e("silisili_introduce", e.toString());
+                        }
+                        // 分集剧情加载
+                        try {
+                            String playlist_frame = data.substring(data.indexOf("<div class=\"swiper-container xfswiper1\">"), data.lastIndexOf("<div class=\"playjs swiper-pagination\"></div>")); // 截取范围
+                            String[] playlist = playlist_frame.split("<li><a href=\""); // 切割成列表
+                            for (int i = 0; i < playlist.length; i++) {
+                                if (i != 0) {
+                                    String playinfo = playlist[i];
+                                    String playurl = UrlUtils.pathConvert(playinfo.substring(0, playinfo.lastIndexOf("\" target=\"_self\">")), "www.silisili.in", "http"); // 单集链接
+                                    String playname = Jsoup.parse("<p id=\"playname\">" + playinfo.substring(playinfo.indexOf("<span>") + "<span>".length(), playinfo.lastIndexOf("</span>")) + "</p>").getElementById("playname").text(); // 单集名称
+                                    Button button = new Button(SilisiliDetailsActivity.this);
+                                    button.setText(playname); // 设置文本
+                                    button.setOnLongClickListener(new View.OnLongClickListener() {
+                                        @Override
+                                        public boolean onLongClick(View v) {
+                                            IntentUtils.openUrl(playurl, SilisiliDetailsActivity.this); // 用浏览器打开
+                                            return true;
+                                        }
+                                    });
+                                    button.setOnClickListener(new View.OnClickListener() {
+                                        @Override
+                                        public void onClick(View v) {
+                                            Toast.makeText(SilisiliDetailsActivity.this, "正在获取视频页面", Toast.LENGTH_SHORT).show();
+                                            OkHttpClient okHttpClient = new OkHttpClient();
+                                            final Request request = new Request.Builder()
+                                                    .url(playurl)
+                                                    .build();
+                                            Call call = okHttpClient.newCall(request);
+                                            call.enqueue(new Callback() {
+                                                @Override
+                                                public void onFailure(Call call, IOException e) {
+                                                    Toast.makeText(SilisiliDetailsActivity.this, "直接获取视频页面失败，请通过长按剧集在线观看视频", Toast.LENGTH_SHORT).show();
+                                                    Log.e("dump_videourl", e.toString());
+                                                }
+
+                                                @Override
+                                                public void onResponse(Call call, Response response) throws IOException {
+                                                    String data = response.body().string();
+                                                    String video_url = data.substring(data.indexOf("<iframe src=\"") + "<iframe src=\"".length(), data.lastIndexOf("\" frameborder=\"0\" border=\"0\" marginwidth=\"0\"")); // 视频页面链接
+                                                    SilisiliDetailsActivity.this.runOnUiThread(new Runnable() {
+                                                        @Override
+                                                        public void run() {
+                                                            startActivity(new Intent(SilisiliDetailsActivity.this, SilisiliViewActivity.class).putExtra("url", video_url)); // 打开视频页面
+                                                        }
+                                                    });
+                                                }
+                                            });
+                                        }
+                                    });
+                                    ((FlexboxLayout) findViewById(R.id.details_playlist)).addView(button); // 添加剧集
+                                    ((LinearLayout) findViewById(R.id.details_playlist_frame)).setVisibility(View.VISIBLE); // 显示剧集列表
+                                }
+                            }
+                        } catch (Exception e) {
+                            Log.e("silisili_playlist", e.toString());
+                        }
+
+                    }
+                });
+            }
+        });
+    }
+}

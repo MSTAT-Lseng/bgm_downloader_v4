@@ -33,79 +33,111 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:paddingLeft="17dp"
+                android:paddingTop="15dp"
                 android:paddingRight="17dp"
-                android:paddingTop="17dp"
                 android:paddingBottom="5dp">
 
                 <ImageView
                     android:layout_width="25dp"
                     android:layout_height="25dp"
-                    android:layout_marginRight="5dp"
                     android:layout_gravity="center_vertical"
-                    android:src="@drawable/search_icon"/>
+                    android:layout_marginRight="5dp"
+                    android:src="@drawable/search_icon" />
 
                 <EditText
+                    android:id="@+id/search_keyword"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:hint="输入番剧名称"
                     android:paddingBottom="15dp"
                     android:singleLine="true"
-                    android:id="@+id/search_keyword"
-                    android:hint="输入番剧名称"
-                    android:textSize="16sp"/>
+                    android:textSize="16sp" />
             </LinearLayout>
 
             <!-- 添加到收藏 -->
             <LinearLayout
+                android:id="@+id/search_addcollection"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingLeft="20dp"
-                android:paddingRight="20dp"
-                android:paddingTop="15dp"
-                android:id="@+id/search_addcollection"
-                android:paddingBottom="15dp"
+                android:background="?attr/selectableItemBackground"
                 android:orientation="vertical"
-                android:background="?attr/selectableItemBackground">
+                android:paddingLeft="20dp"
+                android:paddingTop="15dp"
+                android:paddingRight="20dp"
+                android:paddingBottom="15dp">
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="15sp"
+                    android:text="添加到收藏"
                     android:textColor="@color/black"
-                    android:text="添加到收藏"/>
+                    android:textSize="15sp" />
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="快速搜索关键词"/>
+                    android:text="快速搜索关键词" />
             </LinearLayout>
 
             <!-- 分割线 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="1px"
-                android:background="@color/grey_300"/>
+                android:background="@color/grey_300" />
 
             <!-- Mikan Project -->
             <LinearLayout
+                android:id="@+id/search_mikan"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingLeft="20dp"
-                android:paddingRight="20dp"
+                android:background="?attr/selectableItemBackground"
                 android:orientation="vertical"
-                android:id="@+id/search_mikan"
+                android:paddingLeft="20dp"
                 android:paddingTop="15dp"
-                android:paddingBottom="15dp"
-                android:background="?attr/selectableItemBackground">
+                android:paddingRight="20dp"
+                android:paddingBottom="15dp">
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="15sp"
+                    android:text="Mikan Project"
                     android:textColor="@color/black"
-                    android:text="Mikan Project"/>
+                    android:textSize="15sp" />
+
                 <TextView
                     android:layout_width="wrap_content"
-                    android:textSize="13sp"
+                    android:layout_height="wrap_content"
                     android:text="磁力搜索"
-                    android:layout_height="wrap_content"/>
+                    android:textSize="13sp" />
             </LinearLayout>
+
+            <!-- 嘶哩嘶哩 -->
+            <LinearLayout
+                android:id="@+id/search_silisili"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:paddingLeft="20dp"
+                android:paddingTop="15dp"
+                android:paddingRight="20dp"
+                android:paddingBottom="15dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="嘶哩嘶哩"
+                    android:textColor="@color/black"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="15dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginRight="15dp"
+                android:layout_marginBottom="15dp"
+                android:text="更多搜索源仍在适配，在主页面右滑可查看所有搜索源、" />
 
         </LinearLayout>
     </ScrollView>
