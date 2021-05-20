@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/toolbar_dump_player"
+        android:icon="@drawable/airplay_icon_light"
+        android:title="提取播放器"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/toolbar_download"
+        android:icon="@drawable/download_icon_light"
+        android:title="提取视频"
+        app:showAsAction="ifRoom" />
+</menu>

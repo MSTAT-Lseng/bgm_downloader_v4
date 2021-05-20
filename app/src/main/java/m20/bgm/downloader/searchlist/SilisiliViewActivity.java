@@ -30,6 +30,9 @@ import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.IntentUtils;
 
 public class SilisiliViewActivity extends AppCompatActivity {
+
+    boolean toolBarHint = false;
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -83,7 +86,10 @@ public class SilisiliViewActivity extends AppCompatActivity {
         @Override
         public void onPageFinished(WebView view, String url) {
             super.onPageFinished(view, url);
-            Toast.makeText(SilisiliViewActivity.this, "点击页面右上角图标可以复制可供下载的视频链接", Toast.LENGTH_LONG).show();
+            if (!toolBarHint) {
+                Toast.makeText(SilisiliViewActivity.this, "点击页面右上角图标可以复制可供下载的视频链接", Toast.LENGTH_LONG).show();
+                toolBarHint = true;
+            }
         }
     };
 

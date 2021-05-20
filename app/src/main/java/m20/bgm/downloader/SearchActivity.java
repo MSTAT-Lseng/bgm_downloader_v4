@@ -13,6 +13,7 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 
+import m20.bgm.downloader.searchlist.ImomoeActivity;
 import m20.bgm.downloader.searchlist.MikanActivity;
 import m20.bgm.downloader.searchlist.SilisiliActivity;
 import m20.bgm.downloader.utils.CollectionUtils;
@@ -70,6 +71,14 @@ public class SearchActivity extends Activity {
                 startListActivity(2, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
             }
         });
+
+        // 樱花动漫
+        ((LinearLayout) findViewById(R.id.search_imomoe)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startListActivity(3, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
+            }
+        });
     }
 
     // 启动搜索源，传参搜索源代号、关键词、Activity
@@ -84,7 +93,12 @@ public class SearchActivity extends Activity {
                     break;
                 case 2:
                     // Silisili
-                    startActivity(new Intent(SearchActivity.this, SilisiliActivity.class).putExtra("keyword", keyword)); // 跳转页面
+                    startActivity(new Intent(activity, SilisiliActivity.class).putExtra("keyword", keyword)); // 跳转页面
+                    break;
+                case 3:
+                    // 樱花动漫
+                    startActivity(new Intent(activity, ImomoeActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
+                    break;
             }
         }
     }

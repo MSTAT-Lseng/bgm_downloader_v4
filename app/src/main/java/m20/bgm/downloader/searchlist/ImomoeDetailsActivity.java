@@ -1,0 +1,184 @@
+package m20.bgm.downloader.searchlist;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.drawable.BitmapDrawable;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import androidx.annotation.Nullable;
+import androidx.appcompat.widget.Toolbar;
+
+import com.google.android.flexbox.FlexWrap;
+import com.google.android.flexbox.FlexboxLayout;
+
+import org.jsoup.Jsoup;
+import org.xutils.common.util.DensityUtil;
+import org.xutils.image.ImageOptions;
+import org.xutils.x;
+
+import java.io.IOException;
+
+import m20.bgm.downloader.Config;
+import m20.bgm.downloader.MainActivity;
+import m20.bgm.downloader.R;
+import m20.bgm.downloader.utils.IntentUtils;
+import m20.bgm.downloader.utils.UrlUtils;
+import m20.bgm.downloader.utils.WidgetUtils;
+import okhttp3.Call;
+import okhttp3.Callback;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
+
+public class ImomoeDetailsActivity extends Activity {
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_imomoe_details);
+
+        ((Toolbar) findViewById(R.id.main_toolbar)).setNavigationOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish(); // 关闭页面
+            }
+        });
+
+        String bgm_url = getIntent().getStringExtra("url"); // 获取 URL 传参
+        String bgm_name = getIntent().getStringExtra("name"); // 番剧名称
+        String bgm_image = getIntent().getStringExtra("image"); // 番剧图像
+        String bgm_info = getIntent().getStringExtra("info"); // 详细信息
+
+        ((TextView) findViewById(R.id.details_bgmtitle)).setText(bgm_name); // 设置名称
+        ((TextView) findViewById(R.id.details_bgminfo)).setText(bgm_info); // 设置详细信息
+
+        x.image().bind(((ImageView) findViewById(R.id.details_bgmimage)), bgm_image, new ImageOptions.Builder().setRadius(DensityUtil.dip2px(5)).build()); // 设置番剧图像
+        OkHttpClient imageHttpClient = new OkHttpClient();
+        final Request imageRequest = new Request.Builder()
+                .url(bgm_image)
+                .build();
+        Call imageCall = imageHttpClient.newCall(imageRequest);
+        imageCall.enqueue(new Callback() {
+            @Override
+            public void onFailure(Call call, IOException e) {
+                Log.e("image_load", e.toString());
+            }
+
+            @Override
+            public void onResponse(Call call, Response response) throws IOException {
+                byte[] imageData = response.body().bytes(); // 图像 byte
+                ImomoeDetailsActivity.this.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        BitmapDrawable bitmapDrawable = WidgetUtils.getBgmInfoBackground(imageData, ImomoeDetailsActivity.this);
+                        ((LinearLayout) findViewById(R.id.details_bgminfo_frame)).setBackground(bitmapDrawable);
+                    }
+                });
+            }
+        });
+
+        OkHttpClient okHttpClient = new OkHttpClient();
+        final Request request = new Request.Builder()
+                .url(bgm_url)
+                .build();
+        Call call = okHttpClient.newCall(request);
+        call.enqueue(new Callback() {
+            @Override
+            public void onFailure(Call call, IOException e) {
+                ImomoeDetailsActivity.this.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        ((TextView) findViewById(R.id.details_loading)).setText("加载失败：" + e.toString());
+                    }
+                });
+            }
+
+            @Override
+            public void onResponse(Call call, Response response) throws IOException {
+                final String data = new String(response.body().bytes(), "GB2312"); // 获取的数据
+                ImomoeDetailsActivity.this.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        ((TextView) findViewById(R.id.details_loading)).setVisibility(View.GONE); // 隐藏正在加载提示
+                        try {
+
+                            // 番剧介绍解析
+                            try {
+                                String introduce_data = data.substring(data.indexOf("动漫介绍</li>") + "动漫介绍</li>".length(), data.lastIndexOf("<script>WRITE_right_ad3();</script>"));
+                                // 番剧介绍
+                                String introduce = Jsoup.parse("<p id=\"introduce\">" + introduce_data.substring(introduce_data.indexOf("<div class=\"info\">") + "<div class=\"info\">".length(), introduce_data.lastIndexOf("</div>")) + "</p>").getElementById("introduce").text();
+                                ((TextView) findViewById(R.id.details_introduce_content)).setText(introduce);
+                                ((LinearLayout) findViewById(R.id.details_introduce)).setVisibility(View.VISIBLE); // 显示番剧介绍
+                            } catch (Exception e) {
+                                Log.e("imomoe_bgmintroduce", e.toString());
+                            }
+
+                            // 番剧剧集解析
+                            try {
+                                String playlist_data = data.substring(data.indexOf("style=\"margin:15px 0 0 -4px\"><span class=\"bds_more\">"), data.lastIndexOf("相关系列动漫：</h4>"));
+                                String[] playlist = playlist_data.split("<ul class=\"menu0\">"); // 播放地址列表
+                                for (int i = 1; i < playlist.length; i++) {
+                                    String playlist_info = playlist[i];
+                                    TextView textView = new TextView(ImomoeDetailsActivity.this);
+                                    textView.setText(Jsoup.parse("<p id=\"playinfo\">" + playlist_info.substring(playlist_info.indexOf(" <li class=\"on\">") + " <li class=\"on\">".length(), playlist_info.lastIndexOf("</li><li class=\"on\"><a id=\"")) + "</p>").getElementById("playinfo").text());
+                                    textView.setPadding(0, 0, 20, 20);
+                                    textView.setTextColor(getResources().getColor(R.color.grey_800));
+                                    ((LinearLayout) findViewById(R.id.details_playlist_frame)).addView(textView);
+
+                                    FlexboxLayout flexboxLayout = new FlexboxLayout(ImomoeDetailsActivity.this);
+                                    flexboxLayout.setPadding(0, 0, 0, 35);
+                                    flexboxLayout.setFlexWrap(FlexWrap.WRAP);
+
+                                    if (i == 1) {
+                                        ((LinearLayout) findViewById(R.id.details_playlist_frame)).setVisibility(View.VISIBLE); // 显示剧集列表区域
+                                    }
+
+                                    String[] playlist_bgm = playlist_info.split("' href='");
+                                    for (int i2 = 1; i2 < playlist_bgm.length; i2++) {
+                                        String list_bgm = playlist_bgm[i2];
+                                        // 剧集链接
+                                        String list_link = UrlUtils.pathConvert(list_bgm.substring(0, list_bgm.lastIndexOf("' target=\"_blank\">")), "www.imomoe.la", "http");
+                                        // 剧集名称
+                                        String list_name = Jsoup.parse("<p id=\"name\">" + list_bgm.substring(list_bgm.indexOf(" target=\"_blank\">") + " target=\"_blank\">".length(), list_bgm.lastIndexOf("</a>")) + "</p>").getElementById("name").text();
+
+                                        Button button = new Button(ImomoeDetailsActivity.this);
+                                        button.setText(list_name);
+                                        button.setOnLongClickListener(new View.OnLongClickListener() {
+                                            @Override
+                                            public boolean onLongClick(View v) {
+                                                IntentUtils.openUrl(list_link, ImomoeDetailsActivity.this); // 浏览器打开页面
+                                                return true;
+                                            }
+                                        });
+
+                                        button.setOnClickListener(new View.OnClickListener() {
+                                            @Override
+                                            public void onClick(View v) {
+                                                startActivity(new Intent(ImomoeDetailsActivity.this, ImomoeViewActivity.class).putExtra("url", list_link)); // 在线观看页面跳转
+                                            }
+                                        });
+
+                                        flexboxLayout.addView(button);
+                                    }
+
+                                    ((LinearLayout) findViewById(R.id.details_playlist_frame)).addView(flexboxLayout); // 添加剧集列表
+                                }
+                            } catch (Exception e) {
+                                Log.e("imomoe_bgmplaylist", e.toString());
+                            }
+
+                            ((LinearLayout) findViewById(R.id.details_bgminfo_frame)).setVisibility(View.VISIBLE); // 显示番剧详细信息
+                        } catch (Exception e) {
+                            Log.e("imomoe_parse_error", e.toString());
+                        }
+                    }
+                });
+            }
+        });
+    }
+}
