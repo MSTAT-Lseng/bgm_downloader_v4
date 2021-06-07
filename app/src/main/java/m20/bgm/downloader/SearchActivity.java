@@ -13,6 +13,7 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 
+import m20.bgm.downloader.searchlist.AgeFansActivity;
 import m20.bgm.downloader.searchlist.ImomoeActivity;
 import m20.bgm.downloader.searchlist.MikanActivity;
 import m20.bgm.downloader.searchlist.SilisiliActivity;
@@ -79,6 +80,14 @@ public class SearchActivity extends Activity {
                 startListActivity(3, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
             }
         });
+
+        // AGE 动漫
+        ((LinearLayout) findViewById(R.id.search_agefans)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startListActivity(4, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
+            }
+        });
     }
 
     // 启动搜索源，传参搜索源代号、关键词、Activity
@@ -98,6 +107,10 @@ public class SearchActivity extends Activity {
                 case 3:
                     // 樱花动漫
                     startActivity(new Intent(activity, ImomoeActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
+                    break;
+                case 4:
+                    // AGE 动漫
+                    startActivity(new Intent(activity, AgeFansActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
                     break;
             }
         }

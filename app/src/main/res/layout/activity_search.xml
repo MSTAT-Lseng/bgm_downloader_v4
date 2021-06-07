@@ -149,6 +149,25 @@
                     android:textSize="15sp" />
             </LinearLayout>
 
+            <!-- AGE 动漫 -->
+            <LinearLayout
+                android:id="@+id/search_agefans"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:paddingLeft="20dp"
+                android:paddingTop="15dp"
+                android:paddingRight="20dp"
+                android:paddingBottom="15dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="AGE 动漫"
+                    android:textColor="@color/black"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -156,7 +175,7 @@
                 android:layout_marginTop="5dp"
                 android:layout_marginRight="15dp"
                 android:layout_marginBottom="15dp"
-                android:text="更多搜索源仍在适配，在主页面右滑可查看所有搜索源、" />
+                android:text="更多搜索源仍在适配，在主页面右滑可查看所有搜索源。" />
 
         </LinearLayout>
     </ScrollView>

@@ -29,6 +29,9 @@
         <activity android:name=".searchlist.ImomoeActivity"/>
         <activity android:name=".searchlist.ImomoeDetailsActivity"/>
         <activity android:name=".searchlist.ImomoeViewActivity"/>
+        <activity android:name=".searchlist.AgeFansActivity"/>
+        <activity android:name=".searchlist.AgeFansDetailsActivity"/>
+        <activity android:name=".searchlist.AgeFansViewActivity"/>
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>

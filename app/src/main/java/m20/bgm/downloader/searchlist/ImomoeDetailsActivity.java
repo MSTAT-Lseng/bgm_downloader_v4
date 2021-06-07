@@ -125,7 +125,7 @@ public class ImomoeDetailsActivity extends Activity {
                                 for (int i = 1; i < playlist.length; i++) {
                                     String playlist_info = playlist[i];
                                     TextView textView = new TextView(ImomoeDetailsActivity.this);
-                                    textView.setText(Jsoup.parse("<p id=\"playinfo\">" + playlist_info.substring(playlist_info.indexOf(" <li class=\"on\">") + " <li class=\"on\">".length(), playlist_info.lastIndexOf("</li><li class=\"on\"><a id=\"")) + "</p>").getElementById("playinfo").text());
+                                    textView.setText(Jsoup.parse("<p id=\"playinfo\">" + playlist_info.substring(playlist_info.indexOf("<li class=\"on\">") + "<li class=\"on\">".length(), playlist_info.lastIndexOf("</li><li class=\"on\"><a id=\"")) + "</p>").getElementById("playinfo").text());
                                     textView.setPadding(0, 0, 20, 20);
                                     textView.setTextColor(getResources().getColor(R.color.grey_800));
                                     ((LinearLayout) findViewById(R.id.details_playlist_frame)).addView(textView);

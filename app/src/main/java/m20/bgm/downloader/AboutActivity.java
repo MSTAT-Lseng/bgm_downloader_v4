@@ -44,11 +44,32 @@ public class AboutActivity extends Activity {
         ((TextView) findViewById(R.id.app_version)).setText("Version " + Config.appVersion);
         // 设置版权
         ((TextView) findViewById(R.id.app_copyright)).setText(Config.copyright);
+        // 显示包类型
+        final int[] packageTypeShow = {0};
+        ((TextView) findViewById(R.id.app_copyright)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // 点击三次显示
+                if (packageTypeShow[0] == 2) {
+                    Toast.makeText(AboutActivity.this, "packageType: " + Config.packageType, Toast.LENGTH_SHORT).show(); // 显示包类型
+                } else {
+                    packageTypeShow[0] = packageTypeShow[0] + 1; // 增加次数
+                }
+            }
+        });
         // 打开隐私声明
         ((TextView) findViewById(R.id.app_private_info)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 startActivity(new Intent(AboutActivity.this, BrowserActivity.class).putExtra("title", "隐私声明").putExtra("url", "http://b.mstat.top/bgm_downloader/private")); // 打开隐私声明
+            }
+        });
+
+        // 当前版本更新日志
+        ((LinearLayout) findViewById(R.id.update_log)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(AboutActivity.this, BrowserActivity.class).putExtra("title", "当前版本更新日志").putExtra("url", "file:///android_asset/update_log.htm")); // 打开当前版本更新日志
             }
         });
 
