@@ -71,7 +71,7 @@ public class MainActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.main_appver)).setText("版本 " + Config.appVersion);
 
         // 搜索源列表信息
-        String[] searchlist = new String[11];
+        String[] searchlist = new String[12];
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
         searchlist[1] = "嘶哩嘶哩,http://www.silisili.in/";
         searchlist[2] = "樱花动漫,http://www.imomoe.ai/";
@@ -81,8 +81,9 @@ public class MainActivity extends AppCompatActivity {
         searchlist[6] = "奇米奇米,http://www.qimiqimi.co/";
         searchlist[7] = "风车动漫,http://www.fengchedm.tv/";
         searchlist[8] = "漫岛TV,https://www.mandao.tv/";
-        searchlist[9] = "咪哩咪哩,http://www.milimili.tv/";
-        searchlist[10] = "AcFun 弹幕视频网,https://www.acfun.cn/";
+        searchlist[9] = "动漫岛,http://dmd55.com/";
+        searchlist[10] = "ZzzFun,http://www.zzzfun.com/";
+        searchlist[11] = "AcFun 弹幕视频网,https://www.acfun.cn/";
 
         // 循环添加搜索源到侧边栏
         for (String s : searchlist) {
