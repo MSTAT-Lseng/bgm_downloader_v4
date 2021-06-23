@@ -85,8 +85,7 @@ public class SilisiliDetailsActivity extends Activity {
                 SilisiliDetailsActivity.this.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        BitmapDrawable bitmapDrawable = WidgetUtils.getBgmInfoBackground(imageData, SilisiliDetailsActivity.this);
-                        ((LinearLayout) findViewById(R.id.details_bgminfo_frame)).setBackground(bitmapDrawable);
+                        WidgetUtils.setBgmInfoBackground(imageData, (LinearLayout) findViewById(R.id.details_bgminfo_frame));
                     }
                 });
             }

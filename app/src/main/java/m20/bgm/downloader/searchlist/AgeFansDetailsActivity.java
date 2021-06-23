@@ -73,8 +73,7 @@ public class AgeFansDetailsActivity extends Activity {
                 AgeFansDetailsActivity.this.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        BitmapDrawable bitmapDrawable = WidgetUtils.getBgmInfoBackground(imageData, AgeFansDetailsActivity.this);
-                        ((LinearLayout) findViewById(R.id.details_bgminfo_frame)).setBackground(bitmapDrawable);
+                        WidgetUtils.setBgmInfoBackground(imageData, (LinearLayout) findViewById(R.id.details_bgminfo_frame));
                     }
                 });
             }
@@ -105,6 +104,8 @@ public class AgeFansDetailsActivity extends Activity {
                 AgeFansDetailsActivity.this.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
+                        ((TextView) findViewById(R.id.details_loading)).setVisibility(View.GONE); // 隐藏加载提示
+
                         String playlistf = data.substring(data.indexOf("<ul class=\"menu0\" id=\"menu0\">"), data.indexOf("<div class=\"main0\" id=\"main0\">"));
                         String[] playlist = playlistf.split("<li ");
 
@@ -112,7 +113,6 @@ public class AgeFansDetailsActivity extends Activity {
                         String[] itemlist = itemlistf.split("<div class=\"movurl\" style=\"");
 
                         for (int i = 1; i < playlist.length; i++) {
-                            ((TextView) findViewById(R.id.details_loading)).setVisibility(View.GONE); // 隐藏加载提示
                             ((LinearLayout) findViewById(R.id.details_bgminfo_frame)).setVisibility(View.VISIBLE); // 显示番剧信息
                             ((LinearLayout) findViewById(R.id.details_introduce)).setVisibility(View.VISIBLE); // 显示番剧介绍
                             String playlist_name = Jsoup.parse("<li " + playlist[i]).getElementsByTag("li").first().text(); // 获取播放地址框架

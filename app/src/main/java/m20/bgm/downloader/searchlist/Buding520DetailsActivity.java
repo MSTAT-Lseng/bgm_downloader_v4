@@ -1,0 +1,109 @@
+package m20.bgm.downloader.searchlist;
+
+import android.app.Activity;
+import android.graphics.drawable.BitmapDrawable;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import androidx.annotation.Nullable;
+import androidx.appcompat.widget.Toolbar;
+
+import org.jsoup.Jsoup;
+import org.xutils.common.util.DensityUtil;
+import org.xutils.image.ImageOptions;
+import org.xutils.x;
+
+import java.io.IOException;
+
+import m20.bgm.downloader.R;
+import m20.bgm.downloader.utils.WidgetUtils;
+import okhttp3.Call;
+import okhttp3.Callback;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
+
+public class Buding520DetailsActivity extends Activity {
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_buding520_details);
+
+        ((Toolbar) findViewById(R.id.main_toolbar)).setNavigationOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish(); // 关闭页面
+            }
+        });
+
+        String url = getIntent().getStringExtra("url"); // 获取 URL 传参
+        String name = getIntent().getStringExtra("name"); // 获取番剧名称
+        String image = getIntent().getStringExtra("image"); // 获取番剧图像
+        String info = getIntent().getStringExtra("info"); // 获取番剧信息
+
+        ((TextView) findViewById(R.id.details_bgmtitle)).setText(name); // 设置名称
+        ((TextView) findViewById(R.id.details_bgminfo)).setText(info); // 设置详细信息
+        x.image().bind(((ImageView) findViewById(R.id.details_bgmimage)), image, new ImageOptions.Builder().setRadius(DensityUtil.dip2px(5)).build()); // 设置番剧图像
+        OkHttpClient imageHttpClient = new OkHttpClient();
+        final Request imageRequest = new Request.Builder()
+                .url(image)
+                .build();
+        Call imageCall = imageHttpClient.newCall(imageRequest);
+        imageCall.enqueue(new Callback() {
+            @Override
+            public void onFailure(Call call, IOException e) {
+                Log.e("image_load", e.toString());
+            }
+
+            @Override
+            public void onResponse(Call call, Response response) throws IOException {
+                byte[] imageData = response.body().bytes(); // 图像 byte
+                Buding520DetailsActivity.this.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        WidgetUtils.setBgmInfoBackground(imageData, (LinearLayout) findViewById(R.id.details_bgminfo_frame));
+                    }
+                });
+            }
+        });
+
+        OkHttpClient okHttpClient = new OkHttpClient();
+        final Request request = new Request.Builder()
+                .url(url)
+                .build();
+        Call call = okHttpClient.newCall(request);
+        call.enqueue(new Callback() {
+            @Override
+            public void onFailure(Call call, IOException e) {
+                Buding520DetailsActivity.this.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        ((TextView) findViewById(R.id.details_loading)).setText("加载失败：" + e.toString());
+                    }
+                });
+            }
+
+            @Override
+            public void onResponse(Call call, Response response) throws IOException {
+                String data = response.body().string();
+
+                Buding520DetailsActivity.this.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        ((TextView) findViewById(R.id.details_loading)).setVisibility(View.GONE); // 隐藏正在加载提示
+                        ((LinearLayout) findViewById(R.id.details_bgminfo_frame)).setVisibility(View.VISIBLE); // 显示番剧信息
+
+                        String bgm_introduce = Jsoup.parse(data).getElementsByClass("des2").first().text(); // 番剧介绍
+                        ((TextView) findViewById(R.id.details_introduce_content)).setText(bgm_introduce); // 设置番剧介绍
+                        ((LinearLayout) findViewById(R.id.details_introduce)).setVisibility(View.VISIBLE); // 显示番剧介绍
+                    }
+                });
+            }
+        });
+
+    }
+}

@@ -43,6 +43,7 @@ dependencies {
     implementation  'com.umeng.umsdk:common:9.3.8'// 必选
     implementation  'com.umeng.umsdk:asms:1.2.2'// 必选
     implementation  'com.umeng.umsdk:abtest:1.0.0'//可选（使用U-App中ABTest能力）
+    implementation 'com.android.support:palette-v7:28.0.0'
     testImplementation 'junit:junit:4.+'
     androidTestImplementation 'androidx.test.ext:junit:1.1.1'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.2.0'
