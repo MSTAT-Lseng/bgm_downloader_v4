@@ -1,16 +1,22 @@
 package m20.bgm.downloader.searchlist;
 
 import android.app.Activity;
+import android.content.Intent;
+import android.graphics.Color;
 import android.graphics.drawable.BitmapDrawable;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
+
+import com.google.android.flexbox.FlexWrap;
+import com.google.android.flexbox.FlexboxLayout;
 
 import org.jsoup.Jsoup;
 import org.xutils.common.util.DensityUtil;
@@ -20,6 +26,8 @@ import org.xutils.x;
 import java.io.IOException;
 
 import m20.bgm.downloader.R;
+import m20.bgm.downloader.utils.IntentUtils;
+import m20.bgm.downloader.utils.UrlUtils;
 import m20.bgm.downloader.utils.WidgetUtils;
 import okhttp3.Call;
 import okhttp3.Callback;
@@ -100,6 +108,48 @@ public class Buding520DetailsActivity extends Activity {
                         String bgm_introduce = Jsoup.parse(data).getElementsByClass("des2").first().text(); // 番剧介绍
                         ((TextView) findViewById(R.id.details_introduce_content)).setText(bgm_introduce); // 设置番剧介绍
                         ((LinearLayout) findViewById(R.id.details_introduce)).setVisibility(View.VISIBLE); // 显示番剧介绍
+
+                        TextView textView = new TextView(Buding520DetailsActivity.this);
+                        textView.setText("剧集列表");
+                        textView.setTextColor(Color.BLACK);
+                        textView.setTextSize(15);
+                        textView.setPadding(0,0,0,15);
+                        ((LinearLayout) findViewById(R.id.details_playlist_frame)).addView(textView);
+
+                        String plistData = data.substring(data.indexOf("<div id=\"stab11\""), data.indexOf("<div id=\"stab12\"")).replaceAll("<!-- <li><a", "<span");
+                        String[] plist = plistData.split("<a ");
+
+                        FlexboxLayout flexboxLayout = new FlexboxLayout(Buding520DetailsActivity.this);
+                        flexboxLayout.setPadding(0, 0, 0, 35);
+                        flexboxLayout.setFlexWrap(FlexWrap.WRAP);
+
+                        for (int pli = 1; pli < plist.length; pli++) {
+                            String plist_info = plist[pli];
+                            // 剧集链接
+                            String link = UrlUtils.pathConvert(plist_info.substring(plist_info.indexOf("href=\"") + "href=\"".length(), plist_info.indexOf("\">")), "buding520.com", "http");
+                            // 剧集名称
+                            String name = Jsoup.parse("<p id=\"name\">" + plist_info.substring(plist_info.indexOf("\">") + "\">".length(), plist_info.indexOf("</a>")) + "</p>").getElementById("name").text();
+                            Log.e("pli", link + " " + name);
+                            Button button = new Button(Buding520DetailsActivity.this);
+                            button.setText(name);
+                            button.setOnLongClickListener(new View.OnLongClickListener() {
+                                @Override
+                                public boolean onLongClick(View v) {
+                                    IntentUtils.openUrl(link, Buding520DetailsActivity.this); // 打开链接
+                                    return true;
+                                }
+                            });
+                            button.setOnClickListener(new View.OnClickListener() {
+                                @Override
+                                public void onClick(View v) {
+                                    startActivity(new Intent(Buding520DetailsActivity.this, Buding520ViewActivity.class).putExtra("url", link));
+                                }
+                            });
+                            flexboxLayout.addView(button);
+                        }
+                        ((LinearLayout) findViewById(R.id.details_playlist_frame)).addView(flexboxLayout);
+
+                        ((LinearLayout) findViewById(R.id.details_playlist_frame)).setVisibility(View.VISIBLE); // 显示剧集列表
                     }
                 });
             }
