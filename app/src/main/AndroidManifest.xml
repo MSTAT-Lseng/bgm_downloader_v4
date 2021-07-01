@@ -35,6 +35,7 @@
         <activity android:name=".searchlist.Buding520Activity"/>
         <activity android:name=".searchlist.Buding520DetailsActivity"/>
         <activity android:name=".searchlist.Buding520ViewActivity"/>
+        <activity android:name=".searchlist.AcgRipActivity"/>
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>

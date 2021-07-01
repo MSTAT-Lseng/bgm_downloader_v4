@@ -13,6 +13,7 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 
+import m20.bgm.downloader.searchlist.AcgRipActivity;
 import m20.bgm.downloader.searchlist.AgeFansActivity;
 import m20.bgm.downloader.searchlist.Buding520Activity;
 import m20.bgm.downloader.searchlist.ImomoeActivity;
@@ -97,6 +98,14 @@ public class SearchActivity extends Activity {
                 startListActivity(5, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
             }
         });
+
+        // ACG.RIP
+        ((LinearLayout) findViewById(R.id.search_acgrip)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startListActivity(6, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
+            }
+        });
     }
 
     // 启动搜索源，传参搜索源代号、关键词、Activity
@@ -124,6 +133,10 @@ public class SearchActivity extends Activity {
                 case 5:
                     // 布丁 520
                     startActivity(new Intent(activity, Buding520Activity.class).putExtra("keyword", keyword)); // 跳转页面
+                    break;
+                case 6:
+                    // ACG.RIP
+                    startActivity(new Intent(activity, AcgRipActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
                     break;
             }
         }
