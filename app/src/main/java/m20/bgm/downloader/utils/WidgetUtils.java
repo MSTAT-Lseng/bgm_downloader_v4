@@ -19,16 +19,21 @@ import org.xutils.common.util.DensityUtil;
 public class WidgetUtils {
     // 设置番剧详情控件背景颜色，传参 byte[] imageData图像数据，番剧详情控件 LinearLayout
     public static void setBgmInfoBackground(byte[] imageData, LinearLayout linearLayout) {
-        Bitmap bitmap = BitmapFactory.decodeByteArray(imageData, 0, imageData.length); // 初始化 Bitmap
+        try {
+            Bitmap bitmap = BitmapFactory.decodeByteArray(imageData, 0, imageData.length); // 初始化 Bitmap
 
-        // 使用 Palette 获取图像主题色（1.0.6 版本）
-        Palette.Builder builder = Palette.from(bitmap);
-        builder.generate(new Palette.PaletteAsyncListener() {
-            @Override
-            public void onGenerated(Palette palette) {
-                int mutedColor = palette.getMutedColor(Color.parseColor("#8C8C8C"));
-                linearLayout.setBackgroundColor(mutedColor); // 设置背景
-            }
-        });
+            // 使用 Palette 获取图像主题色（1.0.6 版本）
+            Palette.Builder builder = Palette.from(bitmap);
+            builder.generate(new Palette.PaletteAsyncListener() {
+                @Override
+                public void onGenerated(Palette palette) {
+                    int mutedColor = palette.getMutedColor(Color.parseColor("#8C8C8C"));
+                    linearLayout.setBackgroundColor(mutedColor); // 设置背景
+                }
+            });
+        } catch (Exception e) {
+            // 出现错误则执行
+            linearLayout.setBackgroundColor(Color.parseColor("#8C8C8C")); // 设置背景
+        }
     }
 }

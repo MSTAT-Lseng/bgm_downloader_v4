@@ -18,6 +18,7 @@ import m20.bgm.downloader.searchlist.AgeFansActivity;
 import m20.bgm.downloader.searchlist.Buding520Activity;
 import m20.bgm.downloader.searchlist.ImomoeActivity;
 import m20.bgm.downloader.searchlist.MikanActivity;
+import m20.bgm.downloader.searchlist.QimiqimiActivity;
 import m20.bgm.downloader.searchlist.SilisiliActivity;
 import m20.bgm.downloader.utils.CollectionUtils;
 
@@ -106,6 +107,14 @@ public class SearchActivity extends Activity {
                 startListActivity(6, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
             }
         });
+
+        // 奇米奇米
+        ((LinearLayout) findViewById(R.id.search_qimiqimi)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startListActivity(7, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
+            }
+        });
     }
 
     // 启动搜索源，传参搜索源代号、关键词、Activity
@@ -137,6 +146,10 @@ public class SearchActivity extends Activity {
                 case 6:
                     // ACG.RIP
                     startActivity(new Intent(activity, AcgRipActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
+                    break;
+                case 7:
+                    // 奇米奇米
+                    startActivity(new Intent(activity, QimiqimiActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
                     break;
             }
         }

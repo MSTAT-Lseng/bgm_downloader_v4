@@ -9,6 +9,7 @@ import android.os.PersistableBundle;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
 import android.webkit.ValueCallback;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -39,6 +40,13 @@ public class Buding520ViewActivity extends AppCompatActivity {
         String url = getIntent().getStringExtra("url"); // 获取 URL 传参
 
         setSupportActionBar((Toolbar) findViewById(R.id.main_toolbar));
+
+        ((Toolbar) findViewById(R.id.main_toolbar)).setNavigationOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish(); // 关闭页面
+            }
+        });
 
         AgentWeb agentWeb = AgentWeb.with(this)
                 .setAgentWebParent((LinearLayout) findViewById(R.id.view_agentweb), new LinearLayout.LayoutParams(-1, -1))
