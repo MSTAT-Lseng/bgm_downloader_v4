@@ -16,6 +16,7 @@ import androidx.appcompat.widget.Toolbar;
 import m20.bgm.downloader.searchlist.AcgRipActivity;
 import m20.bgm.downloader.searchlist.AgeFansActivity;
 import m20.bgm.downloader.searchlist.Buding520Activity;
+import m20.bgm.downloader.searchlist.FengchedmActivity;
 import m20.bgm.downloader.searchlist.ImomoeActivity;
 import m20.bgm.downloader.searchlist.MikanActivity;
 import m20.bgm.downloader.searchlist.QimiqimiActivity;
@@ -115,6 +116,14 @@ public class SearchActivity extends Activity {
                 startListActivity(7, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
             }
         });
+
+        // 风车动漫
+        ((LinearLayout) findViewById(R.id.search_fengchedm)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startListActivity(8, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
+            }
+        });
     }
 
     // 启动搜索源，传参搜索源代号、关键词、Activity
@@ -150,6 +159,10 @@ public class SearchActivity extends Activity {
                 case 7:
                     // 奇米奇米
                     startActivity(new Intent(activity, QimiqimiActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
+                    break;
+                case 8:
+                    // 风车动漫
+                    startActivity(new Intent(activity, FengchedmActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
                     break;
             }
         }

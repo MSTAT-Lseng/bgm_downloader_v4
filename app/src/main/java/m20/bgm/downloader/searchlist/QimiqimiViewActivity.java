@@ -34,6 +34,7 @@ public class QimiqimiViewActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_qimiqimi_view);
 
+        setSupportActionBar((Toolbar) findViewById(R.id.main_toolbar));
         ((Toolbar) findViewById(R.id.main_toolbar)).setNavigationOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -42,8 +43,6 @@ public class QimiqimiViewActivity extends AppCompatActivity {
         });
 
         String url = getIntent().getStringExtra("url"); // 获取 URL
-
-        setSupportActionBar((Toolbar) findViewById(R.id.main_toolbar));
 
         AgentWeb agentWeb = AgentWeb.with(this)
                 .setAgentWebParent((LinearLayout) findViewById(R.id.view_agentweb), new LinearLayout.LayoutParams(-1, -1))
