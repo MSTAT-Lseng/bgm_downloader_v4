@@ -42,6 +42,9 @@
         <activity android:name=".searchlist.FengchedmActivity"/>
         <activity android:name=".searchlist.FengchedmDetailsActivity"/>
         <activity android:name=".searchlist.FengchedmViewActivity"/>
+        <activity android:name=".searchlist.MandaoTVActivity"/>
+        <activity android:name=".searchlist.MandaoTVDetailsActivity"/>
+        <activity android:name=".searchlist.MandaoTViewActivity"/>
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>

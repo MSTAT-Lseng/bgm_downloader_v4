@@ -152,7 +152,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="添加搜索源，侵权投诉，错误反馈请联系邮箱 bgmdown@fstor.club"
+                        android:text="添加搜索源，侵权投诉，错误反馈请联系邮箱 ms_tat@163.com"
                         android:paddingLeft="18dp"
                         android:paddingRight="18dp"
                         android:paddingTop="5dp"

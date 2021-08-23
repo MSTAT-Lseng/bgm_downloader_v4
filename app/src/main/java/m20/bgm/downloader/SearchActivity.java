@@ -18,6 +18,7 @@ import m20.bgm.downloader.searchlist.AgeFansActivity;
 import m20.bgm.downloader.searchlist.Buding520Activity;
 import m20.bgm.downloader.searchlist.FengchedmActivity;
 import m20.bgm.downloader.searchlist.ImomoeActivity;
+import m20.bgm.downloader.searchlist.MandaoTVActivity;
 import m20.bgm.downloader.searchlist.MikanActivity;
 import m20.bgm.downloader.searchlist.QimiqimiActivity;
 import m20.bgm.downloader.searchlist.SilisiliActivity;
@@ -124,6 +125,14 @@ public class SearchActivity extends Activity {
                 startListActivity(8, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
             }
         });
+
+        // 漫岛TV
+        ((LinearLayout) findViewById(R.id.search_mandaotv)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startListActivity(9, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
+            }
+        });
     }
 
     // 启动搜索源，传参搜索源代号、关键词、Activity
@@ -163,6 +172,10 @@ public class SearchActivity extends Activity {
                 case 8:
                     // 风车动漫
                     startActivity(new Intent(activity, FengchedmActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
+                    break;
+                case 9:
+                    // 漫岛TV
+                    startActivity(new Intent(activity, MandaoTVActivity.class).putExtra("keyword", keyword).putExtra("page", "1").putExtra("tpage", "0")); // 跳转页面
                     break;
             }
         }
