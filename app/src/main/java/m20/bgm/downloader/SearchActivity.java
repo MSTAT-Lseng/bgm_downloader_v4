@@ -16,6 +16,7 @@ import androidx.appcompat.widget.Toolbar;
 import m20.bgm.downloader.searchlist.AcgRipActivity;
 import m20.bgm.downloader.searchlist.AgeFansActivity;
 import m20.bgm.downloader.searchlist.Buding520Activity;
+import m20.bgm.downloader.searchlist.Dmd55Activity;
 import m20.bgm.downloader.searchlist.FengchedmActivity;
 import m20.bgm.downloader.searchlist.ImomoeActivity;
 import m20.bgm.downloader.searchlist.MandaoTVActivity;
@@ -133,6 +134,14 @@ public class SearchActivity extends Activity {
                 startListActivity(9, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
             }
         });
+
+        // 樱花动漫
+        ((LinearLayout) findViewById(R.id.search_dmd55)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startListActivity(10, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
+            }
+        });
     }
 
     // 启动搜索源，传参搜索源代号、关键词、Activity
@@ -176,6 +185,10 @@ public class SearchActivity extends Activity {
                 case 9:
                     // 漫岛TV
                     startActivity(new Intent(activity, MandaoTVActivity.class).putExtra("keyword", keyword).putExtra("page", "1").putExtra("tpage", "0")); // 跳转页面
+                    break;
+                case 10:
+                    // 动漫岛
+                    startActivity(new Intent(activity, Dmd55Activity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
                     break;
             }
         }

@@ -45,6 +45,7 @@
         <activity android:name=".searchlist.MandaoTVActivity"/>
         <activity android:name=".searchlist.MandaoTVDetailsActivity"/>
         <activity android:name=".searchlist.MandaoTViewActivity"/>
+        <activity android:name=".searchlist.Dmd55Activity"/>
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>
