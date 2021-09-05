@@ -85,6 +85,13 @@
                 android:layout_height="1px"
                 android:background="@color/grey_300" />
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="预设搜索源"
+                android:paddingTop="15dp"
+                android:paddingLeft="15dp"/>
+
             <!-- Mikan Project -->
             <LinearLayout
                 android:id="@+id/search_mikan"
@@ -306,6 +313,32 @@
                     android:textSize="15sp" />
             </LinearLayout>
 
+            <!-- 风车动漫 -->
+            <LinearLayout
+                android:id="@+id/search_zzzfun"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:orientation="vertical"
+                android:paddingLeft="20dp"
+                android:paddingTop="15dp"
+                android:paddingRight="20dp"
+                android:paddingBottom="15dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ZzzFun"
+                    android:textColor="@color/black"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="仅预览"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -315,6 +348,38 @@
                 android:layout_marginBottom="15dp"
                 android:text="更多搜索源仍在适配，在主页面右滑可查看所有搜索源。" />
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="1px"
+                android:background="@color/grey_300"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="15dp"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_weight="9999"
+                    android:text="自定义搜索源"/>
+                <ImageButton
+                    android:layout_width="wrap_content"
+                    android:id="@+id/add_custom_searchindex"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/add_icon"
+                    android:layout_weight="1"/>
+            </LinearLayout>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingLeft="25dp"
+                android:paddingTop="25dp"
+                android:paddingRight="25dp"
+                android:paddingBottom="50dp"
+                android:gravity="center"
+                android:textColor="@color/grey_400"
+                android:text="当前无已设定的自定义搜索源"/>
         </LinearLayout>
     </ScrollView>
 

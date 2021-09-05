@@ -105,7 +105,7 @@ public class Dmd55Activity extends Activity {
                                 ((LinearLayout) result_view.findViewById(R.id.common_image_title_subtitle_list_widget)).setOnClickListener(new View.OnClickListener() {
                                     @Override
                                     public void onClick(View v) {
-                                        //startActivity(new Intent(QimiqimiActivity.this, QimiqimiDetailsActivity.class).putExtra("url", il_link).putExtra("name", il_name).putExtra("image", il_image).putExtra("introduce", finalIl_introduce));
+                                        startActivity(new Intent(Dmd55Activity.this, Dmd55DetailsActivity.class).putExtra("url", link).putExtra("name", name).putExtra("image", image).putExtra("introduce", details));
                                     }
                                 });
 

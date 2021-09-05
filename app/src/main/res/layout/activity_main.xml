@@ -88,6 +88,19 @@
                             android:paddingRight="15dp"
                             android:paddingBottom="25dp">
 
+                            <!-- 首页样式小调查 -->
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:paddingTop="15dp"
+                                android:paddingBottom="10dp"
+                                android:paddingLeft="15dp"
+                                android:paddingRight="15dp"
+                                android:id="@+id/shouye_yangshi_diaocha"
+                                android:textColor="@color/blue_400"
+                                android:text="首页样式小调查"/>
+
                             <!-- 加载日历提示 -->
                             <TextView
                                 android:id="@+id/main_calendar_loading"
@@ -158,11 +171,58 @@
                         android:paddingTop="5dp"
                         android:textSize="13sp"
                         android:paddingBottom="18dp"/>
+                    <!-- 分割线 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="2px"
+                        android:layout_marginBottom="5dp"
+                        android:background="@color/grey_200" />
+
+                    <!-- 搜索历史 -->
+                    <LinearLayout
+                        android:id="@+id/main_search_history"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:orientation="vertical"
+                        android:paddingLeft="50px"
+                        android:paddingTop="35px"
+                        android:paddingRight="50px"
+                        android:paddingBottom="35px">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="搜索历史"
+                            android:textColor="@color/black"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+
+                    <!-- 设置 -->
+                    <LinearLayout
+                        android:id="@+id/main_settings"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:orientation="vertical"
+                        android:paddingLeft="50px"
+                        android:paddingTop="35px"
+                        android:paddingRight="50px"
+                        android:paddingBottom="35px">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="设置"
+                            android:textColor="@color/black"
+                            android:textSize="15sp" />
+                    </LinearLayout>
 
                     <!-- 分割线 -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="2px"
+                        android:layout_marginTop="5dp"
                         android:layout_marginBottom="5dp"
                         android:background="@color/grey_200" />
 

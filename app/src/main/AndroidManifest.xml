@@ -46,6 +46,11 @@
         <activity android:name=".searchlist.MandaoTVDetailsActivity"/>
         <activity android:name=".searchlist.MandaoTViewActivity"/>
         <activity android:name=".searchlist.Dmd55Activity"/>
+        <activity android:name=".searchlist.Dmd55DetailsActivity"/>
+        <activity android:name=".searchlist.Dmd55ViewActivity"/>
+        <activity android:name=".searchlist.ZzzFunActivity"/>
+        <activity android:name=".activities.SearchHistoryActivity"/>
+        <activity android:name=".settings.MainSettingsActivity"/>
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>

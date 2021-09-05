@@ -3,6 +3,7 @@ package m20.bgm.downloader;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.cardview.widget.CardView;
 import androidx.drawerlayout.widget.DrawerLayout;
 
 import android.app.Activity;
@@ -10,22 +11,30 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.android.flexbox.FlexWrap;
+import com.google.android.flexbox.FlexboxLayout;
 import com.google.gson.Gson;
 
 import org.xutils.x;
 
 import java.io.IOException;
+import java.util.Calendar;
 
+import m20.bgm.downloader.activities.SearchHistoryActivity;
+import m20.bgm.downloader.searchlist.Dmd55DetailsActivity;
+import m20.bgm.downloader.settings.MainSettingsActivity;
 import m20.bgm.downloader.utils.ApplicationCheck;
 import m20.bgm.downloader.utils.ApplicationCheckJSONUtils;
 import m20.bgm.downloader.utils.CollectionUtils;
@@ -71,7 +80,7 @@ public class MainActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.main_appver)).setText("版本 " + Config.appVersion);
 
         // 搜索源列表信息
-        String[] searchlist = new String[13];
+        String[] searchlist = new String[17];
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
         searchlist[1] = "嘶哩嘶哩,http://www.silisili.in/";
         searchlist[2] = "樱花动漫,http://www.imomoe.ai/";
@@ -85,6 +94,10 @@ public class MainActivity extends AppCompatActivity {
         searchlist[10] = "ZzzFun,http://www.zzzfun.com/";
         searchlist[11] = "EnliEnli,https://enlienli.com/";
         searchlist[12] = "AcFun 弹幕视频网,https://www.acfun.cn/";
+        searchlist[13] = "MioBT,http://miobt.com/";
+        searchlist[14] = "哈哩哈哩,http://halihali1.com/";
+        searchlist[15] = "末日动漫库,http://halihali1.com/";
+        searchlist[16] = "Dfys6,http://dfys6.com/";
 
         // 循环添加搜索源到侧边栏
         for (String s : searchlist) {
@@ -139,6 +152,30 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        // 跳转搜索历史
+        ((LinearLayout) findViewById(R.id.main_search_history)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, SearchHistoryActivity.class)); // 进入搜索历史页面
+            }
+        });
+
+        // 跳转到设置页
+        ((LinearLayout) findViewById(R.id.main_settings)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, MainSettingsActivity.class)); // 进入设置页
+            }
+        });
+
+        // 首页样式小调查
+        ((TextView) findViewById(R.id.shouye_yangshi_diaocha)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, BrowserActivity.class).putExtra("title", "首页样式小调查").putExtra("url", "https://wj.qq.com/s2/8955390/b109/")); // 打开问卷页
+            }
+        });
+
         // 加载番剧日历
         OkHttpClient okHttpClient = new OkHttpClient();
         final Request request = new Request.Builder()
@@ -170,15 +207,45 @@ public class MainActivity extends AppCompatActivity {
                         ((TextView) findViewById(R.id.main_calendar_loading)).setVisibility(View.GONE); // 隐藏加载中提示
 
                         // 遍历星期
-                        for (int i = 0; i < bgmCalendarJSONUtils.length; i++) {
+                        // 获取系统星期
+                        Calendar calendar = Calendar.getInstance();
+                        String sysweek = String.valueOf(calendar.get(Calendar.DAY_OF_WEEK));
+                        int weekstart = 0;
+
+                        // 星期对应起始符映射表
+                        if("1".equals(sysweek)){ weekstart = 6; }else if("2".equals(sysweek)){ }
+                        else if("3".equals(sysweek)){ weekstart = 1; }else if("4".equals(sysweek)){ weekstart = 2; }
+                        else if("5".equals(sysweek)){ weekstart = 3; }else if("6".equals(sysweek)){ weekstart = 4; }
+                        else if("7".equals(sysweek)){ weekstart = 5; }
+
+                        for (int i114514 = weekstart; i114514 < bgmCalendarJSONUtils.length + weekstart; i114514++) {
+                            // 起始符对应星期符映射表
+                            int i = 0;
+                            if (weekstart > 0) {
+                                if (i114514 > bgmCalendarJSONUtils.length - 1) {
+                                    i = i114514 - bgmCalendarJSONUtils.length;
+                                } else {
+                                    i = i114514;
+                                }
+                            } else {
+                                i = i114514;
+                            }
+
                             // 初始化星期文本
                             TextView week = new TextView(MainActivity.this); // 文本控件
                             week.setText(bgmCalendarJSONUtils[i].getWeekday().getCn()); // 设置星期
                             week.setPadding(0, 40, 0, 20); // 设置边距
+                            week.setTextSize(18);
+                            week.setTextColor(0xff404040);
 
                             ((LinearLayout) findViewById(R.id.main_calendar)).addView(week);
 
-                            // 遍历番剧列表
+                            // 初始化堆叠容器
+                            FlexboxLayout flexboxLayout = new FlexboxLayout(MainActivity.this);
+                            flexboxLayout.setPadding(0, 0, 0, 0);
+                            flexboxLayout.setFlexWrap(FlexWrap.WRAP);
+
+                            // 遍历番剧列表，根据当前日期开始
                             for (int i2 = 0; i2 < bgmCalendarJSONUtils[i].getItems().size(); i2++) {
                                 // 读取番剧信息
                                 String bgm_name = bgmCalendarJSONUtils[i].getItems().get(i2).getName(); // 番剧名称
@@ -194,34 +261,34 @@ public class MainActivity extends AppCompatActivity {
                                 // 初始化番剧信息列表
                                 LinearLayout linearLayout = new LinearLayout(MainActivity.this); // 容器
                                 linearLayout.setBackground(UIUtils.getSelectableItemBackground(MainActivity.this)); // 设置水波纹
-                                linearLayout.setOrientation(LinearLayout.HORIZONTAL); // 设置水平布局
-                                linearLayout.setPadding(20, 45, 20, 45); // 设置内边距
+                                linearLayout.setOrientation(LinearLayout.VERTICAL); // 设置水平布局
+                                linearLayout.setPadding(15, 15, 15, 15); // 设置内边距
+                                LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                                layoutParams.width = 235;
+                                linearLayout.setLayoutParams(layoutParams);
 
-                                LinearLayout borderLinear = new LinearLayout(MainActivity.this); // 分割线 Linear
-                                borderLinear.setMinimumHeight(1); // 设置高度
-                                borderLinear.setBackgroundColor(getResources().getColor(R.color.grey_300)); // 设置背景
+                                CardView cardView = new CardView(MainActivity.this);
+                                ViewGroup.LayoutParams layoutParams1 = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                                layoutParams1.width = 210;
+                                layoutParams1.height = 210;
+                                cardView.setLayoutParams(layoutParams1);
+                                cardView.setUseCompatPadding(true); // 解决阴影问题
+                                cardView.setCardElevation(5); // 设置阴影
 
                                 LinearLayout imageLinear = new LinearLayout(MainActivity.this); // 图像区域
-                                imageLinear.setPadding(5, 0, 15, 0); // 设置边距
-                                LinearLayout contentLinear = new LinearLayout(MainActivity.this); // 内容区域
-                                contentLinear.setOrientation(LinearLayout.VERTICAL); // 设置垂直布局
-                                contentLinear.setPadding(35, 30, 15, 30); // 设置边距
+                                imageLinear.setPadding(0, 0, 0, 0); // 设置边距
 
-                                linearLayout.addView(imageLinear);
-                                linearLayout.addView(contentLinear);
+                                cardView.addView(imageLinear);
+                                linearLayout.addView(cardView);
 
                                 TextView name_cn = new TextView(MainActivity.this);  // 番剧中文名称
-                                name_cn.setTextColor(Color.BLACK); // 设置颜色
-                                name_cn.setTextSize(16); // 设置大小
+                                name_cn.setTextColor(0xff606060); // 设置颜色
+                                name_cn.setTextSize(12); // 设置大小
                                 name_cn.setText(search_name); // 中文名称
+                                name_cn.setMaxLines(2); // 设置最大行数
+                                name_cn.setEllipsize(TextUtils.TruncateAt.END); //省略号在结尾显示
 
-                                TextView name = new TextView(MainActivity.this); // 番剧名称
-                                name.setTextSize(14); // 设置大小
-                                name.setPadding(0, 5, 0, 0); // 设置间隔
-                                name.setText(bgm_name); // 设置名称
-
-                                contentLinear.addView(name_cn);
-                                contentLinear.addView(name);
+                                linearLayout.addView(name_cn);
 
                                 ImageView imageView = new ImageView(MainActivity.this); // 番剧图片
                                 String errImg = "https://wx1.sinaimg.cn/mw2000/006BZCh2ly1gq2rlpola5j304g06oq2s.jpg"; // 未设置番剧图片加载
@@ -234,6 +301,8 @@ public class MainActivity extends AppCompatActivity {
                                 } catch (Exception e) {
                                     x.image().bind(imageView, errImg); // 设置图片
                                 }
+                                ViewGroup.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+                                imageView.setLayoutParams(layoutParams2);
 
 
                                 imageLinear.addView(imageView); // 设置番剧图片
@@ -258,9 +327,9 @@ public class MainActivity extends AppCompatActivity {
                                     }
                                 });
 
-                                ((LinearLayout) findViewById(R.id.main_calendar)).addView(linearLayout); // 设置番剧条目
-                                ((LinearLayout) findViewById(R.id.main_calendar)).addView(borderLinear); // 设置分割线
+                                flexboxLayout.addView(linearLayout);
                             }
+                            ((LinearLayout) findViewById(R.id.main_calendar)).addView(flexboxLayout); // 设置番剧条目
                         }
                     }
                 });
