@@ -1,0 +1,97 @@
+package m20.bgm.downloader.utils.notice;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.SharedPreferences;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AlertDialog;
+
+import com.google.gson.Gson;
+
+import java.io.IOException;
+
+import m20.bgm.downloader.Config;
+import m20.bgm.downloader.utils.ApplicationCheckJSONUtils;
+import m20.bgm.downloader.utils.IntentUtils;
+import okhttp3.Call;
+import okhttp3.Callback;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
+
+public class WebNoticeUtils {
+    // 软件公告类
+    public static int Notice_JSON_Version = 1; // 兼容的公告 JSON 版本
+
+    // 请求显示公告，传参 Activity
+    public void showNotice(Activity activity) {
+        OkHttpClient okHttpClient = new OkHttpClient();
+        final Request request = new Request.Builder()
+                .url(Config.appNoticeUrl).removeHeader("User-Agent").addHeader("User-Agent", Config.commonUA)
+                .build();
+        Call call = okHttpClient.newCall(request);
+        call.enqueue(new Callback() {
+            @Override
+            public void onFailure(Call call, IOException e) {
+            }
+
+            @Override
+            public void onResponse(Call call, Response response) throws IOException {
+                final String data = response.body().string(); // 获取的数据
+
+                activity.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        Gson gson = new Gson();
+                        WebNoticeJSONUtils webNoticeJSONUtils = gson.fromJson(data, WebNoticeJSONUtils.class); // 解析 JSON
+
+                        // 判断是否开启通知功能
+                        if (webNoticeJSONUtils.getNotice_enabled()) {
+                            // 判断 JSON 版本
+                            if (webNoticeJSONUtils.getJson_version() == Notice_JSON_Version) {
+                                // 读取获取的通知是否已读
+                                SharedPreferences sharedPreferences = activity.getSharedPreferences("notice_sp", activity.MODE_PRIVATE);
+                                final boolean[] ifReaded = {sharedPreferences.getBoolean("read_" + webNoticeJSONUtils.getNotice_id(), false)}; // 搜索已读记录
+
+                                // 通知未读
+                                if (!ifReaded[0]) {
+                                    AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+                                    builder.setTitle(webNoticeJSONUtils.getNotice_title());
+                                    builder.setMessage(webNoticeJSONUtils.getNotice_content());
+                                    builder.setCancelable(true);
+                                    if (webNoticeJSONUtils.getNotice_enabled_button()) {
+                                        builder.setPositiveButton(webNoticeJSONUtils.getNotice_button_text(), new DialogInterface.OnClickListener() {
+                                            @Override
+                                            public void onClick(DialogInterface dialog, int which) {
+                                                IntentUtils.openUrl(webNoticeJSONUtils.getNotice_button_link(), activity); // 打开链接
+                                            }
+                                        });
+                                    }
+                                    builder.setNegativeButton("知道了", new DialogInterface.OnClickListener() {
+                                        @Override
+                                        public void onClick(DialogInterface dialog, int which) {
+
+                                            //步骤2： 实例化SharedPreferences.Editor对象
+                                            SharedPreferences.Editor editor = sharedPreferences.edit();
+                                            //步骤3：将获取过来的值放入文件
+                                            editor.putBoolean("read_" + webNoticeJSONUtils.getNotice_id(), true);
+                                            //步骤4：提交
+                                            editor.commit();
+
+                                            dialog.dismiss();
+                                        }
+                                    });
+                                    AlertDialog dialog = builder.create();
+                                    dialog.show(); // 显示弹窗
+                                }
+                            }
+                        }
+
+                    }
+                });
+            }
+        });
+    }
+}

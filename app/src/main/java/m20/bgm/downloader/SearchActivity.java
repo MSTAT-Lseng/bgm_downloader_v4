@@ -4,13 +4,18 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
@@ -19,6 +24,8 @@ import androidx.appcompat.widget.Toolbar;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
+import m20.bgm.downloader.customsi.AddCustomSearchIndexActivity;
+import m20.bgm.downloader.customsi.CustomSearchIndexViewActivity;
 import m20.bgm.downloader.searchlist.AcgRipActivity;
 import m20.bgm.downloader.searchlist.AgeFansActivity;
 import m20.bgm.downloader.searchlist.Buding520Activity;
@@ -32,7 +39,12 @@ import m20.bgm.downloader.searchlist.SilisiliActivity;
 import m20.bgm.downloader.searchlist.ZzzFunActivity;
 import m20.bgm.downloader.settings.MainSettingsActivity;
 import m20.bgm.downloader.utils.CollectionUtils;
+import m20.bgm.downloader.utils.CustomSIParser;
+import m20.bgm.downloader.utils.CustomSIUtils;
 import m20.bgm.downloader.utils.SearchHistoryUtils;
+import m20.bgm.downloader.utils.UIUtils;
+import m20.bgm.downloader.utils.db.CollectionDatabaseHelper;
+import m20.bgm.downloader.utils.db.CustomSIDatabaseHelper;
 
 public class SearchActivity extends Activity {
     @Override
@@ -71,6 +83,60 @@ public class SearchActivity extends Activity {
                 }
             }
         });
+
+        Cursor customsiCursor = new CustomSIUtils().queryKeyword(this); // 自定义搜索源读取
+        if (!(customsiCursor.getCount() == 0)) {
+            ((TextView) findViewById(R.id.current_no_si)).setVisibility(View.GONE);
+            // 添加条目
+            while (customsiCursor.moveToNext()) {
+                String keywordItemData = customsiCursor.getString(customsiCursor.getColumnIndex(CustomSIDatabaseHelper.KeywordTableBgmName)); // 获取条目数据
+
+                LinearLayout keywordItem = new LinearLayout(this);
+                keywordItem.setPadding(45, 35, 45, 35); // 设置边距
+                keywordItem.setOrientation(LinearLayout.HORIZONTAL); // 设置水平布局
+                keywordItem.setBackground(UIUtils.getSelectableItemBackground(this)); // 设置水波纹
+
+                TextView keywordItemText = new TextView(this);
+                keywordItemText.setText(CustomSIParser.getSIName(keywordItemData)); // 设置数据
+                keywordItemText.setTextSize(15); // 设置文字大小
+                keywordItemText.setTextColor(Color.BLACK); // 设置文字颜色
+                keywordItemText.setPadding(0, 3, 25, 0); // 设置内边距
+
+                ImageView keywordImage = new ImageView(this);
+                keywordImage.setImageDrawable(getResources().getDrawable(R.drawable.open_in_new_icon)); // 设置图标
+                keywordImage.setColorFilter(getResources().getColor(R.color.grey_600)); // 设置滤镜
+
+                keywordItem.addView(keywordItemText); // 设置文本
+                keywordItem.addView(keywordImage); // 设置图标
+                keywordItem.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        if (TextUtils.isEmpty(searchEditText.getText().toString())) {
+                            Toast.makeText(SearchActivity.this, "您当前没有输入内容", Toast.LENGTH_SHORT).show();
+                        } else {
+                            addSearchHistory(searchEditText.getText().toString(), "自定义搜索源：" + CustomSIParser.getSIName(keywordItemData), SearchActivity.this); // 添加历史记录
+                            startActivity(new Intent(SearchActivity.this, CustomSearchIndexViewActivity.class).putExtra("data", keywordItemData).putExtra("keyword", searchEditText.getText().toString())); // 打开搜索源
+                        }
+                    }
+                });
+                keywordItem.setOnLongClickListener(new View.OnLongClickListener() {
+                    @Override
+                    public boolean onLongClick(View v) {
+                        try {
+                            new CustomSIUtils().removeKeyword(keywordItemData, SearchActivity.this); // 执行删除数据
+                            Toast.makeText(SearchActivity.this, "删除自定义条目成功", Toast.LENGTH_SHORT).show(); // 显示成功提示
+                            SearchActivity.this.recreate(); // 更新界面
+                        } catch (Exception e) {
+                            Toast.makeText(SearchActivity.this, "删除自定义条目失败，请联系开发者报告问题：" + e.toString(), Toast.LENGTH_SHORT).show(); // 提示失败
+                            Log.e("keyword_customsi", e.toString()); // 打印 Log
+                        }
+                        return true;
+                    }
+                });
+
+                ((LinearLayout) findViewById(R.id.search_customsi_area)).addView(keywordItem); // 添加条目
+            }
+        }
 
         // 蜜柑计划
         ((LinearLayout) findViewById(R.id.search_mikan)).setOnClickListener(new View.OnClickListener() {
@@ -164,7 +230,7 @@ public class SearchActivity extends Activity {
         ((ImageButton) findViewById(R.id.add_custom_searchindex)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(SearchActivity.this, "该功能正在开发中，预计下一个正式版发布前开发完成", Toast.LENGTH_LONG).show();
+                startActivity(new Intent(SearchActivity.this, AddCustomSearchIndexActivity.class));
             }
         });
     }

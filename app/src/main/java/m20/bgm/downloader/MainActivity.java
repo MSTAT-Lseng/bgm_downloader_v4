@@ -41,6 +41,7 @@ import m20.bgm.downloader.utils.CollectionUtils;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.calendar.BgmCalendarJSONUtils;
+import m20.bgm.downloader.utils.notice.WebNoticeUtils;
 import okhttp3.Call;
 import okhttp3.Callback;
 import okhttp3.OkHttpClient;
@@ -92,11 +93,11 @@ public class MainActivity extends AppCompatActivity {
         searchlist[8] = "漫岛TV,https://www.mandao.tv/";
         searchlist[9] = "动漫岛,http://dmd55.com/";
         searchlist[10] = "ZzzFun,http://www.zzzfun.com/";
-        searchlist[11] = "EnliEnli,https://enlienli.com/";
+        searchlist[11] = "EnliEnli,https://www.enlienli.com/";
         searchlist[12] = "AcFun 弹幕视频网,https://www.acfun.cn/";
         searchlist[13] = "MioBT,http://miobt.com/";
         searchlist[14] = "哈哩哈哩,http://halihali1.com/";
-        searchlist[15] = "末日动漫库,http://halihali1.com/";
+        searchlist[15] = "末日动漫库,https://share.acgnx.se/";
         searchlist[16] = "Dfys6,http://dfys6.com/";
 
         // 循环添加搜索源到侧边栏
@@ -168,13 +169,8 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // 首页样式小调查
-        ((TextView) findViewById(R.id.shouye_yangshi_diaocha)).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                startActivity(new Intent(MainActivity.this, BrowserActivity.class).putExtra("title", "首页样式小调查").putExtra("url", "https://wj.qq.com/s2/8955390/b109/")); // 打开问卷页
-            }
-        });
+        // 加载通知公告
+        new WebNoticeUtils().showNotice(this);
 
         // 加载番剧日历
         OkHttpClient okHttpClient = new OkHttpClient();

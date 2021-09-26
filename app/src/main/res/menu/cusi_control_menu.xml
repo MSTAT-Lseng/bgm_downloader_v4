@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/run_cusi_task"
+        android:icon="@drawable/start_icon_light"
+        android:title="执行脚本"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/run_cusi_video"
+        android:icon="@drawable/video_icon_light"
+        android:title="提取视频"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/run_cusi_edit"
+        android:icon="@drawable/edit_icon_light"
+        android:title="编辑自定义搜索源"
+        app:showAsAction="ifRoom" />
+</menu>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".customsi.AddCustomSearchIndexActivity">
+
+    <!--标题栏样式-->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/main_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?actionBarSize"
+        android:background="@color/blue_500"
+        android:elevation="5dp"
+        app:navigationIcon="@drawable/back_icon_light"
+        app:title="添加自定义搜索源"
+        app:titleTextColor="@android:color/white" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="15dp"
+            android:orientation="vertical">
+
+            <!-- 搜索源名称 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#222"
+                android:text="搜索源名称："/>
+
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="请输入..."
+                android:textSize="16sp"
+                android:id="@+id/add_customsi_name"
+                android:maxLines="1"/>
+
+            <!-- 入口网址 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingTop="15dp"
+                android:text="入口网址："
+                android:textColor="#222"/>
+            <EditText
+                android:layout_width="match_parent"
+                android:id="@+id/add_customsi_link"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:hint="请输入..."
+                android:maxLines="1"/>
+
+            <!-- 执行脚本 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="执行脚本："
+                android:paddingTop="15dp"
+                android:textColor="#222"/>
+            <EditText
+                android:layout_width="match_parent"
+                android:hint="JavaScript 脚本"
+                android:textSize="16sp"
+                android:typeface="monospace"
+                android:id="@+id/add_customsi_script"
+                android:layout_height="wrap_content"/>
+
+            <!-- 提示 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/add_customsi_tutorial"
+                android:paddingTop="15dp"
+                android:text="自定义搜索源使用方法 >"
+                android:textColor="@color/blue_400"/>
+
+            <!-- 提交 -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="15dp"
+                android:layout_marginTop="10dp"
+                android:layout_gravity="center">
+                <Button
+                    android:layout_width="wrap_content"
+                    android:id="@+id/add_customsi_ok"
+                    android:layout_height="wrap_content"
+                    android:text="确认添加"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

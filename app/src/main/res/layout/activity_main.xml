@@ -88,19 +88,6 @@
                             android:paddingRight="15dp"
                             android:paddingBottom="25dp">
 
-                            <!-- 首页样式小调查 -->
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:gravity="center"
-                                android:paddingTop="15dp"
-                                android:paddingBottom="10dp"
-                                android:paddingLeft="15dp"
-                                android:paddingRight="15dp"
-                                android:id="@+id/shouye_yangshi_diaocha"
-                                android:textColor="@color/blue_400"
-                                android:text="首页样式小调查"/>
-
                             <!-- 加载日历提示 -->
                             <TextView
                                 android:id="@+id/main_calendar_loading"

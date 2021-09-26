@@ -3,8 +3,12 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_add_custom_si.xml" value="0.36614583333333334" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_customsi_view.xml" value="0.36614583333333334" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_dmd55_details.xml" value="0.246875" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_dmd55_view.xml" value="0.246875" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_edit_customsi.xml" value="0.36614583333333334" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_fengchedm_view.xml" value="0.36614583333333334" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_main.xml" value="0.28306159420289856" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_qimiqimi_details.xml" value="0.246875" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_qimiqimi_view.xml" value="0.246875" />
@@ -12,9 +16,15 @@
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_search_history.xml" value="0.36614583333333334" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_searchlist_zzzfun.xml" value="0.36614583333333334" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_settings_main.xml" value="0.276268115942029" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/menu/agefans_dump_video.xml" value="0.36614583333333334" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/menu/buding520_dump_video.xml" value="0.36614583333333334" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/menu/cusi_control_menu.xml" value="0.36614583333333334" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/menu/dmd55_dump_video.xml" value="0.246875" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/menu/imomoe_dump_video.xml" value="0.36614583333333334" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/menu/main_toolbar_menu.xml" value="0.36614583333333334" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/menu/qimiqimi_dump_video.xml" value="0.246875" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/menu/search_history_menu.xml" value="0.36614583333333334" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/menu/silisili_dump_video.xml" value="0.36614583333333334" />
       </map>
     </option>
   </component>

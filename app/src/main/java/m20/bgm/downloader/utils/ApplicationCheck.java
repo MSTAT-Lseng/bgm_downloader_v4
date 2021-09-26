@@ -44,12 +44,24 @@ public class ApplicationCheck {
                         //判断应用是否可用
                         if (!applicationCheckJSONUtils.getAvailable()) {
                             Toast.makeText(activity, "软件已被禁用", Toast.LENGTH_LONG).show(); // 提示信息
+                            AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+                            builder.setTitle("提示");
+                            builder.setMessage("软件已被禁用。获取详细信息，请前往 b.mstat.top/bgm_downloader");
+                            builder.setCancelable(false);
+                            builder.setPositiveButton("我知道了", new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface dialog, int which) {
+                                    activity.finish();
+                                }
+                            });
+                            AlertDialog dialog = builder.create();
+                            dialog.show(); // 显示弹窗
                             activity.finish(); // 不可用退出应用
                         }
 
                         // 判断是否有更新
                         if (!applicationCheckJSONUtils.getLatest_version().equals(Config.appVersion)) {
-                            showUpdate(activity, applicationCheckJSONUtils.getLatest_version(), applicationCheckJSONUtils.getUpdate_log(), applicationCheckJSONUtils.getDownload_url()); // 显示更新信息
+                            showUpdate(activity, applicationCheckJSONUtils.getLatest_version(), applicationCheckJSONUtils.getUpdate_log(), applicationCheckJSONUtils.getDownload_url(), applicationCheckJSONUtils.getForce_update()); // 显示更新信息
                         }
                     }
                 });
@@ -81,7 +93,7 @@ public class ApplicationCheck {
 
                         // 判断是否有更新
                         if (!applicationCheckJSONUtils.getLatest_version().equals(Config.appVersion)) {
-                            showUpdate(activity, applicationCheckJSONUtils.getLatest_version(), applicationCheckJSONUtils.getUpdate_log(), applicationCheckJSONUtils.getDownload_url()); // 显示更新信息
+                            showUpdate(activity, applicationCheckJSONUtils.getLatest_version(), applicationCheckJSONUtils.getUpdate_log(), applicationCheckJSONUtils.getDownload_url(), applicationCheckJSONUtils.getForce_update()); // 显示更新信息
                         } else {
                             Toast.makeText(activity, "已经是最新版本了", Toast.LENGTH_SHORT).show(); // 显示没有更新
                         }
@@ -91,25 +103,35 @@ public class ApplicationCheck {
         });
     }
 
-    // 应用更新提示框，传参 Activity、新版本号、更新日志、下载链接
-    private static void showUpdate(Activity activity, String version, String log, String url) {
+    // 应用更新提示框，传参 Activity、新版本号、更新日志、下载链接，是否强制更新
+    private static void showUpdate(Activity activity, String version, String log, String url, boolean force) {
         // 有更新
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
         builder.setTitle("发现新版本 " + version);
         builder.setMessage("更新日志：\n" + log);
-        builder.setCancelable(true);
+        // 是否强制更新
+        if (force) {
+            builder.setCancelable(false);
+        } else {
+            builder.setCancelable(true);
+        }
         builder.setPositiveButton("下载", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 IntentUtils.openUrl(url, activity); // 打开下载链接
+                if (force) {
+                    showUpdate(activity, version, log, url, force);
+                }
             }
         });
-        builder.setNegativeButton("取消", new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialog, int which) {
-                dialog.dismiss();
-            }
-        });
+        if (!force) {
+            builder.setNegativeButton("取消", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    dialog.dismiss();
+                }
+            });
+        }
         AlertDialog dialog = builder.create();
         dialog.show(); // 显示弹窗
         Toast.makeText(activity, "发现新版本", Toast.LENGTH_SHORT).show(); // 显示 Toast

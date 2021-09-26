@@ -375,11 +375,18 @@
                 android:layout_height="wrap_content"
                 android:paddingLeft="25dp"
                 android:paddingTop="25dp"
+                android:id="@+id/current_no_si"
                 android:paddingRight="25dp"
-                android:paddingBottom="50dp"
+                android:paddingBottom="35dp"
                 android:gravity="center"
                 android:textColor="@color/grey_400"
                 android:text="当前无已设定的自定义搜索源"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="15dp"
+                android:orientation="vertical"
+                android:id="@+id/search_customsi_area"/>
         </LinearLayout>
     </ScrollView>
 

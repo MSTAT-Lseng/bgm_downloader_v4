@@ -51,6 +51,9 @@
         <activity android:name=".searchlist.ZzzFunActivity"/>
         <activity android:name=".activities.SearchHistoryActivity"/>
         <activity android:name=".settings.MainSettingsActivity"/>
+        <activity android:name=".customsi.AddCustomSearchIndexActivity"/>
+        <activity android:name=".customsi.CustomSearchIndexViewActivity"/>
+        <activity android:name=".customsi.EditCustomSearchIndexActivity"/>
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>
