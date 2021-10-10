@@ -2,6 +2,7 @@ package m20.bgm.downloader.settings;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
@@ -9,17 +10,25 @@ import android.widget.CompoundButton;
 import android.widget.LinearLayout;
 import android.widget.RadioGroup;
 import android.widget.Switch;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.Toolbar;
 
 import m20.bgm.downloader.R;
+import m20.bgm.downloader.activities.SearchHistoryActivity;
+import m20.bgm.downloader.utils.SearchHistoryUtils;
+import m20.bgm.downloader.utils.UIUtils;
 
 public class MainSettingsActivity extends Activity {
 
     public static String settings_sharedPreferences = "settings_sp";
     public static String settings_search_history = "search_history";
+    public static String settings_darkmode = "darkmode";
+
+    public static String settings_darkmode_changed = "darkmode_changed";
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -35,17 +44,25 @@ public class MainSettingsActivity extends Activity {
         String highlight_item = getIntent().getStringExtra("highlight");
         // 高亮配置
         if (highlight_item != null && highlight_item.equals("search_history")) {
-            ((LinearLayout) findViewById(R.id.settings_searchistory_frame)).setBackgroundColor(getResources().getColor(R.color.yellow_50));
+            if (UIUtils.isDarkMode(MainSettingsActivity.this)) {
+                ((LinearLayout) findViewById(R.id.settings_searchistory_frame)).setBackgroundColor(getResources().getColor(R.color.grey_800));
+            } else {
+                ((LinearLayout) findViewById(R.id.settings_searchistory_frame)).setBackgroundColor(getResources().getColor(R.color.yellow_50));
+            }
         }
 
         // 读取相关配置信息
         SharedPreferences sharedPreferences= getSharedPreferences(settings_sharedPreferences, this.MODE_PRIVATE);
         final boolean[] searchHistory = {sharedPreferences.getBoolean(settings_search_history, true)}; // 搜索历史记录
+        final int[] darkmode = {sharedPreferences.getInt(settings_darkmode, 0)}; // 深色模式
 
         // 配置界面开关
         if (searchHistory[0]) {
             ((Switch) findViewById(R.id.settings_searchistory)).setChecked(true); // 搜索历史记录
         }
+
+        // 配置深色模式
+        setDarkModeText(darkmode, this);
 
         // 搜索历史记录
         ((LinearLayout) findViewById(R.id.settings_searchistory_frame)).setOnClickListener(new View.OnClickListener() {
@@ -70,6 +87,83 @@ public class MainSettingsActivity extends Activity {
             }
         });
 
+        ((LinearLayout) findViewById(R.id.settings_darkmode_frame)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                AlertDialog.Builder builder;
+                if (UIUtils.isDarkMode(MainSettingsActivity.this)) {
+                    builder = new AlertDialog.Builder(MainSettingsActivity.this, R.style.Theme_MaterialComponents_DayNight_Dialog_Alert);
+                } else {
+                    builder = new AlertDialog.Builder(MainSettingsActivity.this);
+                }
+                builder.setTitle("深色模式选择");
+                builder.setMessage("请选择软件显示的主题样式");
+                builder.setCancelable(true);
+                builder.setPositiveButton("跟随系统", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        switchDarkMode(0);
+                        recreate();
+                    }
+                });
+                builder.setNegativeButton("始终深色", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        switchDarkMode(1);
+                        recreate();
+                    }
+                });
+                builder.setNeutralButton("始终浅色", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        switchDarkMode(2);
+                        recreate();
+                    }
+                });
+                AlertDialog dialog = builder.create();
+                dialog.show(); // 显示弹窗
+            }
+        });
+
+        // 深色模式适配
+        if (UIUtils.isDarkMode(this)) {
+            ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 背景颜色
+            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // 标题栏
+
+            ((TextView) findViewById(R.id.settings_searchistory_text)).setTextColor(getResources().getColor(R.color.grey_300)); // 记录搜索历史
+            ((TextView) findViewById(R.id.settings_darkmode_text)).setTextColor(getResources().getColor(R.color.grey_300)); // 深色模式
+
+            ((LinearLayout) findViewById(R.id.main_hr_1)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线1
+            ((LinearLayout) findViewById(R.id.main_hr_2)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线1
+        }
+
+    }
+
+    public void setDarkModeText(int[] darkmode, Activity activity) {
+        // 配置深色模式文本
+        if (darkmode[0] == 0) {
+            // 0：跟随系统
+            ((TextView) activity.findViewById(R.id.settings_darkmode)).setText("跟随系统");
+        } else if (darkmode[0] == 1) {
+            // 1：始终深色
+            ((TextView) activity.findViewById(R.id.settings_darkmode)).setText("始终深色");
+        } else if (darkmode[0] == 2) {
+            // 2：始终浅色
+            ((TextView) activity.findViewById(R.id.settings_darkmode)).setText("始终浅色");
+        }
+    }
+
+    // 切换软件深色模式，传入代号
+    public void switchDarkMode(int code) {
+        //步骤1：创建一个SharedPreferences对象
+        SharedPreferences sharedPreferences= getSharedPreferences(settings_sharedPreferences,Context.MODE_PRIVATE);
+        //步骤2： 实例化SharedPreferences.Editor对象
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        //步骤3：将获取过来的值放入文件
+        editor.putInt(settings_darkmode, code);
+        editor.putBoolean(settings_darkmode_changed, true);
+        //步骤4：提交
+        editor.commit();
     }
 
     // 切换搜索历史记录功能，传入是否开启

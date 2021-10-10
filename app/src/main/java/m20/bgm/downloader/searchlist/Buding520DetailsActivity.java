@@ -27,6 +27,7 @@ import java.io.IOException;
 
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.IntentUtils;
+import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
 import m20.bgm.downloader.utils.WidgetUtils;
 import okhttp3.Call;
@@ -73,7 +74,11 @@ public class Buding520DetailsActivity extends Activity {
                 Buding520DetailsActivity.this.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        WidgetUtils.setBgmInfoBackground(imageData, (LinearLayout) findViewById(R.id.details_bgminfo_frame));
+                        if (UIUtils.isDarkMode(Buding520DetailsActivity.this)) {
+                            WidgetUtils.setBgmInfoBackgroundDark(imageData, (LinearLayout) findViewById(R.id.details_bgminfo_frame));
+                        } else {
+                            WidgetUtils.setBgmInfoBackground(imageData, (LinearLayout) findViewById(R.id.details_bgminfo_frame));
+                        }
                     }
                 });
             }
@@ -111,7 +116,11 @@ public class Buding520DetailsActivity extends Activity {
 
                         TextView textView = new TextView(Buding520DetailsActivity.this);
                         textView.setText("剧集列表");
-                        textView.setTextColor(Color.BLACK);
+                        if (UIUtils.isDarkMode(Buding520DetailsActivity.this)) {
+                            textView.setTextColor(getResources().getColor(R.color.grey_400));
+                        } else {
+                            textView.setTextColor(getResources().getColor(R.color.grey_800));
+                        }
                         textView.setTextSize(15);
                         textView.setPadding(0,0,0,15);
                         ((LinearLayout) findViewById(R.id.details_playlist_frame)).addView(textView);
@@ -132,6 +141,10 @@ public class Buding520DetailsActivity extends Activity {
                             Log.e("pli", link + " " + name);
                             Button button = new Button(Buding520DetailsActivity.this);
                             button.setText(name);
+                            if (UIUtils.isDarkMode(Buding520DetailsActivity.this)) {
+                                button.setBackgroundColor(getResources().getColor(R.color.grey_900));
+                                button.setTextColor(getResources().getColor(R.color.grey_400));
+                            }
                             button.setOnLongClickListener(new View.OnLongClickListener() {
                                 @Override
                                 public boolean onLongClick(View v) {
@@ -154,6 +167,19 @@ public class Buding520DetailsActivity extends Activity {
                 });
             }
         });
+
+        // 深色模式适配
+        if (UIUtils.isDarkMode(this)) {
+            ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 背景颜色
+            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // 标题栏
+
+            ((TextView) findViewById(R.id.details_loading)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.bgmintro)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.details_introduce_content)).setTextColor(getResources().getColor(R.color.grey_600));
+            ((TextView) findViewById(R.id.details_bgmtitle)).setTextColor(getResources().getColor(R.color.grey_200));
+            ((TextView) findViewById(R.id.details_bgminfo)).setTextColor(getResources().getColor(R.color.grey_300));
+
+        }
 
     }
 }

@@ -37,6 +37,7 @@ import m20.bgm.downloader.MainActivity;
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.FastBlur;
 import m20.bgm.downloader.utils.IntentUtils;
+import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
 import m20.bgm.downloader.utils.WidgetUtils;
 import okhttp3.Call;
@@ -85,7 +86,11 @@ public class SilisiliDetailsActivity extends Activity {
                 SilisiliDetailsActivity.this.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        WidgetUtils.setBgmInfoBackground(imageData, (LinearLayout) findViewById(R.id.details_bgminfo_frame));
+                        if (UIUtils.isDarkMode(SilisiliDetailsActivity.this)) {
+                            WidgetUtils.setBgmInfoBackgroundDark(imageData, (LinearLayout) findViewById(R.id.details_bgminfo_frame));
+                        } else {
+                            WidgetUtils.setBgmInfoBackground(imageData, (LinearLayout) findViewById(R.id.details_bgminfo_frame));
+                        }
                     }
                 });
             }
@@ -134,6 +139,10 @@ public class SilisiliDetailsActivity extends Activity {
                                     String playurl = UrlUtils.pathConvert(playinfo.substring(0, playinfo.lastIndexOf("\" target=\"_self\">")), "www.silisili.in", "http"); // 单集链接
                                     String playname = Jsoup.parse("<p id=\"playname\">" + playinfo.substring(playinfo.indexOf("<span>") + "<span>".length(), playinfo.lastIndexOf("</span>")) + "</p>").getElementById("playname").text(); // 单集名称
                                     Button button = new Button(SilisiliDetailsActivity.this);
+                                    if (UIUtils.isDarkMode(SilisiliDetailsActivity.this)) {
+                                        button.setBackgroundColor(getResources().getColor(R.color.grey_900));
+                                        button.setTextColor(getResources().getColor(R.color.grey_400));
+                                    }
                                     button.setText(playname); // 设置文本
                                     button.setOnLongClickListener(new View.OnLongClickListener() {
                                         @Override
@@ -184,5 +193,19 @@ public class SilisiliDetailsActivity extends Activity {
                 });
             }
         });
+
+        // 深色模式适配
+        if (UIUtils.isDarkMode(this)) {
+            ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 背景颜色
+            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // 标题栏
+
+            ((TextView) findViewById(R.id.details_loading)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.bgmintro)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.details_introduce_content)).setTextColor(getResources().getColor(R.color.grey_600));
+            ((TextView) findViewById(R.id.bgmfjjq)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.details_bgmtitle)).setTextColor(getResources().getColor(R.color.grey_200));
+            ((TextView) findViewById(R.id.details_bgminfo)).setTextColor(getResources().getColor(R.color.grey_300));
+
+        }
     }
 }

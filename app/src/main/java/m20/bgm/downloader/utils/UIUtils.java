@@ -3,6 +3,8 @@ package m20.bgm.downloader.utils;
 import android.annotation.TargetApi;
 import android.app.Activity;
 import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.content.res.TypedArray;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
@@ -12,6 +14,7 @@ import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 
+import m20.bgm.downloader.settings.MainSettingsActivity;
 import m20.bgm.downloader.utils.packages.SystemBarTintManager;
 
 public class UIUtils {
@@ -67,5 +70,36 @@ public class UIUtils {
         Drawable drawable = typedArray.getDrawable(0);
         typedArray.recycle();
         return drawable;
+    }
+
+    // 获取系统是否是深色模式
+    public static boolean isDarkMode(Context context) {
+        boolean isNightMode = false;
+        // 读取相关配置信息
+
+        SharedPreferences sharedPreferences= context.getSharedPreferences(MainSettingsActivity.settings_sharedPreferences, context.MODE_PRIVATE);
+        final int[] darkmode = {sharedPreferences.getInt(MainSettingsActivity.settings_darkmode, 0)}; // 深色模式
+
+        if (darkmode[0] == 0) {
+            // 跟随系统
+            int currentNightMode = context.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+            switch (currentNightMode) {
+                case Configuration.UI_MODE_NIGHT_NO:
+                    // Night mode is not active, we're using the light theme
+                    break;
+                case Configuration.UI_MODE_NIGHT_YES:
+                    // Night mode is active, we're using dark theme
+                    isNightMode = true;
+                    break;
+            }
+        } else if (darkmode[0] == 1) {
+            // 始终深色
+            isNightMode = true;
+        } else {
+            // 始终浅色
+            isNightMode = false;
+        }
+
+        return isNightMode;
     }
 }

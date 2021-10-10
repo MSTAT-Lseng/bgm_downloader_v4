@@ -30,6 +30,7 @@ import m20.bgm.downloader.searchlist.AcgRipActivity;
 import m20.bgm.downloader.searchlist.AgeFansActivity;
 import m20.bgm.downloader.searchlist.Buding520Activity;
 import m20.bgm.downloader.searchlist.Dmd55Activity;
+import m20.bgm.downloader.searchlist.EnliEnliActivity;
 import m20.bgm.downloader.searchlist.FengchedmActivity;
 import m20.bgm.downloader.searchlist.ImomoeActivity;
 import m20.bgm.downloader.searchlist.MandaoTVActivity;
@@ -84,6 +85,9 @@ public class SearchActivity extends Activity {
             }
         });
 
+        // 隐藏enlienli
+        ((LinearLayout) findViewById(R.id.search_enlienli)).setVisibility(View.GONE);
+
         Cursor customsiCursor = new CustomSIUtils().queryKeyword(this); // 自定义搜索源读取
         if (!(customsiCursor.getCount() == 0)) {
             ((TextView) findViewById(R.id.current_no_si)).setVisibility(View.GONE);
@@ -99,7 +103,11 @@ public class SearchActivity extends Activity {
                 TextView keywordItemText = new TextView(this);
                 keywordItemText.setText(CustomSIParser.getSIName(keywordItemData)); // 设置数据
                 keywordItemText.setTextSize(15); // 设置文字大小
-                keywordItemText.setTextColor(Color.BLACK); // 设置文字颜色
+                if (UIUtils.isDarkMode(SearchActivity.this)) {
+                    keywordItemText.setTextColor(getResources().getColor(R.color.grey_400));
+                } else {
+                    keywordItemText.setTextColor(Color.BLACK); // 设置文字颜色
+                }
                 keywordItemText.setPadding(0, 3, 25, 0); // 设置内边距
 
                 ImageView keywordImage = new ImageView(this);
@@ -226,6 +234,14 @@ public class SearchActivity extends Activity {
             }
         });
 
+        // EnliEnli
+        ((LinearLayout) findViewById(R.id.search_enlienli)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startListActivity(12, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
+            }
+        });
+
         // 添加自定义搜索源
         ((ImageButton) findViewById(R.id.add_custom_searchindex)).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -233,6 +249,51 @@ public class SearchActivity extends Activity {
                 startActivity(new Intent(SearchActivity.this, AddCustomSearchIndexActivity.class));
             }
         });
+
+        // 深色模式适配
+        if (UIUtils.isDarkMode(this)) {
+
+            ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 背景颜色
+            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // 标题栏
+
+            ((ImageView) findViewById(R.id.searchicon)).setImageDrawable(getResources().getDrawable(R.drawable.search_icon_light)); // 搜索图标
+            ((EditText) findViewById(R.id.search_keyword)).setTextColor(getResources().getColor(R.color.grey_300)); // 搜索输入框
+            ((EditText) findViewById(R.id.search_keyword)).setHintTextColor(getResources().getColor(R.color.grey_600)); // 搜索输入框提示文本
+            ((TextView) findViewById(R.id.addcollection)).setTextColor(getResources().getColor(R.color.grey_400)); // 提示收藏
+            ((TextView) findViewById(R.id.addcollection_sub)).setTextColor(getResources().getColor(R.color.grey_600)); // 收藏注释文本
+            ((TextView) findViewById(R.id.ysssy)).setTextColor(getResources().getColor(R.color.grey_600)); // 预设搜索源
+
+            // 预设搜索源文本
+            ((TextView) findViewById(R.id.search_mikan_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_mikan_sub)).setTextColor(getResources().getColor(R.color.grey_600));
+            ((TextView) findViewById(R.id.search_silisili_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_imomoe_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_agefans_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_buding520_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_buding520_sub)).setTextColor(getResources().getColor(R.color.grey_600));
+            ((TextView) findViewById(R.id.search_acgrip_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_acgrip_sub)).setTextColor(getResources().getColor(R.color.grey_600));
+            ((TextView) findViewById(R.id.search_qimiqimi_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_fengchedm_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_fengchedm_sub)).setTextColor(getResources().getColor(R.color.grey_600));
+            ((TextView) findViewById(R.id.search_mandaotv_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_dmd55_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_zzzfun_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_zzzfun_sub)).setTextColor(getResources().getColor(R.color.grey_600));
+            ((TextView) findViewById(R.id.search_enlienli_text)).setTextColor(getResources().getColor(R.color.grey_400));
+
+            ((TextView) findViewById(R.id.moresi_hint)).setTextColor(getResources().getColor(R.color.grey_600)); // 更多搜索源
+            ((TextView) findViewById(R.id.customsi_titletext)).setTextColor(getResources().getColor(R.color.grey_600)); // 自定义搜索源
+            ((TextView) findViewById(R.id.current_no_si)).setTextColor(getResources().getColor(R.color.grey_700)); // 无已自定义的搜索源
+
+            ((LinearLayout) findViewById(R.id.main_hr_1)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线1
+            ((LinearLayout) findViewById(R.id.main_hr_2)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线2
+
+            // 添加自定义搜索源按钮
+            ((ImageButton) findViewById(R.id.add_custom_searchindex)).setBackgroundColor(getResources().getColor(R.color.grey_900));
+            ((ImageButton) findViewById(R.id.add_custom_searchindex)).setImageDrawable(getResources().getDrawable(R.drawable.add_icon_light));
+
+        }
     }
 
     // 启动搜索源，传参搜索源代号、关键词、Activity
@@ -244,60 +305,86 @@ public class SearchActivity extends Activity {
                 case 1:
                     // Mikan Project
                     startActivity(new Intent(activity, MikanActivity.class).putExtra("keyword", keyword)); // 跳转页面
-                    addSearchHistory(keyword, "蜜柑计划", SearchActivity.this); // 添加历史记录
+                    addSearchHistory(keyword, "蜜柑计划", activity); // 添加历史记录
                     break;
                 case 2:
                     // Silisili
                     startActivity(new Intent(activity, SilisiliActivity.class).putExtra("keyword", keyword)); // 跳转页面
-                    addSearchHistory(keyword, "嘶哩嘶哩", SearchActivity.this); // 添加历史记录
+                    addSearchHistory(keyword, "嘶哩嘶哩", activity); // 添加历史记录
                     break;
                 case 3:
                     // 樱花动漫
                     startActivity(new Intent(activity, ImomoeActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
-                    addSearchHistory(keyword, "樱花动漫", SearchActivity.this); // 添加历史记录
+                    addSearchHistory(keyword, "樱花动漫", activity); // 添加历史记录
                     break;
                 case 4:
                     // AGE 动漫
                     startActivity(new Intent(activity, AgeFansActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
-                    addSearchHistory(keyword, "AGE 动漫", SearchActivity.this); // 添加历史记录
+                    addSearchHistory(keyword, "AGE 动漫", activity); // 添加历史记录
                     break;
                 case 5:
                     // 布丁 520
                     startActivity(new Intent(activity, Buding520Activity.class).putExtra("keyword", keyword)); // 跳转页面
-                    addSearchHistory(keyword, "布丁520", SearchActivity.this); // 添加历史记录
+                    addSearchHistory(keyword, "布丁520", activity); // 添加历史记录
                     break;
                 case 6:
                     // ACG.RIP
                     startActivity(new Intent(activity, AcgRipActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
-                    addSearchHistory(keyword, "ACG.RIP", SearchActivity.this); // 添加历史记录
+                    addSearchHistory(keyword, "ACG.RIP", activity); // 添加历史记录
                     break;
                 case 7:
                     // 奇米奇米
                     startActivity(new Intent(activity, QimiqimiActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
-                    addSearchHistory(keyword, "奇米奇米", SearchActivity.this); // 添加历史记录
+                    addSearchHistory(keyword, "奇米奇米", activity); // 添加历史记录
                     break;
                 case 8:
                     // 风车动漫
                     startActivity(new Intent(activity, FengchedmActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
-                    addSearchHistory(keyword, "风车动漫", SearchActivity.this); // 添加历史记录
+                    addSearchHistory(keyword, "风车动漫", activity); // 添加历史记录
                     break;
                 case 9:
                     // 漫岛TV
                     startActivity(new Intent(activity, MandaoTVActivity.class).putExtra("keyword", keyword).putExtra("page", "1").putExtra("tpage", "0")); // 跳转页面
-                    addSearchHistory(keyword, "漫岛TV", SearchActivity.this); // 添加历史记录
+                    addSearchHistory(keyword, "漫岛TV", activity); // 添加历史记录
                     break;
                 case 10:
                     // 动漫岛
                     startActivity(new Intent(activity, Dmd55Activity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
-                    addSearchHistory(keyword, "动漫岛", SearchActivity.this); // 添加历史记录
+                    addSearchHistory(keyword, "动漫岛", activity); // 添加历史记录
                     break;
                 case 11:
                     // ZzzFun
                     startActivity(new Intent(activity, ZzzFunActivity.class).putExtra("keyword", keyword));
-                    addSearchHistory(keyword, "ZzzFun", SearchActivity.this); // 添加历史记录
+                    addSearchHistory(keyword, "ZzzFun", activity); // 添加历史记录
+                    break;
+                case 12:
+                    // EnliEnli
+                    startActivity(new Intent(activity, EnliEnliActivity.class).putExtra("keyword", keyword));
+                    addSearchHistory(keyword, "EnliEnli", activity);
                     break;
             }
         }
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        // 读取是否有搜索源更改
+        SharedPreferences sharedPreferences= getSharedPreferences("customsi", this.MODE_PRIVATE);
+        final boolean haveSiEdits = sharedPreferences.getBoolean("have_si_edit", false);
+
+        if (haveSiEdits) {
+            // 标记没有更改自定义搜索源内容
+            //步骤2： 实例化SharedPreferences.Editor对象
+            SharedPreferences.Editor editor = sharedPreferences.edit();
+            //步骤3：将获取过来的值放入文件
+            editor.putBoolean("have_si_edit", false);
+            //步骤4：提交
+            editor.commit();
+            // 重构Activity
+            recreate();
+        }
+
     }
 
     // 添加搜索历史，传参关键词，搜索源名称，Context

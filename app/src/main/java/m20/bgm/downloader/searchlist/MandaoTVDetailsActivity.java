@@ -25,6 +25,7 @@ import java.io.IOException;
 
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.IntentUtils;
+import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
 import m20.bgm.downloader.utils.WidgetUtils;
 import okhttp3.Call;
@@ -70,7 +71,11 @@ public class MandaoTVDetailsActivity extends Activity {
                 MandaoTVDetailsActivity.this.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        WidgetUtils.setBgmInfoBackground(imageData, (LinearLayout) findViewById(R.id.details_bgminfo_frame));
+                        if (UIUtils.isDarkMode(MandaoTVDetailsActivity.this)) {
+                            WidgetUtils.setBgmInfoBackgroundDark(imageData, (LinearLayout) findViewById(R.id.details_bgminfo_frame));
+                        } else {
+                            WidgetUtils.setBgmInfoBackground(imageData, (LinearLayout) findViewById(R.id.details_bgminfo_frame));
+                        }
                     }
                 });
             }
@@ -126,7 +131,11 @@ public class MandaoTVDetailsActivity extends Activity {
 
                             TextView textView = new TextView(MandaoTVDetailsActivity.this);
                             textView.setText("在线观看");
-                            textView.setTextColor(getResources().getColor(R.color.black));
+                            if (UIUtils.isDarkMode(MandaoTVDetailsActivity.this)) {
+                                textView.setTextColor(getResources().getColor(R.color.grey_400));
+                            } else {
+                                textView.setTextColor(getResources().getColor(R.color.grey_800));
+                            }
                             textView.setTextSize(15);
                             textView.setPadding(0, 0, 0, 5);
 
@@ -134,6 +143,9 @@ public class MandaoTVDetailsActivity extends Activity {
 
                             TextView textView2 = new TextView(MandaoTVDetailsActivity.this);
                             textView2.setText("重复的集数分别代表不同的视频来源");
+                            if (UIUtils.isDarkMode(MandaoTVDetailsActivity.this)) {
+                                textView2.setTextColor(getResources().getColor(R.color.grey_600));
+                            }
                             textView2.setPadding(0, 0, 0, 15);
                             ((LinearLayout) findViewById(R.id.details_playlist_frame)).addView(textView2);
 
@@ -148,6 +160,10 @@ public class MandaoTVDetailsActivity extends Activity {
 
                                 Button button = new Button(MandaoTVDetailsActivity.this);
                                 button.setText(epname);
+                                if (UIUtils.isDarkMode(MandaoTVDetailsActivity.this)) {
+                                    button.setBackgroundColor(getResources().getColor(R.color.grey_900));
+                                    button.setTextColor(getResources().getColor(R.color.grey_400));
+                                }
                                 button.setOnLongClickListener(new View.OnLongClickListener() {
                                     @Override
                                     public boolean onLongClick(View v) {
@@ -173,5 +189,18 @@ public class MandaoTVDetailsActivity extends Activity {
                 });
             }
         });
+
+        // 深色模式适配
+        if (UIUtils.isDarkMode(this)) {
+            ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 背景颜色
+            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // 标题栏
+
+            ((TextView) findViewById(R.id.details_loading)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.bgmintro)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.details_introduce_content)).setTextColor(getResources().getColor(R.color.grey_600));
+            ((TextView) findViewById(R.id.details_bgmtitle)).setTextColor(getResources().getColor(R.color.grey_200));
+            ((TextView) findViewById(R.id.details_bgminfo)).setTextColor(getResources().getColor(R.color.grey_300));
+
+        }
     }
 }

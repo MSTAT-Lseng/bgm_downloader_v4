@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
+    android:id="@+id/main_frame"
     android:layout_height="match_parent"
     android:orientation="vertical"
     tools:context=".customsi.AddCustomSearchIndexActivity">
@@ -32,6 +33,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="#222"
+                android:id="@+id/siname"
                 android:text="搜索源名称："/>
 
             <EditText
@@ -39,6 +41,7 @@
                 android:layout_height="wrap_content"
                 android:hint="请输入..."
                 android:textSize="16sp"
+                android:theme="@style/DarkEditTextStyle"
                 android:id="@+id/add_customsi_name"
                 android:maxLines="1"/>
 
@@ -48,12 +51,14 @@
                 android:layout_height="wrap_content"
                 android:paddingTop="15dp"
                 android:text="入口网址："
+                android:id="@+id/siurl"
                 android:textColor="#222"/>
             <EditText
                 android:layout_width="match_parent"
                 android:id="@+id/add_customsi_link"
                 android:layout_height="wrap_content"
                 android:textSize="16sp"
+                android:theme="@style/DarkEditTextStyle"
                 android:hint="请输入..."
                 android:maxLines="1"/>
 
@@ -62,12 +67,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="执行脚本："
+                android:id="@+id/siscr"
                 android:paddingTop="15dp"
                 android:textColor="#222"/>
             <EditText
                 android:layout_width="match_parent"
                 android:hint="JavaScript 脚本"
                 android:textSize="16sp"
+                android:theme="@style/DarkEditTextStyle"
                 android:typeface="monospace"
                 android:id="@+id/add_customsi_script"
                 android:layout_height="wrap_content"/>

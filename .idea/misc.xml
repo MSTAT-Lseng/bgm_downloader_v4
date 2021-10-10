@@ -3,19 +3,44 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/acgrip_item_widget.xml" value="0.24427083333333333" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_about.xml" value="0.25407608695652173" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_add_custom_si.xml" value="0.36614583333333334" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_agefans_details.xml" value="0.2749094202898551" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_browser.xml" value="0.2803442028985507" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_buding520_details.xml" value="0.33" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_collection.xml" value="0.25407608695652173" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_customsi_view.xml" value="0.36614583333333334" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_dmd55_details.xml" value="0.246875" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_dmd55_view.xml" value="0.246875" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_edit_customsi.xml" value="0.36614583333333334" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_fengchedm_details.xml" value="0.24166666666666667" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_fengchedm_view.xml" value="0.36614583333333334" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_imomoe_details.xml" value="0.2767210144927536" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_main.xml" value="0.28306159420289856" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_mandaotv_details.xml" value="0.24166666666666667" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_qimiqimi_details.xml" value="0.246875" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_qimiqimi_view.xml" value="0.246875" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_search.xml" value="0.2848731884057971" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_search_history.xml" value="0.36614583333333334" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_searchlist_acgrip.xml" value="0.36614583333333334" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_searchlist_agefans.xml" value="0.2749094202898551" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_searchlist_buding520.xml" value="0.2749094202898551" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_searchlist_dmd55.xml" value="0.24166666666666667" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_searchlist_enlienli.xml" value="0.36614583333333334" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_searchlist_fengchedm.xml" value="0.24166666666666667" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_searchlist_imomoe.xml" value="0.2767210144927536" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_searchlist_mandaotv.xml" value="0.24166666666666667" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_searchlist_mikan.xml" value="0.2767210144927536" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_searchlist_qimiqimi.xml" value="0.36614583333333334" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_searchlist_silisili.xml" value="0.2767210144927536" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_searchlist_zzzfun.xml" value="0.36614583333333334" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_settings_main.xml" value="0.276268115942029" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_silisili_details.xml" value="0.2767210144927536" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/common_image_title_subtitle_list_widget.xml" value="0.2767210144927536" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/dialog_package_use.xml" value="0.25407608695652173" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/mikan_recommend_widget.xml" value="0.2767210144927536" />
+        <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/mikan_search_item_widget.xml" value="0.2767210144927536" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/menu/agefans_dump_video.xml" value="0.36614583333333334" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/menu/buding520_dump_video.xml" value="0.36614583333333334" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/menu/cusi_control_menu.xml" value="0.36614583333333334" />

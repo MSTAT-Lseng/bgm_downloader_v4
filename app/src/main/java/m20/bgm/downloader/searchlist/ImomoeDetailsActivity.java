@@ -28,6 +28,7 @@ import m20.bgm.downloader.Config;
 import m20.bgm.downloader.MainActivity;
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.IntentUtils;
+import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
 import m20.bgm.downloader.utils.WidgetUtils;
 import okhttp3.Call;
@@ -75,7 +76,11 @@ public class ImomoeDetailsActivity extends Activity {
                 ImomoeDetailsActivity.this.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        WidgetUtils.setBgmInfoBackground(imageData, (LinearLayout) findViewById(R.id.details_bgminfo_frame));
+                        if (UIUtils.isDarkMode(ImomoeDetailsActivity.this)) {
+                            WidgetUtils.setBgmInfoBackgroundDark(imageData, (LinearLayout) findViewById(R.id.details_bgminfo_frame));
+                        } else {
+                            WidgetUtils.setBgmInfoBackground(imageData, (LinearLayout) findViewById(R.id.details_bgminfo_frame));
+                        }
                     }
                 });
             }
@@ -126,7 +131,11 @@ public class ImomoeDetailsActivity extends Activity {
                                     TextView textView = new TextView(ImomoeDetailsActivity.this);
                                     textView.setText(Jsoup.parse("<p id=\"playinfo\">" + playlist_info.substring(playlist_info.indexOf("<li class=\"on\">") + "<li class=\"on\">".length(), playlist_info.lastIndexOf("</li><li class=\"on\"><a id=\"")) + "</p>").getElementById("playinfo").text());
                                     textView.setPadding(0, 0, 20, 20);
-                                    textView.setTextColor(getResources().getColor(R.color.grey_800));
+                                    if (UIUtils.isDarkMode(ImomoeDetailsActivity.this)) {
+                                        textView.setTextColor(getResources().getColor(R.color.grey_400));
+                                    } else {
+                                        textView.setTextColor(getResources().getColor(R.color.grey_800));
+                                    }
                                     ((LinearLayout) findViewById(R.id.details_playlist_frame)).addView(textView);
 
                                     FlexboxLayout flexboxLayout = new FlexboxLayout(ImomoeDetailsActivity.this);
@@ -147,6 +156,10 @@ public class ImomoeDetailsActivity extends Activity {
 
                                         Button button = new Button(ImomoeDetailsActivity.this);
                                         button.setText(list_name);
+                                        if (UIUtils.isDarkMode(ImomoeDetailsActivity.this)) {
+                                            button.setBackgroundColor(getResources().getColor(R.color.grey_900));
+                                            button.setTextColor(getResources().getColor(R.color.grey_400));
+                                        }
                                         button.setOnLongClickListener(new View.OnLongClickListener() {
                                             @Override
                                             public boolean onLongClick(View v) {
@@ -179,5 +192,18 @@ public class ImomoeDetailsActivity extends Activity {
                 });
             }
         });
+
+        // 深色模式适配
+        if (UIUtils.isDarkMode(this)) {
+            ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 背景颜色
+            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // 标题栏
+
+            ((TextView) findViewById(R.id.details_loading)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.bgmintro)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.details_introduce_content)).setTextColor(getResources().getColor(R.color.grey_600));
+            ((TextView) findViewById(R.id.details_bgmtitle)).setTextColor(getResources().getColor(R.color.grey_200));
+            ((TextView) findViewById(R.id.details_bgminfo)).setTextColor(getResources().getColor(R.color.grey_300));
+
+        }
     }
 }

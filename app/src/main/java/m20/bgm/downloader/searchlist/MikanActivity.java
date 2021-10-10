@@ -34,6 +34,7 @@ import m20.bgm.downloader.Config;
 import m20.bgm.downloader.MainActivity;
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.IntentUtils;
+import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
 import okhttp3.Call;
 import okhttp3.Callback;
@@ -114,6 +115,10 @@ public class MikanActivity extends Activity {
                                             recommend_view.setLayoutParams(layoutParams);
                                             ((TextView) recommend_view.findViewById(R.id.mikan_recommend_title)).setText(bgm_name); // 设置番剧名称
                                             x.image().bind(((ImageView) recommend_view.findViewById(R.id.mikan_recommend_image)), bgm_image); // 设置番剧图像
+                                            if (UIUtils.isDarkMode(MikanActivity.this)) {
+                                                ((CardView) recommend_view.findViewById(R.id.maincard)).setBackgroundColor(getResources().getColor(R.color.grey_800));
+                                                ((TextView) recommend_view.findViewById(R.id.mikan_recommend_title)).setTextColor(getResources().getColor(R.color.grey_400));
+                                            }
                                             ((LinearLayout) recommend_view.findViewById(R.id.mikan_recommend_widget)).setOnClickListener(new View.OnClickListener() {
                                                 @Override
                                                 public void onClick(View v) {
@@ -166,6 +171,12 @@ public class MikanActivity extends Activity {
                                             result_view.setLayoutParams(layoutParams);
                                             ((TextView) result_view.findViewById(R.id.mikan_item_name)).setText(item_name); // 设置番组名
                                             ((TextView) result_view.findViewById(R.id.mikan_item_info)).setText("大小：" + item_size + " 发布日期：" + item_date);
+                                            if (UIUtils.isDarkMode(MikanActivity.this)) {
+                                                ((TextView) result_view.findViewById(R.id.mikan_item_name)).setTextColor(getResources().getColor(R.color.grey_400)); // 设置番组名
+                                                ((TextView) result_view.findViewById(R.id.mikan_item_info)).setTextColor(getResources().getColor(R.color.grey_600)); // 设置番组名
+                                                ((LinearLayout) result_view.findViewById(R.id.main_hr_1)).setBackgroundColor(getResources().getColor(R.color.grey_800));
+                                                ((ImageView) result_view.findViewById(R.id.copyicon)).setImageDrawable(getResources().getDrawable(R.drawable.copy_icon_light));
+                                            }
                                             ((LinearLayout) result_view.findViewById(R.id.mikan_item)).setOnLongClickListener(new View.OnLongClickListener() {
                                                 @Override
                                                 public boolean onLongClick(View v) {
@@ -198,6 +209,20 @@ public class MikanActivity extends Activity {
                 });
             }
         });
+
+        // 深色模式适配
+        if (UIUtils.isDarkMode(this)) {
+            ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 背景颜色
+            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // 标题栏
+
+            // 正在加载
+            ((TextView) findViewById(R.id.mikan_search_loading)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.mikan_noresult_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.mikan_recommend_title)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_result_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_result_hint)).setTextColor(getResources().getColor(R.color.grey_600));
+
+        }
 
     }
 }

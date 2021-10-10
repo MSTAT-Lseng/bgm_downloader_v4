@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
+    android:id="@+id/main_frame"
     android:layout_height="match_parent"
     android:orientation="vertical"
     tools:context=".SearchActivity">
@@ -40,6 +41,7 @@
                 <ImageView
                     android:layout_width="25dp"
                     android:layout_height="25dp"
+                    android:id="@+id/searchicon"
                     android:layout_gravity="center_vertical"
                     android:layout_marginRight="5dp"
                     android:src="@drawable/search_icon" />
@@ -49,6 +51,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="输入番剧名称"
+                    android:theme="@style/DarkEditTextStyle"
                     android:paddingBottom="15dp"
                     android:singleLine="true"
                     android:textSize="16sp" />
@@ -70,12 +73,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="添加到收藏"
+                    android:id="@+id/addcollection"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:id="@+id/addcollection_sub"
                     android:text="快速搜索关键词" />
             </LinearLayout>
 
@@ -83,12 +88,15 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="1px"
+                android:orientation="vertical"
+                android:id="@+id/main_hr_2"
                 android:background="@color/grey_300" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="预设搜索源"
+                android:id="@+id/ysssy"
                 android:paddingTop="15dp"
                 android:paddingLeft="15dp"/>
 
@@ -108,12 +116,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Mikan Project"
+                    android:id="@+id/search_mikan_text"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:id="@+id/search_mikan_sub"
                     android:text="磁力搜索"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -133,6 +143,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="嘶哩嘶哩"
+                    android:id="@+id/search_silisili_text"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
             </LinearLayout>
@@ -152,6 +163,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="樱花动漫"
+                    android:id="@+id/search_imomoe_text"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
             </LinearLayout>
@@ -171,6 +183,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="AGE 动漫"
+                    android:id="@+id/search_agefans_text"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
             </LinearLayout>
@@ -191,6 +204,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="布丁 520"
+                    android:id="@+id/search_buding520_text"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
 
@@ -198,6 +212,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="动漫、影视剧搜索"
+                    android:id="@+id/search_buding520_sub"
                     android:textSize="13sp" />
             </LinearLayout>
 
@@ -217,11 +232,13 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="ACG.RIP"
+                    android:id="@+id/search_acgrip_text"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
+                    android:id="@+id/search_acgrip_sub"
                     android:layout_height="wrap_content"
                     android:text="磁力搜索"
                     android:textSize="13sp" />
@@ -243,6 +260,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="奇米奇米"
+                    android:id="@+id/search_qimiqimi_text"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
             </LinearLayout>
@@ -263,6 +281,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="风车动漫"
+                android:id="@+id/search_fengchedm_text"
                 android:textColor="@color/black"
                 android:textSize="15sp" />
 
@@ -270,6 +289,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="仅预览"
+                android:id="@+id/search_fengchedm_sub"
                 android:textSize="13sp" />
         </LinearLayout>
 
@@ -289,6 +309,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="漫岛TV"
+                    android:id="@+id/search_mandaotv_text"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
             </LinearLayout>
@@ -310,10 +331,11 @@
                     android:layout_height="wrap_content"
                     android:text="动漫岛"
                     android:textColor="@color/black"
+                    android:id="@+id/search_dmd55_text"
                     android:textSize="15sp" />
             </LinearLayout>
 
-            <!-- 风车动漫 -->
+            <!-- ZzzFun -->
             <LinearLayout
                 android:id="@+id/search_zzzfun"
                 android:layout_width="match_parent"
@@ -329,6 +351,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="ZzzFun"
+                    android:id="@+id/search_zzzfun_text"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
 
@@ -336,7 +359,29 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="仅预览"
+                    android:id="@+id/search_zzzfun_sub"
                     android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- EnliEnli -->
+            <LinearLayout
+                android:id="@+id/search_enlienli"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:paddingLeft="20dp"
+                android:paddingTop="15dp"
+                android:paddingRight="20dp"
+                android:orientation="vertical"
+                android:paddingBottom="15dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/search_enlienli_text"
+                    android:text="EnliEnli"
+                    android:textColor="@color/black"
+                    android:textSize="15sp" />
             </LinearLayout>
 
             <TextView
@@ -345,13 +390,17 @@
                 android:layout_marginLeft="15dp"
                 android:layout_marginTop="5dp"
                 android:layout_marginRight="15dp"
+                android:id="@+id/moresi_hint"
                 android:layout_marginBottom="15dp"
                 android:text="更多搜索源仍在适配，在主页面右滑可查看所有搜索源。" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="1px"
+                android:orientation="vertical"
+                android:id="@+id/main_hr_1"
                 android:background="@color/grey_300"/>
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -362,6 +411,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_weight="9999"
+                    android:id="@+id/customsi_titletext"
                     android:text="自定义搜索源"/>
                 <ImageButton
                     android:layout_width="wrap_content"

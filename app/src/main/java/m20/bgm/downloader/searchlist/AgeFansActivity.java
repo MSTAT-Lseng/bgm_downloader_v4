@@ -26,6 +26,7 @@ import java.util.Map;
 
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.IntentUtils;
+import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
 import okhttp3.Call;
 import okhttp3.Callback;
@@ -101,7 +102,7 @@ public class AgeFansActivity extends Activity {
                                 // 番剧简介
                                 String item_introduce = Jsoup.parse(item_data).getElementsByClass("cell_imform_desc").first().text();
                                 // 番剧图像
-                                String item_image = item_data.substring(item_data.indexOf("\" src=\"") + "\" src=\"".length(), item_data.indexOf("\" alt=\""));
+                                String item_image = UrlUtils.pathConvert(item_data.substring(item_data.indexOf("\" src=\"") + "\" src=\"".length(), item_data.indexOf("\" alt=\"")), "www.agefans.cc", "https");
                                 // 番剧链接
                                 String item_link = UrlUtils.pathConvert(item_data.substring(item_data.indexOf("<a href=\"") + "<a href=\"".length(), item_data.indexOf("\" class=\"cell_poster\">")), "www.agefans.cc", "https");
 
@@ -110,6 +111,11 @@ public class AgeFansActivity extends Activity {
                                 View result_view = layoutInflater.inflate(R.layout.common_image_title_subtitle_list_widget, null); // 加载推荐条目布局
                                 result_view.setLayoutParams(layoutParams);
                                 ((TextView) result_view.findViewById(R.id.common_itst_list_title)).setText(item_name); // 设置番剧名称
+                                if (UIUtils.isDarkMode(AgeFansActivity.this)) {
+                                    ((LinearLayout) result_view.findViewById(R.id.main_hr_1)).setBackgroundColor(getResources().getColor(R.color.grey_800));
+                                    ((TextView) result_view.findViewById(R.id.common_itst_list_title)).setTextColor(getResources().getColor(R.color.grey_400));
+                                    ((TextView) result_view.findViewById(R.id.common_itst_list_subtitle)).setTextColor(getResources().getColor(R.color.grey_600));
+                                }
                                 x.image().bind(((ImageView) result_view.findViewById(R.id.common_itst_list_image)), item_image); // 设置番剧图像
                                 ((TextView) result_view.findViewById(R.id.common_itst_list_subtitle)).setText(item_info_packed.toString()); // 番剧详细信息
                                 ((LinearLayout) result_view.findViewById(R.id.common_image_title_subtitle_list_widget)).setOnLongClickListener(new View.OnLongClickListener() {
@@ -138,6 +144,9 @@ public class AgeFansActivity extends Activity {
 
                             TextView endPageTextView = new TextView(AgeFansActivity.this);
                             endPageTextView.setText("已经到底啦~");
+                            if (UIUtils.isDarkMode(AgeFansActivity.this)) {
+                                endPageTextView.setTextColor(getResources().getColor(R.color.grey_500));
+                            }
                             endPageTextView.setPadding(40, 40, 40, 40);
                             endPageTextView.setGravity(Gravity.CENTER);
 
@@ -153,6 +162,9 @@ public class AgeFansActivity extends Activity {
                                     TextView textView = new TextView(AgeFansActivity.this);
                                     textView.setPadding(40, 40, 40, 0);
                                     textView.setText("页数：" + page_current + " / " + page_total + " 页");
+                                    if (UIUtils.isDarkMode(AgeFansActivity.this)) {
+                                        textView.setTextColor(getResources().getColor(R.color.grey_500));
+                                    }
                                     textView.setGravity(Gravity.CENTER);
 
                                     LinearLayout linearLayout = new LinearLayout(AgeFansActivity.this);
@@ -161,6 +173,10 @@ public class AgeFansActivity extends Activity {
 
                                     Button button = new Button(AgeFansActivity.this);
                                     button.setText("下一页");
+                                    if (UIUtils.isDarkMode(AgeFansActivity.this)) {
+                                        button.setBackgroundColor(getResources().getColor(R.color.grey_800));
+                                        button.setTextColor(getResources().getColor(R.color.grey_400));
+                                    }
                                     button.setOnClickListener(new View.OnClickListener() {
                                         @Override
                                         public void onClick(View v) {
@@ -180,6 +196,13 @@ public class AgeFansActivity extends Activity {
                 });
             }
         });
+
+        // 深色模式适配
+        if (UIUtils.isDarkMode(this)) {
+            ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 背景颜色
+            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // 标题栏
+            ((TextView) findViewById(R.id.search_loading)).setTextColor(getResources().getColor(R.color.grey_400));
+        }
 
     }
 }

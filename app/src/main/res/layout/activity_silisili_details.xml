@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:id="@+id/main_frame"
     android:orientation="vertical"
     tools:context=".searchlist.SilisiliDetailsActivity">
 
@@ -99,6 +100,7 @@
                     android:layout_height="wrap_content"
                     android:text="番剧介绍"
                     android:textSize="15sp"
+                    android:id="@+id/bgmintro"
                     android:layout_marginBottom="2.5dp"
                     android:textColor="@color/black"/>
                 <TextView
@@ -124,6 +126,7 @@
                     android:layout_height="wrap_content"
                     android:textSize="15sp"
                     android:text="分集剧情"
+                    android:id="@+id/bgmfjjq"
                     android:textColor="@color/black"
                     android:layout_marginBottom="2.5dp"/>
                 <com.google.android.flexbox.FlexboxLayout

@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:id="@+id/main_frame"
     tools:context=".searchlist.SilisiliActivity">
 
     <!--标题栏样式-->
@@ -56,6 +57,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="17dp"
+                    android:id="@+id/search_noresult_text"
                     android:text="没有搜索到相关的内容" />
             </LinearLayout>
 

@@ -87,6 +87,9 @@ public class SearchHistoryActivity extends AppCompatActivity {
             TextView keywordInfo = new TextView(this);
             keywordInfo.setText("点击执行快速搜索，长按删除条目");
             keywordInfo.setTextSize(14);
+            if (UIUtils.isDarkMode(SearchHistoryActivity.this)) {
+                keywordInfo.setTextColor(getResources().getColor(R.color.grey_400));
+            }
             keywordInfo.setPadding(0, 5, 0, 10); // 设置边距
             keywordLinear.addView(keywordInfo); // 添加文本
             ((LinearLayout) findViewById(R.id.search_history_container)).addView(keywordLinear); // 添加布局
@@ -106,12 +109,20 @@ public class SearchHistoryActivity extends AppCompatActivity {
 
                     LinearLayout itemHrLinear = new LinearLayout(this); // 条目分隔线
                     itemHrLinear.setMinimumHeight(1);
-                    itemHrLinear.setBackgroundColor(getResources().getColor(R.color.grey_300)); // 设置背景
+                    if (UIUtils.isDarkMode(SearchHistoryActivity.this)) {
+                        itemHrLinear.setBackgroundColor(getResources().getColor(R.color.grey_800)); // 设置背景
+                    } else {
+                        itemHrLinear.setBackgroundColor(getResources().getColor(R.color.grey_300)); // 设置背景
+                    }
 
                     TextView keywordItemText = new TextView(this);
                     keywordItemText.setText(keywordItemData.substring(0, keywordItemData.indexOf("m20bdown_sinde"))); // 设置数据
                     keywordItemText.setTextSize(16); // 设置文字大小
-                    keywordItemText.setTextColor(Color.BLACK); // 设置文字颜色
+                    if (UIUtils.isDarkMode(SearchHistoryActivity.this)) {
+                        keywordItemText.setTextColor(getResources().getColor(R.color.grey_400)); // 设置文字颜色
+                    } else {
+                        keywordItemText.setTextColor(Color.BLACK); // 设置文字颜色
+                    }
                     keywordItemText.setPadding(0, 3, 25, 0); // 设置内边距
 
                     TextView keywordItemDetailsText = new TextView(this);
@@ -121,7 +132,11 @@ public class SearchHistoryActivity extends AppCompatActivity {
                             + keywordItemData.substring(keywordItemData.indexOf("m20bdown_stime") + "m20bdown_stime".length())
                     ); // 设置数据
                     keywordItemDetailsText.setTextSize(14); // 设置文字大小
-                    keywordItemDetailsText.setTextColor(0xff555555); // 设置文字颜色
+                    if (UIUtils.isDarkMode(SearchHistoryActivity.this)) {
+                        keywordItemDetailsText.setTextColor(getResources().getColor(R.color.grey_600)); // 设置文字颜色
+                    } else {
+                        keywordItemDetailsText.setTextColor(0xff555555); // 设置文字颜色
+                    }
                     keywordItemDetailsText.setPadding(0, 3, 25, 0); // 设置内边距
 
                     keywordItem.addView(keywordItemText); // 设置文本
@@ -198,7 +213,12 @@ public class SearchHistoryActivity extends AppCompatActivity {
         ((Toolbar) findViewById(R.id.main_toolbar)).setOnMenuItemClickListener(new Toolbar.OnMenuItemClickListener() {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
-                AlertDialog.Builder builder = new AlertDialog.Builder(SearchHistoryActivity.this);
+                AlertDialog.Builder builder;
+                if (UIUtils.isDarkMode(SearchHistoryActivity.this)) {
+                     builder = new AlertDialog.Builder(SearchHistoryActivity.this, R.style.Theme_MaterialComponents_DayNight_Dialog_Alert);
+                } else {
+                     builder = new AlertDialog.Builder(SearchHistoryActivity.this);
+                }
                 builder.setTitle("清空搜索历史");
                 builder.setMessage("确定要删除所有搜索历史记录吗？");
                 builder.setCancelable(true);
@@ -223,6 +243,27 @@ public class SearchHistoryActivity extends AppCompatActivity {
             }
         });
 
+        // 深色模式适配
+        if (UIUtils.isDarkMode(this)) {
+            ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 背景颜色
+            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // 标题栏
+            ((TextView) findViewById(R.id.no_search_history)).setTextColor(getResources().getColor(R.color.grey_300)); // 没有搜索记录
+        }
+
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+
+        // 检测深色模式状态是否更改
+        SharedPreferences sharedPreferences= getSharedPreferences(MainSettingsActivity.settings_sharedPreferences, this.MODE_PRIVATE);
+        final boolean haveSiEdits = sharedPreferences.getBoolean(MainSettingsActivity.settings_darkmode_changed, false);
+
+        if (haveSiEdits) {
+            // 重构Activity
+            recreate();
+        }
     }
 
     @Override

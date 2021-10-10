@@ -51,6 +51,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="1px"
+        android:id="@+id/main_hr_1"
         android:orientation="vertical"
         android:background="@color/grey_300"/>
 

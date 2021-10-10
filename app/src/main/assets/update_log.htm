@@ -1,50 +1,57 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="utf-8" />
-    <meta
-            name="viewport"
-            content="width=device-width,initial-scale=1,shrink-to-fit=no"
-    />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
     <title>当前版本更新日志</title>
 </head>
 <body style="margin: 0; padding: 0">
-<div style="padding: 17px">
-    <h2 style="margin-top: 0; margin-bottom: 5px">当前版本更新日志</h2>
-    <span style="font-size: 14px; color: #555"
-    >版本：1.0.9；平台：Android</span
-    >
-    <hr />
-    <p style="color: #444; font-size: 14px;">
-        本次更新有重大样式更改和功能增加，建议所有用户升级！<br>
-        1. 本次更新适配了动漫岛、ZzzFun搜索源<br>
-        2. 本次更新添加了一些搜索源列表，有更多搜索源纳入到适配列表中<br>
-        3. 本次更新调整了番剧日历的显示方式，使其更美观，并支持按照当天日期的星期自动排序<br>
-        4. 本次更新增加了搜索历史记录功能<br>
-        5. 本次更新增加了自定义搜索源的功能，支持用户自定义软件尚未添加或适配的搜索源
-        <br><br>
-        <a href="http://b.mstat.top/index.php/archives/354" style="color: #2196f3; text-decoration: none;" id="version_history">查看版本发布记录</a>
-    </p>
-</div>
-<style>
-      h4 {
-        margin-bottom: 5px;
-      }
-      ul {
-        margin-top: 5px;
-      }
-      ul li {
-        font-size: 14px;
-        color: #444;
-      }
-      hr {
-        height: 1px;
-        background: #ccc;
-        border: 0;
-      }
-      #version_history:hover {
-        text-decoration: underline;
-      }
+    <div style="padding: 17px">
+        <h2 style="margin-top: 0; margin-bottom: 5px" id="pagetitle">当前版本更新日志</h2>
+        <span style="font-size: 14px; color: #555" id="versioninfo">版本：1.1.0；平台：Android</span>
+        <hr id="hrinfo" />
+        <p style="color: #444; font-size: 14px" id="updloginfo">
+            1. 本次适配了全新的深色主题，夜间使用更舒适；<br>
+            2. 本次修复了部分搜索源在点击搜索结果条目后会崩溃的问题；<br>
+            3. 本次添加了一个搜索源列表；<br>
+            4. 本次优化了添加/修改自定义搜索源时的信息传递，使其改动在搜索页实时更新。
+            <br /><br />
+            <a href="http://b.mstat.top/index.php/archives/354" style="color: #2196f3; text-decoration: none" id="version_history">查看版本发布记录</a>
+        </p>
+    </div>
+    <style>
+        h4 {
+            margin-bottom: 5px;
+        }
+        ul {
+            margin-top: 5px;
+        }
+        ul li {
+            font-size: 14px;
+            color: #444;
+        }
+        hr {
+            height: 1px;
+            background: #ccc;
+            border: 0;
+        }
+        #version_history:hover {
+            text-decoration: underline;
+        }
     </style>
+    <script>
+        // 深色模式适配
+        if (window.location.href.indexOf("style=dark") != -1) {
+            document.getElementsByTagName("body")[0].style.background = "#222";
+            document.getElementById("pagetitle").style.color = "#aaa";
+            document.getElementById("pagetitle").style.fontWeight = "normal";
+            document.getElementById("versioninfo").style.color = "#888";
+            document.getElementById("hrinfo").style.background = "#666";
+            document.getElementById("hrinfo").style.border = "0";
+            document.getElementById("hrinfo").style.height = "1px";
+            document.getElementById("updloginfo").style.color = "#888";
+            document.getElementById("version_history").style.color = "#1e88e5";
+        }
+    </script>
 </body>
 </html>

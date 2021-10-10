@@ -44,7 +44,10 @@ public class CollectionActivity extends Activity {
             keywordLinear.setGravity(Gravity.CENTER); // 设置文字居中
             keywordLinear.setPadding(30, 125, 30, 125); // 设置内边距
             TextView keywordText = new TextView(this);
-            keywordText.setText("您还没有收藏的关键词");
+            keywordText.setText("您还没有收藏过关键词");
+            if (UIUtils.isDarkMode(CollectionActivity.this)) {
+                keywordText.setTextColor(getResources().getColor(R.color.grey_300));
+            }
             keywordLinear.addView(keywordText);
             ((LinearLayout) findViewById(R.id.collection_content)).addView(keywordLinear); // 提示还没有收藏关键词
         } else {
@@ -55,10 +58,17 @@ public class CollectionActivity extends Activity {
             TextView keywordTitle = new TextView(this);
             keywordTitle.setText("关键词收藏");
             keywordTitle.setTextSize(18); // 设置文字大小
-            keywordTitle.setTextColor(Color.BLACK); // 设置文字颜色
+            if (UIUtils.isDarkMode(CollectionActivity.this)) {
+                keywordTitle.setTextColor(getResources().getColor(R.color.grey_300));
+            } else {
+                keywordTitle.setTextColor(Color.BLACK); // 设置文字颜色
+            }
             TextView keywordInfo = new TextView(this);
             keywordInfo.setText("点击执行快速搜索，长按删除所有相同条目");
             keywordInfo.setTextSize(14);
+            if (UIUtils.isDarkMode(CollectionActivity.this)) {
+                keywordInfo.setTextColor(getResources().getColor(R.color.grey_500));
+            }
             keywordInfo.setPadding(0, 5, 0, 10); // 设置边距
             keywordLinear.addView(keywordTitle); // 添加文本
             keywordLinear.addView(keywordInfo); // 添加文本
@@ -75,12 +85,20 @@ public class CollectionActivity extends Activity {
 
                 LinearLayout itemHrLinear = new LinearLayout(this); // 条目分隔线
                 itemHrLinear.setMinimumHeight(1);
-                itemHrLinear.setBackgroundColor(getResources().getColor(R.color.grey_300)); // 设置背景
+                if (UIUtils.isDarkMode(CollectionActivity.this)) {
+                    itemHrLinear.setBackgroundColor(getResources().getColor(R.color.grey_800));
+                } else {
+                    itemHrLinear.setBackgroundColor(getResources().getColor(R.color.grey_300)); // 设置背景
+                }
 
                 TextView keywordItemText = new TextView(this);
                 keywordItemText.setText(keywordItemData); // 设置数据
                 keywordItemText.setTextSize(15); // 设置文字大小
-                keywordItemText.setTextColor(Color.BLACK); // 设置文字颜色
+                if (UIUtils.isDarkMode(CollectionActivity.this)) {
+                    keywordItemText.setTextColor(getResources().getColor(R.color.grey_400));
+                } else {
+                    keywordItemText.setTextColor(Color.BLACK); // 设置文字颜色
+                }
                 keywordItemText.setPadding(0, 3, 25, 0); // 设置内边距
 
                 ImageView keywordImage = new ImageView(this);
@@ -120,6 +138,12 @@ public class CollectionActivity extends Activity {
             waitText.setTextSize(13);
             waitText.setTextColor(getResources().getColor(R.color.grey_600));
             collectionContent.addView(waitText);
+        }
+
+        // 深色模式适配
+        if (UIUtils.isDarkMode(this)) {
+            ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 背景颜色
+            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // 标题栏
         }
 
     }

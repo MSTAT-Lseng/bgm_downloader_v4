@@ -4,8 +4,11 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -18,9 +21,11 @@ import com.google.gson.Gson;
 
 import java.io.IOException;
 
+import m20.bgm.downloader.activities.SearchHistoryActivity;
 import m20.bgm.downloader.utils.ApplicationCheck;
 import m20.bgm.downloader.utils.ApplicationCheckJSONUtils;
 import m20.bgm.downloader.utils.IntentUtils;
+import m20.bgm.downloader.utils.UIUtils;
 import okhttp3.Call;
 import okhttp3.Callback;
 import okhttp3.OkHttpClient;
@@ -61,7 +66,11 @@ public class AboutActivity extends Activity {
         ((TextView) findViewById(R.id.app_private_info)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(AboutActivity.this, BrowserActivity.class).putExtra("title", "隐私声明").putExtra("url", "http://b.mstat.top/bgm_downloader/private")); // 打开隐私声明
+                String darkFlag = "";
+                if (UIUtils.isDarkMode(AboutActivity.this)) {
+                    darkFlag = "?style=dark";
+                }
+                startActivity(new Intent(AboutActivity.this, BrowserActivity.class).putExtra("title", "隐私声明").putExtra("url", "http://b.mstat.top/bgm_downloader/private" + darkFlag)); // 打开隐私声明
             }
         });
 
@@ -69,7 +78,11 @@ public class AboutActivity extends Activity {
         ((LinearLayout) findViewById(R.id.update_log)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(AboutActivity.this, BrowserActivity.class).putExtra("title", "当前版本更新日志").putExtra("url", "file:///android_asset/update_log.htm")); // 打开当前版本更新日志
+                String darkFlag = "";
+                if (UIUtils.isDarkMode(AboutActivity.this)) {
+                    darkFlag = "?style=dark";
+                }
+                startActivity(new Intent(AboutActivity.this, BrowserActivity.class).putExtra("title", "当前版本更新日志").putExtra("url", "file:///android_asset/update_log.htm" + darkFlag)); // 打开当前版本更新日志
             }
         });
 
@@ -89,10 +102,37 @@ public class AboutActivity extends Activity {
                 ApplicationCheck.checkUpd(AboutActivity.this); // 检查更新
             }
         });
+
+        // 深色模式适配
+        if (UIUtils.isDarkMode(this)) {
+            ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 背景颜色
+            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // 标题栏
+
+            ((TextView) findViewById(R.id.app_name)).setTextColor(getResources().getColor(R.color.grey_300)); // App名称
+            ((TextView) findViewById(R.id.app_version)).setTextColor(getResources().getColor(R.color.grey_500)); // App 版本
+
+            ((TextView) findViewById(R.id.app_use_lib)).setTextColor(getResources().getColor(R.color.grey_400)); // App 使用的第三方库
+            ((TextView) findViewById(R.id.app_use_lib_en)).setTextColor(getResources().getColor(R.color.grey_600)); // App 使用的第三方库英文
+
+            ((TextView) findViewById(R.id.checkupd)).setTextColor(getResources().getColor(R.color.grey_400)); // 检查更新
+            ((TextView) findViewById(R.id.checkupd_en)).setTextColor(getResources().getColor(R.color.grey_600)); // 检查更新英文
+
+            ((TextView) findViewById(R.id.updlog)).setTextColor(getResources().getColor(R.color.grey_400)); // 当前版本更新日志
+
+            ((LinearLayout) findViewById(R.id.main_hr_1)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线1
+            ((LinearLayout) findViewById(R.id.main_hr_2)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线2
+
+            ((TextView) findViewById(R.id.app_private_info)).setTextColor(getResources().getColor(R.color.blue_grey_400)); // 隐私声明
+        }
     }
 
     public void ShowPackage(Context context) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        AlertDialog.Builder builder;
+        if (UIUtils.isDarkMode(AboutActivity.this)) {
+            builder = new AlertDialog.Builder(AboutActivity.this, R.style.Theme_MaterialComponents_DayNight_Dialog_Alert);
+        } else {
+            builder = new AlertDialog.Builder(AboutActivity.this);
+        }
         View dialogView = View.inflate(context, R.layout.dialog_package_use, null);
         builder.setTitle("使用的第三方库");
         builder.setView(dialogView);
@@ -105,5 +145,27 @@ public class AboutActivity extends Activity {
         });
         AlertDialog dialog = builder.create();
         dialog.show();
+        if (UIUtils.isDarkMode(AboutActivity.this)) {
+            ((TextView) dialogView.findViewById(R.id.okhttp)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) dialogView.findViewById(R.id.okhttp_info)).setTextColor(getResources().getColor(R.color.grey_600));
+
+            ((TextView) dialogView.findViewById(R.id.gson)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) dialogView.findViewById(R.id.gson_info)).setTextColor(getResources().getColor(R.color.grey_600));
+
+            ((TextView) dialogView.findViewById(R.id.xutils)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) dialogView.findViewById(R.id.xutils_info)).setTextColor(getResources().getColor(R.color.grey_600));
+
+            ((TextView) dialogView.findViewById(R.id.jsoup)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) dialogView.findViewById(R.id.jsoup_info)).setTextColor(getResources().getColor(R.color.grey_600));
+
+            ((TextView) dialogView.findViewById(R.id.flexboxlayout)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) dialogView.findViewById(R.id.flexboxlayout_info)).setTextColor(getResources().getColor(R.color.grey_600));
+
+            ((TextView) dialogView.findViewById(R.id.agentweb)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) dialogView.findViewById(R.id.agentweb_info)).setTextColor(getResources().getColor(R.color.grey_600));
+
+            ((TextView) dialogView.findViewById(R.id.uapp)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) dialogView.findViewById(R.id.uapp_info)).setTextColor(getResources().getColor(R.color.grey_600));
+        }
     }
 }

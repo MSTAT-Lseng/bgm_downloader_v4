@@ -25,6 +25,7 @@ import java.io.IOException;
 
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.IntentUtils;
+import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
 import m20.bgm.downloader.utils.WidgetUtils;
 import okhttp3.Call;
@@ -72,7 +73,11 @@ public class FengchedmDetailsActivity extends Activity {
                 FengchedmDetailsActivity.this.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        WidgetUtils.setBgmInfoBackground(imageData, (LinearLayout) findViewById(R.id.details_bgminfo_frame));
+                        if (UIUtils.isDarkMode(FengchedmDetailsActivity.this)) {
+                            WidgetUtils.setBgmInfoBackgroundDark(imageData, (LinearLayout) findViewById(R.id.details_bgminfo_frame));
+                        } else {
+                            WidgetUtils.setBgmInfoBackground(imageData, (LinearLayout) findViewById(R.id.details_bgminfo_frame));
+                        }
                     }
                 });
             }
@@ -127,7 +132,11 @@ public class FengchedmDetailsActivity extends Activity {
                                 // 播放列表标题
                                 TextView textView = new TextView(FengchedmDetailsActivity.this);
                                 textView.setText(Jsoup.parse(pl_info).getElementsByTag("a").first().text());
-                                textView.setTextColor(getResources().getColor(R.color.black));
+                                if (UIUtils.isDarkMode(FengchedmDetailsActivity.this)) {
+                                    textView.setTextColor(getResources().getColor(R.color.grey_400));
+                                } else {
+                                    textView.setTextColor(getResources().getColor(R.color.grey_800));
+                                }
                                 textView.setTextSize(15);
                                 textView.setPadding(0, 0, 0, 15);
                                 ((LinearLayout) findViewById(R.id.details_playlist_frame)).addView(textView);
@@ -139,6 +148,10 @@ public class FengchedmDetailsActivity extends Activity {
 
                                     Button button = new Button(FengchedmDetailsActivity.this);
                                     button.setText(epname);
+                                    if (UIUtils.isDarkMode(FengchedmDetailsActivity.this)) {
+                                        button.setBackgroundColor(getResources().getColor(R.color.grey_900));
+                                        button.setTextColor(getResources().getColor(R.color.grey_400));
+                                    }
                                     button.setOnLongClickListener(new View.OnLongClickListener() {
                                         @Override
                                         public boolean onLongClick(View v) {
@@ -167,5 +180,18 @@ public class FengchedmDetailsActivity extends Activity {
                 });
             }
         });
+
+        // 深色模式适配
+        if (UIUtils.isDarkMode(this)) {
+            ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 背景颜色
+            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // 标题栏
+
+            ((TextView) findViewById(R.id.details_loading)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.bgmintro)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.details_introduce_content)).setTextColor(getResources().getColor(R.color.grey_600));
+            ((TextView) findViewById(R.id.details_bgmtitle)).setTextColor(getResources().getColor(R.color.grey_200));
+            ((TextView) findViewById(R.id.details_bgminfo)).setTextColor(getResources().getColor(R.color.grey_300));
+
+        }
     }
 }

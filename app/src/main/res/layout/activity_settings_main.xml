@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:id="@+id/main_frame"
     tools:context=".settings.MainSettingsActivity">
 
     <!--标题栏样式-->
@@ -38,6 +39,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="16dp"
+                    android:id="@+id/settings_searchistory_text"
                     android:textColor="@color/black"
                     android:layout_weight="9999"
                     android:text="记录搜索历史"/>
@@ -50,6 +52,42 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="1px"
+                android:orientation="vertical"
+                android:id="@+id/main_hr_1"
+                android:background="@color/grey_300"/>
+
+            <!-- 设置深色模式 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:padding="15dp"
+                android:id="@+id/settings_darkmode_frame"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="16dp"
+                    android:id="@+id/settings_darkmode_text"
+                    android:textColor="@color/black"
+                    android:layout_weight="9999"
+                    android:text="深色模式"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="16dp"
+                    android:id="@+id/settings_darkmode"
+                    android:textColor="@color/grey_600"
+                    android:gravity="right"
+                    android:layout_weight="9999"
+                    android:text="跟随系统"/>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="1px"
+                android:orientation="vertical"
+                android:id="@+id/main_hr_2"
                 android:background="@color/grey_300"/>
 
         </LinearLayout>

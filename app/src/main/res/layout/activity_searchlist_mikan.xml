@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:id="@+id/main_frame"
     android:orientation="vertical"
     tools:context=".searchlist.MikanActivity">
 
@@ -55,6 +56,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="15dp"
+                    android:id="@+id/mikan_noresult_text"
                     android:text="找不到对应结果 &gt;_&lt; 试试别的关键词吧" />
             </LinearLayout>
 
@@ -73,6 +75,7 @@
                     android:paddingRight="15dp"
                     android:paddingBottom="7.5dp"
                     android:text="相关推荐"
+                    android:id="@+id/mikan_recommend_title"
                     android:textColor="@color/black"
                     android:textSize="16sp" />
 
@@ -97,6 +100,7 @@
                     android:layout_marginLeft="15dp"
                     android:layout_marginRight="15dp"
                     android:textSize="16sp"
+                    android:id="@+id/search_result_text"
                     android:textColor="@color/black"
                     android:text="搜索结果"/>
                 <TextView
@@ -104,6 +108,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="15dp"
                     android:layout_marginRight="15dp"
+                    android:id="@+id/search_result_hint"
                     android:layout_marginBottom="7.5dp"
                     android:text="点按复制下载链接，长按查看详细信息"/>
             </LinearLayout>

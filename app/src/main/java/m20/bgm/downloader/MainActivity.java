@@ -9,6 +9,7 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import android.app.Activity;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -20,11 +21,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayout;
+import com.google.android.material.navigation.NavigationView;
 import com.google.gson.Gson;
 
 import org.xutils.x;
@@ -81,14 +84,14 @@ public class MainActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.main_appver)).setText("版本 " + Config.appVersion);
 
         // 搜索源列表信息
-        String[] searchlist = new String[17];
+        String[] searchlist = new String[18];
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
         searchlist[1] = "嘶哩嘶哩,http://www.silisili.in/";
         searchlist[2] = "樱花动漫,http://www.imomoe.ai/";
         searchlist[3] = "AGE动漫,https://www.agefans.cc/";
         searchlist[4] = "布丁520,http://buding520.com/";
         searchlist[5] = "ACG.RIP,https://acg.rip/";
-        searchlist[6] = "奇米奇米,http://www.qimiqimi.co/";
+        searchlist[6] = "奇米奇米,http://www.qimiqimi.net/";
         searchlist[7] = "风车动漫,http://www.fengchedm.tv/";
         searchlist[8] = "漫岛TV,https://www.mandao.tv/";
         searchlist[9] = "动漫岛,http://dmd55.com/";
@@ -99,6 +102,7 @@ public class MainActivity extends AppCompatActivity {
         searchlist[14] = "哈哩哈哩,http://halihali1.com/";
         searchlist[15] = "末日动漫库,https://share.acgnx.se/";
         searchlist[16] = "Dfys6,http://dfys6.com/";
+        searchlist[17] = "233动漫网,https://www.dm233.cc/";
 
         // 循环添加搜索源到侧边栏
         for (String s : searchlist) {
@@ -109,10 +113,17 @@ public class MainActivity extends AppCompatActivity {
             siLinear.setBackground(UIUtils.getSelectableItemBackground(this));
             TextView siName = new TextView(this); // 搜索源名称
             siName.setTextSize(15);
-            siName.setTextColor(Color.BLACK);
+            if (UIUtils.isDarkMode(MainActivity.this)) {
+                siName.setTextColor(getResources().getColor(R.color.grey_400));
+            } else {
+                siName.setTextColor(Color.BLACK);
+            }
             TextView siUrl = new TextView(this); // 搜索源网址
             siUrl.setPadding(0, 5, 0, 0);
             siUrl.setTextSize(13);
+            if (UIUtils.isDarkMode(MainActivity.this)) {
+                siUrl.setTextColor(getResources().getColor(R.color.grey_600));
+            }
             siLinear.addView(siName); // 将搜索源名称添加到容器
             siLinear.addView(siUrl); // 将搜索源网址添加到容器
 
@@ -232,7 +243,11 @@ public class MainActivity extends AppCompatActivity {
                             week.setText(bgmCalendarJSONUtils[i].getWeekday().getCn()); // 设置星期
                             week.setPadding(0, 40, 0, 20); // 设置边距
                             week.setTextSize(18);
-                            week.setTextColor(0xff404040);
+                            if (UIUtils.isDarkMode(MainActivity.this)) {
+                                week.setTextColor(getResources().getColor(R.color.grey_400));
+                            } else {
+                                week.setTextColor(0xff404040);
+                            }
 
                             ((LinearLayout) findViewById(R.id.main_calendar)).addView(week);
 
@@ -278,7 +293,11 @@ public class MainActivity extends AppCompatActivity {
                                 linearLayout.addView(cardView);
 
                                 TextView name_cn = new TextView(MainActivity.this);  // 番剧中文名称
-                                name_cn.setTextColor(0xff606060); // 设置颜色
+                                if (UIUtils.isDarkMode(MainActivity.this)) {
+                                    name_cn.setTextColor(getResources().getColor(R.color.grey_500));
+                                } else {
+                                    name_cn.setTextColor(0xff606060); // 设置颜色
+                                }
                                 name_cn.setTextSize(12); // 设置大小
                                 name_cn.setText(search_name); // 中文名称
                                 name_cn.setMaxLines(2); // 设置最大行数
@@ -287,6 +306,9 @@ public class MainActivity extends AppCompatActivity {
                                 linearLayout.addView(name_cn);
 
                                 ImageView imageView = new ImageView(MainActivity.this); // 番剧图片
+                                if (UIUtils.isDarkMode(MainActivity.this)) {
+                                    imageView.setBackgroundColor(getResources().getColor(R.color.grey_800));
+                                }
                                 String errImg = "https://wx1.sinaimg.cn/mw2000/006BZCh2ly1gq2rlpola5j304g06oq2s.jpg"; // 未设置番剧图片加载
                                 try {
                                     String img = bgmCalendarJSONUtils[i].getItems().get(i2).getImages().getCommon();
@@ -332,6 +354,47 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        // 深色模式适配
+        if (UIUtils.isDarkMode(this)) {
+            ((LinearLayout) findViewById(R.id.main_content_frame)).setBackgroundColor(getResources().getColor(R.color.black)); // 主页背景
+            ((TextView) findViewById(R.id.main_calendar_loading)).setTextColor(getResources().getColor(R.color.grey_400)); // 番剧日历加载提示
+            ((CardView) findViewById(R.id.main_collection_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 我的收藏框架
+            ((TextView) findViewById(R.id.main_collection_text)).setTextColor(getResources().getColor(R.color.grey_400)); // 我的收藏文字
+            ((ImageView) findViewById(R.id.collection_icon)).setImageDrawable(getResources().getDrawable(R.drawable.collection_icon_light)); // 我的收藏图标
+            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.deep_purple_A700)); // 标题栏
+
+            ((NavigationView) findViewById(R.id.main_navigation)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 侧边栏背景
+            ((TextView) findViewById(R.id.main_nav_sihint)).setTextColor(getResources().getColor(R.color.grey_600)); // 侧边栏搜索源提示
+            ((LinearLayout) findViewById(R.id.main_nav_hr_1)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 侧边栏分割线1
+            ((TextView) findViewById(R.id.main_search_history_text)).setTextColor(getResources().getColor(R.color.grey_400)); // 搜索历史
+            ((TextView) findViewById(R.id.main_settings_text)).setTextColor(getResources().getColor(R.color.grey_400)); // 设置
+            ((LinearLayout) findViewById(R.id.main_nav_hr_2)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 侧边栏分割线2
+            ((TextView) findViewById(R.id.main_tutorials_text)).setTextColor(getResources().getColor(R.color.grey_400)); // 使用教程
+            ((TextView) findViewById(R.id.main_appver)).setTextColor(getResources().getColor(R.color.grey_600)); // app版本号
+            ((TextView) findViewById(R.id.main_about_text)).setTextColor(getResources().getColor(R.color.grey_400)); // 关于App
+        }
+
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+
+        // 检测深色模式状态是否更改
+        SharedPreferences sharedPreferences= getSharedPreferences(MainSettingsActivity.settings_sharedPreferences, this.MODE_PRIVATE);
+        final boolean haveSiEdits = sharedPreferences.getBoolean(MainSettingsActivity.settings_darkmode_changed, false);
+
+        if (haveSiEdits) {
+            // 标记没有更改自定义搜索源内容
+            //步骤2： 实例化SharedPreferences.Editor对象
+            SharedPreferences.Editor editor = sharedPreferences.edit();
+            //步骤3：将获取过来的值放入文件
+            editor.putBoolean(MainSettingsActivity.settings_darkmode_changed, false);
+            //步骤4：提交
+            editor.commit();
+            // 重构Activity
+            recreate();
+        }
     }
 
     @Override

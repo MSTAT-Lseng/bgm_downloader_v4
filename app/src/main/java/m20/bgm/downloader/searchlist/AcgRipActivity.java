@@ -12,6 +12,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -28,6 +29,7 @@ import java.util.Map;
 import m20.bgm.downloader.BrowserActivity;
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.IntentUtils;
+import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
 import okhttp3.Call;
 import okhttp3.Callback;
@@ -107,6 +109,12 @@ public class AcgRipActivity extends Activity {
                                 result_view.setLayoutParams(layoutParams);
                                 ((TextView) result_view.findViewById(R.id.mikan_item_name)).setText(il_name); // 设置番组名
                                 ((TextView) result_view.findViewById(R.id.mikan_item_info)).setText("发布者：" + il_from + " 发布时间：" + il_date + "前 大小：" + il_size);
+                                if (UIUtils.isDarkMode(AcgRipActivity.this)) {
+                                    ((TextView) result_view.findViewById(R.id.mikan_item_name)).setTextColor(getResources().getColor(R.color.grey_400)); // 设置番组名
+                                    ((TextView) result_view.findViewById(R.id.mikan_item_info)).setTextColor(getResources().getColor(R.color.grey_600)); // 设置番组名
+                                    ((LinearLayout) result_view.findViewById(R.id.main_hr_1)).setBackgroundColor(getResources().getColor(R.color.grey_800));
+                                    ((ImageView) result_view.findViewById(R.id.copyicon)).setImageDrawable(getResources().getDrawable(R.drawable.copy_icon_light));
+                                }
                                 ((LinearLayout) result_view.findViewById(R.id.mikan_item)).setOnLongClickListener(new View.OnLongClickListener() {
                                     @Override
                                     public boolean onLongClick(View v) {
@@ -133,6 +141,9 @@ public class AcgRipActivity extends Activity {
                             // 页数判断
                             TextView endPageTextView = new TextView(AcgRipActivity.this);
                             endPageTextView.setText("已经到底啦~");
+                            if (UIUtils.isDarkMode(AcgRipActivity.this)) {
+                                endPageTextView.setTextColor(getResources().getColor(R.color.grey_500));
+                            }
                             endPageTextView.setPadding(40, 40, 40, 40);
                             endPageTextView.setGravity(Gravity.CENTER);
 
@@ -149,6 +160,9 @@ public class AcgRipActivity extends Activity {
                                     TextView textView = new TextView(AcgRipActivity.this);
                                     textView.setPadding(40, 40, 40, 0);
                                     textView.setText("页数：" + page + " / " + total_page + " 页");
+                                    if (UIUtils.isDarkMode(AcgRipActivity.this)) {
+                                        textView.setTextColor(getResources().getColor(R.color.grey_500));
+                                    }
                                     textView.setGravity(Gravity.CENTER);
 
                                     LinearLayout linearLayout = new LinearLayout(AcgRipActivity.this);
@@ -157,6 +171,10 @@ public class AcgRipActivity extends Activity {
 
                                     Button button = new Button(AcgRipActivity.this);
                                     button.setText("下一页");
+                                    if (UIUtils.isDarkMode(AcgRipActivity.this)) {
+                                        button.setBackgroundColor(getResources().getColor(R.color.grey_800));
+                                        button.setTextColor(getResources().getColor(R.color.grey_400));
+                                    }
                                     button.setOnClickListener(new View.OnClickListener() {
                                         @Override
                                         public void onClick(View v) {
@@ -181,5 +199,17 @@ public class AcgRipActivity extends Activity {
                 });
             }
         });
+
+        // 深色模式适配
+        if (UIUtils.isDarkMode(this)) {
+            ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 背景颜色
+            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // 标题栏
+
+            ((TextView) findViewById(R.id.search_loading)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_result_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_result_hint)).setTextColor(getResources().getColor(R.color.grey_600));
+
+        }
+
     }
 }

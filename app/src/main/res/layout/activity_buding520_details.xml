@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:id="@+id/main_frame"
     tools:context=".searchlist.Buding520DetailsActivity">
 
     <!--标题栏样式-->
@@ -102,6 +103,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="2.5dp"
                     android:text="番剧介绍"
+                    android:id="@+id/bgmintro"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
 

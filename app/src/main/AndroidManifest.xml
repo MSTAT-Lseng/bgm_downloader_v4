@@ -54,6 +54,7 @@
         <activity android:name=".customsi.AddCustomSearchIndexActivity"/>
         <activity android:name=".customsi.CustomSearchIndexViewActivity"/>
         <activity android:name=".customsi.EditCustomSearchIndexActivity"/>
+        <activity android:name=".searchlist.EnliEnliActivity"/>
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>

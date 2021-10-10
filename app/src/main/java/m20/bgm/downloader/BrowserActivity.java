@@ -17,6 +17,7 @@ import com.just.agentweb.WebViewClient;
 
 import m20.bgm.downloader.searchlist.MikanDetailsActivity;
 import m20.bgm.downloader.utils.IntentUtils;
+import m20.bgm.downloader.utils.UIUtils;
 
 public class BrowserActivity extends Activity {
     @Override
@@ -42,5 +43,11 @@ public class BrowserActivity extends Activity {
                 .createAgentWeb()
                 .ready()
                 .go(url);
+
+        // 深色模式适配
+        if (UIUtils.isDarkMode(this)) {
+            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // 标题栏
+            ((LinearLayout) findViewById(R.id.agentweb)).setBackgroundColor(getResources().getColor(R.color.grey_900));
+        }
     }
 }
