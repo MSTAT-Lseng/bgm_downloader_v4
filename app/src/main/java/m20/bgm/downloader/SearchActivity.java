@@ -23,6 +23,8 @@ import androidx.appcompat.widget.Toolbar;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 
 import m20.bgm.downloader.customsi.AddCustomSearchIndexActivity;
 import m20.bgm.downloader.customsi.CustomSearchIndexViewActivity;
@@ -44,6 +46,7 @@ import m20.bgm.downloader.utils.CustomSIParser;
 import m20.bgm.downloader.utils.CustomSIUtils;
 import m20.bgm.downloader.utils.SearchHistoryUtils;
 import m20.bgm.downloader.utils.UIUtils;
+import m20.bgm.downloader.utils.UrlUtils;
 import m20.bgm.downloader.utils.db.CollectionDatabaseHelper;
 import m20.bgm.downloader.utils.db.CustomSIDatabaseHelper;
 
@@ -84,9 +87,6 @@ public class SearchActivity extends Activity {
                 }
             }
         });
-
-        // 隐藏enlienli
-        ((LinearLayout) findViewById(R.id.search_enlienli)).setVisibility(View.GONE);
 
         Cursor customsiCursor = new CustomSIUtils().queryKeyword(this); // 自定义搜索源读取
         if (!(customsiCursor.getCount() == 0)) {
@@ -242,6 +242,14 @@ public class SearchActivity extends Activity {
             }
         });
 
+        // AcFun
+        ((LinearLayout) findViewById(R.id.search_acfun)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startListActivity(13, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
+            }
+        });
+
         // 添加自定义搜索源
         ((ImageButton) findViewById(R.id.add_custom_searchindex)).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -281,6 +289,9 @@ public class SearchActivity extends Activity {
             ((TextView) findViewById(R.id.search_zzzfun_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_zzzfun_sub)).setTextColor(getResources().getColor(R.color.grey_600));
             ((TextView) findViewById(R.id.search_enlienli_text)).setTextColor(getResources().getColor(R.color.grey_400));
+
+            ((TextView) findViewById(R.id.search_acfun_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_acfun_sub)).setTextColor(getResources().getColor(R.color.grey_600));
 
             ((TextView) findViewById(R.id.moresi_hint)).setTextColor(getResources().getColor(R.color.grey_600)); // 更多搜索源
             ((TextView) findViewById(R.id.customsi_titletext)).setTextColor(getResources().getColor(R.color.grey_600)); // 自定义搜索源
@@ -359,8 +370,17 @@ public class SearchActivity extends Activity {
                     break;
                 case 12:
                     // EnliEnli
-                    startActivity(new Intent(activity, EnliEnliActivity.class).putExtra("keyword", keyword));
+                    startActivity(new Intent(activity, EnliEnliActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
                     addSearchHistory(keyword, "EnliEnli", activity);
+                    break;
+                case 13:
+                    // AcFun
+                    Map<String, Object> keyMap = new HashMap<>(); // 初始化 URL 参数
+                    keyMap.put("type", "bgm");
+                    keyMap.put("keyword", keyword);
+
+                    startActivity(new Intent(activity, BrowserActivity.class).putExtra("title", "AcFun").putExtra("url", UrlUtils.getParamUrl("https://www.acfun.cn/search", keyMap)));
+                    addSearchHistory(keyword, "AcFun", activity);
                     break;
             }
         }
