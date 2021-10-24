@@ -52,10 +52,11 @@
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/menu/qimiqimi_dump_video.xml" value="0.246875" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/menu/search_history_menu.xml" value="0.36614583333333334" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/menu/silisili_dump_video.xml" value="0.36614583333333334" />
+        <entry key="app/src/main/res/layout/activity_search.xml" value="0.2907608695652174" />
       </map>
     </option>
   </component>
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="true" project-jdk-name="1.8" project-jdk-type="JavaSDK">
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_1_8" default="true" project-jdk-name="1.8" project-jdk-type="JavaSDK">
     <output url="file://$PROJECT_DIR$/build/classes" />
   </component>
   <component name="ProjectType">
