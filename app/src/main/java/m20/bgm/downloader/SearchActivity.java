@@ -147,9 +147,6 @@ public class SearchActivity extends Activity {
             }
         }
 
-        // 隐藏 MioBT
-        ((LinearLayout) findViewById(R.id.search_miobt)).setVisibility(View.GONE);
-
         // 蜜柑计划
         ((LinearLayout) findViewById(R.id.search_mikan)).setOnClickListener(new View.OnClickListener() {
             @Override
