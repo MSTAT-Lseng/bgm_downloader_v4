@@ -138,7 +138,7 @@ public class Buding520DetailsActivity extends Activity {
                             String link = UrlUtils.pathConvert(plist_info.substring(plist_info.indexOf("href=\"") + "href=\"".length(), plist_info.indexOf("\">")), "buding520.com", "http");
                             // 剧集名称
                             String name = Jsoup.parse("<p id=\"name\">" + plist_info.substring(plist_info.indexOf("\">") + "\">".length(), plist_info.indexOf("</a>")) + "</p>").getElementById("name").text();
-                            Log.e("pli", link + " " + name);
+
                             Button button = new Button(Buding520DetailsActivity.this);
                             button.setText(name);
                             if (UIUtils.isDarkMode(Buding520DetailsActivity.this)) {

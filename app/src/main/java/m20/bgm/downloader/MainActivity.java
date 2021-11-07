@@ -88,13 +88,13 @@ public class MainActivity extends AppCompatActivity {
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
         searchlist[1] = "嘶哩嘶哩,http://www.silisili.in/";
         searchlist[2] = "樱花动漫,http://www.imomoe.ai/";
-        searchlist[3] = "AGE动漫,https://www.agefans.cc/";
+        searchlist[3] = "AGE动漫,https://www.agefans.vip/";
         searchlist[4] = "布丁520,http://buding520.com/";
         searchlist[5] = "ACG.RIP,https://acg.rip/";
         searchlist[6] = "奇米奇米,http://www.qimiqimi.net/";
         searchlist[7] = "风车动漫,http://www.fengchedm.tv/";
         searchlist[8] = "漫岛TV,https://www.mandao.tv/";
-        searchlist[9] = "动漫岛,http://dmd55.com/";
+        searchlist[9] = "动漫岛,http://www.88dmw.com/";
         searchlist[10] = "ZzzFun,http://www.zzzfun.com/";
         searchlist[11] = "EnliEnli,https://www.enlienli.com/";
         searchlist[12] = "AcFun 弹幕视频网,https://www.acfun.cn/";

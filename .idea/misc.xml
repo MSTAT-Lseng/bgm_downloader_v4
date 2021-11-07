@@ -52,9 +52,17 @@
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/menu/qimiqimi_dump_video.xml" value="0.246875" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/menu/search_history_menu.xml" value="0.36614583333333334" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/menu/silisili_dump_video.xml" value="0.36614583333333334" />
+        <entry key="app/src/main/res/layout/activity_buding520_details.xml" value="0.33489583333333334" />
+        <entry key="app/src/main/res/layout/activity_buding520_view.xml" value="0.33489583333333334" />
+        <entry key="app/src/main/res/layout/activity_halihali_details.xml" value="0.33489583333333334" />
+        <entry key="app/src/main/res/layout/activity_halihali_view.xml" value="0.33489583333333334" />
         <entry key="app/src/main/res/layout/activity_search.xml" value="0.2907608695652174" />
         <entry key="app/src/main/res/layout/activity_searchlist_acgrip.xml" value="0.33489583333333334" />
+        <entry key="app/src/main/res/layout/activity_searchlist_halihali.xml" value="0.33489583333333334" />
         <entry key="app/src/main/res/layout/activity_searchlist_miobt.xml" value="0.33489583333333334" />
+        <entry key="app/src/main/res/layout/activity_searchlist_qimiqimi.xml" value="0.33489583333333334" />
+        <entry key="app/src/main/res/menu/buding520_dump_video.xml" value="0.33489583333333334" />
+        <entry key="app/src/main/res/menu/halihali_dump_video.xml" value="0.33489583333333334" />
       </map>
     </option>
   </component>

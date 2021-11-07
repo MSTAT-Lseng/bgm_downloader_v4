@@ -34,6 +34,7 @@ import m20.bgm.downloader.searchlist.Buding520Activity;
 import m20.bgm.downloader.searchlist.Dmd55Activity;
 import m20.bgm.downloader.searchlist.EnliEnliActivity;
 import m20.bgm.downloader.searchlist.FengchedmActivity;
+import m20.bgm.downloader.searchlist.HaliHaliActivity;
 import m20.bgm.downloader.searchlist.ImomoeActivity;
 import m20.bgm.downloader.searchlist.MandaoTVActivity;
 import m20.bgm.downloader.searchlist.MikanActivity;
@@ -259,6 +260,14 @@ public class SearchActivity extends Activity {
             }
         });
 
+        // 哈哩哈哩
+        ((LinearLayout) findViewById(R.id.search_halihali)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startListActivity(15, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
+            }
+        });
+
         // 添加自定义搜索源
         ((ImageButton) findViewById(R.id.add_custom_searchindex)).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -300,6 +309,7 @@ public class SearchActivity extends Activity {
             ((TextView) findViewById(R.id.search_enlienli_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_miobt_sub)).setTextColor(getResources().getColor(R.color.grey_600));
             ((TextView) findViewById(R.id.search_miobt_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_halihali_text)).setTextColor(getResources().getColor(R.color.grey_400));
 
             ((TextView) findViewById(R.id.search_acfun_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_acfun_sub)).setTextColor(getResources().getColor(R.color.grey_600));
@@ -397,6 +407,12 @@ public class SearchActivity extends Activity {
                     // MioBT
                     startActivity(new Intent(activity, MioBTActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
                     addSearchHistory(keyword, "MioBT", activity); // 添加搜索记录
+                    break;
+                case 15:
+                    // 哈哩哈哩
+                    startActivity(new Intent(activity, HaliHaliActivity.class).putExtra("keyword", keyword));
+                    addSearchHistory(keyword, "哈哩哈哩", activity); // 添加搜索记录
+                    break;
             }
         }
     }

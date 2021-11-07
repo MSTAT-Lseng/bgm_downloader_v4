@@ -57,6 +57,9 @@
         <activity android:name=".searchlist.EnliEnliActivity"/>
         <activity android:name=".searchlist.EnliEnliDetailsActivity"/>
         <activity android:name=".searchlist.MioBTActivity"/>
+        <activity android:name=".searchlist.HaliHaliActivity"/>
+        <activity android:name=".searchlist.HaliHaliDetailsActivity"/>
+        <activity android:name=".searchlist.HaliHaliViewActivity"/>
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>

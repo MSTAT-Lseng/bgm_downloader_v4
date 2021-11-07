@@ -153,7 +153,7 @@ public class Dmd55DetailsActivity extends Activity {
                                  for (int ep = 1; ep < epi.length; ep++) {
                                      String epdata = epi[ep];
                                      // 剧集链接
-                                     String eplink = UrlUtils.pathConvert(epdata.substring(epdata.indexOf("<a href=\"") + "<a href=\"".length(), epdata.indexOf("\" target=\"_blank\">")), "dmd55.com", "http");
+                                     String eplink = UrlUtils.pathConvert(epdata.substring(epdata.indexOf("<a href=\"") + "<a href=\"".length(), epdata.indexOf("\" target=\"_blank\">")), "www.88dmw.com", "http");
                                      // 剧集名称
                                      String epname = Jsoup.parse(epdata).getElementsByTag("a").first().text();
 
