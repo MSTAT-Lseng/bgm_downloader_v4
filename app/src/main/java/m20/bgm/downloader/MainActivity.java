@@ -35,6 +35,7 @@ import org.xutils.x;
 import java.io.IOException;
 import java.util.Calendar;
 
+import m20.bgm.downloader.activities.PictureSearchBangumiActivity;
 import m20.bgm.downloader.activities.SearchHistoryActivity;
 import m20.bgm.downloader.searchlist.Dmd55DetailsActivity;
 import m20.bgm.downloader.settings.MainSettingsActivity;
@@ -87,7 +88,7 @@ public class MainActivity extends AppCompatActivity {
         String[] searchlist = new String[18];
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
         searchlist[1] = "嘶哩嘶哩,http://www.silisili.in/";
-        searchlist[2] = "樱花动漫,http://www.imomoe.ai/";
+        searchlist[2] = "樱花动漫,http://www.imomoe.live/";
         searchlist[3] = "AGE动漫,https://www.agefans.vip/";
         searchlist[4] = "布丁520,http://buding520.com/";
         searchlist[5] = "ACG.RIP,https://acg.rip/";
@@ -148,11 +149,27 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        // 稍后再看
+        ((LinearLayout) findViewById(R.id.main_wating_watch)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Toast.makeText(MainActivity.this, "功能开发中，预计下个正式版上线。", Toast.LENGTH_SHORT).show();
+            }
+        });
+
         // 跳转关于界面
         ((LinearLayout) findViewById(R.id.main_about_app)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 startActivity(new Intent(MainActivity.this, AboutActivity.class));
+            }
+        });
+
+        // 以图搜番
+        ((LinearLayout) findViewById(R.id.main_picture_search_bangumi)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(MainActivity.this, PictureSearchBangumiActivity.class));
             }
         });
 
@@ -358,9 +375,6 @@ public class MainActivity extends AppCompatActivity {
         if (UIUtils.isDarkMode(this)) {
             ((LinearLayout) findViewById(R.id.main_content_frame)).setBackgroundColor(getResources().getColor(R.color.black)); // 主页背景
             ((TextView) findViewById(R.id.main_calendar_loading)).setTextColor(getResources().getColor(R.color.grey_400)); // 番剧日历加载提示
-            ((CardView) findViewById(R.id.main_collection_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 我的收藏框架
-            ((TextView) findViewById(R.id.main_collection_text)).setTextColor(getResources().getColor(R.color.grey_400)); // 我的收藏文字
-            ((ImageView) findViewById(R.id.collection_icon)).setImageDrawable(getResources().getDrawable(R.drawable.collection_icon_light)); // 我的收藏图标
             ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.deep_purple_A700)); // 标题栏
 
             ((NavigationView) findViewById(R.id.main_navigation)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 侧边栏背景
@@ -372,6 +386,10 @@ public class MainActivity extends AppCompatActivity {
             ((TextView) findViewById(R.id.main_tutorials_text)).setTextColor(getResources().getColor(R.color.grey_400)); // 使用教程
             ((TextView) findViewById(R.id.main_appver)).setTextColor(getResources().getColor(R.color.grey_600)); // app版本号
             ((TextView) findViewById(R.id.main_about_text)).setTextColor(getResources().getColor(R.color.grey_400)); // 关于App
+
+            ((TextView) findViewById(R.id.main_ytsf_text)).setTextColor(getResources().getColor(R.color.grey_500)); //以图搜番
+            ((TextView) findViewById(R.id.main_wdsc_text)).setTextColor(getResources().getColor(R.color.grey_500)); //我的收藏
+            ((TextView) findViewById(R.id.main_shzk_text)).setTextColor(getResources().getColor(R.color.grey_500)); //稍后再看
         }
 
     }

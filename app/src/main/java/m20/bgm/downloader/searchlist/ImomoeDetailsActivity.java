@@ -150,7 +150,7 @@ public class ImomoeDetailsActivity extends Activity {
                                     for (int i2 = 1; i2 < playlist_bgm.length; i2++) {
                                         String list_bgm = playlist_bgm[i2];
                                         // 剧集链接
-                                        String list_link = UrlUtils.pathConvert(list_bgm.substring(0, list_bgm.lastIndexOf("' target=\"_blank\">")), "www.imomoe.la", "http");
+                                        String list_link = UrlUtils.pathConvert(list_bgm.substring(0, list_bgm.lastIndexOf("' target=\"_blank\">")), "www.imomoe.live", "http");
                                         // 剧集名称
                                         String list_name = Jsoup.parse("<p id=\"name\">" + list_bgm.substring(list_bgm.indexOf(" target=\"_blank\">") + " target=\"_blank\">".length(), list_bgm.lastIndexOf("</a>")) + "</p>").getElementById("name").text();
 

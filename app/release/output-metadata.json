@@ -10,7 +10,7 @@
     {
       "type": "SINGLE",
       "filters": [],
-      "versionCode": 1102,
+      "versionCode": 1103,
       "versionName": "1.1.1",
       "outputFile": "app-release.apk"
     }

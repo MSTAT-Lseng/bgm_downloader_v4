@@ -8,9 +8,9 @@ android {
 
     defaultConfig {
         applicationId "m20.bgm.downloader"
-        minSdkVersion 16
+        minSdkVersion 20
         targetSdkVersion 30
-        versionCode 1102
+        versionCode 1103
         versionName "1.1.1"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"

@@ -62,7 +62,7 @@ public class ImomoeActivity extends Activity {
             // 请求数据
             OkHttpClient okHttpClient = new OkHttpClient();
             final Request request = new Request.Builder()
-                    .url(UrlUtils.getParamUrl("http://www.imomoe.la/search.asp", keyMap).replace("%25", "%"))
+                    .url(UrlUtils.getParamUrl("http://www.imomoe.live/search.asp", keyMap).replace("%25", "%"))
                     .build();
             Call call = okHttpClient.newCall(request);
             call.enqueue(new Callback() {
@@ -101,7 +101,7 @@ public class ImomoeActivity extends Activity {
                                         // 番剧名称
                                         String bgm_name = Jsoup.parse("<p id=\"title\">" + bgm_data.substring(bgm_data.indexOf("<h2>") + "<h2>".length(), bgm_data.lastIndexOf("</h2>")) + "</p>").getElementById("title").text();
                                         // 番剧图像
-                                        String bgm_image = UrlUtils.pathConvert(bgm_data.substring(bgm_data.indexOf("<img src=\"") + "<img src=\"".length(), bgm_data.lastIndexOf("\" alt=\"")), "www.imomoe.la", "http");
+                                        String bgm_image = UrlUtils.pathConvert(bgm_data.substring(bgm_data.indexOf("<img src=\"") + "<img src=\"".length(), bgm_data.lastIndexOf("\" alt=\"")), "www.imomoe.live", "http");
 
                                         String[] bgm_info = bgm_data.split("<span>");
                                         // 番剧别名
@@ -110,7 +110,7 @@ public class ImomoeActivity extends Activity {
                                         String bgm_otherinfo = Jsoup.parse("<p id=\"otherinfo\">" + bgm_info[2].substring(0, bgm_info[2].lastIndexOf("</span>")) + "</p>").getElementById("otherinfo").text();
 
                                         // 番剧链接
-                                        String bgm_link = UrlUtils.pathConvert(bgm_data.substring(bgm_data.indexOf("<a href=\"") + "<a href=\"".length(), bgm_data.lastIndexOf("\" target=\"_blank\">")), "www.imomoe.la", "http");
+                                        String bgm_link = UrlUtils.pathConvert(bgm_data.substring(bgm_data.indexOf("<a href=\"") + "<a href=\"".length(), bgm_data.lastIndexOf("\" target=\"_blank\">")), "www.imomoe.live", "http");
 
                                         String item_info_packed = bgm_othername + "\n" + bgm_otherinfo; // 封装详细信息
 

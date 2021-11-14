@@ -60,6 +60,7 @@
         <activity android:name=".searchlist.HaliHaliActivity"/>
         <activity android:name=".searchlist.HaliHaliDetailsActivity"/>
         <activity android:name=".searchlist.HaliHaliViewActivity"/>
+        <activity android:name=".activities.PictureSearchBangumiActivity"/>
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>

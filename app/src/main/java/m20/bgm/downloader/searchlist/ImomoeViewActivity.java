@@ -28,6 +28,7 @@ import m20.bgm.downloader.R;
 public class ImomoeViewActivity extends AppCompatActivity {
 
     boolean toolbarHint = false;
+    AgentWeb agentWeb;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -44,7 +45,7 @@ public class ImomoeViewActivity extends AppCompatActivity {
 
         String url = getIntent().getStringExtra("url"); // 获取 URL 传参
 
-        AgentWeb agentWeb = AgentWeb.with(this)
+        agentWeb = AgentWeb.with(this)
                 .setAgentWebParent((LinearLayout) findViewById(R.id.view_agentweb), new LinearLayout.LayoutParams(-1, -1))
                 .useDefaultIndicator()
                 .setWebViewClient(mWebViewClient)
@@ -59,7 +60,7 @@ public class ImomoeViewActivity extends AppCompatActivity {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
                 if (item.getItemId() == R.id.toolbar_dump_player) {
-                    if (agentWeb.getWebCreator().getWebView().getUrl().startsWith("http://www.imomoe.la/player/")) {
+                    if (agentWeb.getWebCreator().getWebView().getUrl().startsWith("http://www.imomoe.live/player/")) {
                         try {
                             agentWeb.getWebCreator().getWebView().evaluateJavascript("javascript:document.getElementById(\"play2\").src;", new ValueCallback<String>() {
                                 @Override
@@ -74,7 +75,7 @@ public class ImomoeViewActivity extends AppCompatActivity {
                             Log.e("imomoe_dump_player", e.toString());
                         }
                     } else {
-                        Toast.makeText(ImomoeViewActivity.this, "当前页面不支持提取播放器", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(ImomoeViewActivity.this, "已经自动提取播放器或当前页面不支持提取播放器", Toast.LENGTH_SHORT).show();
                     }
                 } else {
                     if (agentWeb.getWebCreator().getWebView().getUrl().startsWith("https://api.xiaomingming.org/")) {
@@ -102,12 +103,27 @@ public class ImomoeViewActivity extends AppCompatActivity {
 
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     private WebViewClient mWebViewClient = new WebViewClient() {
         @Override
         public void onPageFinished(WebView view, String url) {
             super.onPageFinished(view, url);
             if (!toolbarHint) {
                 Toast.makeText(ImomoeViewActivity.this, "点击页面右上角图标可以执行更多操作，包括复制视频直链等。", Toast.LENGTH_LONG).show();
+                if (agentWeb.getWebCreator().getWebView().getUrl().startsWith("http://www.imomoe.live/player/")) {
+                    try {
+                        agentWeb.getWebCreator().getWebView().evaluateJavascript("javascript:document.getElementById(\"play2\").src;", new ValueCallback<String>() {
+                            @Override
+                            public void onReceiveValue(String value) {
+                                String player_url = value.substring(1, value.length() - 1); // 播放器链接截取
+                                agentWeb.getUrlLoader().loadUrl(player_url); // 设置链接到 WebView
+                            }
+                        });
+                    } catch (Exception e) {
+                        Toast.makeText(ImomoeViewActivity.this, "提取播放器失败", Toast.LENGTH_SHORT).show();
+                        Log.e("imomoe_dump_player", e.toString());
+                    }
+                }
                 toolbarHint = true;
             }
         }
