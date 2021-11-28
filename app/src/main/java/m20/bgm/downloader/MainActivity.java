@@ -37,6 +37,7 @@ import java.util.Calendar;
 
 import m20.bgm.downloader.activities.PictureSearchBangumiActivity;
 import m20.bgm.downloader.activities.SearchHistoryActivity;
+import m20.bgm.downloader.activities.WaitingWatchActivity;
 import m20.bgm.downloader.searchlist.Dmd55DetailsActivity;
 import m20.bgm.downloader.settings.MainSettingsActivity;
 import m20.bgm.downloader.utils.ApplicationCheck;
@@ -150,12 +151,13 @@ public class MainActivity extends AppCompatActivity {
         });
 
         // 稍后再看
-        ((LinearLayout) findViewById(R.id.main_wating_watch)).setOnClickListener(new View.OnClickListener() {
+        /*((LinearLayout) findViewById(R.id.main_wating_watch)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Toast.makeText(MainActivity.this, "功能开发中，预计下个正式版上线。", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(MainActivity.this, WaitingWatchActivity.class));
             }
-        });
+        });*/
+        ((LinearLayout) findViewById(R.id.main_wating_watch)).setVisibility(View.GONE);
 
         // 跳转关于界面
         ((LinearLayout) findViewById(R.id.main_about_app)).setOnClickListener(new View.OnClickListener() {
