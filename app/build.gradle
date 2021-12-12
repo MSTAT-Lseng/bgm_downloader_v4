@@ -10,8 +10,8 @@ android {
         applicationId "m20.bgm.downloader"
         minSdkVersion 20
         targetSdkVersion 30
-        versionCode 1110
-        versionName "1.1.1"
+        versionCode 1111
+        versionName "1.1.2"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -32,7 +32,7 @@ dependencies {
     implementation 'com.squareup.okhttp3:okhttp:3.10.0'
     implementation 'com.google.code.gson:gson:2.8.5'
     implementation 'org.xutils:xutils:3.9.0'
-    compile 'org.jsoup:jsoup:1.10.3'
+    implementation 'org.jsoup:jsoup:1.10.3'
     implementation 'androidx.appcompat:appcompat:1.1.0'
     implementation 'com.google.android.material:material:1.1.0'
     implementation 'com.github.Justson.AgentWeb:agentweb-core:v4.1.9-androidx'

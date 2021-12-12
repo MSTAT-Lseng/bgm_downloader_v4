@@ -3,6 +3,11 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_buding520_view.xml" value="0.3619791666666667" />
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_search.xml" value="0.3619791666666667" />
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_searchlist_acgnx.xml" value="0.3619791666666667" />
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_searchlist_miobt.xml" value="0.3619791666666667" />
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_wating_watch.xml" value="0.3619791666666667" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/acgrip_item_widget.xml" value="0.24427083333333333" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_about.xml" value="0.25407608695652173" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_add_custom_si.xml" value="0.36614583333333334" />
@@ -69,7 +74,7 @@
       </map>
     </option>
   </component>
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_1_8" default="true" project-jdk-name="1.8" project-jdk-type="JavaSDK">
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="true" project-jdk-name="1.8" project-jdk-type="JavaSDK">
     <output url="file://$PROJECT_DIR$/build/classes" />
   </component>
   <component name="ProjectType">

@@ -1,6 +1,8 @@
 package m20.bgm.downloader.searchlist;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -147,7 +149,23 @@ public class SilisiliDetailsActivity extends Activity {
                                     button.setOnLongClickListener(new View.OnLongClickListener() {
                                         @Override
                                         public boolean onLongClick(View v) {
-                                            IntentUtils.openUrl(playurl, SilisiliDetailsActivity.this); // 用浏览器打开
+
+                                            // 稍后再看功能适配
+                                            final String [] longClickSelection ={"在浏览器中打开","添加到稍后再看"};
+                                            AlertDialog.Builder items = new AlertDialog.Builder(SilisiliDetailsActivity.this);
+                                            items.setTitle("选择操作");
+                                            items.setItems(longClickSelection, new DialogInterface.OnClickListener() {
+                                                @Override
+                                                public void onClick(DialogInterface dialog, int which) {
+                                                    if (longClickSelection[which].toString().equals("在浏览器中打开")) {
+                                                        IntentUtils.openUrl(playurl, SilisiliDetailsActivity.this); // 用浏览器打开
+                                                    } else if (longClickSelection[which].toString().equals("添加到稍后再看")) {
+                                                        //
+                                                        Toast.makeText(SilisiliDetailsActivity.this, "功能正在开发中，预计下个测试版发布", Toast.LENGTH_SHORT).show();
+                                                    }
+                                                }
+                                            });
+                                            items.create().show();
                                             return true;
                                         }
                                     });

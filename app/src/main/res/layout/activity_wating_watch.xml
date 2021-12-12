@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:id="@+id/main_content_frame"
     android:orientation="vertical"
     tools:context=".activities.WaitingWatchActivity">
 
@@ -17,5 +18,57 @@
         app:navigationIcon="@drawable/back_icon_light"
         app:title="稍后再看"
         app:titleTextColor="@android:color/white" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="20dp"
+                android:id="@+id/wating_watch_hint">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:layout_marginBottom="25dp"
+                    android:textColor="@color/grey_800"
+                    android:id="@+id/wating_watch_nolist"
+                    android:text="您暂时没有添加任何稍后再看的内容"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:id="@+id/waiting_watch_guide_text"
+                    android:text="在支持的搜索源内番剧信息页中，长按您想要添加的剧集，然后添加到稍后再看。"/>
+
+                <ImageView
+                    android:layout_width="185dp"
+                    android:layout_height="wrap_content"
+                    android:adjustViewBounds="true"
+                    android:layout_marginTop="15dp"
+                    android:src="@drawable/waiting_watch_guide"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:gravity="center"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:id="@+id/waiting_watch_guide_text2"
+                    android:text="在搜索页中显示 ⏰ 的搜索源，为支持稍后再看的搜索源"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
 
 </LinearLayout>

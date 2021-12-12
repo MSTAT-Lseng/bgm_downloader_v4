@@ -86,7 +86,7 @@ public class MainActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.main_appver)).setText("版本 " + Config.appVersion);
 
         // 搜索源列表信息
-        String[] searchlist = new String[18];
+        String[] searchlist = new String[20];
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
         searchlist[1] = "嘶哩嘶哩,http://www.silisili.in/";
         searchlist[2] = "樱花动漫,http://www.imomoe.live/";
@@ -105,6 +105,8 @@ public class MainActivity extends AppCompatActivity {
         searchlist[15] = "末日动漫库,https://share.acgnx.se/";
         searchlist[16] = "Dfys6,http://dfys6.com/";
         searchlist[17] = "233动漫网,https://www.dm233.cc/";
+        searchlist[18] = "Myself动漫,https://myself-bbs.com/";
+        searchlist[19] = "Gimy剧迷,https://gimytv.com/";
 
         // 循环添加搜索源到侧边栏
         for (String s : searchlist) {
@@ -151,13 +153,12 @@ public class MainActivity extends AppCompatActivity {
         });
 
         // 稍后再看
-        /*((LinearLayout) findViewById(R.id.main_wating_watch)).setOnClickListener(new View.OnClickListener() {
+        ((LinearLayout) findViewById(R.id.main_wating_watch)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(MainActivity.this, WaitingWatchActivity.class));
             }
-        });*/
-        ((LinearLayout) findViewById(R.id.main_wating_watch)).setVisibility(View.GONE);
+        });
 
         // 跳转关于界面
         ((LinearLayout) findViewById(R.id.main_about_app)).setOnClickListener(new View.OnClickListener() {

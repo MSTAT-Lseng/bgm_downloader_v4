@@ -29,6 +29,7 @@ import java.util.Map;
 import m20.bgm.downloader.customsi.AddCustomSearchIndexActivity;
 import m20.bgm.downloader.customsi.CustomSearchIndexViewActivity;
 import m20.bgm.downloader.searchlist.AcgRipActivity;
+import m20.bgm.downloader.searchlist.AcgnxActivity;
 import m20.bgm.downloader.searchlist.AgeFansActivity;
 import m20.bgm.downloader.searchlist.Buding520Activity;
 import m20.bgm.downloader.searchlist.Dmd55Activity;
@@ -276,6 +277,14 @@ public class SearchActivity extends Activity {
             }
         });
 
+        // Acgnx
+        ((LinearLayout) findViewById(R.id.search_acgnx)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startListActivity(16, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
+            }
+        });
+
         // 深色模式适配
         if (UIUtils.isDarkMode(this)) {
 
@@ -310,6 +319,8 @@ public class SearchActivity extends Activity {
             ((TextView) findViewById(R.id.search_miobt_sub)).setTextColor(getResources().getColor(R.color.grey_600));
             ((TextView) findViewById(R.id.search_miobt_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_halihali_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_acgnx_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_acgnx_sub)).setTextColor(getResources().getColor(R.color.grey_600));
 
             ((TextView) findViewById(R.id.search_acfun_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_acfun_sub)).setTextColor(getResources().getColor(R.color.grey_600));
@@ -412,6 +423,11 @@ public class SearchActivity extends Activity {
                     // 哈哩哈哩
                     startActivity(new Intent(activity, HaliHaliActivity.class).putExtra("keyword", keyword));
                     addSearchHistory(keyword, "哈哩哈哩", activity); // 添加搜索记录
+                    break;
+                case 16:
+                    // Acgnx
+                    startActivity(new Intent(activity, AcgnxActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
+                    addSearchHistory(keyword, "末日动漫库", activity); // 添加搜索记录
                     break;
             }
         }

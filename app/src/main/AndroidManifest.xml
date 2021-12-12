@@ -62,6 +62,7 @@
         <activity android:name=".searchlist.HaliHaliViewActivity"/>
         <activity android:name=".activities.PictureSearchBangumiActivity"/>
         <activity android:name=".activities.WaitingWatchActivity"/>
+        <activity android:name=".searchlist.AcgnxActivity"/>
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>
