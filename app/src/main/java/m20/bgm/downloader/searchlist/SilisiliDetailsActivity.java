@@ -37,10 +37,14 @@ import java.io.IOException;
 import m20.bgm.downloader.Config;
 import m20.bgm.downloader.MainActivity;
 import m20.bgm.downloader.R;
+import m20.bgm.downloader.activities.WaitingWatchActivity;
+import m20.bgm.downloader.customsi.AddCustomSearchIndexActivity;
+import m20.bgm.downloader.utils.CustomSIUtils;
 import m20.bgm.downloader.utils.FastBlur;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
+import m20.bgm.downloader.utils.WaitingWatchUtils;
 import m20.bgm.downloader.utils.WidgetUtils;
 import okhttp3.Call;
 import okhttp3.Callback;
@@ -160,8 +164,11 @@ public class SilisiliDetailsActivity extends Activity {
                                                     if (longClickSelection[which].toString().equals("在浏览器中打开")) {
                                                         IntentUtils.openUrl(playurl, SilisiliDetailsActivity.this); // 用浏览器打开
                                                     } else if (longClickSelection[which].toString().equals("添加到稍后再看")) {
-                                                        //
-                                                        Toast.makeText(SilisiliDetailsActivity.this, "功能正在开发中，预计下个测试版发布", Toast.LENGTH_SHORT).show();
+                                                        //添加到稍后再看
+                                                        double id_random = Math.random();
+                                                        String pkgdata = new WaitingWatchUtils().createWWCFormat(id_random, "嘶哩嘶哩", bgm_name + " " + button.getText(), playurl);
+                                                        new WaitingWatchUtils().insertKeyword(pkgdata, SilisiliDetailsActivity.this);
+                                                        Toast.makeText(SilisiliDetailsActivity.this, "添加到稍后再看成功", Toast.LENGTH_SHORT).show();
                                                     }
                                                 }
                                             });
@@ -188,7 +195,7 @@ public class SilisiliDetailsActivity extends Activity {
                                                 @Override
                                                 public void onResponse(Call call, Response response) throws IOException {
                                                     String data = response.body().string();
-                                                    String video_url = data.substring(data.indexOf("<iframe src=\"") + "<iframe src=\"".length(), data.lastIndexOf("\" frameborder=\"0\" border=\"0\" marginwidth=\"0\"")); // 视频页面链接
+                                                    String video_url = parseSilisiliPlayerLink(data);
                                                     SilisiliDetailsActivity.this.runOnUiThread(new Runnable() {
                                                         @Override
                                                         public void run() {
@@ -226,4 +233,10 @@ public class SilisiliDetailsActivity extends Activity {
 
         }
     }
+
+    // 解析嘶哩嘶哩播放器数据，传参原始数据
+    public static String parseSilisiliPlayerLink(String data) {
+        return data.substring(data.indexOf("<iframe src=\"") + "<iframe src=\"".length(), data.lastIndexOf("\" frameborder=\"0\" border=\"0\" marginwidth=\"0\"")); // 视频页面链接
+    }
+
 }

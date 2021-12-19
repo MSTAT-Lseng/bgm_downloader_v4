@@ -1,18 +1,39 @@
 package m20.bgm.downloader.activities;
 
 import android.app.Activity;
+import android.content.Intent;
+import android.database.Cursor;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 
+import java.io.IOException;
+
 import m20.bgm.downloader.R;
+import m20.bgm.downloader.searchlist.ImomoeDetailsActivity;
+import m20.bgm.downloader.searchlist.ImomoeViewActivity;
+import m20.bgm.downloader.searchlist.SilisiliDetailsActivity;
+import m20.bgm.downloader.searchlist.SilisiliViewActivity;
 import m20.bgm.downloader.utils.UIUtils;
+import m20.bgm.downloader.utils.WaitingWatchUtils;
+import m20.bgm.downloader.utils.db.WaitingWatchDatabaseHelper;
+import okhttp3.Call;
+import okhttp3.Callback;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
 
 public class WaitingWatchActivity extends Activity {
+
+    private int showWaitingState = 0;
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -22,6 +43,133 @@ public class WaitingWatchActivity extends Activity {
             @Override
             public void onClick(View view) {
                 finish();
+            }
+        });
+
+        // 判断是否有稍后再看条目
+        Cursor waitingwatchCursor = new WaitingWatchUtils().queryKeyword(this); // 自定义搜索源读取
+        if (!(waitingwatchCursor.getCount() == 0)) {
+            // 有稍后再看条目
+            ((TextView) findViewById(R.id.wating_watch_nolist)).setVisibility(View.GONE);
+            ((LinearLayout) findViewById(R.id.wating_watch_hint)).setVisibility(View.GONE);
+
+            // 添加条目
+            while (waitingwatchCursor.moveToNext()) {
+                String keywordItemData = waitingwatchCursor.getString(waitingwatchCursor.getColumnIndex(WaitingWatchDatabaseHelper.KeywordTableBgmName)); // 稍后再看数据
+                try {
+                    LinearLayout keywordItem = new LinearLayout(this);
+                    keywordItem.setPadding(45,35,45,35);
+                    keywordItem.setOrientation(LinearLayout.VERTICAL);
+                    keywordItem.setBackground(UIUtils.getSelectableItemBackground(this)); // 设置水波纹
+
+                    LinearLayout itemHrLinear = new LinearLayout(this); // 条目分隔线
+                    itemHrLinear.setMinimumHeight(1);
+                    if (UIUtils.isDarkMode(WaitingWatchActivity.this)) {
+                        itemHrLinear.setBackgroundColor(getResources().getColor(R.color.grey_800)); // 设置背景
+                    } else {
+                        itemHrLinear.setBackgroundColor(getResources().getColor(R.color.grey_300)); // 设置背景
+                    }
+
+                    TextView keywordItemText = new TextView(this);
+                    keywordItemText.setText(WaitingWatchUtils.getWWCFormatResult(keywordItemData, "name")); // 设置数据
+                    keywordItemText.setTextSize(16); // 设置文字大小
+                    if (UIUtils.isDarkMode(WaitingWatchActivity.this)) {
+                        keywordItemText.setTextColor(getResources().getColor(R.color.grey_400)); // 设置文字颜色
+                    } else {
+                        keywordItemText.setTextColor(Color.BLACK); // 设置文字颜色
+                    }
+                    keywordItemText.setPadding(0, 3, 25, 0); // 设置内边距
+
+                    TextView keywordItemDetailsText = new TextView(this);
+                    keywordItemDetailsText.setText(WaitingWatchUtils.getWWCFormatResult(keywordItemData, "si")); // 设置数据
+                    keywordItemDetailsText.setTextSize(14); // 设置文字大小
+                    if (UIUtils.isDarkMode(WaitingWatchActivity.this)) {
+                        keywordItemDetailsText.setTextColor(getResources().getColor(R.color.grey_600)); // 设置文字颜色
+                    } else {
+                        keywordItemDetailsText.setTextColor(0xff555555); // 设置文字颜色
+                    }
+                    keywordItemDetailsText.setPadding(0, 3, 25, 0); // 设置内边距
+
+                    keywordItem.addView(keywordItemText); // 设置文本
+                    keywordItem.addView(keywordItemDetailsText); // 设置文本
+                    keywordItem.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            switch (WaitingWatchUtils.getWWCFormatResult(keywordItemData, "si")) {
+                                case "嘶哩嘶哩":
+                                    Toast.makeText(WaitingWatchActivity.this, "正在获取视频页面", Toast.LENGTH_SHORT).show();
+                                    OkHttpClient okHttpClient = new OkHttpClient();
+                                    final Request request = new Request.Builder()
+                                            .url(WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))
+                                            .build();
+                                    Call call = okHttpClient.newCall(request);
+                                    call.enqueue(new Callback() {
+                                        @Override
+                                        public void onFailure(Call call, IOException e) {
+                                            Toast.makeText(WaitingWatchActivity.this, "直接获取视频页面失败，请通过长按剧集在线观看视频", Toast.LENGTH_SHORT).show();
+                                            Log.e("dump_videourl", e.toString());
+                                        }
+
+                                        @Override
+                                        public void onResponse(Call call, Response response) throws IOException {
+                                            String data = response.body().string();
+                                            String video_url = SilisiliDetailsActivity.parseSilisiliPlayerLink(data);
+                                            WaitingWatchActivity.this.runOnUiThread(new Runnable() {
+                                                @Override
+                                                public void run() {
+                                                    startActivity(new Intent(WaitingWatchActivity.this, SilisiliViewActivity.class).putExtra("url", video_url)); // 打开视频页面
+                                                }
+                                            });
+                                        }
+                                    });
+                                    break;
+                                case "樱花动漫":
+                                    startActivity(new Intent(WaitingWatchActivity.this, ImomoeViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 在线观看页面跳转
+                                    break;
+                            }
+                        }
+                    });
+                    keywordItem.setOnLongClickListener(new View.OnLongClickListener() {
+                        @Override
+                        public boolean onLongClick(View v) {
+                            try {
+                                new WaitingWatchUtils().removeKeyword(keywordItemData, WaitingWatchActivity.this); // 执行删除数据
+                                Toast.makeText(WaitingWatchActivity.this, "删除稍后再看成功", Toast.LENGTH_SHORT).show(); // 显示成功提示
+                                WaitingWatchActivity.this.recreate(); // 更新界面
+                            } catch (Exception e) {
+                                Toast.makeText(WaitingWatchActivity.this, "删除稍后再看失败，请联系开发者报告问题：" + e.toString(), Toast.LENGTH_SHORT).show(); // 提示失败
+                                Log.e("waiting_watch_remove", e.toString()); // 打印 Log
+                            }
+                            return true;
+                        }
+                    });
+
+                    ((LinearLayout) findViewById(R.id.waiting_watch_list_container)).addView(keywordItem); // 添加条目
+                    ((LinearLayout) findViewById(R.id.waiting_watch_list_container)).addView(itemHrLinear); // 添加分割线
+
+                } catch (Exception e){
+                    Toast.makeText(WaitingWatchActivity.this, "解析数据时发生错误，请联系开发者报告问题", Toast.LENGTH_SHORT).show();
+                    Log.e("waiting_watch_parse", e.toString());
+                }
+            }
+
+        } else {
+            ((LinearLayout) findViewById(R.id.waiting_watch_list_frame)).setVisibility(View.GONE);
+        }
+
+        // 显示稍后再看添加指引
+        ((LinearLayout) findViewById(R.id.show_waiting_watch_guide)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (showWaitingState == 0) {
+                    ((TextView) findViewById(R.id.show_waiting_watch_guide_text)).setText("隐藏稍后再看添加指引");
+                    ((LinearLayout) findViewById(R.id.wating_watch_hint)).setVisibility(View.VISIBLE);
+                    showWaitingState = 1;
+                } else {
+                    ((TextView) findViewById(R.id.show_waiting_watch_guide_text)).setText("显示稍后再看添加指引");
+                    ((LinearLayout) findViewById(R.id.wating_watch_hint)).setVisibility(View.GONE);
+                    showWaitingState = 0;
+                }
             }
         });
 

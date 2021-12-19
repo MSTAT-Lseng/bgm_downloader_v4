@@ -45,6 +45,9 @@ public class ImomoeViewActivity extends AppCompatActivity {
 
         String url = getIntent().getStringExtra("url"); // 获取 URL 传参
 
+        ((LinearLayout) findViewById(R.id.view_agentweb)).setVisibility(View.GONE); // 先隐藏原始页面
+        Toast.makeText(this, "正在加载中...", Toast.LENGTH_SHORT).show();
+
         agentWeb = AgentWeb.with(this)
                 .setAgentWebParent((LinearLayout) findViewById(R.id.view_agentweb), new LinearLayout.LayoutParams(-1, -1))
                 .useDefaultIndicator()
@@ -59,43 +62,19 @@ public class ImomoeViewActivity extends AppCompatActivity {
             @RequiresApi(api = Build.VERSION_CODES.KITKAT)
             @Override
             public boolean onMenuItemClick(MenuItem item) {
-                if (item.getItemId() == R.id.toolbar_dump_player) {
-                    if (agentWeb.getWebCreator().getWebView().getUrl().startsWith("http://www.imomoe.live/player/")) {
-                        try {
-                            agentWeb.getWebCreator().getWebView().evaluateJavascript("javascript:document.getElementById(\"play2\").src;", new ValueCallback<String>() {
-                                @Override
-                                public void onReceiveValue(String value) {
-                                    String player_url = value.substring(1, value.length() - 1); // 播放器链接截取
-                                    agentWeb.getUrlLoader().loadUrl(player_url); // 设置链接到 WebView
-                                    Toast.makeText(ImomoeViewActivity.this, "已在页面中加载播放器，可提取视频直链", Toast.LENGTH_SHORT).show();
-                                }
-                            });
-                        } catch (Exception e) {
-                            Toast.makeText(ImomoeViewActivity.this, "提取播放器失败", Toast.LENGTH_SHORT).show();
-                            Log.e("imomoe_dump_player", e.toString());
+                try {
+                    agentWeb.getWebCreator().getWebView().evaluateJavascript("video", new ValueCallback<String>() {
+                        @Override
+                        public void onReceiveValue(String value) {
+                            String video_url = value.substring(1, value.length() - 1); // 视频链接截取
+                            ClipboardManager clipboardManager = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                            ClipData clipData = ClipData.newPlainText("imomoe_videourl", video_url);
+                            clipboardManager.setPrimaryClip(clipData); // 复制到剪贴板
+                            Toast.makeText(ImomoeViewActivity.this, "已复制视频链接到剪贴板", Toast.LENGTH_SHORT).show(); // 提示
                         }
-                    } else {
-                        Toast.makeText(ImomoeViewActivity.this, "已经自动提取播放器或当前页面不支持提取播放器", Toast.LENGTH_SHORT).show();
-                    }
-                } else {
-                    if (agentWeb.getWebCreator().getWebView().getUrl().startsWith("https://api.xiaomingming.org/")) {
-                        try {
-                            agentWeb.getWebCreator().getWebView().evaluateJavascript("video", new ValueCallback<String>() {
-                                @Override
-                                public void onReceiveValue(String value) {
-                                    String video_url = value.substring(1, value.length() - 1); // 视频链接截取
-                                    ClipboardManager clipboardManager = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-                                    ClipData clipData = ClipData.newPlainText("imomoe_videourl", video_url);
-                                    clipboardManager.setPrimaryClip(clipData); // 复制到剪贴板
-                                    Toast.makeText(ImomoeViewActivity.this, "已复制视频链接到剪贴板", Toast.LENGTH_SHORT).show(); // 提示
-                                }
-                            });
-                        } catch (Exception e) {
-                            Toast.makeText(ImomoeViewActivity.this, "提取视频链接失败", Toast.LENGTH_SHORT).show();
-                        }
-                    } else {
-                        Toast.makeText(ImomoeViewActivity.this, "请先提取播放器", Toast.LENGTH_SHORT).show();
-                    }
+                    });
+                } catch (Exception e) {
+                    Toast.makeText(ImomoeViewActivity.this, "提取视频链接失败", Toast.LENGTH_SHORT).show();
                 }
                 return true;
             }
@@ -109,7 +88,7 @@ public class ImomoeViewActivity extends AppCompatActivity {
         public void onPageFinished(WebView view, String url) {
             super.onPageFinished(view, url);
             if (!toolbarHint) {
-                Toast.makeText(ImomoeViewActivity.this, "点击页面右上角图标可以执行更多操作，包括复制视频直链等。", Toast.LENGTH_LONG).show();
+                Toast.makeText(ImomoeViewActivity.this, "点击页面右上角图标可以复制可供下载的视频链接", Toast.LENGTH_LONG).show();
                 if (agentWeb.getWebCreator().getWebView().getUrl().startsWith("http://www.imomoe.live/player/")) {
                     try {
                         agentWeb.getWebCreator().getWebView().evaluateJavascript("javascript:document.getElementById(\"play2\").src;", new ValueCallback<String>() {
@@ -125,6 +104,19 @@ public class ImomoeViewActivity extends AppCompatActivity {
                     }
                 }
                 toolbarHint = true;
+            } else {
+                // 显示加载好的播放器
+                ((LinearLayout) findViewById(R.id.view_agentweb)).setVisibility(View.VISIBLE);
+                // 屏蔽暂停时广告
+                try {
+                    agentWeb.getWebCreator().getWebView().evaluateJavascript("javascript:setTimeout(\"document.getElementById('adv_wrap_hh').innerHTML = '';document.getElementById('adv_wrap_hh').style.width = '0px';document.getElementById('adv_wrap_hh').style.height = '0px';\", 1000);", new ValueCallback<String>() {
+                        @Override
+                        public void onReceiveValue(String value) {
+                        }
+                    });
+                } catch (Exception e) {
+                    Log.e("imomoe_player_pauseAd", e.toString());
+                }
             }
         }
     };

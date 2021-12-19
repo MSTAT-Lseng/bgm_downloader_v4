@@ -31,6 +31,43 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
+                android:id="@+id/waiting_watch_list_frame">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="15dp"
+                    android:textColor="@color/grey_600"
+                    android:id="@+id/waiting_watch_title_hint"
+                    android:text="点击立即开始浏览，长按删除稍后再看"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/waiting_watch_list_container"
+                    android:orientation="vertical"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="15dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:id="@+id/show_waiting_watch_guide">
+                    <TextView
+                        android:id="@+id/show_waiting_watch_guide_text"
+                        android:layout_width="wrap_content"
+                        android:textColor="@color/grey_600"
+                        android:layout_height="wrap_content"
+                        android:text="查看稍后再看添加指引"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
                 android:gravity="center"
                 android:padding="20dp"
                 android:id="@+id/wating_watch_hint">

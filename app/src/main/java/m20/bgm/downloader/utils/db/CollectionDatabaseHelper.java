@@ -31,4 +31,5 @@ public class CollectionDatabaseHelper extends SQLiteOpenHelper {
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         // 数据库升级操作，后续可更新使用
     }
+
 }

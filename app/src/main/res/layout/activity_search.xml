@@ -162,7 +162,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="樱花动漫"
+                    android:text="⏰ 樱花动漫"
                     android:id="@+id/search_imomoe_text"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
