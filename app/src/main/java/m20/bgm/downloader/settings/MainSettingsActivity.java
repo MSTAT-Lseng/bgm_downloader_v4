@@ -27,6 +27,7 @@ public class MainSettingsActivity extends Activity {
     public static String settings_sharedPreferences = "settings_sp";
     public static String settings_search_history = "search_history";
     public static String settings_darkmode = "darkmode";
+    public static String show_webpage_player = "show_webpage_player";
 
     public static String settings_darkmode_changed = "darkmode_changed";
 
@@ -55,10 +56,14 @@ public class MainSettingsActivity extends Activity {
         SharedPreferences sharedPreferences= getSharedPreferences(settings_sharedPreferences, this.MODE_PRIVATE);
         final boolean[] searchHistory = {sharedPreferences.getBoolean(settings_search_history, true)}; // 搜索历史记录
         final int[] darkmode = {sharedPreferences.getInt(settings_darkmode, 0)}; // 深色模式
+        final boolean[] showWebPagePlayer = {sharedPreferences.getBoolean(show_webpage_player, false)}; // 加载播放器时显示原网页
 
         // 配置界面开关
         if (searchHistory[0]) {
             ((Switch) findViewById(R.id.settings_searchistory)).setChecked(true); // 搜索历史记录
+        }
+        if (showWebPagePlayer[0]) {
+            ((Switch) findViewById(R.id.settings_show_webpage_player)).setChecked(true); // 加载播放器时显示原网页
         }
 
         // 配置深色模式
@@ -87,6 +92,31 @@ public class MainSettingsActivity extends Activity {
             }
         });
 
+        // 加载播放器时显示原网页
+        ((Switch) findViewById(R.id.settings_show_webpage_player)).setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                if (showWebPagePlayer[0]) { switchShowWebpagePlayer(false);
+                    Toast.makeText(MainSettingsActivity.this, "加载播放器时不会显示原网页", Toast.LENGTH_SHORT).show();
+                    showWebPagePlayer[0] = false;((Switch) findViewById(R.id.settings_show_webpage_player)).setChecked(false); } else {
+                    Toast.makeText(MainSettingsActivity.this, "加载播放器时将显示原网页，可能会影响使用体验", Toast.LENGTH_SHORT).show();
+                    switchShowWebpagePlayer(true);showWebPagePlayer[0] = true;((Switch) findViewById(R.id.settings_show_webpage_player)).setChecked(true);
+                }
+            }
+        });
+        ((LinearLayout) findViewById(R.id.settings_show_webpage_player_frame)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (showWebPagePlayer[0]) {
+                    ((Switch) findViewById(R.id.settings_show_webpage_player)).setChecked(false);
+                } else {
+                    ((Switch) findViewById(R.id.settings_show_webpage_player)).setChecked(true);
+                }
+            }
+        });
+
+
+        // 深色模式适配
         ((LinearLayout) findViewById(R.id.settings_darkmode_frame)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -176,6 +206,18 @@ public class MainSettingsActivity extends Activity {
         SharedPreferences.Editor editor = sharedPreferences.edit();
         //步骤3：将获取过来的值放入文件
         editor.putBoolean(settings_search_history, enabled);
+        //步骤4：提交
+        editor.commit();
+    }
+
+    // 加载播放器时显示原网页功能，传入是否开启
+    public void switchShowWebpagePlayer(boolean enabled) {
+        //步骤1：创建一个SharedPreferences对象
+        SharedPreferences sharedPreferences= getSharedPreferences(settings_sharedPreferences,Context.MODE_PRIVATE);
+        //步骤2： 实例化SharedPreferences.Editor对象
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        //步骤3：将获取过来的值放入文件
+        editor.putBoolean(show_webpage_player, enabled);
         //步骤4：提交
         editor.commit();
     }

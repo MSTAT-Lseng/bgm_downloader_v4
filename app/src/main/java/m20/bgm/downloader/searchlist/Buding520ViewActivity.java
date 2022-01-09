@@ -3,6 +3,7 @@ package m20.bgm.downloader.searchlist;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.PersistableBundle;
@@ -26,11 +27,13 @@ import com.just.agentweb.AgentWeb;
 import com.just.agentweb.WebViewClient;
 
 import m20.bgm.downloader.R;
+import m20.bgm.downloader.settings.MainSettingsActivity;
 
 public class Buding520ViewActivity extends AppCompatActivity {
 
     boolean toolbarHint = false;
     String videoUrl = "";
+    AgentWeb agentWeb;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,7 +51,15 @@ public class Buding520ViewActivity extends AppCompatActivity {
             }
         });
 
-        AgentWeb agentWeb = AgentWeb.with(this)
+        SharedPreferences sharedPreferences= getSharedPreferences(MainSettingsActivity.settings_sharedPreferences, this.MODE_PRIVATE);
+        final boolean[] showWebPagePlayer = {sharedPreferences.getBoolean(MainSettingsActivity.show_webpage_player, false)}; // 是否显示原网页
+
+        if (!showWebPagePlayer[0]) {
+            ((LinearLayout) findViewById(R.id.view_agentweb)).setVisibility(View.GONE); // 先隐藏原始页面
+        }
+        Toast.makeText(this, "正在加载中...", Toast.LENGTH_SHORT).show();
+
+        agentWeb = AgentWeb.with(this)
                 .setAgentWebParent((LinearLayout) findViewById(R.id.view_agentweb), new LinearLayout.LayoutParams(-1, -1))
                 .useDefaultIndicator()
                 .setWebViewClient(mWebViewClient)
@@ -80,6 +91,12 @@ public class Buding520ViewActivity extends AppCompatActivity {
             super.onPageFinished(view, url);
             if (!toolbarHint) {
                 Toast.makeText(Buding520ViewActivity.this, "播放视频后立即点击页面右上角可复制视频链接", Toast.LENGTH_LONG).show();
+                agentWeb.getWebCreator().getWebView().evaluateJavascript("window.location.href = document.getElementById(\"playiframe\").src;", new ValueCallback<String>() {
+                    @Override
+                    public void onReceiveValue(String value) {
+                        ((LinearLayout) findViewById(R.id.view_agentweb)).setVisibility(View.VISIBLE);
+                    }
+                });
                 toolbarHint = true;
             }
         }

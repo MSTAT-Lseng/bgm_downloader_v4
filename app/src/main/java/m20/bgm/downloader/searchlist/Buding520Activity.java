@@ -85,8 +85,8 @@ public class Buding520Activity extends Activity {
                                 for (int i = 0; i < buding520JSONUtils.length; i++) {
                                     Buding520JSONUtils item_data = buding520JSONUtils[i];
 
-                                    String url = UrlUtils.pathConvert(item_data.getUrl(), "buding520.com", "http"); // 番剧网址
-                                    String thumb = item_data.getThumb(); // 番剧图像
+                                    String url = UrlUtils.pathConvert(item_data.getUrl(), "buding3.com", "https"); // 番剧网址
+                                    String thumb = UrlUtils.pathConvert(item_data.getThumb(), "buding3.com", "https"); // 番剧图像
                                     String title = item_data.getTitle(); // 番剧名称
                                     String time = item_data.getTime(); // 番剧年代
                                     String staff = item_data.getStar(); // 番剧演职员

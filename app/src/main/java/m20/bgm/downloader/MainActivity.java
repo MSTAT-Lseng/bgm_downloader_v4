@@ -62,7 +62,9 @@ public class MainActivity extends AppCompatActivity {
 
         Toolbar toolbar = findViewById(R.id.main_toolbar); // Toolbar
         setSupportActionBar(toolbar); // 设置 ActionBar 与 Toolbar 绑定
-        UIUtils.setTranslucentStatus(this); // 设置 StatusBar 样式
+
+        UIUtils.setStatusBarColor(this, Color.parseColor("#33691e")); // 设置 StatusBar 样式
+
         toolbar.setOnMenuItemClickListener(new Toolbar.OnMenuItemClickListener() {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
@@ -86,12 +88,12 @@ public class MainActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.main_appver)).setText("版本 " + Config.appVersion);
 
         // 搜索源列表信息
-        String[] searchlist = new String[20];
+        String[] searchlist = new String[21];
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
         searchlist[1] = "嘶哩嘶哩,http://www.silisili.in/";
         searchlist[2] = "樱花动漫,http://www.imomoe.live/";
         searchlist[3] = "AGE动漫,https://www.agefans.vip/";
-        searchlist[4] = "布丁520,http://buding520.com/";
+        searchlist[4] = "布丁520,https://buding3.com/";
         searchlist[5] = "ACG.RIP,https://acg.rip/";
         searchlist[6] = "奇米奇米,http://www.qimiqimi.net/";
         searchlist[7] = "风车动漫,http://www.fengchedm.tv/";
@@ -107,6 +109,7 @@ public class MainActivity extends AppCompatActivity {
         searchlist[17] = "233动漫网,https://www.dm233.cc/";
         searchlist[18] = "Myself动漫,https://myself-bbs.com/";
         searchlist[19] = "Gimy剧迷,https://gimytv.com/";
+        searchlist[20] = "Yhdmp,https://www.yhdmp.net/";
 
         // 循环添加搜索源到侧边栏
         for (String s : searchlist) {

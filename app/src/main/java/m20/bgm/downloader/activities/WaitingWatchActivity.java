@@ -17,6 +17,10 @@ import androidx.appcompat.widget.Toolbar;
 import java.io.IOException;
 
 import m20.bgm.downloader.R;
+import m20.bgm.downloader.searchlist.AgeFansDetailsActivity;
+import m20.bgm.downloader.searchlist.AgeFansViewActivity;
+import m20.bgm.downloader.searchlist.Buding520DetailsActivity;
+import m20.bgm.downloader.searchlist.Buding520ViewActivity;
 import m20.bgm.downloader.searchlist.ImomoeDetailsActivity;
 import m20.bgm.downloader.searchlist.ImomoeViewActivity;
 import m20.bgm.downloader.searchlist.SilisiliDetailsActivity;
@@ -125,6 +129,12 @@ public class WaitingWatchActivity extends Activity {
                                     break;
                                 case "樱花动漫":
                                     startActivity(new Intent(WaitingWatchActivity.this, ImomoeViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 在线观看页面跳转
+                                    break;
+                                case "AGE 动漫":
+                                    startActivity(new Intent(WaitingWatchActivity.this, AgeFansViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    break;
+                                case "布丁520":
+                                    startActivity(new Intent(WaitingWatchActivity.this, Buding520ViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                             }
                         }

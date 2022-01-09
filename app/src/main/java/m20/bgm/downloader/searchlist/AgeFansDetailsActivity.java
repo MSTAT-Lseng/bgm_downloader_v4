@@ -1,6 +1,8 @@
 package m20.bgm.downloader.searchlist;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.drawable.BitmapDrawable;
 import android.os.Bundle;
@@ -10,6 +12,7 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
@@ -28,6 +31,7 @@ import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
+import m20.bgm.downloader.utils.WaitingWatchUtils;
 import m20.bgm.downloader.utils.WidgetUtils;
 import okhttp3.Call;
 import okhttp3.Callback;
@@ -154,7 +158,26 @@ public class AgeFansDetailsActivity extends Activity {
                                     button.setOnLongClickListener(new View.OnLongClickListener() {
                                         @Override
                                         public boolean onLongClick(View v) {
-                                            IntentUtils.openUrl(ipl_link, AgeFansDetailsActivity.this);
+                                            // 稍后再看功能适配
+                                            final String [] longClickSelection ={"在浏览器中打开","添加到稍后再看"};
+                                            AlertDialog.Builder items = new AlertDialog.Builder(AgeFansDetailsActivity.this);
+                                            items.setTitle("选择操作");
+                                            items.setItems(longClickSelection, new DialogInterface.OnClickListener() {
+                                                @Override
+                                                public void onClick(DialogInterface dialog, int which) {
+                                                    if (longClickSelection[which].toString().equals("在浏览器中打开")) {
+                                                        IntentUtils.openUrl(ipl_link, AgeFansDetailsActivity.this); // 用浏览器打开
+                                                    } else if (longClickSelection[which].toString().equals("添加到稍后再看")) {
+                                                        //添加到稍后再看
+                                                        double id_random = Math.random();
+                                                        String pkgdata = new WaitingWatchUtils().createWWCFormat(id_random, "AGE 动漫", name + " " + button.getText(), ipl_link);
+                                                        new WaitingWatchUtils().insertKeyword(pkgdata, AgeFansDetailsActivity.this);
+                                                        Toast.makeText(AgeFansDetailsActivity.this, "添加到稍后再看成功", Toast.LENGTH_SHORT).show();
+                                                    }
+                                                }
+                                            });
+                                            items.create().show();
+
                                             return true;
                                         }
                                     });
