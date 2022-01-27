@@ -259,7 +259,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="奇米奇米"
+                    android:text="⏰ 奇米奇米"
                     android:id="@+id/search_qimiqimi_text"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
@@ -506,6 +506,27 @@
                     android:layout_height="wrap_content"
                     android:id="@+id/search_dfys6_text"
                     android:text="Dfys6"
+                    android:textColor="@color/black"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <!-- 233动漫网 -->
+            <LinearLayout
+                android:id="@+id/search_dm233"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:paddingLeft="20dp"
+                android:paddingTop="15dp"
+                android:paddingRight="20dp"
+                android:orientation="vertical"
+                android:paddingBottom="15dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/search_dm233_text"
+                    android:text="233动漫网"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
             </LinearLayout>

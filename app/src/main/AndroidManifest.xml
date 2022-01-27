@@ -66,6 +66,9 @@
         <activity android:name=".searchlist.Dfys6Activity"/>
         <activity android:name=".searchlist.Dfys6DetailsActivity"/>
         <activity android:name=".searchlist.Dfys6ViewActivity"/>
+        <activity android:name=".searchlist.Dm233Activity"/>
+        <activity android:name=".searchlist.Dm233DetailsActivity"/>
+        <activity android:name=".searchlist.Dm233ViewActivity"/>
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>

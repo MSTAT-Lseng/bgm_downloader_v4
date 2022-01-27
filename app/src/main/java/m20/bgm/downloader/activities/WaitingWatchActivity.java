@@ -23,6 +23,7 @@ import m20.bgm.downloader.searchlist.Buding520DetailsActivity;
 import m20.bgm.downloader.searchlist.Buding520ViewActivity;
 import m20.bgm.downloader.searchlist.ImomoeDetailsActivity;
 import m20.bgm.downloader.searchlist.ImomoeViewActivity;
+import m20.bgm.downloader.searchlist.QimiqimiViewActivity;
 import m20.bgm.downloader.searchlist.SilisiliDetailsActivity;
 import m20.bgm.downloader.searchlist.SilisiliViewActivity;
 import m20.bgm.downloader.utils.UIUtils;
@@ -135,6 +136,9 @@ public class WaitingWatchActivity extends Activity {
                                     break;
                                 case "布丁520":
                                     startActivity(new Intent(WaitingWatchActivity.this, Buding520ViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    break;
+                                case "奇米奇米":
+                                    startActivity(new Intent(WaitingWatchActivity.this, QimiqimiViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                             }
                         }

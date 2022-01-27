@@ -12,7 +12,6 @@
         android:id="@+id/main_drawer"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fitsSystemWindows="true"
         tools:openDrawer="start">
 
         <!--主页内容-->
@@ -26,6 +25,12 @@
                 android:layout_height="match_parent"
                 android:orientation="vertical">
 
+                <View
+                    android:id="@+id/statusBarView"
+                    android:background="#33691e"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp" />
+
                 <!--标题栏样式-->
                 <androidx.appcompat.widget.Toolbar
                     android:id="@+id/main_toolbar"
@@ -35,7 +40,7 @@
                     app:navigationIcon="@drawable/menu_icon_light"
                     android:elevation="5dp"
                     app:title="发现"
-                    app:titleTextColor="@android:color/white"></androidx.appcompat.widget.Toolbar>
+                    app:titleTextColor="@android:color/white" />
 
                 <ScrollView
                     android:layout_width="match_parent"

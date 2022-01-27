@@ -19,6 +19,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -63,7 +64,11 @@ public class MainActivity extends AppCompatActivity {
         Toolbar toolbar = findViewById(R.id.main_toolbar); // Toolbar
         setSupportActionBar(toolbar); // 设置 ActionBar 与 Toolbar 绑定
 
-        UIUtils.setStatusBarColor(this, Color.parseColor("#33691e")); // 设置 StatusBar 样式
+        // 状态栏相关
+        UIUtils.setTranslucentStatus(this);
+        View statusBar = findViewById(R.id.statusBarView);
+        ViewGroup.LayoutParams layoutParams = statusBar.getLayoutParams();
+        layoutParams.height = UIUtils.getStatusBarHeight();
 
         toolbar.setOnMenuItemClickListener(new Toolbar.OnMenuItemClickListener() {
             @Override
@@ -92,7 +97,7 @@ public class MainActivity extends AppCompatActivity {
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
         searchlist[1] = "嘶哩嘶哩,http://www.silisili.in/";
         searchlist[2] = "樱花动漫,http://www.imomoe.live/";
-        searchlist[3] = "AGE动漫,https://www.agefans.vip/";
+        searchlist[3] = "AGE动漫,https://www.agemys.com/";
         searchlist[4] = "布丁520,https://buding3.com/";
         searchlist[5] = "ACG.RIP,https://acg.rip/";
         searchlist[6] = "奇米奇米,http://www.qimiqimi.net/";
@@ -381,7 +386,7 @@ public class MainActivity extends AppCompatActivity {
         if (UIUtils.isDarkMode(this)) {
             ((LinearLayout) findViewById(R.id.main_content_frame)).setBackgroundColor(getResources().getColor(R.color.black)); // 主页背景
             ((TextView) findViewById(R.id.main_calendar_loading)).setTextColor(getResources().getColor(R.color.grey_400)); // 番剧日历加载提示
-            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.deep_purple_A700)); // 标题栏
+            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(Color.parseColor("#689f38")); // 标题栏
 
             ((NavigationView) findViewById(R.id.main_navigation)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 侧边栏背景
             ((TextView) findViewById(R.id.main_nav_sihint)).setTextColor(getResources().getColor(R.color.grey_600)); // 侧边栏搜索源提示

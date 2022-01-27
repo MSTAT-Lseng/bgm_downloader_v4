@@ -147,7 +147,7 @@ public class AgeFansDetailsActivity extends Activity {
                                 for (int ipl = 1; ipl < itemplaylist.length; ipl++) {
                                     String ipl_data = itemplaylist[ipl];
                                     String ipl_name = Jsoup.parse("<li>" + ipl_data).getElementsByTag("li").first().text();
-                                    String ipl_link = UrlUtils.pathConvert(ipl_data.substring(ipl_data.indexOf("<a href=\"") + "<a href=\"".length(), ipl_data.indexOf("\" target=\"_self\" ")), "www.agefans.vip", "https");
+                                    String ipl_link = UrlUtils.pathConvert(ipl_data.substring(ipl_data.indexOf("<a href=\"") + "<a href=\"".length(), ipl_data.indexOf("\" target=\"_self\" ")), "www.agemys.com", "https");
 
                                     Button button = new Button(AgeFansDetailsActivity.this);
                                     button.setText(ipl_name);
