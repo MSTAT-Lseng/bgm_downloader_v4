@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/main_toolbar_tv"
+        android:title="连接电视"
+        android:icon="@drawable/airplay_icon_light"
+        android:visible="false"
+        app:showAsAction="ifRoom"/>
     <item android:id="@+id/main_toolbar_search"
         android:title="搜索"
         android:icon="@drawable/search_icon_light"

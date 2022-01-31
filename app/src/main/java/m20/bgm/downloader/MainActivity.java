@@ -1,13 +1,10 @@
 package m20.bgm.downloader;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.cardview.widget.CardView;
 import androidx.drawerlayout.widget.DrawerLayout;
 
-import android.app.Activity;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
@@ -19,10 +16,8 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -38,11 +33,10 @@ import java.util.Calendar;
 
 import m20.bgm.downloader.activities.PictureSearchBangumiActivity;
 import m20.bgm.downloader.activities.SearchHistoryActivity;
+import m20.bgm.downloader.activities.TVConnectActivity;
 import m20.bgm.downloader.activities.WaitingWatchActivity;
-import m20.bgm.downloader.searchlist.Dmd55DetailsActivity;
 import m20.bgm.downloader.settings.MainSettingsActivity;
 import m20.bgm.downloader.utils.ApplicationCheck;
-import m20.bgm.downloader.utils.ApplicationCheckJSONUtils;
 import m20.bgm.downloader.utils.CollectionUtils;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
@@ -55,6 +49,8 @@ import okhttp3.Request;
 import okhttp3.Response;
 
 public class MainActivity extends AppCompatActivity {
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -73,8 +69,12 @@ public class MainActivity extends AppCompatActivity {
         toolbar.setOnMenuItemClickListener(new Toolbar.OnMenuItemClickListener() {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
-                // 打开搜索页面
-                startActivity(new Intent(MainActivity.this, SearchActivity.class).putExtra("keyword", ""));
+                if (item.getItemId() == R.id.main_toolbar_search) {
+                    // 打开搜索页面
+                    startActivity(new Intent(MainActivity.this, SearchActivity.class).putExtra("keyword", ""));
+                } else if (item.getItemId() == R.id.main_toolbar_tv) {
+                    startActivity(new Intent(MainActivity.this, TVConnectActivity.class));
+                }
                 return true;
             }
         });

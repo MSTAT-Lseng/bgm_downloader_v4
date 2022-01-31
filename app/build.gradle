@@ -10,7 +10,7 @@ android {
         applicationId "m20.bgm.downloader"
         minSdkVersion 20
         targetSdkVersion 30
-        versionCode 1122
+        versionCode 2010
         versionName "2.0.1"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -35,6 +35,7 @@ dependencies {
     implementation 'org.jsoup:jsoup:1.10.3'
     implementation 'androidx.appcompat:appcompat:1.1.0'
     implementation 'com.google.android.material:material:1.1.0'
+    implementation 'com.github.yuzhiqiang1993:zxing:2.2.8'
     implementation 'com.github.Justson.AgentWeb:agentweb-core:v4.1.9-androidx'
     implementation 'com.github.Justson.AgentWeb:agentweb-filechooser:v4.1.9-androidx'
     implementation 'com.github.Justson:Downloader:v4.1.9-androidx'
