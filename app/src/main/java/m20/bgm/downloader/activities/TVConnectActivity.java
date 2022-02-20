@@ -7,12 +7,15 @@ import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
 import android.view.View;
 import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
@@ -20,6 +23,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
+import com.google.android.material.navigation.NavigationView;
 import com.yzq.zxinglibrary.android.CaptureActivity;
 import com.yzq.zxinglibrary.bean.ZxingConfig;
 import com.yzq.zxinglibrary.common.Constant;
@@ -31,11 +35,13 @@ import m20.bgm.downloader.R;
 import m20.bgm.downloader.tvclient.ConClientTasker;
 import m20.bgm.downloader.tvclient.ConServerTasker;
 import m20.bgm.downloader.tvclient.NetworkUtils;
+import m20.bgm.downloader.utils.UIUtils;
 
 public class TVConnectActivity extends Activity {
 
     private String TVBoxIPAddress = "";
     private Handler handlerTimer;
+    private String shellCommand = "";
 
     @SuppressLint("HandlerLeak")
     Handler handler = new Handler() {
@@ -47,9 +53,9 @@ public class TVConnectActivity extends Activity {
                     String getData = bundle.getString(ConServerTasker.MSG_KEY);
 
                     if (getData.equals("[bgmTV_ActionCallbackSuccess]")) {
+                        ((Button) findViewById(R.id.scan_qrcode)).setText("连接成功");
                         Toast.makeText(TVConnectActivity.this, "连接电视 " + TVBoxIPAddress + " 成功", Toast.LENGTH_SHORT).show();
                         startActivity(new Intent(TVConnectActivity.this, TVConnectSuccessActivity.class));
-                        ((Button) findViewById(R.id.scan_qrcode)).setText("连接成功");
                     }
 
                     break;
@@ -68,6 +74,14 @@ public class TVConnectActivity extends Activity {
                 finish(); // 关闭页面
             }
         });
+
+        String shellCmd = getIntent().getStringExtra("shell");
+        shellCommand = shellCmd;
+        if (shellCmd.equals("[bgmTV_tryConnectAction][bgmTV_IPINFO]")) {
+            ((TextView) findViewById(R.id.connect_hint)).setText("测试电视设备能否正常连接及通信，请点击下方");
+        } else {
+            ((TextView) findViewById(R.id.connect_hint)).setText("扫描二维码以发送指令到电视");
+        }
 
         launchServer();
 
@@ -90,6 +104,15 @@ public class TVConnectActivity extends Activity {
                 }
             }
         });
+
+        // 深色模式适配
+        if (UIUtils.isDarkMode(this)) {
+            ((LinearLayout) findViewById(R.id.main_content_frame)).setBackgroundColor(getResources().getColor(R.color.black)); // 主页背景
+            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // 标题栏
+
+            ((TextView) findViewById(R.id.connect_hint)).setTextColor(getResources().getColor(R.color.grey_600));
+
+        }
 
     }
 
@@ -125,11 +148,13 @@ public class TVConnectActivity extends Activity {
 
                         TVBoxIPAddress = ipAddress;
 
+                        String taskedShellCmd = shellCommand.replace("[bgmTV_IPINFO]", thisIp);
+
                         // 禁用扫码按钮
                         ((Button) findViewById(R.id.scan_qrcode)).setEnabled(false);
                         ((Button) findViewById(R.id.scan_qrcode)).setText("连接中...");
                         Toast.makeText(TVConnectActivity.this, "正在连接中", Toast.LENGTH_SHORT).show();
-                        launchClient(ipAddress, "[bgmTV_tryConnectAction]" + thisIp);
+                        launchClient(ipAddress, taskedShellCmd);
 
                         // 计时器
                         handlerTimer = new Handler();

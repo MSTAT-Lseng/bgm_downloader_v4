@@ -86,6 +86,49 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- 提示 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:id="@+id/preview_hint"
+                android:visibility="gone"
+                android:padding="15dp">
+                <ImageView
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:id="@+id/preview_hint_img"
+                    android:src="@drawable/error_outline_dark"/>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginLeft="10dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="提示"
+                        android:id="@+id/preview_hint_title"
+                        android:textColor="@color/black"
+                        android:textSize="16sp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:id="@+id/preview_hint_text"
+                        android:layout_height="wrap_content"
+                        android:text="该搜索源如在预览时出现长时间白屏，部分视频加载失败等情况，可以尝试长按剧集用浏览器打开预览解决。"
+                        android:textSize="14sp"
+                        android:layout_marginTop="5dp"
+                        />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="1px"
+                android:background="@color/grey_300"
+                android:id="@+id/preview_hint_hr"
+                android:visibility="gone"/>
+
             <!-- 番剧介绍 -->
             <LinearLayout
                 android:layout_width="match_parent"

@@ -23,6 +23,8 @@ import m20.bgm.downloader.searchlist.Buding520DetailsActivity;
 import m20.bgm.downloader.searchlist.Buding520ViewActivity;
 import m20.bgm.downloader.searchlist.ImomoeDetailsActivity;
 import m20.bgm.downloader.searchlist.ImomoeViewActivity;
+import m20.bgm.downloader.searchlist.MandaoTVDetailsActivity;
+import m20.bgm.downloader.searchlist.MandaoTViewActivity;
 import m20.bgm.downloader.searchlist.QimiqimiViewActivity;
 import m20.bgm.downloader.searchlist.SilisiliDetailsActivity;
 import m20.bgm.downloader.searchlist.SilisiliViewActivity;
@@ -139,6 +141,9 @@ public class WaitingWatchActivity extends Activity {
                                     break;
                                 case "奇米奇米":
                                     startActivity(new Intent(WaitingWatchActivity.this, QimiqimiViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    break;
+                                case "漫岛TV":
+                                    startActivity(new Intent(WaitingWatchActivity.this, MandaoTViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                             }
                         }

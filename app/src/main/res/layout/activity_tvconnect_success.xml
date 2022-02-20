@@ -43,7 +43,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
-                    android:text="已成功连接设备，请留意电视端的提示信息"/>
+                    android:text="已成功发送指令，请留意电视端响应信息"/>
 
 
             </LinearLayout>

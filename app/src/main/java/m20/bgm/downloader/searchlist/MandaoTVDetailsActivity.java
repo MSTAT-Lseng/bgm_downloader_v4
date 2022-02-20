@@ -1,6 +1,8 @@
 package m20.bgm.downloader.searchlist;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -9,6 +11,7 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
@@ -27,6 +30,7 @@ import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
+import m20.bgm.downloader.utils.WaitingWatchUtils;
 import m20.bgm.downloader.utils.WidgetUtils;
 import okhttp3.Call;
 import okhttp3.Callback;
@@ -114,6 +118,9 @@ public class MandaoTVDetailsActivity extends Activity {
                         ((LinearLayout) findViewById(R.id.details_bgminfo_frame)).setVisibility(View.VISIBLE); // 显示番剧信息
                         ((LinearLayout) findViewById(R.id.details_playlist_frame)).setVisibility(View.VISIBLE); // 显示剧集列表
 
+                        ((LinearLayout) findViewById(R.id.preview_hint)).setVisibility(View.VISIBLE); // 显示提示
+                        ((LinearLayout) findViewById(R.id.preview_hint_hr)).setVisibility(View.VISIBLE); // 显示提示分割线
+
                         try {
                             // 加载剧情
                             String bgm_info = Jsoup.parse(data.replaceAll("<div>", "<div>bgmdown_hiddentag")).getElementsByClass("des2").first().text().replaceFirst("剧情：", "");
@@ -167,7 +174,26 @@ public class MandaoTVDetailsActivity extends Activity {
                                 button.setOnLongClickListener(new View.OnLongClickListener() {
                                     @Override
                                     public boolean onLongClick(View v) {
-                                        IntentUtils.openUrl(eplink, MandaoTVDetailsActivity.this);
+                                        // 稍后再看功能适配
+                                        final String [] longClickSelection ={"在浏览器中打开","添加到稍后再看"};
+                                        AlertDialog.Builder items = new AlertDialog.Builder(MandaoTVDetailsActivity.this);
+                                        items.setTitle("选择操作");
+                                        items.setItems(longClickSelection, new DialogInterface.OnClickListener() {
+                                            @Override
+                                            public void onClick(DialogInterface dialog, int which) {
+                                                if (longClickSelection[which].toString().equals("在浏览器中打开")) {
+                                                    IntentUtils.openUrl(eplink, MandaoTVDetailsActivity.this); // 用浏览器打开
+                                                } else if (longClickSelection[which].toString().equals("添加到稍后再看")) {
+                                                    //添加到稍后再看
+                                                    double id_random = Math.random();
+                                                    String pkgdata = new WaitingWatchUtils().createWWCFormat(id_random, "漫岛TV", name + " " + button.getText(), eplink);
+                                                    new WaitingWatchUtils().insertKeyword(pkgdata, MandaoTVDetailsActivity.this);
+                                                    Toast.makeText(MandaoTVDetailsActivity.this, "添加到稍后再看成功", Toast.LENGTH_SHORT).show();
+                                                }
+                                            }
+                                        });
+                                        items.create().show();
+
                                         return true;
                                     }
                                 });
@@ -200,6 +226,11 @@ public class MandaoTVDetailsActivity extends Activity {
             ((TextView) findViewById(R.id.details_introduce_content)).setTextColor(getResources().getColor(R.color.grey_600));
             ((TextView) findViewById(R.id.details_bgmtitle)).setTextColor(getResources().getColor(R.color.grey_200));
             ((TextView) findViewById(R.id.details_bgminfo)).setTextColor(getResources().getColor(R.color.grey_300));
+
+            ((ImageView) findViewById(R.id.preview_hint_img)).setImageDrawable(getResources().getDrawable(R.drawable.error_outline_light));
+            ((TextView) findViewById(R.id.preview_hint_title)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.preview_hint_text)).setTextColor(getResources().getColor(R.color.grey_600));
+            ((LinearLayout) findViewById(R.id.preview_hint_hr)).setBackgroundColor(getResources().getColor(R.color.grey_700));
 
         }
     }

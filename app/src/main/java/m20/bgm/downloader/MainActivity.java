@@ -73,7 +73,7 @@ public class MainActivity extends AppCompatActivity {
                     // 打开搜索页面
                     startActivity(new Intent(MainActivity.this, SearchActivity.class).putExtra("keyword", ""));
                 } else if (item.getItemId() == R.id.main_toolbar_tv) {
-                    startActivity(new Intent(MainActivity.this, TVConnectActivity.class));
+                    startActivity(new Intent(MainActivity.this, TVConnectActivity.class).putExtra("shell", "[bgmTV_tryConnectAction][bgmTV_IPINFO]"));
                 }
                 return true;
             }
@@ -101,7 +101,7 @@ public class MainActivity extends AppCompatActivity {
         searchlist[4] = "布丁520,https://buding3.com/";
         searchlist[5] = "ACG.RIP,https://acg.rip/";
         searchlist[6] = "奇米奇米,http://www.qimiqimi.net/";
-        searchlist[7] = "风车动漫,http://www.fengchedm.tv/";
+        searchlist[7] = "风车动漫,http://www.dmla.cc/";
         searchlist[8] = "漫岛TV,https://www.mandao.tv/";
         searchlist[9] = "动漫岛,http://www.88dmw.com/";
         searchlist[10] = "ZzzFun,http://www.zzzfun.com/";

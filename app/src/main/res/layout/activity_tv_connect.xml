@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
+    android:id="@+id/main_content_frame"
     android:layout_height="match_parent"
     android:orientation="vertical"
     tools:context=".activities.TVConnectActivity">
@@ -50,8 +51,7 @@
                         android:gravity="center"
                         android:padding="15dp"
                         android:layout_height="wrap_content"
-                        android:text="当前没有连接的电视设备"
-                        android:id="@+id/current_no_devices"/>
+                        android:id="@+id/connect_hint"/>
 
                 </LinearLayout>
 

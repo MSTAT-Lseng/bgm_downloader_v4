@@ -4,7 +4,6 @@
     <item android:id="@+id/main_toolbar_tv"
         android:title="连接电视"
         android:icon="@drawable/airplay_icon_light"
-        android:visible="false"
         app:showAsAction="ifRoom"/>
     <item android:id="@+id/main_toolbar_search"
         android:title="搜索"
