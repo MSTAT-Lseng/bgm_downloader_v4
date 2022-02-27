@@ -50,6 +50,12 @@ public class MainSettingsActivity extends Activity {
             } else {
                 ((LinearLayout) findViewById(R.id.settings_searchistory_frame)).setBackgroundColor(getResources().getColor(R.color.yellow_50));
             }
+        } else if (highlight_item != null && highlight_item.equals("show_webpage_player")) {
+            if (UIUtils.isDarkMode(MainSettingsActivity.this)) {
+                ((LinearLayout) findViewById(R.id.settings_show_webpage_player_frame)).setBackgroundColor(getResources().getColor(R.color.grey_800));
+            } else {
+                ((LinearLayout) findViewById(R.id.settings_show_webpage_player_frame)).setBackgroundColor(getResources().getColor(R.color.yellow_50));
+            }
         }
 
         // 读取相关配置信息

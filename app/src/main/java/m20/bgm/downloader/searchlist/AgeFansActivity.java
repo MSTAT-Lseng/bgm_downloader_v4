@@ -57,7 +57,7 @@ public class AgeFansActivity extends Activity {
         // 请求数据
         OkHttpClient okHttpClient = new OkHttpClient();
         final Request request = new Request.Builder()
-                .url(UrlUtils.getParamUrl("https://www.agemys.com//search", keyMap))
+                .url(UrlUtils.getParamUrl("https://www.agemys.com/search", keyMap))
                 .build();
         Call call = okHttpClient.newCall(request);
         call.enqueue(new Callback() {

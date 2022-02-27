@@ -27,6 +27,7 @@ import org.xutils.x;
 import java.io.IOException;
 
 import m20.bgm.downloader.R;
+import m20.bgm.downloader.settings.MainSettingsActivity;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
@@ -48,6 +49,15 @@ public class MandaoTVDetailsActivity extends Activity {
             @Override
             public void onClick(View v) {
                 finish(); // 关闭页面
+            }
+        });
+
+        // 调整长时间白屏设置
+        ((LinearLayout) findViewById(R.id.preview_hint)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Toast.makeText(MandaoTVDetailsActivity.this, "打开“加载播放器时显示原网页”开关即可实时预览。", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(MandaoTVDetailsActivity.this, MainSettingsActivity.class).putExtra("highlight", "show_webpage_player"));
             }
         });
 

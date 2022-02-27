@@ -42,6 +42,7 @@ import m20.bgm.downloader.searchlist.ImomoeActivity;
 import m20.bgm.downloader.searchlist.MandaoTVActivity;
 import m20.bgm.downloader.searchlist.MikanActivity;
 import m20.bgm.downloader.searchlist.MioBTActivity;
+import m20.bgm.downloader.searchlist.MyselfActivity;
 import m20.bgm.downloader.searchlist.QimiqimiActivity;
 import m20.bgm.downloader.searchlist.SilisiliActivity;
 import m20.bgm.downloader.searchlist.ZzzFunActivity;
@@ -305,6 +306,14 @@ public class SearchActivity extends Activity {
             }
         });
 
+        // Myself 动漫
+        ((LinearLayout) findViewById(R.id.search_myself)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startListActivity(19, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
+            }
+        });
+
         // 深色模式适配
         if (UIUtils.isDarkMode(this)) {
 
@@ -347,6 +356,7 @@ public class SearchActivity extends Activity {
 
             ((TextView) findViewById(R.id.search_dfys6_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_dm233_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_myself_text)).setTextColor(getResources().getColor(R.color.grey_400));
 
             ((TextView) findViewById(R.id.moresi_hint)).setTextColor(getResources().getColor(R.color.grey_600)); // 更多搜索源
             ((TextView) findViewById(R.id.customsi_titletext)).setTextColor(getResources().getColor(R.color.grey_600)); // 自定义搜索源
@@ -455,10 +465,17 @@ public class SearchActivity extends Activity {
                 case 17:
                     // Dfys6
                     startActivity(new Intent(activity, Dfys6Activity.class).putExtra("keyword", keyword));
+                    addSearchHistory(keyword, "Dfys6", activity); // 添加搜索记录
                     break;
                 case 18:
                     // Dm233
                     startActivity(new Intent(activity, Dm233Activity.class).putExtra("keyword", keyword).putExtra("page", "1"));
+                    addSearchHistory(keyword, "233动漫网", activity); // 添加搜索记录
+                    break;
+                case 19:
+                    // Myself 动漫
+                    startActivity(new Intent(activity, MyselfActivity.class).putExtra("keyword", keyword).putExtra("page", "1").putExtra("requrl", "https://myself-bbs.com/search.php?searchsubmit=yes"));
+                    addSearchHistory(keyword, "Myself动漫", activity); // 添加搜索记录
                     break;
             }
         }

@@ -93,6 +93,7 @@
                 android:orientation="horizontal"
                 android:id="@+id/preview_hint"
                 android:visibility="gone"
+                android:background="?attr/selectableItemBackground"
                 android:padding="15dp">
                 <ImageView
                     android:layout_width="25dp"
@@ -115,7 +116,7 @@
                         android:layout_width="wrap_content"
                         android:id="@+id/preview_hint_text"
                         android:layout_height="wrap_content"
-                        android:text="该搜索源如在预览时出现长时间白屏，部分视频加载失败等情况，可以尝试长按剧集用浏览器打开预览解决。"
+                        android:text="该搜索源如在预览时出现长时间白屏，可以点此此处调整设置；部分视频加载失败等情况，可以尝试长按剧集用浏览器打开预览解决。"
                         android:textSize="14sp"
                         android:layout_marginTop="5dp"
                         />
