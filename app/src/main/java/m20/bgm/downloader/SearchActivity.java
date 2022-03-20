@@ -209,8 +209,6 @@ public class SearchActivity extends Activity {
         });
 
         // 风车动漫
-        // 暂时先隐藏搜索源
-        ((LinearLayout) findViewById(R.id.search_fengchedm)).setVisibility(View.GONE);
         ((LinearLayout) findViewById(R.id.search_fengchedm)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

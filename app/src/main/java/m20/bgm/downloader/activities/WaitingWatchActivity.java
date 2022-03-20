@@ -21,6 +21,7 @@ import m20.bgm.downloader.searchlist.AgeFansDetailsActivity;
 import m20.bgm.downloader.searchlist.AgeFansViewActivity;
 import m20.bgm.downloader.searchlist.Buding520DetailsActivity;
 import m20.bgm.downloader.searchlist.Buding520ViewActivity;
+import m20.bgm.downloader.searchlist.FengchedmViewActivity;
 import m20.bgm.downloader.searchlist.ImomoeDetailsActivity;
 import m20.bgm.downloader.searchlist.ImomoeViewActivity;
 import m20.bgm.downloader.searchlist.MandaoTVDetailsActivity;
@@ -144,6 +145,9 @@ public class WaitingWatchActivity extends Activity {
                                     break;
                                 case "漫岛TV":
                                     startActivity(new Intent(WaitingWatchActivity.this, MandaoTViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    break;
+                                case "风车动漫":
+                                    startActivity(new Intent(WaitingWatchActivity.this, FengchedmViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                             }
                         }

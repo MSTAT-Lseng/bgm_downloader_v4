@@ -39,6 +39,38 @@
                 android:textSize="15sp"/>
 
             <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="15dp"
+                android:id="@+id/info_hint"
+                android:visibility="gone"
+                android:orientation="horizontal">
+                <ImageView
+                    android:layout_width="25dp"
+                    android:id="@+id/info_hint_image"
+                    android:layout_height="25dp"
+                    android:src="@drawable/error_outline_dark"/>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:id="@+id/info_hint_text"
+                        android:layout_height="wrap_content"
+                        android:text="该搜索源可能出现视频加载失败、无剧集列表等情况，建议使用其它搜索源进行资源搜索。"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="1px"
+                android:background="@color/grey_300"
+                android:visibility="gone"
+                android:id="@+id/main_hr_1"/>
+
+            <LinearLayout
                 android:id="@+id/search_result"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

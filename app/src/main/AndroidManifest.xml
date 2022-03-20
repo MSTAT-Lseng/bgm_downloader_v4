@@ -73,6 +73,7 @@
         <activity android:name=".activities.TVConnectSuccessActivity"/>
         <activity android:name=".searchlist.MyselfActivity"/>
         <activity android:name=".searchlist.MyselfViewActivity"/>
+        <activity android:name=".searchlist.DmlaActivity"/>
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>

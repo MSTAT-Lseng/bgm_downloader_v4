@@ -93,7 +93,7 @@ public class MainActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.main_appver)).setText("版本 " + Config.appVersion);
 
         // 搜索源列表信息
-        String[] searchlist = new String[21];
+        String[] searchlist = new String[22];
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
         searchlist[1] = "嘶哩嘶哩,http://www.silisili.in/";
         searchlist[2] = "樱花动漫,http://www.imomoe.live/";
@@ -101,7 +101,7 @@ public class MainActivity extends AppCompatActivity {
         searchlist[4] = "布丁520,https://buding3.com/";
         searchlist[5] = "ACG.RIP,https://acg.rip/";
         searchlist[6] = "奇米奇米,http://www.qimiqimi.net/";
-        searchlist[7] = "风车动漫,http://www.dmla.cc/";
+        searchlist[7] = "风车动漫,http://fengchedm.tv/";
         searchlist[8] = "漫岛TV,https://www.mandao.tv/";
         searchlist[9] = "动漫岛,http://www.88dmw.com/";
         searchlist[10] = "ZzzFun,http://www.zzzfun.com/";
@@ -113,8 +113,9 @@ public class MainActivity extends AppCompatActivity {
         searchlist[16] = "Dfys6,http://dfys6.com/";
         searchlist[17] = "233动漫网,https://www.dm233.cc/";
         searchlist[18] = "Myself动漫,https://myself-bbs.com/";
-        searchlist[19] = "Gimy剧迷,https://gimytv.com/";
-        searchlist[20] = "Yhdmp,https://www.yhdmp.net/";
+        searchlist[19] = "动漫啦,http://www.dmla.cc/";
+        searchlist[20] = "Gimy剧迷,https://gimytv.com/";
+        searchlist[21] = "Yhdmp,https://www.yhdmp.net/";
 
         // 循环添加搜索源到侧边栏
         for (String s : searchlist) {

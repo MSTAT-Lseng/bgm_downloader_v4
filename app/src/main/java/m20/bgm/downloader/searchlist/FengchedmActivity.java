@@ -93,6 +93,10 @@ public class FengchedmActivity extends Activity {
                         } else {
                             ((TextView) findViewById(R.id.search_loading)).setVisibility(View.GONE);
 
+                            // 显示提示
+                            ((LinearLayout) findViewById(R.id.info_hint)).setVisibility(View.VISIBLE);
+                            ((LinearLayout) findViewById(R.id.main_hr_1)).setVisibility(View.VISIBLE);
+
                             // 解析相关结果
                             String frame = data.substring(data.indexOf("<div class=\"myui-panel_bd col-pd clearfix\">"), data.indexOf("<ul class=\"myui-page text-center clearfix\">"));
                             String[] result = frame.split("<li class=\"active  clearfix\">");
@@ -201,6 +205,11 @@ public class FengchedmActivity extends Activity {
             ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 背景颜色
             ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // 标题栏
             ((TextView) findViewById(R.id.search_loading)).setTextColor(getResources().getColor(R.color.grey_400));
+
+            ((ImageView) findViewById(R.id.info_hint_image)).setImageDrawable(getResources().getDrawable(R.drawable.error_outline_light));
+            ((TextView) findViewById(R.id.info_hint_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((LinearLayout) findViewById(R.id.main_hr_1)).setBackgroundColor(getResources().getColor(R.color.grey_800));
+
         }
 
     }
