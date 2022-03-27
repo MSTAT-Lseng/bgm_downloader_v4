@@ -83,6 +83,8 @@ public class MioBTActivity extends Activity {
 
                         if (data.contains("<td colspan=\"8\">没有可显示资源</td>")) {
                             ((TextView) findViewById(R.id.search_loading)).setText("没有找到资源"); // 设置加载失败提示
+                        } else if (data.contains("<div class=\"content\">搜索关键字长度不能少于 3 个字符！<br />")) {
+                            ((TextView) findViewById(R.id.search_loading)).setText("搜索关键字长度不能少于 3 个字符"); // 设置加载失败提示
                         } else {
                             ((TextView) findViewById(R.id.search_loading)).setVisibility(View.GONE);
 

@@ -12,6 +12,7 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
@@ -38,7 +39,7 @@ public class DmlaActivity extends Activity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_searchlist_fengchedm);
+        setContentView(R.layout.activity_searchlist_dmla);
 
         ((Toolbar) findViewById(R.id.main_toolbar)).setNavigationOnClickListener(new View.OnClickListener() {
             @Override
@@ -90,18 +91,26 @@ public class DmlaActivity extends Activity {
 
                             // 解析相关结果
                             String frame = data.substring(data.indexOf("<div class=\"stui-pannel_bd\">"), data.indexOf("<div class=\"col-lg-wide-25 stui-pannel-side hidden-md hidden-sm hidden-xs\">"));
-                            String[] result = frame.split("<li class=\"");
-                            for (int i = 1; i < result.length; i++) {
+                            String[] result = frame.split("<li class=\"active");
+
+                            int resultLength;
+                            if (data.contains("<ul class=\"stui-page text-center clearfix\">")) {
+                                resultLength = (result.length - 1);
+                            } else {
+                                resultLength = result.length;
+                            }
+
+                            for (int i = 1; i < resultLength; i++) {
                                 String r_item = result[i];
 
                                 String image_data = r_item.substring(r_item.indexOf("\" data-original=\"") + "\" data-original=\"".length(), r_item.indexOf("<span class=\"play hidden-xs\"></span>"));
-                                String image = UrlUtils.pathConvert(image_data.substring(image_data.indexOf("\">")), "www.dmla.cc", "http");
+                                String image = UrlUtils.pathConvert(image_data.substring(0, image_data.indexOf("\">")), "www.dmla.cc", "http");
 
                                 String title = Jsoup.parse(r_item).getElementsByClass("title").first().text();
                                 String detail_source = Jsoup.parse(r_item.replace("</p>", "</p>bgmdownbr")).getElementsByClass("detail").first().text();
-                                String detail = detail_source.replace(title, "").replace(" ", "").replace("bgmdownbr", "\n").replace("\n立即播放", "").replace("查看详情", "");
+                                String detail = detail_source.replace(title, "").replace(" ", "").replace("bgmdownbr", "\n").replace("\n立即播放", "").replace("查看详情", "").replace("地区：", " 地区：").replace("年份：", " 年份：");
 
-                                String url = UrlUtils.pathConvert(r_item.substring(r_item.indexOf("<a class=\"btn btn-min btn-primary\" href=\"") + "<a class=\"btn btn-min btn-primary\" href=\"".length(), r_item.indexOf("\">立即播放</a>")), "fengchedm.tv", "https");
+                                String url = UrlUtils.pathConvert(r_item.substring(r_item.indexOf("<a class=\"btn btn-min btn-primary\" href=\"") + "<a class=\"btn btn-min btn-primary\" href=\"".length(), r_item.indexOf("\">立即播放</a>")), "www.dmla.cc", "http");
 
                                 ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                                 LayoutInflater layoutInflater = LayoutInflater.from(DmlaActivity.this);
@@ -126,7 +135,7 @@ public class DmlaActivity extends Activity {
                                 ((LinearLayout) result_view.findViewById(R.id.common_image_title_subtitle_list_widget)).setOnClickListener(new View.OnClickListener() {
                                     @Override
                                     public void onClick(View v) {
-                                        startActivity(new Intent(DmlaActivity.this, FengchedmDetailsActivity.class).putExtra("name", title).putExtra("image", image).putExtra("info", detail).putExtra("url", url));
+                                        startActivity(new Intent(DmlaActivity.this, DmlaDetailsActivity.class).putExtra("name", title).putExtra("image", image).putExtra("info", detail).putExtra("url", url));
                                     }
                                 });
 
@@ -134,51 +143,60 @@ public class DmlaActivity extends Activity {
                             }
 
                             // 判断页数
-                            /*String page_frame = data.substring(data.indexOf("<ul class=\"myui-page text-center clearfix\">") + "<ul class=\"myui-page text-center clearfix\">".length(), data.indexOf("<div class=\"col-lg-wide-3 col-xs-1 myui-sidebar hidden-sm hidden-xs\">"));
-                            String page_str = Jsoup.parse(page_frame).getElementsByClass("visible-xs").first().text();
-                            String total_page = page_str.substring(page_str.indexOf("/") + "/".length());
+                            TextView endPageTextView = new TextView(DmlaActivity.this);
+                            endPageTextView.setText("已经到底啦~");
+                            if (UIUtils.isDarkMode(DmlaActivity.this)) {
+                                endPageTextView.setTextColor(getResources().getColor(R.color.grey_500));
+                            }
+                            endPageTextView.setPadding(40, 40, 40, 40);
+                            endPageTextView.setGravity(Gravity.CENTER);
 
-                            if (total_page.equals(page)) {
-                                TextView endPageTextView = new TextView(FengchedmActivity.this);
-                                endPageTextView.setText("已经到底啦~");
-                                if (UIUtils.isDarkMode(FengchedmActivity.this)) {
-                                    endPageTextView.setTextColor(getResources().getColor(R.color.grey_500));
-                                }
-                                endPageTextView.setPadding(40, 40, 40, 40);
-                                endPageTextView.setGravity(Gravity.CENTER);
-                                ((LinearLayout) findViewById(R.id.search_result)).addView(endPageTextView);
-                            } else {
-                                TextView textView = new TextView(FengchedmActivity.this);
-                                textView.setPadding(40, 40, 40, 0);
-                                textView.setText("页数：" + page + " / " + total_page + " 页");
-                                if (UIUtils.isDarkMode(FengchedmActivity.this)) {
-                                    textView.setTextColor(getResources().getColor(R.color.grey_500));
-                                }
-                                textView.setGravity(Gravity.CENTER);
+                            if (data.contains("<ul class=\"stui-page text-center clearfix\">")) {
+                                // 有多页
 
-                                LinearLayout linearLayout = new LinearLayout(FengchedmActivity.this);
-                                linearLayout.setPadding(40, 10, 40, 60);
-                                linearLayout.setGravity(Gravity.CENTER);
+                                String pageStr = data.substring(data.indexOf("<li class=\"active visible-xs\"><span class=\"num\">") + "<li class=\"active visible-xs\"><span class=\"num\">".length(), data.indexOf("</span></li>"));
+                                String totalPage = pageStr.split("/")[1];
 
-                                Button button = new Button(FengchedmActivity.this);
-                                button.setText("下一页");
-                                if (UIUtils.isDarkMode(FengchedmActivity.this)) {
-                                    button.setBackgroundColor(getResources().getColor(R.color.grey_800));
-                                    button.setTextColor(getResources().getColor(R.color.grey_400));
-                                }
-                                button.setOnClickListener(new View.OnClickListener() {
-                                    @Override
-                                    public void onClick(View v) {
-                                        startActivity(new Intent(FengchedmActivity.this, FengchedmActivity.class).putExtra("keyword", keyword).putExtra("page", (Integer.parseInt(page) + 1) + ""));
-                                        finish(); // 关闭当前页
+                                if (page.equals(totalPage)) {
+                                    // 最后一页
+                                    ((LinearLayout) findViewById(R.id.search_result)).addView(endPageTextView);
+                                } else {
+                                    TextView textView = new TextView(DmlaActivity.this);
+                                    textView.setPadding(40, 40, 40, 0);
+                                    textView.setText("页数：" + page + " / " + totalPage + " 页");
+                                    if (UIUtils.isDarkMode(DmlaActivity.this)) {
+                                        textView.setTextColor(getResources().getColor(R.color.grey_500));
                                     }
-                                });
+                                    textView.setGravity(Gravity.CENTER);
 
-                                linearLayout.addView(button);
+                                    LinearLayout linearLayout = new LinearLayout(DmlaActivity.this);
+                                    linearLayout.setPadding(40, 10, 40, 60);
+                                    linearLayout.setGravity(Gravity.CENTER);
 
-                                ((LinearLayout) findViewById(R.id.search_result)).addView(textView);
-                                ((LinearLayout) findViewById(R.id.search_result)).addView(linearLayout);
-                            }*/
+                                    Button button = new Button(DmlaActivity.this);
+                                    button.setText("下一页");
+                                    if (UIUtils.isDarkMode(DmlaActivity.this)) {
+                                        button.setBackgroundColor(getResources().getColor(R.color.grey_800));
+                                        button.setTextColor(getResources().getColor(R.color.grey_400));
+                                    }
+                                    button.setOnClickListener(new View.OnClickListener() {
+                                        @Override
+                                        public void onClick(View v) {
+                                            startActivity(new Intent(DmlaActivity.this, DmlaActivity.class).putExtra("keyword", keyword).putExtra("page", (Integer.parseInt(page) + 1) + ""));
+                                            finish(); // 关闭当前页
+                                        }
+                                    });
+
+                                    linearLayout.addView(button);
+
+                                    ((LinearLayout) findViewById(R.id.search_result)).addView(textView);
+                                    ((LinearLayout) findViewById(R.id.search_result)).addView(linearLayout);
+                                }
+
+                            } else {
+                                // 只有一页
+                                ((LinearLayout) findViewById(R.id.search_result)).addView(endPageTextView);
+                            }
 
                             ((LinearLayout) findViewById(R.id.search_result)).setVisibility(View.VISIBLE);
                         }
@@ -214,4 +232,5 @@ public class DmlaActivity extends Activity {
 
         return res;
     }
+
 }

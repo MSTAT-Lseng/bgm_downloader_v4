@@ -74,6 +74,8 @@
         <activity android:name=".searchlist.MyselfActivity"/>
         <activity android:name=".searchlist.MyselfViewActivity"/>
         <activity android:name=".searchlist.DmlaActivity"/>
+        <activity android:name=".searchlist.DmlaDetailsActivity"/>
+        <activity android:name=".searchlist.DmlaViewActivity"/>
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>

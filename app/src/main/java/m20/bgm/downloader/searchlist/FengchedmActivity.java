@@ -47,13 +47,6 @@ public class FengchedmActivity extends Activity {
             }
         });
 
-        ((Toolbar) findViewById(R.id.main_toolbar)).setNavigationOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                finish(); // 关闭页面
-            }
-        });
-
         String keyword = getIntent().getStringExtra("keyword"); // 获取关键词
         String page = getIntent().getStringExtra("page"); // 获取页数
 

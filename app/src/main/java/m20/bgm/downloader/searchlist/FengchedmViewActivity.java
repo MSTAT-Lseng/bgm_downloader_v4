@@ -52,6 +52,7 @@ public class FengchedmViewActivity extends AppCompatActivity {
                 .ready()
                 .go(url);
     }
+
     private WebViewClient mWebViewClient = new WebViewClient() {
         @RequiresApi(api = Build.VERSION_CODES.KITKAT)
         @Override

@@ -77,8 +77,8 @@ public class EnliEnliActivity extends Activity {
                             // 没有找到搜索结果
                             ((TextView) findViewById(R.id.search_loading)).setText("没有找到匹配数据");
                         } else {
-                            try {
-                                String item_container = data.substring(data.indexOf("<div class=\"module-items\">"), data.indexOf("<!-- 分页 -->"));
+                            //try {
+                                String item_container = data.substring(data.indexOf("<div class=\"module-items\">"), data.indexOf("<footer id=\"footer\""));
                                 String item[] = item_container.split("module-search-item");
                                 ((TextView) findViewById(R.id.search_loading)).setVisibility(View.GONE);
                                 ((LinearLayout) findViewById(R.id.search_result)).setVisibility(View.VISIBLE);
@@ -173,10 +173,10 @@ public class EnliEnliActivity extends Activity {
                                         ((LinearLayout) findViewById(R.id.search_result)).addView(linearLayout);
                                     }
                                 }
-                            } catch (Exception e) {
+                            /*} catch (Exception e) {
                                 ((TextView) findViewById(R.id.search_loading)).setVisibility(View.VISIBLE);
                                 ((TextView) findViewById(R.id.search_loading)).setText("解析数据失败");
-                            }
+                            }*/
                         }
                     }
                 });

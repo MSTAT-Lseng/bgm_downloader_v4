@@ -35,6 +35,7 @@ import m20.bgm.downloader.searchlist.Buding520Activity;
 import m20.bgm.downloader.searchlist.Dfys6Activity;
 import m20.bgm.downloader.searchlist.Dm233Activity;
 import m20.bgm.downloader.searchlist.Dmd55Activity;
+import m20.bgm.downloader.searchlist.DmlaActivity;
 import m20.bgm.downloader.searchlist.EnliEnliActivity;
 import m20.bgm.downloader.searchlist.FengchedmActivity;
 import m20.bgm.downloader.searchlist.HaliHaliActivity;
@@ -312,6 +313,14 @@ public class SearchActivity extends Activity {
             }
         });
 
+        // 动漫啦
+        ((LinearLayout) findViewById(R.id.search_dmla)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startListActivity(20, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
+            }
+        });
+
         // 深色模式适配
         if (UIUtils.isDarkMode(this)) {
 
@@ -355,6 +364,7 @@ public class SearchActivity extends Activity {
             ((TextView) findViewById(R.id.search_dfys6_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_dm233_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_myself_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_dmla_text)).setTextColor(getResources().getColor(R.color.grey_400));
 
             ((TextView) findViewById(R.id.moresi_hint)).setTextColor(getResources().getColor(R.color.grey_600)); // 更多搜索源
             ((TextView) findViewById(R.id.customsi_titletext)).setTextColor(getResources().getColor(R.color.grey_600)); // 自定义搜索源
@@ -474,6 +484,11 @@ public class SearchActivity extends Activity {
                     // Myself 动漫
                     startActivity(new Intent(activity, MyselfActivity.class).putExtra("keyword", keyword).putExtra("page", "1").putExtra("requrl", "https://myself-bbs.com/search.php?searchsubmit=yes"));
                     addSearchHistory(keyword, "Myself动漫", activity); // 添加搜索记录
+                    break;
+                case 20:
+                    // 动漫啦
+                    startActivity(new Intent(activity, DmlaActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
+                    addSearchHistory(keyword, "动漫啦", activity); // 添加搜索记录
                     break;
             }
         }
