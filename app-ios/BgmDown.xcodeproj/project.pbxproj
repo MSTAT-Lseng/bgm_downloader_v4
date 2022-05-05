@@ -1,0 +1,900 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		071A404926955FF100CE68C6 /* FinderScreen.m in Sources */ = {isa = PBXBuildFile; fileRef = 071A404826955FF100CE68C6 /* FinderScreen.m */; };
+		0752FCDF2685C61400EAA580 /* moreViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0752FCDE2685C61400EAA580 /* moreViewController.m */; };
+		076D5803269931B500E65340 /* collectionView.m in Sources */ = {isa = PBXBuildFile; fileRef = 076D5802269931B500E65340 /* collectionView.m */; };
+		077DD5F4269D450500035910 /* commonPreviewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 077DD5F3269D450500035910 /* commonPreviewController.m */; };
+		0794D0862686B074008D08C5 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0794D0852686B073008D08C5 /* WebKit.framework */; };
+		0794D08D2686C18F008D08C5 /* assets in Resources */ = {isa = PBXBuildFile; fileRef = 0794D08C2686C18E008D08C5 /* assets */; };
+		07DC9660268473CE00D5C80E /* slViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 07DC965F268473CD00D5C80E /* slViewController.m */; };
+		07DD0C2326C611E700604568 /* MBProgressHUD.m in Sources */ = {isa = PBXBuildFile; fileRef = 07DD0C2126C611E600604568 /* MBProgressHUD.m */; };
+		07E362452689827B006F464A /* aboutViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 07E362442689827B006F464A /* aboutViewController.m */; };
+		07F8D0F72683201D002E62C7 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 07F8D0F62683201D002E62C7 /* AppDelegate.m */; };
+		07F8D0FA2683201D002E62C7 /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 07F8D0F92683201D002E62C7 /* SceneDelegate.m */; };
+		07F8D0FD2683201D002E62C7 /* ViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 07F8D0FC2683201D002E62C7 /* ViewController.m */; };
+		07F8D1002683201D002E62C7 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 07F8D0FE2683201D002E62C7 /* Main.storyboard */; };
+		07F8D10226832036002E62C7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 07F8D10126832036002E62C7 /* Assets.xcassets */; };
+		07F8D10526832036002E62C7 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 07F8D10326832036002E62C7 /* LaunchScreen.storyboard */; };
+		07F8D10826832036002E62C7 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 07F8D10726832036002E62C7 /* main.m */; };
+		07F8D11226832038002E62C7 /* ____Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 07F8D11126832038002E62C7 /* ____Tests.m */; };
+		07F8D11C26832038002E62C7 /* ____UITests.m in Sources */ = {isa = PBXBuildFile; fileRef = 07F8D11B26832038002E62C7 /* ____UITests.m */; };
+		5504231993B0ADBC396E352A /* Pods_BgmDownTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90ABF2AFFCAE1727800B2639 /* Pods_BgmDownTests.framework */; };
+		78BFF9E50CEF940E69D65818 /* Pods_BgmDown.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9EDD4088682EF1BA454A31AC /* Pods_BgmDown.framework */; };
+		BB6C836B62B25D49388BB5BB /* Pods_BgmDown_BgmDownUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C9E1632542F4C438CF818C27 /* Pods_BgmDown_BgmDownUITests.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		07F8D10E26832038002E62C7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 07F8D0EA2683201C002E62C7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 07F8D0F12683201C002E62C7;
+			remoteInfo = "番剧下载";
+		};
+		07F8D11826832038002E62C7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 07F8D0EA2683201C002E62C7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 07F8D0F12683201C002E62C7;
+			remoteInfo = "番剧下载";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		071A404726955FDA00CE68C6 /* FinderScreen.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FinderScreen.h; sourceTree = "<group>"; };
+		071A404826955FF100CE68C6 /* FinderScreen.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FinderScreen.m; sourceTree = "<group>"; };
+		0752FCDE2685C61400EAA580 /* moreViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = moreViewController.m; sourceTree = "<group>"; };
+		0752FCE02685C62E00EAA580 /* moreViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = moreViewController.h; sourceTree = "<group>"; };
+		076D5802269931B500E65340 /* collectionView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = collectionView.m; sourceTree = "<group>"; };
+		076D5804269931D900E65340 /* collectionView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = collectionView.h; sourceTree = "<group>"; };
+		077DD5F2269D450500035910 /* commonPreviewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = commonPreviewController.h; sourceTree = "<group>"; };
+		077DD5F3269D450500035910 /* commonPreviewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = commonPreviewController.m; sourceTree = "<group>"; };
+		0794D0852686B073008D08C5 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		0794D08C2686C18E008D08C5 /* assets */ = {isa = PBXFileReference; lastKnownFileType = folder; path = assets; sourceTree = "<group>"; };
+		07DC965F268473CD00D5C80E /* slViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = slViewController.m; sourceTree = "<group>"; };
+		07DC9661268473F800D5C80E /* slViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = slViewController.h; sourceTree = "<group>"; };
+		07DD0C2126C611E600604568 /* MBProgressHUD.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MBProgressHUD.m; sourceTree = "<group>"; };
+		07DD0C2226C611E700604568 /* MBProgressHUD.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MBProgressHUD.h; sourceTree = "<group>"; };
+		07E362432689825F006F464A /* aboutViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = aboutViewController.h; sourceTree = "<group>"; };
+		07E362442689827B006F464A /* aboutViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = aboutViewController.m; sourceTree = "<group>"; };
+		07F8D0F22683201D002E62C7 /* BgmDown.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BgmDown.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		07F8D0F52683201D002E62C7 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
+		07F8D0F62683201D002E62C7 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+		07F8D0F82683201D002E62C7 /* SceneDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SceneDelegate.h; sourceTree = "<group>"; };
+		07F8D0F92683201D002E62C7 /* SceneDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SceneDelegate.m; sourceTree = "<group>"; };
+		07F8D0FB2683201D002E62C7 /* ViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ViewController.h; sourceTree = "<group>"; };
+		07F8D0FC2683201D002E62C7 /* ViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ViewController.m; sourceTree = "<group>"; };
+		07F8D0FF2683201D002E62C7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		07F8D10126832036002E62C7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		07F8D10426832036002E62C7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		07F8D10626832036002E62C7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		07F8D10726832036002E62C7 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		07F8D10D26832038002E62C7 /* BgmDownTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BgmDownTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		07F8D11126832038002E62C7 /* ____Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "____Tests.m"; sourceTree = "<group>"; };
+		07F8D11726832038002E62C7 /* BgmDownUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BgmDownUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		07F8D11B26832038002E62C7 /* ____UITests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "____UITests.m"; sourceTree = "<group>"; };
+		2B174AF34CE5BA2C3123CA0C /* Pods-番剧下载-番剧下载UITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-番剧下载-番剧下载UITests.release.xcconfig"; path = "Target Support Files/Pods-番剧下载-番剧下载UITests/Pods-番剧下载-番剧下载UITests.release.xcconfig"; sourceTree = "<group>"; };
+		5BCF519518B9C9302FD31444 /* Pods-番剧下载Tests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-番剧下载Tests.debug.xcconfig"; path = "Target Support Files/Pods-番剧下载Tests/Pods-番剧下载Tests.debug.xcconfig"; sourceTree = "<group>"; };
+		69A7F0218A633C1DB4F4286F /* Pods-BgmDown-BgmDownUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BgmDown-BgmDownUITests.debug.xcconfig"; path = "Target Support Files/Pods-BgmDown-BgmDownUITests/Pods-BgmDown-BgmDownUITests.debug.xcconfig"; sourceTree = "<group>"; };
+		7557112A6B910266B3340284 /* Pods-BgmDown-BgmDownUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BgmDown-BgmDownUITests.release.xcconfig"; path = "Target Support Files/Pods-BgmDown-BgmDownUITests/Pods-BgmDown-BgmDownUITests.release.xcconfig"; sourceTree = "<group>"; };
+		895167EF6321EB2112BF230D /* Pods-番剧下载-番剧下载UITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-番剧下载-番剧下载UITests.debug.xcconfig"; path = "Target Support Files/Pods-番剧下载-番剧下载UITests/Pods-番剧下载-番剧下载UITests.debug.xcconfig"; sourceTree = "<group>"; };
+		90ABF2AFFCAE1727800B2639 /* Pods_BgmDownTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_BgmDownTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		93960F72E13CBA387FC96BF8 /* Pods-BgmDown.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BgmDown.release.xcconfig"; path = "Target Support Files/Pods-BgmDown/Pods-BgmDown.release.xcconfig"; sourceTree = "<group>"; };
+		9EDD4088682EF1BA454A31AC /* Pods_BgmDown.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_BgmDown.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		A57D57218F231BD67BCDCD93 /* Pods-番剧下载Tests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-番剧下载Tests.release.xcconfig"; path = "Target Support Files/Pods-番剧下载Tests/Pods-番剧下载Tests.release.xcconfig"; sourceTree = "<group>"; };
+		AA5F4F4360AE29A3B4EAEC02 /* Pods-BgmDownTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BgmDownTests.release.xcconfig"; path = "Target Support Files/Pods-BgmDownTests/Pods-BgmDownTests.release.xcconfig"; sourceTree = "<group>"; };
+		BF73431D60E453F2AC8B5BC7 /* Pods-BgmDown.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BgmDown.debug.xcconfig"; path = "Target Support Files/Pods-BgmDown/Pods-BgmDown.debug.xcconfig"; sourceTree = "<group>"; };
+		C671697387D968D6500EF60E /* Pods-BgmDownTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BgmDownTests.debug.xcconfig"; path = "Target Support Files/Pods-BgmDownTests/Pods-BgmDownTests.debug.xcconfig"; sourceTree = "<group>"; };
+		C9E1632542F4C438CF818C27 /* Pods_BgmDown_BgmDownUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_BgmDown_BgmDownUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA86C136B239C4A8870DA326 /* Pods-番剧下载.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-番剧下载.release.xcconfig"; path = "Target Support Files/Pods-番剧下载/Pods-番剧下载.release.xcconfig"; sourceTree = "<group>"; };
+		E688DA4D03C0248D1CA70354 /* Pods-番剧下载.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-番剧下载.debug.xcconfig"; path = "Target Support Files/Pods-番剧下载/Pods-番剧下载.debug.xcconfig"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		07F8D0EF2683201C002E62C7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0794D0862686B074008D08C5 /* WebKit.framework in Frameworks */,
+				78BFF9E50CEF940E69D65818 /* Pods_BgmDown.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		07F8D10A26832038002E62C7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5504231993B0ADBC396E352A /* Pods_BgmDownTests.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		07F8D11426832038002E62C7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB6C836B62B25D49388BB5BB /* Pods_BgmDown_BgmDownUITests.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0752FCE22685C66E00EAA580 /* MoreScreen */ = {
+			isa = PBXGroup;
+			children = (
+				0752FCE02685C62E00EAA580 /* moreViewController.h */,
+				0752FCDE2685C61400EAA580 /* moreViewController.m */,
+				07E362432689825F006F464A /* aboutViewController.h */,
+				07E362442689827B006F464A /* aboutViewController.m */,
+			);
+			name = MoreScreen;
+			sourceTree = "<group>";
+		};
+		076D58002699312D00E65340 /* FinderScreen */ = {
+			isa = PBXGroup;
+			children = (
+				071A404726955FDA00CE68C6 /* FinderScreen.h */,
+				071A404826955FF100CE68C6 /* FinderScreen.m */,
+			);
+			name = FinderScreen;
+			sourceTree = "<group>";
+		};
+		076D58012699315400E65340 /* CollectionScreen */ = {
+			isa = PBXGroup;
+			children = (
+				076D5804269931D900E65340 /* collectionView.h */,
+				076D5802269931B500E65340 /* collectionView.m */,
+			);
+			name = CollectionScreen;
+			sourceTree = "<group>";
+		};
+		077DD5EE269D43F900035910 /* CommonPreviewScreen */ = {
+			isa = PBXGroup;
+			children = (
+				077DD5F2269D450500035910 /* commonPreviewController.h */,
+				077DD5F3269D450500035910 /* commonPreviewController.m */,
+			);
+			name = CommonPreviewScreen;
+			sourceTree = "<group>";
+		};
+		0794D0842686B072008D08C5 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				0794D0852686B073008D08C5 /* WebKit.framework */,
+				9EDD4088682EF1BA454A31AC /* Pods_BgmDown.framework */,
+				C9E1632542F4C438CF818C27 /* Pods_BgmDown_BgmDownUITests.framework */,
+				90ABF2AFFCAE1727800B2639 /* Pods_BgmDownTests.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		07DC96622684747300D5C80E /* MainScreen */ = {
+			isa = PBXGroup;
+			children = (
+				07DC9661268473F800D5C80E /* slViewController.h */,
+				07DC965F268473CD00D5C80E /* slViewController.m */,
+			);
+			name = MainScreen;
+			sourceTree = "<group>";
+		};
+		07DD0C2026C6115E00604568 /* MBProgressHUD */ = {
+			isa = PBXGroup;
+			children = (
+				07DD0C2226C611E700604568 /* MBProgressHUD.h */,
+				07DD0C2126C611E600604568 /* MBProgressHUD.m */,
+			);
+			name = MBProgressHUD;
+			sourceTree = "<group>";
+		};
+		07F8D0E92683201C002E62C7 = {
+			isa = PBXGroup;
+			children = (
+				07F8D0F42683201D002E62C7 /* BgmDown */,
+				07F8D11026832038002E62C7 /* BgmDownTests */,
+				07F8D11A26832038002E62C7 /* BgmDownUITests */,
+				07F8D0F32683201D002E62C7 /* Products */,
+				0794D0842686B072008D08C5 /* Frameworks */,
+				CAC257AA447EF0D95F93AD91 /* Pods */,
+			);
+			sourceTree = "<group>";
+		};
+		07F8D0F32683201D002E62C7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				07F8D0F22683201D002E62C7 /* BgmDown.app */,
+				07F8D10D26832038002E62C7 /* BgmDownTests.xctest */,
+				07F8D11726832038002E62C7 /* BgmDownUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		07F8D0F42683201D002E62C7 /* BgmDown */ = {
+			isa = PBXGroup;
+			children = (
+				07DD0C2026C6115E00604568 /* MBProgressHUD */,
+				0794D08C2686C18E008D08C5 /* assets */,
+				07F8D0F52683201D002E62C7 /* AppDelegate.h */,
+				07F8D0F62683201D002E62C7 /* AppDelegate.m */,
+				07F8D0F82683201D002E62C7 /* SceneDelegate.h */,
+				07F8D0F92683201D002E62C7 /* SceneDelegate.m */,
+				07F8D0FB2683201D002E62C7 /* ViewController.h */,
+				07F8D0FC2683201D002E62C7 /* ViewController.m */,
+				077DD5EE269D43F900035910 /* CommonPreviewScreen */,
+				07DC96622684747300D5C80E /* MainScreen */,
+				0752FCE22685C66E00EAA580 /* MoreScreen */,
+				076D58002699312D00E65340 /* FinderScreen */,
+				076D58012699315400E65340 /* CollectionScreen */,
+				07F8D0FE2683201D002E62C7 /* Main.storyboard */,
+				07F8D10126832036002E62C7 /* Assets.xcassets */,
+				07F8D10326832036002E62C7 /* LaunchScreen.storyboard */,
+				07F8D10626832036002E62C7 /* Info.plist */,
+				07F8D10726832036002E62C7 /* main.m */,
+			);
+			path = BgmDown;
+			sourceTree = "<group>";
+		};
+		07F8D11026832038002E62C7 /* BgmDownTests */ = {
+			isa = PBXGroup;
+			children = (
+				07F8D11126832038002E62C7 /* ____Tests.m */,
+			);
+			path = BgmDownTests;
+			sourceTree = "<group>";
+		};
+		07F8D11A26832038002E62C7 /* BgmDownUITests */ = {
+			isa = PBXGroup;
+			children = (
+				07F8D11B26832038002E62C7 /* ____UITests.m */,
+			);
+			path = BgmDownUITests;
+			sourceTree = "<group>";
+		};
+		CAC257AA447EF0D95F93AD91 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				E688DA4D03C0248D1CA70354 /* Pods-番剧下载.debug.xcconfig */,
+				DA86C136B239C4A8870DA326 /* Pods-番剧下载.release.xcconfig */,
+				895167EF6321EB2112BF230D /* Pods-番剧下载-番剧下载UITests.debug.xcconfig */,
+				2B174AF34CE5BA2C3123CA0C /* Pods-番剧下载-番剧下载UITests.release.xcconfig */,
+				5BCF519518B9C9302FD31444 /* Pods-番剧下载Tests.debug.xcconfig */,
+				A57D57218F231BD67BCDCD93 /* Pods-番剧下载Tests.release.xcconfig */,
+				BF73431D60E453F2AC8B5BC7 /* Pods-BgmDown.debug.xcconfig */,
+				93960F72E13CBA387FC96BF8 /* Pods-BgmDown.release.xcconfig */,
+				69A7F0218A633C1DB4F4286F /* Pods-BgmDown-BgmDownUITests.debug.xcconfig */,
+				7557112A6B910266B3340284 /* Pods-BgmDown-BgmDownUITests.release.xcconfig */,
+				C671697387D968D6500EF60E /* Pods-BgmDownTests.debug.xcconfig */,
+				AA5F4F4360AE29A3B4EAEC02 /* Pods-BgmDownTests.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		07F8D0F12683201C002E62C7 /* BgmDown */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 07F8D11F26832038002E62C7 /* Build configuration list for PBXNativeTarget "BgmDown" */;
+			buildPhases = (
+				191D58E40722FFE828E46678 /* [CP] Check Pods Manifest.lock */,
+				07F8D0EE2683201C002E62C7 /* Sources */,
+				07F8D0EF2683201C002E62C7 /* Frameworks */,
+				07F8D0F02683201C002E62C7 /* Resources */,
+				F08D61847D3BAA53F09AC190 /* [CP] Embed Pods Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BgmDown;
+			productName = "番剧下载";
+			productReference = 07F8D0F22683201D002E62C7 /* BgmDown.app */;
+			productType = "com.apple.product-type.application";
+		};
+		07F8D10C26832038002E62C7 /* BgmDownTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 07F8D12226832038002E62C7 /* Build configuration list for PBXNativeTarget "BgmDownTests" */;
+			buildPhases = (
+				3BCFE0F9105FFC3520D2A1C6 /* [CP] Check Pods Manifest.lock */,
+				07F8D10926832038002E62C7 /* Sources */,
+				07F8D10A26832038002E62C7 /* Frameworks */,
+				07F8D10B26832038002E62C7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				07F8D10F26832038002E62C7 /* PBXTargetDependency */,
+			);
+			name = BgmDownTests;
+			productName = "番剧下载Tests";
+			productReference = 07F8D10D26832038002E62C7 /* BgmDownTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		07F8D11626832038002E62C7 /* BgmDownUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 07F8D12526832038002E62C7 /* Build configuration list for PBXNativeTarget "BgmDownUITests" */;
+			buildPhases = (
+				DF4A92E5AD4C21084D195466 /* [CP] Check Pods Manifest.lock */,
+				07F8D11326832038002E62C7 /* Sources */,
+				07F8D11426832038002E62C7 /* Frameworks */,
+				07F8D11526832038002E62C7 /* Resources */,
+				D6F6667FFCC94B3BF91F8A81 /* [CP] Embed Pods Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				07F8D11926832038002E62C7 /* PBXTargetDependency */,
+			);
+			name = BgmDownUITests;
+			productName = "番剧下载UITests";
+			productReference = 07F8D11726832038002E62C7 /* BgmDownUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		07F8D0EA2683201C002E62C7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1300;
+				TargetAttributes = {
+					07F8D0F12683201C002E62C7 = {
+						CreatedOnToolsVersion = 13.0;
+					};
+					07F8D10C26832038002E62C7 = {
+						CreatedOnToolsVersion = 13.0;
+						TestTargetID = 07F8D0F12683201C002E62C7;
+					};
+					07F8D11626832038002E62C7 = {
+						CreatedOnToolsVersion = 13.0;
+						TestTargetID = 07F8D0F12683201C002E62C7;
+					};
+				};
+			};
+			buildConfigurationList = 07F8D0ED2683201C002E62C7 /* Build configuration list for PBXProject "BgmDown" */;
+			compatibilityVersion = "Xcode 12.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 07F8D0E92683201C002E62C7;
+			productRefGroup = 07F8D0F32683201D002E62C7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				07F8D0F12683201C002E62C7 /* BgmDown */,
+				07F8D10C26832038002E62C7 /* BgmDownTests */,
+				07F8D11626832038002E62C7 /* BgmDownUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		07F8D0F02683201C002E62C7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				07F8D10526832036002E62C7 /* LaunchScreen.storyboard in Resources */,
+				0794D08D2686C18F008D08C5 /* assets in Resources */,
+				07F8D10226832036002E62C7 /* Assets.xcassets in Resources */,
+				07F8D1002683201D002E62C7 /* Main.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		07F8D10B26832038002E62C7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		07F8D11526832038002E62C7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		191D58E40722FFE828E46678 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-BgmDown-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		3BCFE0F9105FFC3520D2A1C6 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-BgmDownTests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		D6F6667FFCC94B3BF91F8A81 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-BgmDown-BgmDownUITests/Pods-BgmDown-BgmDownUITests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-BgmDown-BgmDownUITests/Pods-BgmDown-BgmDownUITests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-BgmDown-BgmDownUITests/Pods-BgmDown-BgmDownUITests-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		DF4A92E5AD4C21084D195466 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-BgmDown-BgmDownUITests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		F08D61847D3BAA53F09AC190 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-BgmDown/Pods-BgmDown-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-BgmDown/Pods-BgmDown-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-BgmDown/Pods-BgmDown-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		07F8D0EE2683201C002E62C7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				07F8D0FD2683201D002E62C7 /* ViewController.m in Sources */,
+				071A404926955FF100CE68C6 /* FinderScreen.m in Sources */,
+				077DD5F4269D450500035910 /* commonPreviewController.m in Sources */,
+				076D5803269931B500E65340 /* collectionView.m in Sources */,
+				07DD0C2326C611E700604568 /* MBProgressHUD.m in Sources */,
+				0752FCDF2685C61400EAA580 /* moreViewController.m in Sources */,
+				07E362452689827B006F464A /* aboutViewController.m in Sources */,
+				07F8D0F72683201D002E62C7 /* AppDelegate.m in Sources */,
+				07DC9660268473CE00D5C80E /* slViewController.m in Sources */,
+				07F8D10826832036002E62C7 /* main.m in Sources */,
+				07F8D0FA2683201D002E62C7 /* SceneDelegate.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		07F8D10926832038002E62C7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				07F8D11226832038002E62C7 /* ____Tests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		07F8D11326832038002E62C7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				07F8D11C26832038002E62C7 /* ____UITests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		07F8D10F26832038002E62C7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 07F8D0F12683201C002E62C7 /* BgmDown */;
+			targetProxy = 07F8D10E26832038002E62C7 /* PBXContainerItemProxy */;
+		};
+		07F8D11926832038002E62C7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 07F8D0F12683201C002E62C7 /* BgmDown */;
+			targetProxy = 07F8D11826832038002E62C7 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		07F8D0FE2683201D002E62C7 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				07F8D0FF2683201D002E62C7 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		07F8D10326832036002E62C7 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				07F8D10426832036002E62C7 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		07F8D11D26832038002E62C7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		07F8D11E26832038002E62C7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		07F8D12026832038002E62C7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BF73431D60E453F2AC8B5BC7 /* Pods-BgmDown.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YOUR_TEAM_ID;
+				ENABLE_BITCODE = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BgmDown/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "番剧下载";
+				INFOPLIST_KEY_CFBundleExecutable = BgmDown;
+				INFOPLIST_KEY_CFBundleName = BgmDown;
+				INFOPLIST_KEY_CFBundleVersion = 1;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.8;
+				PRODUCT_BUNDLE_IDENTIFIER = m20.bgm.downloader.oc;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		07F8D12126832038002E62C7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 93960F72E13CBA387FC96BF8 /* Pods-BgmDown.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YOUR_TEAM_ID;
+				ENABLE_BITCODE = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BgmDown/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "番剧下载";
+				INFOPLIST_KEY_CFBundleExecutable = BgmDown;
+				INFOPLIST_KEY_CFBundleName = BgmDown;
+				INFOPLIST_KEY_CFBundleVersion = 1;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.8;
+				PRODUCT_BUNDLE_IDENTIFIER = m20.bgm.downloader.oc;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		07F8D12326832038002E62C7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C671697387D968D6500EF60E /* Pods-BgmDownTests.debug.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YOUR_TEAM_ID;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "m20.bgm.downloader.----Tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BgmDown.app/BgmDown";
+			};
+			name = Debug;
+		};
+		07F8D12426832038002E62C7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AA5F4F4360AE29A3B4EAEC02 /* Pods-BgmDownTests.release.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YOUR_TEAM_ID;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "m20.bgm.downloader.----Tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BgmDown.app/BgmDown";
+			};
+			name = Release;
+		};
+		07F8D12626832038002E62C7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 69A7F0218A633C1DB4F4286F /* Pods-BgmDown-BgmDownUITests.debug.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YOUR_TEAM_ID;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "m20.bgm.downloader.----UITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "番剧下载";
+			};
+			name = Debug;
+		};
+		07F8D12726832038002E62C7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7557112A6B910266B3340284 /* Pods-BgmDown-BgmDownUITests.release.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YOUR_TEAM_ID;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "m20.bgm.downloader.----UITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "番剧下载";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		07F8D0ED2683201C002E62C7 /* Build configuration list for PBXProject "BgmDown" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				07F8D11D26832038002E62C7 /* Debug */,
+				07F8D11E26832038002E62C7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		07F8D11F26832038002E62C7 /* Build configuration list for PBXNativeTarget "BgmDown" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				07F8D12026832038002E62C7 /* Debug */,
+				07F8D12126832038002E62C7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		07F8D12226832038002E62C7 /* Build configuration list for PBXNativeTarget "BgmDownTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				07F8D12326832038002E62C7 /* Debug */,
+				07F8D12426832038002E62C7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		07F8D12526832038002E62C7 /* Build configuration list for PBXNativeTarget "BgmDownUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				07F8D12626832038002E62C7 /* Debug */,
+				07F8D12726832038002E62C7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 07F8D0EA2683201C002E62C7 /* Project object */;
+}
