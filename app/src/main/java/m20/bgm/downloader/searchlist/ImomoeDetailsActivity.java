@@ -108,18 +108,18 @@ public class ImomoeDetailsActivity extends Activity {
 
             @Override
             public void onResponse(Call call, Response response) throws IOException {
-                final String data = new String(response.body().bytes(), "GB2312"); // 获取的数据
+                String data = response.body().string(); // 响应的数据
                 ImomoeDetailsActivity.this.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
                         ((TextView) findViewById(R.id.details_loading)).setVisibility(View.GONE); // 隐藏正在加载提示
-                        try {
+                        //try {
 
                             // 番剧介绍解析
                             try {
-                                String introduce_data = data.substring(data.indexOf("动漫介绍</li>") + "动漫介绍</li>".length(), data.lastIndexOf("<script>WRITE_right_ad3();</script>"));
+                                String introduce_data = "<div id=\"intro_text\">" + data.substring(data.indexOf("<div class=\"col-pd text-collapse content\">") + "<div class=\"col-pd text-collapse content\">".length(), data.lastIndexOf("<!-- 剧情简介-->"));
                                 // 番剧介绍
-                                String introduce = Jsoup.parse("<p id=\"introduce\">" + introduce_data.substring(introduce_data.indexOf("<div class=\"info\">") + "<div class=\"info\">".length(), introduce_data.lastIndexOf("</div>")) + "</p>").getElementById("introduce").text();
+                                String introduce = Jsoup.parse(introduce_data).getElementsByClass("data").first().text();
                                 ((TextView) findViewById(R.id.details_introduce_content)).setText(introduce);
                                 ((LinearLayout) findViewById(R.id.details_introduce)).setVisibility(View.VISIBLE); // 显示番剧介绍
                             } catch (Exception e) {
@@ -127,13 +127,13 @@ public class ImomoeDetailsActivity extends Activity {
                             }
 
                             // 番剧剧集解析
-                            try {
-                                String playlist_data = data.substring(data.indexOf("style=\"margin:15px 0 0 -4px\"><span class=\"bds_more\">"), data.lastIndexOf("相关系列动漫：</h4>"));
-                                String[] playlist = playlist_data.split("<ul class=\"menu0\">"); // 播放地址列表
+                            //try {
+                                String playlist_data = data.substring(data.indexOf("<a class=\"more sort-button pull-right\" href=\"javascript:;\"><i class=\"fa fa-sort-amount-asc\"></i>"), data.indexOf("<div id=\"playlist"));
+                                String[] playlist = playlist_data.split("<li"); // 播放地址列表
                                 for (int i = 1; i < playlist.length; i++) {
                                     String playlist_info = playlist[i];
                                     TextView textView = new TextView(ImomoeDetailsActivity.this);
-                                    textView.setText(Jsoup.parse("<p id=\"playinfo\">" + playlist_info.substring(playlist_info.indexOf("<li class=\"on\">") + "<li class=\"on\">".length(), playlist_info.lastIndexOf("</li><li class=\"on\"><a id=\"")) + "</p>").getElementById("playinfo").text());
+                                    textView.setText(Jsoup.parse("<p id=\"playinfo\">" + playlist_info.substring(playlist_info.indexOf("data-toggle=\"tab\">") + "data-toggle=\"tab\">".length(), playlist_info.lastIndexOf("</li>")) + "</p>").getElementById("playinfo").text());
                                     textView.setPadding(0, 0, 20, 20);
                                     if (UIUtils.isDarkMode(ImomoeDetailsActivity.this)) {
                                         textView.setTextColor(getResources().getColor(R.color.grey_400));
@@ -150,67 +150,74 @@ public class ImomoeDetailsActivity extends Activity {
                                         ((LinearLayout) findViewById(R.id.details_playlist_frame)).setVisibility(View.VISIBLE); // 显示剧集列表区域
                                     }
 
-                                    String[] playlist_bgm = playlist_info.split("' href='");
+                                    String[] playlist_bgm = data.split("<div id=\"playlist");
                                     for (int i2 = 1; i2 < playlist_bgm.length; i2++) {
                                         String list_bgm = playlist_bgm[i2];
-                                        // 剧集链接
-                                        String list_link = UrlUtils.pathConvert(list_bgm.substring(0, list_bgm.lastIndexOf("' target=\"_blank\">")), "www.imomoe.live", "http");
-                                        // 剧集名称
-                                        String list_name = Jsoup.parse("<p id=\"name\">" + list_bgm.substring(list_bgm.indexOf(" target=\"_blank\">") + " target=\"_blank\">".length(), list_bgm.lastIndexOf("</a>")) + "</p>").getElementById("name").text();
 
-                                        Button button = new Button(ImomoeDetailsActivity.this);
-                                        button.setText(list_name);
-                                        if (UIUtils.isDarkMode(ImomoeDetailsActivity.this)) {
-                                            button.setBackgroundColor(getResources().getColor(R.color.grey_900));
-                                            button.setTextColor(getResources().getColor(R.color.grey_400));
-                                        }
-                                        button.setOnLongClickListener(new View.OnLongClickListener() {
-                                            @Override
-                                            public boolean onLongClick(View v) {
-                                                // 稍后再看功能适配
-                                                final String [] longClickSelection ={"在浏览器中打开","添加到稍后再看"};
-                                                AlertDialog.Builder items = new AlertDialog.Builder(ImomoeDetailsActivity.this);
-                                                items.setTitle("选择操作");
-                                                items.setItems(longClickSelection, new DialogInterface.OnClickListener() {
-                                                    @Override
-                                                    public void onClick(DialogInterface dialog, int which) {
-                                                        if (longClickSelection[which].toString().equals("在浏览器中打开")) {
-                                                            IntentUtils.openUrl(list_link, ImomoeDetailsActivity.this); // 用浏览器打开
-                                                        } else if (longClickSelection[which].toString().equals("添加到稍后再看")) {
-                                                            //添加到稍后再看
-                                                            double id_random = Math.random();
-                                                            String pkgdata = new WaitingWatchUtils().createWWCFormat(id_random, "樱花动漫", bgm_name + " " + button.getText(), list_link);
-                                                            new WaitingWatchUtils().insertKeyword(pkgdata, ImomoeDetailsActivity.this);
-                                                            Toast.makeText(ImomoeDetailsActivity.this, "添加到稍后再看成功", Toast.LENGTH_SHORT).show();
+                                        String[] list_bgm_list = list_bgm.split("<li class=\"col-lg-10 col-md-8 col-sm-6 col-xs-4\">");
+                                        for (int bgmi = 1; bgmi < list_bgm_list.length; bgmi++) {
+                                            // 剧集链接
+                                            // String list_link = UrlUtils.pathConvert(list_bgm.substring(0, list_bgm.lastIndexOf("' target=\"_blank\">")), "www.imomoe.live", "http");
+                                            String list_link = "http://www.baidu.com/";
+                                            // 剧集名称
+                                            //String list_name = Jsoup.parse("<p id=\"name\">" + list_bgm.substring(list_bgm.indexOf(" target=\"_blank\">") + " target=\"_blank\">".length(), list_bgm.lastIndexOf("</a>")) + "</p>").getElementById("name").text();
+                                            String list_name = list_bgm_list[bgmi];
+
+                                            Button button = new Button(ImomoeDetailsActivity.this);
+                                            button.setText(list_name);
+                                            if (UIUtils.isDarkMode(ImomoeDetailsActivity.this)) {
+                                                button.setBackgroundColor(getResources().getColor(R.color.grey_900));
+                                                button.setTextColor(getResources().getColor(R.color.grey_400));
+                                            }
+                                            button.setOnLongClickListener(new View.OnLongClickListener() {
+                                                @Override
+                                                public boolean onLongClick(View v) {
+                                                    // 稍后再看功能适配
+                                                    final String [] longClickSelection ={"在浏览器中打开","添加到稍后再看"};
+                                                    AlertDialog.Builder items = new AlertDialog.Builder(ImomoeDetailsActivity.this);
+                                                    items.setTitle("选择操作");
+                                                    items.setItems(longClickSelection, new DialogInterface.OnClickListener() {
+                                                        @Override
+                                                        public void onClick(DialogInterface dialog, int which) {
+                                                            if (longClickSelection[which].toString().equals("在浏览器中打开")) {
+                                                                IntentUtils.openUrl(list_link, ImomoeDetailsActivity.this); // 用浏览器打开
+                                                            } else if (longClickSelection[which].toString().equals("添加到稍后再看")) {
+                                                                //添加到稍后再看
+                                                                double id_random = Math.random();
+                                                                String pkgdata = new WaitingWatchUtils().createWWCFormat(id_random, "樱花动漫", bgm_name + " " + button.getText(), list_link);
+                                                                new WaitingWatchUtils().insertKeyword(pkgdata, ImomoeDetailsActivity.this);
+                                                                Toast.makeText(ImomoeDetailsActivity.this, "添加到稍后再看成功", Toast.LENGTH_SHORT).show();
+                                                            }
                                                         }
-                                                    }
-                                                });
-                                                items.create().show();
+                                                    });
+                                                    items.create().show();
 
-                                                return true;
-                                            }
-                                        });
+                                                    return true;
+                                                }
+                                            });
 
-                                        button.setOnClickListener(new View.OnClickListener() {
-                                            @Override
-                                            public void onClick(View v) {
-                                                startActivity(new Intent(ImomoeDetailsActivity.this, ImomoeViewActivity.class).putExtra("url", list_link)); // 在线观看页面跳转
-                                            }
-                                        });
+                                            button.setOnClickListener(new View.OnClickListener() {
+                                                @Override
+                                                public void onClick(View v) {
+                                                    startActivity(new Intent(ImomoeDetailsActivity.this, ImomoeViewActivity.class).putExtra("url", list_link)); // 在线观看页面跳转
+                                                }
+                                            });
 
-                                        flexboxLayout.addView(button);
+                                            flexboxLayout.addView(button);
+                                        }
+
                                     }
 
-                                    ((LinearLayout) findViewById(R.id.details_playlist_frame)).addView(flexboxLayout); // 添加剧集列表
+                                    ((LinearLayout) findViewById(R.id.details_playlist_frame)).addView(flexboxLayout); // 添加剧集列表*/
                                 }
-                            } catch (Exception e) {
-                                Log.e("imomoe_bgmplaylist", e.toString());
-                            }
+                            //} catch (Exception e) {
+                             //   Log.e("imomoe_bgmplaylist", e.toString());
+                            //}
 
                             ((LinearLayout) findViewById(R.id.details_bgminfo_frame)).setVisibility(View.VISIBLE); // 显示番剧详细信息
-                        } catch (Exception e) {
-                            Log.e("imomoe_parse_error", e.toString());
-                        }
+                        //} catch (Exception e) {
+                        //   Log.e("imomoe_parse_error", e.toString());
+                        //}
                     }
                 });
             }

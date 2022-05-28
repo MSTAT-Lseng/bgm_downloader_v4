@@ -12,6 +12,7 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
@@ -21,10 +22,12 @@ import org.xutils.x;
 
 import java.io.IOException;
 import java.net.URLEncoder;
+import java.nio.charset.Charset;
 import java.util.HashMap;
 import java.util.Map;
 
 import m20.bgm.downloader.R;
+import m20.bgm.downloader.searchlist.utils.ImomoeCookieStorageUtils;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
@@ -37,6 +40,7 @@ import okhttp3.RequestBody;
 import okhttp3.Response;
 
 public class ImomoeActivity extends Activity {
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -56,13 +60,15 @@ public class ImomoeActivity extends Activity {
             String keyword_urlencode = URLEncoder.encode(keyword, "GB2312"); // URL 编码的关键词
             Map<String, Object> keyMap = new HashMap<>();
             keyMap.put("page", page);
-            keyMap.put("searchword", keyword_urlencode);
-            keyMap.put("searchtype", "-1"); // 初始化 URL 参数
+            keyMap.put("searchword", keyword_urlencode); // 初始化 URL 参数
+
+            String urlPacked = UrlUtils.getParamUrl("http://www.dmh8.com/search.asp", keyMap).replace("%25", "%");
 
             // 请求数据
             OkHttpClient okHttpClient = new OkHttpClient();
             final Request request = new Request.Builder()
-                    .url(UrlUtils.getParamUrl("http://www.imomoe.live/search.asp", keyMap).replace("%25", "%"))
+                    .url(urlPacked)
+                    .header("Cookie", ImomoeCookieStorageUtils.getCookieStorage(ImomoeActivity.this))
                     .build();
             Call call = okHttpClient.newCall(request);
             call.enqueue(new Callback() {
@@ -78,41 +84,45 @@ public class ImomoeActivity extends Activity {
 
                 @Override
                 public void onResponse(Call call, Response response) throws IOException {
-                    String data = new String(response.body().bytes(), "GB2312"); // 响应的数据
+                    String data = response.body().string(); // 响应的数据
                     ImomoeActivity.this.runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
-                            // 判断是否含有非法字符
-                            if (data.contains("<div id='msg'><div class='msgtitle'>【警告】非法提交：</div>")) {
-                                ((TextView) findViewById(R.id.search_loading)).setText("错误：搜索内容不能包含 > % 等英文特殊标点符号，请去除后重试。");
-                            } else if (data.contains("<ul>对不起，没有找到任何记录,<a")) {
+                            // 判断是否有验证
+                            if (data.contains("<title>系统安全验证</title>")) {
+                                ((TextView) findViewById(R.id.search_loading)).setText("需要进行验证，验证成功后退出该页面重新执行搜索即可查看结果。");
+                                startActivity(new Intent(ImomoeActivity.this, ImomoeCheckActivity.class).putExtra("url", urlPacked));
+                            } else if (data.contains("没有找到您想要的结果哦！您可以 <a class=\"text-color\" href=\"/gbook.html\">“留言反馈”</a> 给我们")) {
                                 // 没有任何记录
                                 ((TextView) findViewById(R.id.search_loading)).setText("没有找到任何记录");
+                            } else if (data.contains("<h4>请不要频繁操作，搜索时间间隔为")) {
+                                // 频繁搜索提示
+                                ((TextView) findViewById(R.id.search_loading)).setText("频繁操作，请等待5秒后重新进行搜素");
                             } else {
                                 // 隐藏正在加载提示
                                 ((TextView) findViewById(R.id.search_loading)).setVisibility(View.GONE); // 隐藏正在加载
 
                                 try {
-                                    String imomoe_list_data = data.substring(data.indexOf("<div class=\"fire l\">"), data.lastIndexOf("<div class=\"sido r\">")); // 截取条目框架
-                                    String[] imomoe_list = imomoe_list_data.split("<li>");
+                                    String imomoe_list_data = data.substring(data.indexOf("<div class=\"myui-panel_bd col-pd clearfix\">"), data.lastIndexOf("<!-- 翻页 -->")); // 截取条目框架
+                                    String[] imomoe_list = imomoe_list_data.split("<li class=\"clearfix\">");
 
                                     for (int i = 1; i < imomoe_list.length; i++) {
                                         String bgm_data = imomoe_list[i];
                                         // 番剧名称
-                                        String bgm_name = Jsoup.parse("<p id=\"title\">" + bgm_data.substring(bgm_data.indexOf("<h2>") + "<h2>".length(), bgm_data.lastIndexOf("</h2>")) + "</p>").getElementById("title").text();
+                                        String bgm_name = Jsoup.parse("<p id=\"title\">" + bgm_data.substring(bgm_data.indexOf("<h4 class=\"title\">") + "<h4 class=\"title\">".length(), bgm_data.lastIndexOf("</h4>")) + "</p>").getElementById("title").text();
                                         // 番剧图像
-                                        String bgm_image = UrlUtils.pathConvert(bgm_data.substring(bgm_data.indexOf("<img src=\"") + "<img src=\"".length(), bgm_data.lastIndexOf("\" alt=\"")), "www.imomoe.live", "http");
+                                        String image_str = bgm_data.substring(bgm_data.indexOf("data-original=\"") + "data-original=\"".length(), bgm_data.lastIndexOf("<span class=\"play hidden-xs\"></span>"));
+                                        String bgm_image = UrlUtils.pathConvert(image_str.substring(0, image_str.indexOf("\">")), "www.dmh8.com", "http");
 
-                                        String[] bgm_info = bgm_data.split("<span>");
-                                        // 番剧别名
-                                        String bgm_othername = Jsoup.parse("<p id=\"othername\">" + bgm_info[1].substring(0, bgm_info[1].lastIndexOf("</span>")) + "</p>").getElementById("othername").text();
-                                        // 番剧其他详细信息
-                                        String bgm_otherinfo = Jsoup.parse("<p id=\"otherinfo\">" + bgm_info[2].substring(0, bgm_info[2].lastIndexOf("</span>")) + "</p>").getElementById("otherinfo").text();
+                                        String bgm_info = bgm_data.substring(bgm_data.indexOf("<div class=\"detail\">"), bgm_data.indexOf("<p class=\"margin-0\">")).replace("</p>", "</p>[bgmintbr]");
+                                        // 详细信息
+                                        String bgmInfo = Jsoup.parse(bgm_info).getElementsByClass("detail").first().text();
+
 
                                         // 番剧链接
-                                        String bgm_link = UrlUtils.pathConvert(bgm_data.substring(bgm_data.indexOf("<a href=\"") + "<a href=\"".length(), bgm_data.lastIndexOf("\" target=\"_blank\">")), "www.imomoe.live", "http");
+                                        String bgm_link = UrlUtils.pathConvert(bgm_data.substring(bgm_data.indexOf("\"btn btn-sm btn-default hidden-xs\" href=\"") + "\"btn btn-sm btn-default hidden-xs\" href=\"".length(), bgm_data.lastIndexOf("\">查看详情 <i ")), "www.dmh8.com", "http");
 
-                                        String item_info_packed = bgm_othername + "\n" + bgm_otherinfo; // 封装详细信息
+                                        String item_info_packed = bgmInfo.replaceFirst(bgm_name, "").replace("[bgmintbr]", "\n").replace("地区：", " 地区：").replace("年份：", " 年份：").replace("详情 >", ""); // 封装详细信息
 
                                         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                                         LayoutInflater layoutInflater = LayoutInflater.from(ImomoeActivity.this);
@@ -136,7 +146,7 @@ public class ImomoeActivity extends Activity {
                                         ((LinearLayout) result_view.findViewById(R.id.common_image_title_subtitle_list_widget)).setOnClickListener(new View.OnClickListener() {
                                             @Override
                                             public void onClick(View v) {
-                                                startActivity(new Intent(ImomoeActivity.this, ImomoeDetailsActivity.class).putExtra("url", bgm_link).putExtra("name", bgm_name).putExtra("image", bgm_image).putExtra("info", item_info_packed)); // 打开番剧详情页面
+                                                startActivity(new Intent(ImomoeActivity.this, ImomoeDetailsActivity.class).putExtra("url", bgm_link).putExtra("name", bgm_name).putExtra("image", bgm_image).putExtra("info", item_info_packed.substring(0, item_info_packed.indexOf("简介")))); // 打开番剧详情页面
                                             }
                                         });
 
@@ -155,14 +165,15 @@ public class ImomoeActivity extends Activity {
                                     endPageTextView.setGravity(Gravity.CENTER);
 
                                     // 判断页数
-                                    if (data.contains("页次:1/1页</span><em class='nolink'>首页</em><em class='nolink'>上一页</em>")) {
+                                    if (!data.contains("\">首页</a></li>")) {
                                         // 只有一页
                                         ((LinearLayout) findViewById(R.id.search_result)).addView(endPageTextView);
                                     } else {
-                                        String page_data = data.substring(data.indexOf("<div class=\"pages\"><span>") + "<div class=\"pages\"><span>".length(), data.lastIndexOf("'>首页</"));
+                                        String page_data0 = data.substring(data.indexOf("<li class=\"visible-xs\"><a class=\"btn btn-warm\">") + "<li class=\"visible-xs\"><a class=\"btn btn-warm\">".length(), data.lastIndexOf("\">下一页</a></li>"));
+                                        String page_data = page_data0.substring(0, page_data0.indexOf("</a></li>"));
                                         String[] page = page_data.split("/");
-                                        String page_current = page[0].substring(page[0].indexOf("页次:") + "页次:".length()); // 当前页次
-                                        String page_total = page[1].substring(0, page[1].lastIndexOf("页")); // 总页次
+                                        String page_current = page[0]; // 当前页次
+                                        String page_total = page[1]; // 总页次
 
                                         // 判断是否是最后一页
                                         if (page_current.equals(page_total)) {

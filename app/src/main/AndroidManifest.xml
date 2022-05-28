@@ -76,6 +76,7 @@
         <activity android:name=".searchlist.DmlaActivity"/>
         <activity android:name=".searchlist.DmlaDetailsActivity"/>
         <activity android:name=".searchlist.DmlaViewActivity"/>
+        <activity android:name=".searchlist.ImomoeCheckActivity"/>
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>
