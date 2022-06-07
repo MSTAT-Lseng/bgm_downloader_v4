@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no, user-scalable=no">
+        <title>FinderScreen</title>
+    </head>
+    <body>
+        <div class="container">
+            <!-- 收藏区域 -->
+            <div class="item_box">
+                <div class="collectionView" onclick="window.webkit.messageHandlers.sendAction.postMessage('collection');">
+                    <h2>添加收藏</h2>
+                    <span>添加后可通过 Tab 栏找到收藏条目</span>
+                </div>
+            </div>
+
+            <!-- 搜索源列表 -->
+            <p class="item_hint_header">搜索源列表</p>
+            <div class="item_box" style="margin-top: 0; margin-bottom: 15px;">
+                <div class="item" onclick="window.webkit.messageHandlers.sendAction.postMessage('mikan');">
+                    <h2>Mikan Project</h2>
+                    <span>磁力搜索</span>
+                </div>
+                <div class="item" onclick="window.webkit.messageHandlers.sendAction.postMessage('silisili');">
+                    <h2>嘶哩嘶哩</h2>
+                </div>
+                <div class="item" onclick="window.webkit.messageHandlers.sendAction.postMessage('imomoe');">
+                    <h2>樱花动漫</h2>
+                </div>
+                <div class="item" onclick="window.webkit.messageHandlers.sendAction.postMessage('agefans');">
+                    <h2>AGE动漫</h2>
+                </div>
+                <div class="item" onclick="window.webkit.messageHandlers.sendAction.postMessage('buding520');">
+                    <h2>布丁 520</h2>
+                </div>
+            </div>
+        </div>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                background: #f2f2f6;
+                border-top: 0.5px solid #a9a9ad;
+                font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            }
+            .item_box {
+                background: #fff;
+                border-radius: 10px;
+                margin: 15px 15px 0px 15px;
+            }
+            .item {
+                border-bottom: 0.5px solid #d0d0d2;
+            }
+            .item:last-child {
+                border-bottom: 0;
+            }
+            .collectionView, .item {
+                padding: 13px 17.5px 13px 17.5px;
+                line-height: 1.25;
+            }
+            .item_hint_header {
+                font-size: 14px;
+                margin: 0;
+                padding: 15px 15px 7px 25px;
+                color: #777;
+            }
+            .collectionView h2, .item h2 {
+                font-weight: normal;
+                margin: 0;
+                padding: 0;
+                font-size: 16px;
+                color: #090909;
+            }
+            .collectionView span, .item span {
+                color: #8a8a8d;
+                font-size: 13px;
+            }
+        </style>
+    </body>
+</html>
