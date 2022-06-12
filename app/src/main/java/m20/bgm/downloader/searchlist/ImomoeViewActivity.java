@@ -96,9 +96,8 @@ public class ImomoeViewActivity extends AppCompatActivity {
             super.onPageFinished(view, url);
             if (!toolbarHint) {
                 Toast.makeText(ImomoeViewActivity.this, "点击页面右上角图标可以复制可供下载的视频链接", Toast.LENGTH_LONG).show();
-                if (agentWeb.getWebCreator().getWebView().getUrl().startsWith("http://www.imomoe.live/player/")) {
                     try {
-                        agentWeb.getWebCreator().getWebView().evaluateJavascript("javascript:document.getElementById(\"play2\").src;", new ValueCallback<String>() {
+                        agentWeb.getWebCreator().getWebView().evaluateJavascript("document.getElementsByTagName(\"iframe\")[2].src;", new ValueCallback<String>() {
                             @Override
                             public void onReceiveValue(String value) {
                                 String player_url = value.substring(1, value.length() - 1); // 播放器链接截取
@@ -109,7 +108,6 @@ public class ImomoeViewActivity extends AppCompatActivity {
                         Toast.makeText(ImomoeViewActivity.this, "提取播放器失败", Toast.LENGTH_SHORT).show();
                         Log.e("imomoe_dump_player", e.toString());
                     }
-                }
                 toolbarHint = true;
             } else {
                 // 显示加载好的播放器

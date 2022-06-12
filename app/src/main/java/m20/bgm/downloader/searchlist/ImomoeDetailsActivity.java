@@ -113,7 +113,7 @@ public class ImomoeDetailsActivity extends Activity {
                     @Override
                     public void run() {
                         ((TextView) findViewById(R.id.details_loading)).setVisibility(View.GONE); // 隐藏正在加载提示
-                        //try {
+                        try {
 
                             // 番剧介绍解析
                             try {
@@ -127,7 +127,7 @@ public class ImomoeDetailsActivity extends Activity {
                             }
 
                             // 番剧剧集解析
-                            //try {
+                            try {
                                 String playlist_data = data.substring(data.indexOf("<a class=\"more sort-button pull-right\" href=\"javascript:;\"><i class=\"fa fa-sort-amount-asc\"></i>"), data.indexOf("<div id=\"playlist"));
                                 String[] playlist = playlist_data.split("<li"); // 播放地址列表
                                 for (int i = 1; i < playlist.length; i++) {
@@ -151,17 +151,14 @@ public class ImomoeDetailsActivity extends Activity {
                                     }
 
                                     String[] playlist_bgm = data.split("<div id=\"playlist");
-                                    for (int i2 = 1; i2 < playlist_bgm.length; i2++) {
-                                        String list_bgm = playlist_bgm[i2];
-
-                                        String[] list_bgm_list = list_bgm.split("<li class=\"col-lg-10 col-md-8 col-sm-6 col-xs-4\">");
+                                    String list_bgm = playlist_bgm[i];
+                                    String[] list_bgm_list = list_bgm.split("<li class=\"col-lg-10 col-md-8 col-sm-6 col-xs-4\">");
                                         for (int bgmi = 1; bgmi < list_bgm_list.length; bgmi++) {
+                                            String indexBgmList = list_bgm_list[bgmi];
                                             // 剧集链接
-                                            // String list_link = UrlUtils.pathConvert(list_bgm.substring(0, list_bgm.lastIndexOf("' target=\"_blank\">")), "www.imomoe.live", "http");
-                                            String list_link = "http://www.baidu.com/";
+                                            String list_link = UrlUtils.pathConvert(indexBgmList.substring(indexBgmList.indexOf("\" href=\"") + "\" href=\"".length(), indexBgmList.lastIndexOf("\">")), "www.dmh8.com", "http");
                                             // 剧集名称
-                                            //String list_name = Jsoup.parse("<p id=\"name\">" + list_bgm.substring(list_bgm.indexOf(" target=\"_blank\">") + " target=\"_blank\">".length(), list_bgm.lastIndexOf("</a>")) + "</p>").getElementById("name").text();
-                                            String list_name = list_bgm_list[bgmi];
+                                            String list_name = Jsoup.parse("<p id=\"name\">" + indexBgmList.substring(indexBgmList.indexOf("\">") + "\">".length(), indexBgmList.lastIndexOf("</a></li>")) + "</p>").getElementById("name").text();
 
                                             Button button = new Button(ImomoeDetailsActivity.this);
                                             button.setText(list_name);
@@ -206,18 +203,17 @@ public class ImomoeDetailsActivity extends Activity {
                                             flexboxLayout.addView(button);
                                         }
 
-                                    }
-
                                     ((LinearLayout) findViewById(R.id.details_playlist_frame)).addView(flexboxLayout); // 添加剧集列表*/
-                                }
-                            //} catch (Exception e) {
-                             //   Log.e("imomoe_bgmplaylist", e.toString());
-                            //}
+
+                                    }
+                                } catch (Exception e) {
+                                Log.e("imomoe_bgmplaylist", e.toString());
+                            }
 
                             ((LinearLayout) findViewById(R.id.details_bgminfo_frame)).setVisibility(View.VISIBLE); // 显示番剧详细信息
-                        //} catch (Exception e) {
-                        //   Log.e("imomoe_parse_error", e.toString());
-                        //}
+                        } catch (Exception e) {
+                           Log.e("imomoe_parse_error", e.toString());
+                        }
                     }
                 });
             }
