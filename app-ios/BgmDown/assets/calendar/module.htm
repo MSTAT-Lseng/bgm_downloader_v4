@@ -1,0 +1,111 @@
+<!-- 提示：该文件为模板文件，经压缩后填入Obj-C代码中动态加载 -->
+<!-- 番剧日历页面主体文件 -->
+<!-- 模板中所有 @mInclude(注释) 标记均需要适配数据拼接和引入 -->
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no, user-scalable=no">
+        <title>bgmCalendarKernel</title>
+    </head>
+    <body>
+
+        <script>
+            try {
+                var json_string = '@mInclude(引入番剧日历JSON)';
+                var json_object = JSON.parse(json_string);
+
+                // 遍历星期
+                for (var week = 0; week < json_object.length; week++) {
+                    var json_week_object = json_object[week]; // 获得星期对象
+                    document.write("<h1>" + json_week_object.weekday.cn + "</h1>"); // 打印输出星期
+
+                    // 遍历番剧条目
+                    for (var item = 0; item < json_week_object.items.length; item++) {
+                        var json_item_object = json_week_object.items[item]; // 获得条目对象
+                        
+                        var item_image = ""; // 条目图像
+                        var item_name_cn = ""; // 条目名称
+
+                        // 获取条目名称
+                        try {
+                            // 如果中文名为空
+                            if (json_item_object.name_cn == "") {
+                                item_name_cn = json_item_object.name; // 使用原名称
+                            } else {
+                                item_name_cn = json_item_object.name_cn; // 使用中文名
+                            }
+                        } catch(e) {
+                            item_name_cn = json_item_object.name; // 获取不到中文名则使用原名称
+                        }
+
+                        // 获取条目图像
+                        try {
+                            item_image = json_item_object.images.common; // 获取条目图像
+                        } catch(e) {
+                            item_image = "https://wx1.sinaimg.cn/mw2000/006BZCh2ly1gq2rlpola5j304g06oq2s.jpg"; // 未获取到图像
+                        }
+                        
+                        document.write(
+                            '<div class="item_frame" onclick="window.webkit.messageHandlers.searchCalendar.postMessage(\'' + item_name_cn.replace("'", "\\\\'") + '\')">'
+                            + '<img src="' + item_image + '">'
+                            + '<span>' + item_name_cn + '</span>'
+                            + '</div>'
+                        );
+                    }
+                    
+                    document.write('<div class="clear"></div>'); // 清除浮动
+                }
+            } catch(e) {
+                document.write(e);
+            }
+
+        </script>
+
+        <style>
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+                word-break: break-all;
+                padding: 5px;
+                padding-top: 0;
+            }
+            h1 {
+                font-size: 19px;
+                margin: 0;
+                padding: 0;
+                padding-bottom: 5px;
+                color: #4f4f4f;
+            }
+            .item_frame {
+                float: left;
+                margin-right: 5px;
+                margin-bottom: 5px;
+                width: 82px;
+                height: 120px;
+            }
+            .item_frame img {
+                width: 80px;
+                height: 80px;
+                border-radius: 3px;
+                object-fit: cover;
+                display: block;
+                margin-bottom: 3px;
+                box-shadow: 0px 1px 4px #cfcfcf;
+            }
+            .item_frame span {
+                font-size: 12px;
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 2; /* 超过两行后显示省略号 */
+                overflow: hidden;
+                color: #555;
+            }
+            .clear {
+                clear: both;
+                margin-bottom: 10px;;
+            }
+        </style>
+
+    </body>
+</html>
