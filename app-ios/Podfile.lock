@@ -1,0 +1,38 @@
+PODS:
+  - AFNetworking (4.0.1):
+    - AFNetworking/NSURLSession (= 4.0.1)
+    - AFNetworking/Reachability (= 4.0.1)
+    - AFNetworking/Security (= 4.0.1)
+    - AFNetworking/Serialization (= 4.0.1)
+    - AFNetworking/UIKit (= 4.0.1)
+  - AFNetworking/NSURLSession (4.0.1):
+    - AFNetworking/Reachability
+    - AFNetworking/Security
+    - AFNetworking/Serialization
+  - AFNetworking/Reachability (4.0.1)
+  - AFNetworking/Security (4.0.1)
+  - AFNetworking/Serialization (4.0.1)
+  - AFNetworking/UIKit (4.0.1):
+    - AFNetworking/NSURLSession
+  - UMCommon (7.3.3):
+    - UMDevice
+  - UMDevice (2.0.2)
+
+DEPENDENCIES:
+  - AFNetworking (~> 4.0)
+  - UMCommon
+
+SPEC REPOS:
+  trunk:
+    - AFNetworking
+    - UMCommon
+    - UMDevice
+
+SPEC CHECKSUMS:
+  AFNetworking: 7864c38297c79aaca1500c33288e429c3451fdce
+  UMCommon: cf19d0137f91792f181d71f328d5469e1fbf538a
+  UMDevice: c883577d50c382a33be6ca3dde25c7ed89298b6c
+
+PODFILE CHECKSUM: 5fb98423ace5bb6e1d4d1cdf80c6d29df9ad0b71
+
+COCOAPODS: 1.10.1
