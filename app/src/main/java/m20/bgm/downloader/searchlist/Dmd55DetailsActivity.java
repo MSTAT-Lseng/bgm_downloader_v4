@@ -1,6 +1,8 @@
 package m20.bgm.downloader.searchlist;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -9,6 +11,7 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
@@ -27,6 +30,7 @@ import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
+import m20.bgm.downloader.utils.WaitingWatchUtils;
 import m20.bgm.downloader.utils.WidgetUtils;
 import okhttp3.Call;
 import okhttp3.Callback;
@@ -153,7 +157,7 @@ public class Dmd55DetailsActivity extends Activity {
                                  for (int ep = 1; ep < epi.length; ep++) {
                                      String epdata = epi[ep];
                                      // 剧集链接
-                                     String eplink = UrlUtils.pathConvert(epdata.substring(epdata.indexOf("<a href=\"") + "<a href=\"".length(), epdata.indexOf("\" target=\"_blank\">")), "www.88dmw.com", "http");
+                                     String eplink = UrlUtils.pathConvert(epdata.substring(epdata.indexOf("<a href=\"") + "<a href=\"".length(), epdata.indexOf("\" target=\"_blank\">")), "www.dmd85.com", "http");
                                      // 剧集名称
                                      String epname = Jsoup.parse(epdata).getElementsByTag("a").first().text();
 
@@ -166,7 +170,26 @@ public class Dmd55DetailsActivity extends Activity {
                                      button.setOnLongClickListener(new View.OnLongClickListener() {
                                          @Override
                                          public boolean onLongClick(View v) {
-                                             IntentUtils.openUrl(eplink, Dmd55DetailsActivity.this);
+                                             // 稍后再看功能适配
+                                             final String [] longClickSelection ={"在浏览器中打开","添加到稍后再看"};
+                                             AlertDialog.Builder items = new AlertDialog.Builder(Dmd55DetailsActivity.this);
+                                             items.setTitle("选择操作");
+                                             items.setItems(longClickSelection, new DialogInterface.OnClickListener() {
+                                                 @Override
+                                                 public void onClick(DialogInterface dialog, int which) {
+                                                     if (longClickSelection[which].toString().equals("在浏览器中打开")) {
+                                                         IntentUtils.openUrl(eplink, Dmd55DetailsActivity.this); // 用浏览器打开
+                                                     } else if (longClickSelection[which].toString().equals("添加到稍后再看")) {
+                                                         //添加到稍后再看
+                                                         double id_random = Math.random();
+                                                         String pkgdata = new WaitingWatchUtils().createWWCFormat(id_random, "动漫岛", name + " " + button.getText(), eplink);
+                                                         new WaitingWatchUtils().insertKeyword(pkgdata, Dmd55DetailsActivity.this);
+                                                         Toast.makeText(Dmd55DetailsActivity.this, "添加到稍后再看成功", Toast.LENGTH_SHORT).show();
+                                                     }
+                                                 }
+                                             });
+                                             items.create().show();
+
                                              return true;
                                          }
                                      });

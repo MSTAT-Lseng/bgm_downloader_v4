@@ -5,9 +5,11 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.webkit.ValueCallback;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
@@ -28,6 +30,7 @@ public class Dmd55ViewActivity extends AppCompatActivity {
 
     boolean toolbarHint = false;
     String videoUrl = "";
+    AgentWeb agentWeb;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -44,7 +47,7 @@ public class Dmd55ViewActivity extends AppCompatActivity {
 
         String url = getIntent().getStringExtra("url"); // 获取 URL
 
-        AgentWeb agentWeb = AgentWeb.with(this)
+        agentWeb = AgentWeb.with(this)
                 .setAgentWebParent((LinearLayout) findViewById(R.id.view_agentweb), new LinearLayout.LayoutParams(-1, -1))
                 .useDefaultIndicator()
                 .setWebViewClient(mWebViewClient)
@@ -76,6 +79,18 @@ public class Dmd55ViewActivity extends AppCompatActivity {
             super.onPageFinished(view, url);
             if (!toolbarHint) {
                 Toast.makeText(Dmd55ViewActivity.this, "播放视频后立即点击页面右上角可复制视频链接", Toast.LENGTH_LONG).show();
+                try {
+                    agentWeb.getWebCreator().getWebView().evaluateJavascript("document.getElementsByTagName(\"iframe\")[1].src;", new ValueCallback<String>() {
+                        @Override
+                        public void onReceiveValue(String value) {
+                            String player_url = value.substring(1, value.length() - 1); // 播放器链接截取
+                            agentWeb.getUrlLoader().loadUrl(player_url); // 设置链接到 WebView
+                        }
+                    });
+                } catch (Exception e) {
+                    Toast.makeText(Dmd55ViewActivity.this, "提取播放器失败", Toast.LENGTH_SHORT).show();
+                    Log.e("dmd55_dump_player", e.toString());
+                }
                 toolbarHint = true;
             }
         }

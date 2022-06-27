@@ -49,7 +49,7 @@ public class Dmd55Activity extends Activity {
         // 请求数据
         OkHttpClient okHttpClient = new OkHttpClient();
         final Request request = new Request.Builder()
-                .url("http://www.88dmw.com/search-pg-" + page + "-wd-" + keyword + ".html")
+                .url("http://www.dmd85.com/search-pg-" + page + "-wd-" + keyword + ".html")
                 .build();
         Call call = okHttpClient.newCall(request);
         call.enqueue(new Callback() {
@@ -84,10 +84,11 @@ public class Dmd55Activity extends Activity {
 
                             for (int i = 1; i < reslist.length; i++) {
                                 String listdata = reslist[i];
-                                String image = UrlUtils.pathConvert(listdata.substring(listdata.indexOf("<img class=\"list_pic\" src=\"") + "<img class=\"list_pic\" src=\"".length(), listdata.indexOf("\" border=\"0\" alt=\"")), "www.88dmw.com", "http"); // 番剧图像
+                                String image = UrlUtils.pathConvert(listdata.substring(listdata.indexOf("<img class=\"list_pic\" src=\"") + "<img class=\"list_pic\" src=\"".length(), listdata.indexOf("\" border=\"0\" alt=\"")), "www.dmd85.com", "http"); // 番剧图像
                                 String name = Jsoup.parse(listdata).getElementsByClass("font_16").first().text(); // 番剧标题
                                 String details = Jsoup.parse(listdata).getElementsByClass("list_20").first().text().replace(name, ""); // 番剧详细信息
-                                String link = UrlUtils.pathConvert(listdata.substring(listdata.indexOf("<a href=\"") + "<a href=\"".length(), listdata.indexOf("\" title=\"")), "www.88dmw.com", "http"); // 番剧链接
+                                String link = UrlUtils.pathConvert(listdata.substring(listdata.indexOf("<a href=\"") + "<a href=\"".length(), listdata.indexOf("\" title=\"")), "www.dmd85" +
+                                        ".com", "http"); // 番剧链接
 
                                 ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                                 LayoutInflater layoutInflater = LayoutInflater.from(Dmd55Activity.this);
