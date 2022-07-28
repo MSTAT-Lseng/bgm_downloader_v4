@@ -114,7 +114,7 @@ public class MainActivity extends AppCompatActivity {
         searchlist[17] = "233动漫网,https://www.dm233.cc/";
         searchlist[18] = "Myself动漫,https://myself-bbs.com/";
         searchlist[19] = "动漫啦,http://www.dmla.cc/";
-        searchlist[20] = "Gimy剧迷,https://gimytv.com/";
+        searchlist[20] = "Gimy剧迷,https://gimytv.co/";
         searchlist[21] = "Yhdmp,https://www.yhdmp.net/";
         searchlist[22] = "Omofun,https://omofun.tv/";
 

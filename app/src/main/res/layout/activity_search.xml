@@ -379,7 +379,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/search_enlienli_text"
-                    android:text="EnliEnli"
+                    android:text="⏰ EnliEnli"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
             </LinearLayout>
@@ -456,7 +456,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/search_halihali_text"
-                    android:text="哈哩哈哩"
+                    android:text="⏰ 哈哩哈哩"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
             </LinearLayout>
@@ -571,6 +571,34 @@
                     android:text="动漫啦"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
+            </LinearLayout>
+
+            <!-- Gimy 剧迷 -->
+            <LinearLayout
+                android:id="@+id/search_gimyjumi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:paddingLeft="20dp"
+                android:paddingTop="15dp"
+                android:paddingRight="20dp"
+                android:orientation="vertical"
+                android:paddingBottom="15dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/search_gimyjumi_text"
+                    android:text="🪄 Gimy 剧迷"
+                    android:textColor="@color/black"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/search_gimyjumi_sub"
+                    android:text="动漫、电视剧、电影搜素"
+                    android:textSize="13sp" />
             </LinearLayout>
 
             <TextView

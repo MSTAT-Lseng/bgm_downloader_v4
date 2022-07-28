@@ -19,6 +19,7 @@ import org.jsoup.Jsoup;
 import org.xutils.x;
 
 import java.io.IOException;
+import java.net.URLEncoder;
 
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.IntentUtils;
@@ -49,7 +50,7 @@ public class Dmd55Activity extends Activity {
         // 请求数据
         OkHttpClient okHttpClient = new OkHttpClient();
         final Request request = new Request.Builder()
-                .url("http://www.dmd85.com/search-pg-" + page + "-wd-" + keyword + ".html")
+                .url("http://www.dmd85.com/search-pg-" + page + "-wd-" + URLEncoder.encode(keyword) + ".html")
                 .build();
         Call call = okHttpClient.newCall(request);
         call.enqueue(new Callback() {

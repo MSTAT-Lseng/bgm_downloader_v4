@@ -1,6 +1,8 @@
 package m20.bgm.downloader.searchlist;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -12,6 +14,7 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
@@ -20,11 +23,13 @@ import org.jsoup.Jsoup;
 import org.xutils.x;
 
 import java.io.IOException;
+import java.net.URLEncoder;
 
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
+import m20.bgm.downloader.utils.WaitingWatchUtils;
 import okhttp3.Call;
 import okhttp3.Callback;
 import okhttp3.OkHttpClient;
@@ -50,7 +55,7 @@ public class EnliEnliActivity extends Activity {
         // 请求数据
         OkHttpClient okHttpClient = new OkHttpClient();
         final Request request = new Request.Builder()
-                .url("https://enlienli.com/index.php/vod/search/page/" + page + "/wd/" + keyword + ".html")
+                .url("https://enlienli.com/index.php/vod/search/page/" + page + "/wd/" + URLEncoder.encode(keyword) + ".html")
                 .build();
         Call call = okHttpClient.newCall(request);
         call.enqueue(new Callback() {
@@ -106,7 +111,26 @@ public class EnliEnliActivity extends Activity {
                                     ((LinearLayout) result_view.findViewById(R.id.common_image_title_subtitle_list_widget)).setOnLongClickListener(new View.OnLongClickListener() {
                                         @Override
                                         public boolean onLongClick(View v) {
-                                            IntentUtils.openUrl(detailLink, EnliEnliActivity.this); // 浏览器打开番剧条目
+                                            // 稍后再看功能适配
+                                            final String [] longClickSelection ={"在浏览器中打开","添加到稍后再看"};
+                                            AlertDialog.Builder items = new AlertDialog.Builder(EnliEnliActivity.this);
+                                            items.setTitle("选择操作");
+                                            items.setItems(longClickSelection, new DialogInterface.OnClickListener() {
+                                                @Override
+                                                public void onClick(DialogInterface dialog, int which) {
+                                                    if (longClickSelection[which].toString().equals("在浏览器中打开")) {
+                                                        IntentUtils.openUrl(detailLink, EnliEnliActivity.this); // 浏览器打开番剧条目
+                                                    } else if (longClickSelection[which].toString().equals("添加到稍后再看")) {
+                                                        //添加到稍后再看
+                                                        double id_random = Math.random();
+                                                        String pkgdata = new WaitingWatchUtils().createWWCFormat(id_random, "EnliEnli", name, detailLink);
+                                                        new WaitingWatchUtils().insertKeyword(pkgdata, EnliEnliActivity.this);
+                                                        Toast.makeText(EnliEnliActivity.this, "添加到稍后再看成功", Toast.LENGTH_SHORT).show();
+                                                    }
+                                                }
+                                            });
+                                            items.create().show();
+
                                             return true;
                                         }
                                     });

@@ -15,11 +15,15 @@
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_dmla_view.xml" value="0.4763670064874884" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_fengchedm_details.xml" value="0.3078125" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_fengchedm_view.xml" value="0.3078125" />
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_gimyjumi_details.xml" value="0.3619791666666667" />
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_gimyjumi_view.xml" value="0.18489583333333334" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_imomoe_check.xml" value="0.4763670064874884" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_main.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_mandaotv_details.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_mandaotv_view.xml" value="0.23278985507246377" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_myself_view.xml" value="0.3619791666666667" />
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_qimiqimi_details.xml" value="0.3619791666666667" />
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_qimiqimi_view.xml" value="0.18489583333333334" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_search.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_searchlist_acgnx.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_searchlist_acgrip.xml" value="0.3619791666666667" />
@@ -28,6 +32,7 @@
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_searchlist_dm233.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_searchlist_dmla.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_searchlist_fengchedm.xml" value="0.3619791666666667" />
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_searchlist_gimyjumi.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_searchlist_miobt.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_searchlist_myself.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_searchlist_qimiqimi.xml" value="0.23278985507246377" />
@@ -42,9 +47,11 @@
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/menu/buding520_dump_video.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/menu/dfys6_dump_viedeo.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/menu/dmla_dump_video.xml" value="0.3078125" />
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/menu/gimyjumi_dump_video.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/menu/imomoe_dump_video.xml" value="0.240625" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/menu/main_toolbar_menu.xml" value="0.2708333333333333" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/menu/myself_dump_video.xml" value="0.3619791666666667" />
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/menu/qimiqimi_dump_video.xml" value="0.3619791666666667" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/acgrip_item_widget.xml" value="0.24427083333333333" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_about.xml" value="0.25407608695652173" />
         <entry key="..\:/androidProj/bgmdown_android/app/src/main/res/layout/activity_add_custom_si.xml" value="0.36614583333333334" />

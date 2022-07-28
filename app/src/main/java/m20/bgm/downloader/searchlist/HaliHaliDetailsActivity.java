@@ -1,6 +1,8 @@
 package m20.bgm.downloader.searchlist;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -9,6 +11,7 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
@@ -27,6 +30,7 @@ import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
+import m20.bgm.downloader.utils.WaitingWatchUtils;
 import m20.bgm.downloader.utils.WidgetUtils;
 import okhttp3.Call;
 import okhttp3.Callback;
@@ -52,6 +56,8 @@ public class HaliHaliDetailsActivity extends Activity {
         String name = getIntent().getStringExtra("name"); // 获取番剧名称
         String image = getIntent().getStringExtra("image"); // 获取番剧图像
         String info = getIntent().getStringExtra("info"); // 获取番剧信息
+
+        String waitingWatch_name = name;
 
         ((TextView) findViewById(R.id.details_bgmtitle)).setText(name); // 设置名称
         ((TextView) findViewById(R.id.details_bgminfo)).setText(info); // 设置详细信息
@@ -147,7 +153,26 @@ public class HaliHaliDetailsActivity extends Activity {
                             button.setOnLongClickListener(new View.OnLongClickListener() {
                                 @Override
                                 public boolean onLongClick(View v) {
-                                    IntentUtils.openUrl(link, HaliHaliDetailsActivity.this); // 打开链接
+                                    // 稍后再看功能适配
+                                    final String [] longClickSelection ={"在浏览器中打开","添加到稍后再看"};
+                                    AlertDialog.Builder items = new AlertDialog.Builder(HaliHaliDetailsActivity.this);
+                                    items.setTitle("选择操作");
+                                    items.setItems(longClickSelection, new DialogInterface.OnClickListener() {
+                                        @Override
+                                        public void onClick(DialogInterface dialog, int which) {
+                                            if (longClickSelection[which].toString().equals("在浏览器中打开")) {
+                                                IntentUtils.openUrl(link, HaliHaliDetailsActivity.this); // 打开链接
+                                            } else if (longClickSelection[which].toString().equals("添加到稍后再看")) {
+                                                //添加到稍后再看
+                                                double id_random = Math.random();
+                                                String pkgdata = new WaitingWatchUtils().createWWCFormat(id_random, "哈哩哈哩", waitingWatch_name + " " + button.getText(), link);
+                                                new WaitingWatchUtils().insertKeyword(pkgdata, HaliHaliDetailsActivity.this);
+                                                Toast.makeText(HaliHaliDetailsActivity.this, "添加到稍后再看成功", Toast.LENGTH_SHORT).show();
+                                            }
+                                        }
+                                    });
+                                    items.create().show();
+
                                     return true;
                                 }
                             });

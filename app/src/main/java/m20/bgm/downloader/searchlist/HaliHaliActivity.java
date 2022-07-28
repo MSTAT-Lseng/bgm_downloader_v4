@@ -53,7 +53,7 @@ public class HaliHaliActivity extends Activity {
         // 请求数据
         OkHttpClient okHttpClient = new OkHttpClient();
         final Request request = new Request.Builder()
-                .url(UrlUtils.getParamUrl("http://118.195.128.234:7788/ssszz.php", keyMap))
+                .url(UrlUtils.getParamUrl("http://119.29.7.157:7755/ssszz.php", keyMap))
                 .build();
         okHttpClient.newCall(request).enqueue(new Callback() {
             @Override

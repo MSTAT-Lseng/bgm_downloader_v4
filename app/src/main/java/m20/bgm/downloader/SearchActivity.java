@@ -38,6 +38,7 @@ import m20.bgm.downloader.searchlist.Dmd55Activity;
 import m20.bgm.downloader.searchlist.DmlaActivity;
 import m20.bgm.downloader.searchlist.EnliEnliActivity;
 import m20.bgm.downloader.searchlist.FengchedmActivity;
+import m20.bgm.downloader.searchlist.GimyJuMiActivity;
 import m20.bgm.downloader.searchlist.HaliHaliActivity;
 import m20.bgm.downloader.searchlist.ImomoeActivity;
 import m20.bgm.downloader.searchlist.MandaoTVActivity;
@@ -273,6 +274,14 @@ public class SearchActivity extends Activity {
             }
         });
 
+        // Gimy 剧迷
+        ((LinearLayout) findViewById(R.id.search_gimyjumi)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startListActivity(21, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
+            }
+        });
+
         // 添加自定义搜索源
         ((ImageButton) findViewById(R.id.add_custom_searchindex)).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -365,6 +374,9 @@ public class SearchActivity extends Activity {
             ((TextView) findViewById(R.id.search_dm233_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_myself_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_dmla_text)).setTextColor(getResources().getColor(R.color.grey_400));
+
+            ((TextView) findViewById(R.id.search_gimyjumi_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_gimyjumi_sub)).setTextColor(getResources().getColor(R.color.grey_600));
 
             ((TextView) findViewById(R.id.moresi_hint)).setTextColor(getResources().getColor(R.color.grey_600)); // 更多搜索源
             ((TextView) findViewById(R.id.customsi_titletext)).setTextColor(getResources().getColor(R.color.grey_600)); // 自定义搜索源
@@ -489,6 +501,11 @@ public class SearchActivity extends Activity {
                     // 动漫啦
                     startActivity(new Intent(activity, DmlaActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
                     addSearchHistory(keyword, "动漫啦", activity); // 添加搜索记录
+                    break;
+                case 21:
+                    // Gimy 剧迷
+                    startActivity(new Intent(activity, GimyJuMiActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
+                    addSearchHistory(keyword, "Gimy 剧迷", activity);
                     break;
             }
         }

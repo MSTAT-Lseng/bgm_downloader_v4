@@ -3,11 +3,13 @@ package m20.bgm.downloader.searchlist;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.webkit.ValueCallback;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
@@ -23,6 +25,7 @@ import com.just.agentweb.AgentWeb;
 import com.just.agentweb.WebViewClient;
 
 import m20.bgm.downloader.R;
+import m20.bgm.downloader.settings.MainSettingsActivity;
 
 public class HaliHaliViewActivity extends AppCompatActivity {
     boolean toolbarHint = false;
@@ -43,6 +46,13 @@ public class HaliHaliViewActivity extends AppCompatActivity {
                 finish(); // 关闭页面
             }
         });
+
+        SharedPreferences sharedPreferences= getSharedPreferences(MainSettingsActivity.settings_sharedPreferences, this.MODE_PRIVATE);
+        final boolean[] showWebPagePlayer = {sharedPreferences.getBoolean(MainSettingsActivity.show_webpage_player, false)}; // 是否显示原网页
+
+        if (!showWebPagePlayer[0]) {
+            ((LinearLayout) findViewById(R.id.view_agentweb)).setVisibility(View.GONE); // 先隐藏原始页面
+        }
 
         AgentWeb agentWeb = AgentWeb.with(this)
                 .setAgentWebParent((LinearLayout) findViewById(R.id.view_agentweb), new LinearLayout.LayoutParams(-1, -1))
@@ -75,9 +85,36 @@ public class HaliHaliViewActivity extends AppCompatActivity {
         public void onPageFinished(WebView view, String url) {
             super.onPageFinished(view, url);
             if (!toolbarHint) {
+                // 优化播放器
+                view.evaluateJavascript("document.getElementsByClassName(\"topall\")[0].style.display = 'none';" +
+                        "document.getElementsByClassName(\"wrap\")[1].style.paddingTop = \"0\";" +
+                        "document.getElementsByClassName(\"playding\")[0].style.display = \"none\";" +
+                        "document.getElementsByClassName(\"playding\")[1].style.display = \"none\";" +
+                        "document.getElementsByClassName(\"taba-down\")[0].style.display = \"none\";" +
+                        "document.getElementsByClassName(\"index-tj\")[0].style.display = \"none\";", new ValueCallback<String>() {
+                    @Override
+                    public void onReceiveValue(String value) {
+                        // 显示加载好的播放器
+                        ((LinearLayout) findViewById(R.id.view_agentweb)).setVisibility(View.VISIBLE);
+                    }
+                });
+
                 Toast.makeText(HaliHaliViewActivity.this, "播放视频后立即点击页面右上角可复制视频链接", Toast.LENGTH_LONG).show();
                 toolbarHint = true;
             }
+        }
+
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+            boolean returnStatus;
+
+            if (request.getUrl().toString().startsWith("http://halihali1.com/")) {
+                returnStatus = false;
+            } else {
+                returnStatus = true;
+            }
+
+            return returnStatus;
         }
 
         @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)

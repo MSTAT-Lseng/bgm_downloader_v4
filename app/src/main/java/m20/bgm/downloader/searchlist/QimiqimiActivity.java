@@ -22,6 +22,7 @@ import org.xutils.x;
 
 import java.io.IOException;
 import java.io.Serializable;
+import java.net.URLEncoder;
 
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.IntentUtils;
@@ -52,7 +53,7 @@ public class QimiqimiActivity extends Activity {
         // 请求数据
         OkHttpClient okHttpClient = new OkHttpClient();
         final Request request = new Request.Builder()
-                .url("http://www.qimiqimi.net/index.php/vod/search/wd/" + keyword + "/page/" + page + ".html")
+                .url("http://www.qimiqimi.net/index.php/vod/search/wd/" + URLEncoder.encode(keyword) + "/page/" + URLEncoder.encode(page) + ".html")
                 .build();
         Call call = okHttpClient.newCall(request);
         call.enqueue(new Callback() {

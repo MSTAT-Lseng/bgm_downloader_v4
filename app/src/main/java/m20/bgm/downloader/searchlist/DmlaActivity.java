@@ -21,6 +21,7 @@ import org.jsoup.Jsoup;
 import org.xutils.x;
 
 import java.io.IOException;
+import java.net.URLEncoder;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.regex.Pattern;
@@ -61,7 +62,7 @@ public class DmlaActivity extends Activity {
         // 请求数据
         OkHttpClient okHttpClient = new OkHttpClient();
         final Request request = new Request.Builder()
-                .url("http://www.dmla.cc/search/" + keyword.replace("?", "%3F").replace("#", "%23") + "----------" + page + "---.html")
+                .url("http://www.dmla.cc/search/" + URLEncoder.encode(keyword) + "----------" + page + "---.html")
                 .build();
         Call call = okHttpClient.newCall(request);
         call.enqueue(new Callback() {
