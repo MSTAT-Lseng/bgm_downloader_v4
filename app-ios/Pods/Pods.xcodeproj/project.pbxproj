@@ -1,0 +1,1371 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXAggregateTarget section */
+		09FABB7D06BB8D3958515FB15B4E7971 /* UMCommon */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = EE9C0A2584B5E37BDC922A70375E3B05 /* Build configuration list for PBXAggregateTarget "UMCommon" */;
+			buildPhases = (
+			);
+			dependencies = (
+				3DBAB8755BB50E20731F51848B82FB51 /* PBXTargetDependency */,
+			);
+			name = UMCommon;
+		};
+		CEB9AD2C3CFC208BFBE1F22F5EC3E1FC /* UMDevice */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = 3E41A3A11FDA3630EE2EE51163318BE7 /* Build configuration list for PBXAggregateTarget "UMDevice" */;
+			buildPhases = (
+			);
+			dependencies = (
+			);
+			name = UMDevice;
+		};
+/* End PBXAggregateTarget section */
+
+/* Begin PBXBuildFile section */
+		00F69A69C888C147BB72BDCD3A8EE4B8 /* Pods-BgmDownTests-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 452944C6410FCFEE82139817925CAC1E /* Pods-BgmDownTests-dummy.m */; };
+		01BEB06B4E262DCEA7A94F4206311BF9 /* UIRefreshControl+AFNetworking.m in Sources */ = {isa = PBXBuildFile; fileRef = 08E04F570A44D694EF7BD9E8A0B7D166 /* UIRefreshControl+AFNetworking.m */; };
+		02937E01710489D6668D0C3700E8EADA /* UIProgressView+AFNetworking.m in Sources */ = {isa = PBXBuildFile; fileRef = 0D04A5FA4DB20C2E4EAF06A78B687D96 /* UIProgressView+AFNetworking.m */; };
+		07E08C56386C02093F27CF28E4D01F11 /* WKWebView+AFNetworking.h in Headers */ = {isa = PBXBuildFile; fileRef = 5593137A4AFCDB8F9C22FEA07A367501 /* WKWebView+AFNetworking.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		08D5C0606D6FBFB4877FC3C3FF4A2208 /* AFNetworking-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 83AC154020F0358A8091035E93B083E9 /* AFNetworking-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		0BB6CAB92184249F0B965BCEEEE0761D /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 73010CC983E3809BECEE5348DA1BB8C6 /* Foundation.framework */; };
+		163B07BE98EAA270AF0A7AA82F84208E /* AFNetworkReachabilityManager.h in Headers */ = {isa = PBXBuildFile; fileRef = E3856ECD58162B89B25FB6D2C577881C /* AFNetworkReachabilityManager.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		232B2E8F32708EF2D85000B997FB69A2 /* UIImageView+AFNetworking.m in Sources */ = {isa = PBXBuildFile; fileRef = 43C1FC5F4B2B9BC86F62928BEDEBDE99 /* UIImageView+AFNetworking.m */; };
+		2657AB4F1D04803DABFE7DDF80C0EF7F /* AFURLRequestSerialization.h in Headers */ = {isa = PBXBuildFile; fileRef = 669B36B886F55A2C690ACB5652ADD2DE /* AFURLRequestSerialization.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		2AB5C7D99BD529942B2C81AB0CD8A600 /* UIRefreshControl+AFNetworking.h in Headers */ = {isa = PBXBuildFile; fileRef = 446058196B845C797A614C6B76A41261 /* UIRefreshControl+AFNetworking.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		2E7446308877A2FA6F48A7E545FFB1B1 /* AFNetworkReachabilityManager.m in Sources */ = {isa = PBXBuildFile; fileRef = B6BD3BFD27F5951A7FE9265C5EAD1BDD /* AFNetworkReachabilityManager.m */; };
+		37FEF2AC996D72190CAF2548291694BF /* Pods-BgmDown-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 52A779738A2EA46F135C860414BD2E98 /* Pods-BgmDown-dummy.m */; };
+		38B57953D8705FA2092852071CD3A462 /* UIButton+AFNetworking.m in Sources */ = {isa = PBXBuildFile; fileRef = 6E6519D812CFE862B11DDA981E4790CD /* UIButton+AFNetworking.m */; };
+		3CA0C9185ED4469D427AA53B26E1B18F /* UIProgressView+AFNetworking.h in Headers */ = {isa = PBXBuildFile; fileRef = 58835F085D1D243967A8EF18B05AC998 /* UIProgressView+AFNetworking.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		3EB561D79F76C06AA538872D6302D35D /* AFNetworking-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 283DA0A45F38E70CEE00E0F04D534589 /* AFNetworking-dummy.m */; };
+		40426F061CD9B0B435C690CAFEA2BD00 /* UIButton+AFNetworking.h in Headers */ = {isa = PBXBuildFile; fileRef = 02856BA380D77CC5A509FF10B3DECF9F /* UIButton+AFNetworking.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		4992259A954F174FA8BDB394DB1C8F93 /* AFAutoPurgingImageCache.m in Sources */ = {isa = PBXBuildFile; fileRef = 43DA02AFF20F3BE8F6F81A5807FB67CA /* AFAutoPurgingImageCache.m */; };
+		4FCA4E8703DBF3D3FB7D5BA06229159D /* UIKit+AFNetworking.h in Headers */ = {isa = PBXBuildFile; fileRef = 37F58783976B9098FBEF3351B0F58547 /* UIKit+AFNetworking.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		53FDAC616595B197FC84F85A07C15663 /* Pods-BgmDownTests-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 195922C6C01EAC522BC456E6D1DF3860 /* Pods-BgmDownTests-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		558419C90B0169B1AE0AEEDFCE351662 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 73010CC983E3809BECEE5348DA1BB8C6 /* Foundation.framework */; };
+		6523D85A1DEF3B41EDD8A38135717506 /* Pods-BgmDown-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 3C9ADB3D875EAC57134CCEA34252D004 /* Pods-BgmDown-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		65DB9FE075AEC71F9203F74E997C313F /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 73010CC983E3809BECEE5348DA1BB8C6 /* Foundation.framework */; };
+		6EE482EF823C5090378A600998A120F9 /* AFAutoPurgingImageCache.h in Headers */ = {isa = PBXBuildFile; fileRef = 03FED5FA02EDFA932F04AD486766EBCA /* AFAutoPurgingImageCache.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		722EC0191A173ECB2121618467D32DF4 /* AFNetworkActivityIndicatorManager.h in Headers */ = {isa = PBXBuildFile; fileRef = 62609C8ED73A2EE8B8A6E49AE7FD64E0 /* AFNetworkActivityIndicatorManager.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		75A4794156EF783D04C132F443C7FD43 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 73010CC983E3809BECEE5348DA1BB8C6 /* Foundation.framework */; };
+		76536A816A576F08FADD3366A2E40094 /* AFURLSessionManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 2328594CC56A1BCBB5F067CD90E5E75E /* AFURLSessionManager.m */; };
+		828919193B61FC103B8846F54EF3131C /* AFURLResponseSerialization.m in Sources */ = {isa = PBXBuildFile; fileRef = 65A634375CCCBCA0BCA72E873168127B /* AFURLResponseSerialization.m */; };
+		835CCD4B115C97D766FC3FDBEBF897C0 /* Pods-BgmDown-BgmDownUITests-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = B28596E11B203169D910E0C49D51B0D0 /* Pods-BgmDown-BgmDownUITests-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		8CE480485EFF2F15B7A394C90CFF274A /* AFHTTPSessionManager.m in Sources */ = {isa = PBXBuildFile; fileRef = A84B35382239B42936336F0A4F5C68E7 /* AFHTTPSessionManager.m */; };
+		8D060BB549FA8C46C8A5E230C7E00CFE /* AFURLResponseSerialization.h in Headers */ = {isa = PBXBuildFile; fileRef = F2AE374D73DA7080BBD35D21DD415970 /* AFURLResponseSerialization.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		951B6669114E3C8D2E4961AFE2BB6647 /* WKWebView+AFNetworking.m in Sources */ = {isa = PBXBuildFile; fileRef = E123D9818887F927ED1B8404F6986FED /* WKWebView+AFNetworking.m */; };
+		9D3A67B86C6A3A1339783953B3E833B9 /* AFNetworkActivityIndicatorManager.m in Sources */ = {isa = PBXBuildFile; fileRef = FB471F04DD4AC69AF75C633523E7DEDE /* AFNetworkActivityIndicatorManager.m */; };
+		A6DE5A1B478949FE0444318D47C1A9CC /* AFSecurityPolicy.m in Sources */ = {isa = PBXBuildFile; fileRef = 4EF5E9850E215E89328165B10132B581 /* AFSecurityPolicy.m */; };
+		A7E6C236F5C97B35484B553454B609B0 /* AFURLSessionManager.h in Headers */ = {isa = PBXBuildFile; fileRef = FE0F596C664C8DDDE0D9273ACC67244F /* AFURLSessionManager.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		AECFCA2598AABAEB044F6C4594F3222F /* AFSecurityPolicy.h in Headers */ = {isa = PBXBuildFile; fileRef = D9778364148340266B1FA8034FA91E79 /* AFSecurityPolicy.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B4658F8495B18BD4EB5D893CAFF3BBBC /* AFImageDownloader.h in Headers */ = {isa = PBXBuildFile; fileRef = 7C3C6016493341F26CF0AE54ACAD02D8 /* AFImageDownloader.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B83B1CA17424975882DA1066536E112B /* AFImageDownloader.m in Sources */ = {isa = PBXBuildFile; fileRef = 26C6FD0CD6564CA787B27057E9FEE86E /* AFImageDownloader.m */; };
+		BBFB85B525E1E77FCB19C84D911205D8 /* AFURLRequestSerialization.m in Sources */ = {isa = PBXBuildFile; fileRef = 4800DE802EEBC6DF5B56E69D1845279F /* AFURLRequestSerialization.m */; };
+		C9F701A2E6208D9E840E7A91287F21B9 /* AFHTTPSessionManager.h in Headers */ = {isa = PBXBuildFile; fileRef = EEB8B5C4AF3823EE44C82AD1D347B031 /* AFHTTPSessionManager.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		D66716504D475B6377F7DD5C7C2BBCDE /* AFNetworking.h in Headers */ = {isa = PBXBuildFile; fileRef = 3FDFC1DFB4DD1495D07291541335588B /* AFNetworking.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		E8EB9F2CFC54AFE86B618DB528647311 /* UIActivityIndicatorView+AFNetworking.h in Headers */ = {isa = PBXBuildFile; fileRef = 99B72249DBE7E1E4E83E1BFEEA3E7DC2 /* UIActivityIndicatorView+AFNetworking.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		F191431A32F803DC12F12EF3B4D984BD /* UIImageView+AFNetworking.h in Headers */ = {isa = PBXBuildFile; fileRef = 06D15851EE63626FE451D7CDB985C554 /* UIImageView+AFNetworking.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		F4352388490E70C1CF187D93E390FB2A /* AFCompatibilityMacros.h in Headers */ = {isa = PBXBuildFile; fileRef = A7A1CFDAC3C752E1C1AEDF375FEC7154 /* AFCompatibilityMacros.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FBFF84682DCFE5CE69B7C64FBA4B643B /* Pods-BgmDown-BgmDownUITests-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = F3AAAB81EFDA2E5A40DA36AB490ED1E5 /* Pods-BgmDown-BgmDownUITests-dummy.m */; };
+		FDA522B328C907FBF9B11C64C1A7C624 /* UIActivityIndicatorView+AFNetworking.m in Sources */ = {isa = PBXBuildFile; fileRef = 4D3EE6E9D20B9FEE8246D8585F08327B /* UIActivityIndicatorView+AFNetworking.m */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		198F9CFB5593A824528D2C94EDBA0553 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0130B3724283586C0E9D2A112D4F2AA1;
+			remoteInfo = AFNetworking;
+		};
+		2F4D2BEB755BFBC9DE808874F49E8BEC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 09FABB7D06BB8D3958515FB15B4E7971;
+			remoteInfo = UMCommon;
+		};
+		3D1D67EEB264B995095416624DC75011 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CEB9AD2C3CFC208BFBE1F22F5EC3E1FC;
+			remoteInfo = UMDevice;
+		};
+		3F7A4E05A7122C9081A7B31A41304ADE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CEB9AD2C3CFC208BFBE1F22F5EC3E1FC;
+			remoteInfo = UMDevice;
+		};
+		9B953A752F67E021AB6E5D3D7D628545 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0130B3724283586C0E9D2A112D4F2AA1;
+			remoteInfo = AFNetworking;
+		};
+		9BEE4A063FD9DC77046F3E6F48533D0A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4D3CC842D7C0FA3614FDF3C7B455EA9C;
+			remoteInfo = "Pods-BgmDown";
+		};
+		DC5926455497D7D1B59EC142C4DCBBA3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 09FABB7D06BB8D3958515FB15B4E7971;
+			remoteInfo = UMCommon;
+		};
+		EA1709BC3CC90AF190E7B10F18A3A848 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CEB9AD2C3CFC208BFBE1F22F5EC3E1FC;
+			remoteInfo = UMDevice;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		02856BA380D77CC5A509FF10B3DECF9F /* UIButton+AFNetworking.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "UIButton+AFNetworking.h"; path = "UIKit+AFNetworking/UIButton+AFNetworking.h"; sourceTree = "<group>"; };
+		03FED5FA02EDFA932F04AD486766EBCA /* AFAutoPurgingImageCache.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = AFAutoPurgingImageCache.h; path = "UIKit+AFNetworking/AFAutoPurgingImageCache.h"; sourceTree = "<group>"; };
+		05DC69A41607EF50524B19D599433092 /* Pods-BgmDown-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-BgmDown-Info.plist"; sourceTree = "<group>"; };
+		06D15851EE63626FE451D7CDB985C554 /* UIImageView+AFNetworking.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "UIImageView+AFNetworking.h"; path = "UIKit+AFNetworking/UIImageView+AFNetworking.h"; sourceTree = "<group>"; };
+		08E04F570A44D694EF7BD9E8A0B7D166 /* UIRefreshControl+AFNetworking.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "UIRefreshControl+AFNetworking.m"; path = "UIKit+AFNetworking/UIRefreshControl+AFNetworking.m"; sourceTree = "<group>"; };
+		09EE48ECB66AE1D6FAD254A61B670180 /* Pods-BgmDownTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-BgmDownTests.debug.xcconfig"; sourceTree = "<group>"; };
+		0D04A5FA4DB20C2E4EAF06A78B687D96 /* UIProgressView+AFNetworking.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "UIProgressView+AFNetworking.m"; path = "UIKit+AFNetworking/UIProgressView+AFNetworking.m"; sourceTree = "<group>"; };
+		14E4510517DDD39BE5F6D9F5C03C65A7 /* Pods-BgmDown.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-BgmDown.modulemap"; sourceTree = "<group>"; };
+		195922C6C01EAC522BC456E6D1DF3860 /* Pods-BgmDownTests-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-BgmDownTests-umbrella.h"; sourceTree = "<group>"; };
+		2328594CC56A1BCBB5F067CD90E5E75E /* AFURLSessionManager.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = AFURLSessionManager.m; path = AFNetworking/AFURLSessionManager.m; sourceTree = "<group>"; };
+		25614C5AE4CE0C381D01347AC8AE0FF8 /* Pods-BgmDownTests-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-BgmDownTests-acknowledgements.markdown"; sourceTree = "<group>"; };
+		26C6FD0CD6564CA787B27057E9FEE86E /* AFImageDownloader.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = AFImageDownloader.m; path = "UIKit+AFNetworking/AFImageDownloader.m"; sourceTree = "<group>"; };
+		283DA0A45F38E70CEE00E0F04D534589 /* AFNetworking-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "AFNetworking-dummy.m"; sourceTree = "<group>"; };
+		3138AD564AADA29ADF5BBF0CC71DC7C7 /* Pods-BgmDownTests-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-BgmDownTests-Info.plist"; sourceTree = "<group>"; };
+		352CA5D8943DD1C18102E78DAE40D76B /* Pods-BgmDown-BgmDownUITests-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-BgmDown-BgmDownUITests-Info.plist"; sourceTree = "<group>"; };
+		37F58783976B9098FBEF3351B0F58547 /* UIKit+AFNetworking.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "UIKit+AFNetworking.h"; path = "UIKit+AFNetworking/UIKit+AFNetworking.h"; sourceTree = "<group>"; };
+		38CD78DF0FA1748EF8333EB224564E95 /* Pods_BgmDown_BgmDownUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = Pods_BgmDown_BgmDownUITests.framework; path = "Pods-BgmDown-BgmDownUITests.framework"; sourceTree = BUILT_PRODUCTS_DIR; };
+		3C9ADB3D875EAC57134CCEA34252D004 /* Pods-BgmDown-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-BgmDown-umbrella.h"; sourceTree = "<group>"; };
+		3FDFC1DFB4DD1495D07291541335588B /* AFNetworking.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = AFNetworking.h; path = AFNetworking/AFNetworking.h; sourceTree = "<group>"; };
+		43C1FC5F4B2B9BC86F62928BEDEBDE99 /* UIImageView+AFNetworking.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "UIImageView+AFNetworking.m"; path = "UIKit+AFNetworking/UIImageView+AFNetworking.m"; sourceTree = "<group>"; };
+		43DA02AFF20F3BE8F6F81A5807FB67CA /* AFAutoPurgingImageCache.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = AFAutoPurgingImageCache.m; path = "UIKit+AFNetworking/AFAutoPurgingImageCache.m"; sourceTree = "<group>"; };
+		446058196B845C797A614C6B76A41261 /* UIRefreshControl+AFNetworking.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "UIRefreshControl+AFNetworking.h"; path = "UIKit+AFNetworking/UIRefreshControl+AFNetworking.h"; sourceTree = "<group>"; };
+		450F10E36CED36AA6FD437EFC7366FE4 /* Pods-BgmDown-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-BgmDown-acknowledgements.markdown"; sourceTree = "<group>"; };
+		452944C6410FCFEE82139817925CAC1E /* Pods-BgmDownTests-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-BgmDownTests-dummy.m"; sourceTree = "<group>"; };
+		4800DE802EEBC6DF5B56E69D1845279F /* AFURLRequestSerialization.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = AFURLRequestSerialization.m; path = AFNetworking/AFURLRequestSerialization.m; sourceTree = "<group>"; };
+		4D3EE6E9D20B9FEE8246D8585F08327B /* UIActivityIndicatorView+AFNetworking.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "UIActivityIndicatorView+AFNetworking.m"; path = "UIKit+AFNetworking/UIActivityIndicatorView+AFNetworking.m"; sourceTree = "<group>"; };
+		4EE0E051925C7F9E245DF9737EF83D82 /* AFNetworking.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = AFNetworking.modulemap; sourceTree = "<group>"; };
+		4EF5E9850E215E89328165B10132B581 /* AFSecurityPolicy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = AFSecurityPolicy.m; path = AFNetworking/AFSecurityPolicy.m; sourceTree = "<group>"; };
+		526398E2C5D9DE0B3E29A6EC991240C4 /* Pods-BgmDown.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-BgmDown.release.xcconfig"; sourceTree = "<group>"; };
+		52A779738A2EA46F135C860414BD2E98 /* Pods-BgmDown-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-BgmDown-dummy.m"; sourceTree = "<group>"; };
+		5593137A4AFCDB8F9C22FEA07A367501 /* WKWebView+AFNetworking.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "WKWebView+AFNetworking.h"; path = "UIKit+AFNetworking/WKWebView+AFNetworking.h"; sourceTree = "<group>"; };
+		58835F085D1D243967A8EF18B05AC998 /* UIProgressView+AFNetworking.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "UIProgressView+AFNetworking.h"; path = "UIKit+AFNetworking/UIProgressView+AFNetworking.h"; sourceTree = "<group>"; };
+		5C4ADD16378986B4D844C526E1F90883 /* AFNetworking.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = AFNetworking.release.xcconfig; sourceTree = "<group>"; };
+		62609C8ED73A2EE8B8A6E49AE7FD64E0 /* AFNetworkActivityIndicatorManager.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = AFNetworkActivityIndicatorManager.h; path = "UIKit+AFNetworking/AFNetworkActivityIndicatorManager.h"; sourceTree = "<group>"; };
+		62E70B983B0F1B6C16D06481477330E3 /* UMDevice.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UMDevice.framework; path = UMDevice_2.0.2/UMDevice.framework; sourceTree = "<group>"; };
+		65A634375CCCBCA0BCA72E873168127B /* AFURLResponseSerialization.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = AFURLResponseSerialization.m; path = AFNetworking/AFURLResponseSerialization.m; sourceTree = "<group>"; };
+		669B36B886F55A2C690ACB5652ADD2DE /* AFURLRequestSerialization.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = AFURLRequestSerialization.h; path = AFNetworking/AFURLRequestSerialization.h; sourceTree = "<group>"; };
+		6E6519D812CFE862B11DDA981E4790CD /* UIButton+AFNetworking.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "UIButton+AFNetworking.m"; path = "UIKit+AFNetworking/UIButton+AFNetworking.m"; sourceTree = "<group>"; };
+		6E746C510D626776C08977B2BAF8F355 /* UMDevice.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = UMDevice.debug.xcconfig; sourceTree = "<group>"; };
+		6FF56C0FA67B04F1ED0337D42EE822B1 /* AFNetworking.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = AFNetworking.debug.xcconfig; sourceTree = "<group>"; };
+		73010CC983E3809BECEE5348DA1BB8C6 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		7A7EB3AC2E7594B53482F395DC85B6FD /* Pods-BgmDown-BgmDownUITests-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-BgmDown-BgmDownUITests-acknowledgements.plist"; sourceTree = "<group>"; };
+		7A944DDCEAA726A87D45A7EBA6F26952 /* UMCommon.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = UMCommon.debug.xcconfig; sourceTree = "<group>"; };
+		7AD74EA759BC13279E7E83B2D8BEABCB /* Pods-BgmDown-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-BgmDown-acknowledgements.plist"; sourceTree = "<group>"; };
+		7AED6A50F60FC12BEE4EEC64A2979B9A /* Pods_BgmDown.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = Pods_BgmDown.framework; path = "Pods-BgmDown.framework"; sourceTree = BUILT_PRODUCTS_DIR; };
+		7C3C6016493341F26CF0AE54ACAD02D8 /* AFImageDownloader.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = AFImageDownloader.h; path = "UIKit+AFNetworking/AFImageDownloader.h"; sourceTree = "<group>"; };
+		812D190E3E802B933AAB8CB63885F77F /* Pods-BgmDown-BgmDownUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-BgmDown-BgmDownUITests.debug.xcconfig"; sourceTree = "<group>"; };
+		83AC154020F0358A8091035E93B083E9 /* AFNetworking-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "AFNetworking-umbrella.h"; sourceTree = "<group>"; };
+		880AC32676A6D85DDBE1674FE943C524 /* AFNetworking-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "AFNetworking-prefix.pch"; sourceTree = "<group>"; };
+		88D4C26ED337A7184E7C6F8C3B8CC5FD /* UMCommon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UMCommon.framework; path = UMCommon_7.3.3/UMCommon.framework; sourceTree = "<group>"; };
+		99B72249DBE7E1E4E83E1BFEEA3E7DC2 /* UIActivityIndicatorView+AFNetworking.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "UIActivityIndicatorView+AFNetworking.h"; path = "UIKit+AFNetworking/UIActivityIndicatorView+AFNetworking.h"; sourceTree = "<group>"; };
+		99C6550B828205CF796B497A7765B891 /* Pods-BgmDown-frameworks.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-BgmDown-frameworks.sh"; sourceTree = "<group>"; };
+		9D940727FF8FB9C785EB98E56350EF41 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
+		A1169AF22CD13F45A56B66D9EEEBA3F6 /* Pods-BgmDown.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-BgmDown.debug.xcconfig"; sourceTree = "<group>"; };
+		A4FA15D44DF6BAC7550EDEED10862AA3 /* AFNetworking.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = AFNetworking.framework; path = AFNetworking.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		A7A1CFDAC3C752E1C1AEDF375FEC7154 /* AFCompatibilityMacros.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = AFCompatibilityMacros.h; path = AFNetworking/AFCompatibilityMacros.h; sourceTree = "<group>"; };
+		A84B35382239B42936336F0A4F5C68E7 /* AFHTTPSessionManager.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = AFHTTPSessionManager.m; path = AFNetworking/AFHTTPSessionManager.m; sourceTree = "<group>"; };
+		AB4E9C2610840AE2879C398F4AF93A69 /* Pods_BgmDownTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = Pods_BgmDownTests.framework; path = "Pods-BgmDownTests.framework"; sourceTree = BUILT_PRODUCTS_DIR; };
+		B11408CBDBF4F510FEAB127B1656227A /* UMCommon.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = UMCommon.release.xcconfig; sourceTree = "<group>"; };
+		B28596E11B203169D910E0C49D51B0D0 /* Pods-BgmDown-BgmDownUITests-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-BgmDown-BgmDownUITests-umbrella.h"; sourceTree = "<group>"; };
+		B6BD3BFD27F5951A7FE9265C5EAD1BDD /* AFNetworkReachabilityManager.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = AFNetworkReachabilityManager.m; path = AFNetworking/AFNetworkReachabilityManager.m; sourceTree = "<group>"; };
+		C09E2062E60D5379B44964A3EE1B66C1 /* Pods-BgmDown-BgmDownUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-BgmDown-BgmDownUITests.release.xcconfig"; sourceTree = "<group>"; };
+		C2926D277ED4C42AFCE569CD4A968478 /* UMDevice.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = UMDevice.release.xcconfig; sourceTree = "<group>"; };
+		D357E4508D7D9422A294D78B1BBF61F9 /* Pods-BgmDown-BgmDownUITests.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-BgmDown-BgmDownUITests.modulemap"; sourceTree = "<group>"; };
+		D5CE9DADF48EC06A6A17B3CE40D6251A /* Pods-BgmDownTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-BgmDownTests.release.xcconfig"; sourceTree = "<group>"; };
+		D9778364148340266B1FA8034FA91E79 /* AFSecurityPolicy.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = AFSecurityPolicy.h; path = AFNetworking/AFSecurityPolicy.h; sourceTree = "<group>"; };
+		DE5C16C25D4A77AC13B07026DC2438BB /* AFNetworking-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "AFNetworking-Info.plist"; sourceTree = "<group>"; };
+		E123D9818887F927ED1B8404F6986FED /* WKWebView+AFNetworking.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "WKWebView+AFNetworking.m"; path = "UIKit+AFNetworking/WKWebView+AFNetworking.m"; sourceTree = "<group>"; };
+		E166B08AF4D3A1E292DD3FB0F53E255E /* Pods-BgmDown-BgmDownUITests-frameworks.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-BgmDown-BgmDownUITests-frameworks.sh"; sourceTree = "<group>"; };
+		E3856ECD58162B89B25FB6D2C577881C /* AFNetworkReachabilityManager.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = AFNetworkReachabilityManager.h; path = AFNetworking/AFNetworkReachabilityManager.h; sourceTree = "<group>"; };
+		E4643FE61B49DE5D3D9C2A42CDA5FE2C /* Pods-BgmDown-BgmDownUITests-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-BgmDown-BgmDownUITests-acknowledgements.markdown"; sourceTree = "<group>"; };
+		E51CC29AB422D8A0859FBCF10A8875A0 /* Pods-BgmDownTests-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-BgmDownTests-acknowledgements.plist"; sourceTree = "<group>"; };
+		E76EA4A442FEFE99D9F3BFFA88FE08BC /* Pods-BgmDownTests.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-BgmDownTests.modulemap"; sourceTree = "<group>"; };
+		EEB8B5C4AF3823EE44C82AD1D347B031 /* AFHTTPSessionManager.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = AFHTTPSessionManager.h; path = AFNetworking/AFHTTPSessionManager.h; sourceTree = "<group>"; };
+		F2AE374D73DA7080BBD35D21DD415970 /* AFURLResponseSerialization.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = AFURLResponseSerialization.h; path = AFNetworking/AFURLResponseSerialization.h; sourceTree = "<group>"; };
+		F3AAAB81EFDA2E5A40DA36AB490ED1E5 /* Pods-BgmDown-BgmDownUITests-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-BgmDown-BgmDownUITests-dummy.m"; sourceTree = "<group>"; };
+		FB471F04DD4AC69AF75C633523E7DEDE /* AFNetworkActivityIndicatorManager.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = AFNetworkActivityIndicatorManager.m; path = "UIKit+AFNetworking/AFNetworkActivityIndicatorManager.m"; sourceTree = "<group>"; };
+		FE0F596C664C8DDDE0D9273ACC67244F /* AFURLSessionManager.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = AFURLSessionManager.h; path = AFNetworking/AFURLSessionManager.h; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0F0D86208E71F69B9C8190079C59F25A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				65DB9FE075AEC71F9203F74E997C313F /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F9BCCCF510F65077210B8D9944565EC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				558419C90B0169B1AE0AEEDFCE351662 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B727276703FAF84D39DAF57F6037125F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				75A4794156EF783D04C132F443C7FD43 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E569EACE5877AD99D8A9C3EE674310AD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0BB6CAB92184249F0B965BCEEEE0761D /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0717DD169B81FD167E3D702EF6EEAC8B /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				340658AE990D98FA74C543CD8C5E3C0A /* AFNetworking */,
+				66D9F64158DD52B8E839C01A7374F58A /* UMCommon */,
+				10B27771AD7D9F8E2F2ED9F888E91814 /* UMDevice */,
+			);
+			name = Pods;
+			sourceTree = "<group>";
+		};
+		10B27771AD7D9F8E2F2ED9F888E91814 /* UMDevice */ = {
+			isa = PBXGroup;
+			children = (
+				FD1992581F5DD6015BF3555F9E8EB50E /* Frameworks */,
+				B5BF4E4AB013A6BE2F42A55FB213289B /* Support Files */,
+			);
+			name = UMDevice;
+			path = UMDevice;
+			sourceTree = "<group>";
+		};
+		1F6BD9B59F0AD48FF5373BCC1DC8DC78 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				88D4C26ED337A7184E7C6F8C3B8CC5FD /* UMCommon.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		24ACEDA6DDC71521109EDA2D1AB444D6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A4FA15D44DF6BAC7550EDEED10862AA3 /* AFNetworking.framework */,
+				7AED6A50F60FC12BEE4EEC64A2979B9A /* Pods_BgmDown.framework */,
+				38CD78DF0FA1748EF8333EB224564E95 /* Pods_BgmDown_BgmDownUITests.framework */,
+				AB4E9C2610840AE2879C398F4AF93A69 /* Pods_BgmDownTests.framework */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		340658AE990D98FA74C543CD8C5E3C0A /* AFNetworking */ = {
+			isa = PBXGroup;
+			children = (
+				3FDFC1DFB4DD1495D07291541335588B /* AFNetworking.h */,
+				E5A72C55D5CC05382EC6E4DB95B75581 /* NSURLSession */,
+				ADD747461793B87A7C8E902559E509A3 /* Reachability */,
+				A6B3116EC82631083BC091087EA24CBB /* Security */,
+				53666E41DECEA645455F1B1A7C5077AA /* Serialization */,
+				8D00E43DEF930B9AA7B4D797D31A2FC9 /* Support Files */,
+				6197B3270867A311D98BA09E909B9AEA /* UIKit */,
+			);
+			name = AFNetworking;
+			path = AFNetworking;
+			sourceTree = "<group>";
+		};
+		5034F44EAA73E5EAC94599A438C1CCAD /* Pods-BgmDownTests */ = {
+			isa = PBXGroup;
+			children = (
+				E76EA4A442FEFE99D9F3BFFA88FE08BC /* Pods-BgmDownTests.modulemap */,
+				25614C5AE4CE0C381D01347AC8AE0FF8 /* Pods-BgmDownTests-acknowledgements.markdown */,
+				E51CC29AB422D8A0859FBCF10A8875A0 /* Pods-BgmDownTests-acknowledgements.plist */,
+				452944C6410FCFEE82139817925CAC1E /* Pods-BgmDownTests-dummy.m */,
+				3138AD564AADA29ADF5BBF0CC71DC7C7 /* Pods-BgmDownTests-Info.plist */,
+				195922C6C01EAC522BC456E6D1DF3860 /* Pods-BgmDownTests-umbrella.h */,
+				09EE48ECB66AE1D6FAD254A61B670180 /* Pods-BgmDownTests.debug.xcconfig */,
+				D5CE9DADF48EC06A6A17B3CE40D6251A /* Pods-BgmDownTests.release.xcconfig */,
+			);
+			name = "Pods-BgmDownTests";
+			path = "Target Support Files/Pods-BgmDownTests";
+			sourceTree = "<group>";
+		};
+		53666E41DECEA645455F1B1A7C5077AA /* Serialization */ = {
+			isa = PBXGroup;
+			children = (
+				669B36B886F55A2C690ACB5652ADD2DE /* AFURLRequestSerialization.h */,
+				4800DE802EEBC6DF5B56E69D1845279F /* AFURLRequestSerialization.m */,
+				F2AE374D73DA7080BBD35D21DD415970 /* AFURLResponseSerialization.h */,
+				65A634375CCCBCA0BCA72E873168127B /* AFURLResponseSerialization.m */,
+			);
+			name = Serialization;
+			sourceTree = "<group>";
+		};
+		578452D2E740E91742655AC8F1636D1F /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				73010CC983E3809BECEE5348DA1BB8C6 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		6197B3270867A311D98BA09E909B9AEA /* UIKit */ = {
+			isa = PBXGroup;
+			children = (
+				03FED5FA02EDFA932F04AD486766EBCA /* AFAutoPurgingImageCache.h */,
+				43DA02AFF20F3BE8F6F81A5807FB67CA /* AFAutoPurgingImageCache.m */,
+				7C3C6016493341F26CF0AE54ACAD02D8 /* AFImageDownloader.h */,
+				26C6FD0CD6564CA787B27057E9FEE86E /* AFImageDownloader.m */,
+				62609C8ED73A2EE8B8A6E49AE7FD64E0 /* AFNetworkActivityIndicatorManager.h */,
+				FB471F04DD4AC69AF75C633523E7DEDE /* AFNetworkActivityIndicatorManager.m */,
+				99B72249DBE7E1E4E83E1BFEEA3E7DC2 /* UIActivityIndicatorView+AFNetworking.h */,
+				4D3EE6E9D20B9FEE8246D8585F08327B /* UIActivityIndicatorView+AFNetworking.m */,
+				02856BA380D77CC5A509FF10B3DECF9F /* UIButton+AFNetworking.h */,
+				6E6519D812CFE862B11DDA981E4790CD /* UIButton+AFNetworking.m */,
+				06D15851EE63626FE451D7CDB985C554 /* UIImageView+AFNetworking.h */,
+				43C1FC5F4B2B9BC86F62928BEDEBDE99 /* UIImageView+AFNetworking.m */,
+				37F58783976B9098FBEF3351B0F58547 /* UIKit+AFNetworking.h */,
+				58835F085D1D243967A8EF18B05AC998 /* UIProgressView+AFNetworking.h */,
+				0D04A5FA4DB20C2E4EAF06A78B687D96 /* UIProgressView+AFNetworking.m */,
+				446058196B845C797A614C6B76A41261 /* UIRefreshControl+AFNetworking.h */,
+				08E04F570A44D694EF7BD9E8A0B7D166 /* UIRefreshControl+AFNetworking.m */,
+				5593137A4AFCDB8F9C22FEA07A367501 /* WKWebView+AFNetworking.h */,
+				E123D9818887F927ED1B8404F6986FED /* WKWebView+AFNetworking.m */,
+			);
+			name = UIKit;
+			sourceTree = "<group>";
+		};
+		66D9F64158DD52B8E839C01A7374F58A /* UMCommon */ = {
+			isa = PBXGroup;
+			children = (
+				1F6BD9B59F0AD48FF5373BCC1DC8DC78 /* Frameworks */,
+				F888715EDF9D1A933C9AD9DDCC3BBAA6 /* Support Files */,
+			);
+			name = UMCommon;
+			path = UMCommon;
+			sourceTree = "<group>";
+		};
+		89C7A2D42EF08812EFEDB5D167860D6F /* Targets Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				94127964BDD2D1136C457653B60A6059 /* Pods-BgmDown */,
+				EB402600BE89A7D2EF54052A69185B60 /* Pods-BgmDown-BgmDownUITests */,
+				5034F44EAA73E5EAC94599A438C1CCAD /* Pods-BgmDownTests */,
+			);
+			name = "Targets Support Files";
+			sourceTree = "<group>";
+		};
+		8D00E43DEF930B9AA7B4D797D31A2FC9 /* Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				4EE0E051925C7F9E245DF9737EF83D82 /* AFNetworking.modulemap */,
+				283DA0A45F38E70CEE00E0F04D534589 /* AFNetworking-dummy.m */,
+				DE5C16C25D4A77AC13B07026DC2438BB /* AFNetworking-Info.plist */,
+				880AC32676A6D85DDBE1674FE943C524 /* AFNetworking-prefix.pch */,
+				83AC154020F0358A8091035E93B083E9 /* AFNetworking-umbrella.h */,
+				6FF56C0FA67B04F1ED0337D42EE822B1 /* AFNetworking.debug.xcconfig */,
+				5C4ADD16378986B4D844C526E1F90883 /* AFNetworking.release.xcconfig */,
+			);
+			name = "Support Files";
+			path = "../Target Support Files/AFNetworking";
+			sourceTree = "<group>";
+		};
+		94127964BDD2D1136C457653B60A6059 /* Pods-BgmDown */ = {
+			isa = PBXGroup;
+			children = (
+				14E4510517DDD39BE5F6D9F5C03C65A7 /* Pods-BgmDown.modulemap */,
+				450F10E36CED36AA6FD437EFC7366FE4 /* Pods-BgmDown-acknowledgements.markdown */,
+				7AD74EA759BC13279E7E83B2D8BEABCB /* Pods-BgmDown-acknowledgements.plist */,
+				52A779738A2EA46F135C860414BD2E98 /* Pods-BgmDown-dummy.m */,
+				99C6550B828205CF796B497A7765B891 /* Pods-BgmDown-frameworks.sh */,
+				05DC69A41607EF50524B19D599433092 /* Pods-BgmDown-Info.plist */,
+				3C9ADB3D875EAC57134CCEA34252D004 /* Pods-BgmDown-umbrella.h */,
+				A1169AF22CD13F45A56B66D9EEEBA3F6 /* Pods-BgmDown.debug.xcconfig */,
+				526398E2C5D9DE0B3E29A6EC991240C4 /* Pods-BgmDown.release.xcconfig */,
+			);
+			name = "Pods-BgmDown";
+			path = "Target Support Files/Pods-BgmDown";
+			sourceTree = "<group>";
+		};
+		A6B3116EC82631083BC091087EA24CBB /* Security */ = {
+			isa = PBXGroup;
+			children = (
+				D9778364148340266B1FA8034FA91E79 /* AFSecurityPolicy.h */,
+				4EF5E9850E215E89328165B10132B581 /* AFSecurityPolicy.m */,
+			);
+			name = Security;
+			sourceTree = "<group>";
+		};
+		ADD747461793B87A7C8E902559E509A3 /* Reachability */ = {
+			isa = PBXGroup;
+			children = (
+				E3856ECD58162B89B25FB6D2C577881C /* AFNetworkReachabilityManager.h */,
+				B6BD3BFD27F5951A7FE9265C5EAD1BDD /* AFNetworkReachabilityManager.m */,
+			);
+			name = Reachability;
+			sourceTree = "<group>";
+		};
+		B5BF4E4AB013A6BE2F42A55FB213289B /* Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				6E746C510D626776C08977B2BAF8F355 /* UMDevice.debug.xcconfig */,
+				C2926D277ED4C42AFCE569CD4A968478 /* UMDevice.release.xcconfig */,
+			);
+			name = "Support Files";
+			path = "../Target Support Files/UMDevice";
+			sourceTree = "<group>";
+		};
+		CF1408CF629C7361332E53B88F7BD30C = {
+			isa = PBXGroup;
+			children = (
+				9D940727FF8FB9C785EB98E56350EF41 /* Podfile */,
+				D210D550F4EA176C3123ED886F8F87F5 /* Frameworks */,
+				0717DD169B81FD167E3D702EF6EEAC8B /* Pods */,
+				24ACEDA6DDC71521109EDA2D1AB444D6 /* Products */,
+				89C7A2D42EF08812EFEDB5D167860D6F /* Targets Support Files */,
+			);
+			sourceTree = "<group>";
+		};
+		D210D550F4EA176C3123ED886F8F87F5 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				578452D2E740E91742655AC8F1636D1F /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		E5A72C55D5CC05382EC6E4DB95B75581 /* NSURLSession */ = {
+			isa = PBXGroup;
+			children = (
+				A7A1CFDAC3C752E1C1AEDF375FEC7154 /* AFCompatibilityMacros.h */,
+				EEB8B5C4AF3823EE44C82AD1D347B031 /* AFHTTPSessionManager.h */,
+				A84B35382239B42936336F0A4F5C68E7 /* AFHTTPSessionManager.m */,
+				FE0F596C664C8DDDE0D9273ACC67244F /* AFURLSessionManager.h */,
+				2328594CC56A1BCBB5F067CD90E5E75E /* AFURLSessionManager.m */,
+			);
+			name = NSURLSession;
+			sourceTree = "<group>";
+		};
+		EB402600BE89A7D2EF54052A69185B60 /* Pods-BgmDown-BgmDownUITests */ = {
+			isa = PBXGroup;
+			children = (
+				D357E4508D7D9422A294D78B1BBF61F9 /* Pods-BgmDown-BgmDownUITests.modulemap */,
+				E4643FE61B49DE5D3D9C2A42CDA5FE2C /* Pods-BgmDown-BgmDownUITests-acknowledgements.markdown */,
+				7A7EB3AC2E7594B53482F395DC85B6FD /* Pods-BgmDown-BgmDownUITests-acknowledgements.plist */,
+				F3AAAB81EFDA2E5A40DA36AB490ED1E5 /* Pods-BgmDown-BgmDownUITests-dummy.m */,
+				E166B08AF4D3A1E292DD3FB0F53E255E /* Pods-BgmDown-BgmDownUITests-frameworks.sh */,
+				352CA5D8943DD1C18102E78DAE40D76B /* Pods-BgmDown-BgmDownUITests-Info.plist */,
+				B28596E11B203169D910E0C49D51B0D0 /* Pods-BgmDown-BgmDownUITests-umbrella.h */,
+				812D190E3E802B933AAB8CB63885F77F /* Pods-BgmDown-BgmDownUITests.debug.xcconfig */,
+				C09E2062E60D5379B44964A3EE1B66C1 /* Pods-BgmDown-BgmDownUITests.release.xcconfig */,
+			);
+			name = "Pods-BgmDown-BgmDownUITests";
+			path = "Target Support Files/Pods-BgmDown-BgmDownUITests";
+			sourceTree = "<group>";
+		};
+		F888715EDF9D1A933C9AD9DDCC3BBAA6 /* Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				7A944DDCEAA726A87D45A7EBA6F26952 /* UMCommon.debug.xcconfig */,
+				B11408CBDBF4F510FEAB127B1656227A /* UMCommon.release.xcconfig */,
+			);
+			name = "Support Files";
+			path = "../Target Support Files/UMCommon";
+			sourceTree = "<group>";
+		};
+		FD1992581F5DD6015BF3555F9E8EB50E /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				62E70B983B0F1B6C16D06481477330E3 /* UMDevice.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		0EF1CAEB9F5D2858C05EE55A779786A2 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6523D85A1DEF3B41EDD8A38135717506 /* Pods-BgmDown-umbrella.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		24934DA02ADB20C5E3BA9B6C88793D8E /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				835CCD4B115C97D766FC3FDBEBF897C0 /* Pods-BgmDown-BgmDownUITests-umbrella.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		329F4568F83BDF6BDEED2EB41BD4F424 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				53FDAC616595B197FC84F85A07C15663 /* Pods-BgmDownTests-umbrella.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B9ECBAE3144164158FDC62D90C3CEFDB /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6EE482EF823C5090378A600998A120F9 /* AFAutoPurgingImageCache.h in Headers */,
+				F4352388490E70C1CF187D93E390FB2A /* AFCompatibilityMacros.h in Headers */,
+				C9F701A2E6208D9E840E7A91287F21B9 /* AFHTTPSessionManager.h in Headers */,
+				B4658F8495B18BD4EB5D893CAFF3BBBC /* AFImageDownloader.h in Headers */,
+				722EC0191A173ECB2121618467D32DF4 /* AFNetworkActivityIndicatorManager.h in Headers */,
+				08D5C0606D6FBFB4877FC3C3FF4A2208 /* AFNetworking-umbrella.h in Headers */,
+				D66716504D475B6377F7DD5C7C2BBCDE /* AFNetworking.h in Headers */,
+				163B07BE98EAA270AF0A7AA82F84208E /* AFNetworkReachabilityManager.h in Headers */,
+				AECFCA2598AABAEB044F6C4594F3222F /* AFSecurityPolicy.h in Headers */,
+				2657AB4F1D04803DABFE7DDF80C0EF7F /* AFURLRequestSerialization.h in Headers */,
+				8D060BB549FA8C46C8A5E230C7E00CFE /* AFURLResponseSerialization.h in Headers */,
+				A7E6C236F5C97B35484B553454B609B0 /* AFURLSessionManager.h in Headers */,
+				E8EB9F2CFC54AFE86B618DB528647311 /* UIActivityIndicatorView+AFNetworking.h in Headers */,
+				40426F061CD9B0B435C690CAFEA2BD00 /* UIButton+AFNetworking.h in Headers */,
+				F191431A32F803DC12F12EF3B4D984BD /* UIImageView+AFNetworking.h in Headers */,
+				4FCA4E8703DBF3D3FB7D5BA06229159D /* UIKit+AFNetworking.h in Headers */,
+				3CA0C9185ED4469D427AA53B26E1B18F /* UIProgressView+AFNetworking.h in Headers */,
+				2AB5C7D99BD529942B2C81AB0CD8A600 /* UIRefreshControl+AFNetworking.h in Headers */,
+				07E08C56386C02093F27CF28E4D01F11 /* WKWebView+AFNetworking.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		0130B3724283586C0E9D2A112D4F2AA1 /* AFNetworking */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D4A4B40CB38ADC88749D1E1C8A945364 /* Build configuration list for PBXNativeTarget "AFNetworking" */;
+			buildPhases = (
+				B9ECBAE3144164158FDC62D90C3CEFDB /* Headers */,
+				6F66130117A5CA2EFE69F1739F512499 /* Sources */,
+				8F9BCCCF510F65077210B8D9944565EC /* Frameworks */,
+				5AAFF4E9A7FD5CC955CC94BDE27FBA95 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AFNetworking;
+			productName = AFNetworking;
+			productReference = A4FA15D44DF6BAC7550EDEED10862AA3 /* AFNetworking.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		4D3CC842D7C0FA3614FDF3C7B455EA9C /* Pods-BgmDown */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3E5F4475BC85C8EC1FE0BEAEB78E1D63 /* Build configuration list for PBXNativeTarget "Pods-BgmDown" */;
+			buildPhases = (
+				0EF1CAEB9F5D2858C05EE55A779786A2 /* Headers */,
+				AFC6230485A9175CD1333E7EAB7C8D38 /* Sources */,
+				B727276703FAF84D39DAF57F6037125F /* Frameworks */,
+				303ACA627776950C2561162740823DE4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B726BCA3AE30CB31FA3D9900ED1FC2B1 /* PBXTargetDependency */,
+				D094D90E304192B0679F34366B346B61 /* PBXTargetDependency */,
+				5475C8DA1CBAEB22301F869E39C1425E /* PBXTargetDependency */,
+			);
+			name = "Pods-BgmDown";
+			productName = "Pods-BgmDown";
+			productReference = 7AED6A50F60FC12BEE4EEC64A2979B9A /* Pods_BgmDown.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		4D7D038AE8876B3136244652472DD290 /* Pods-BgmDownTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 312192972153EE1111E07797A24507A0 /* Build configuration list for PBXNativeTarget "Pods-BgmDownTests" */;
+			buildPhases = (
+				329F4568F83BDF6BDEED2EB41BD4F424 /* Headers */,
+				B8E353F1D5A4BC4CE708A6EBDE453F19 /* Sources */,
+				E569EACE5877AD99D8A9C3EE674310AD /* Frameworks */,
+				E8B6049DF7072E4C37732C338F63E38C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				520A6C31FDC28F8862313F7A8880490D /* PBXTargetDependency */,
+			);
+			name = "Pods-BgmDownTests";
+			productName = "Pods-BgmDownTests";
+			productReference = AB4E9C2610840AE2879C398F4AF93A69 /* Pods_BgmDownTests.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		C01041D8853ABFC28C9871A31F216FB3 /* Pods-BgmDown-BgmDownUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ABC25C2593A65DCA8936A9A31BDF8632 /* Build configuration list for PBXNativeTarget "Pods-BgmDown-BgmDownUITests" */;
+			buildPhases = (
+				24934DA02ADB20C5E3BA9B6C88793D8E /* Headers */,
+				0B79E479856733F81B6199C7646F6178 /* Sources */,
+				0F0D86208E71F69B9C8190079C59F25A /* Frameworks */,
+				61958BE46AE170DE2A8B8FDAC2655281 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4E4409A13E55741797CCFDA8D99F4799 /* PBXTargetDependency */,
+				FC391FBE49B3D45F241D5452DC6EC90E /* PBXTargetDependency */,
+				57E0AE08D2442E5563EDA5038A44AF83 /* PBXTargetDependency */,
+			);
+			name = "Pods-BgmDown-BgmDownUITests";
+			productName = "Pods-BgmDown-BgmDownUITests";
+			productReference = 38CD78DF0FA1748EF8333EB224564E95 /* Pods_BgmDown_BgmDownUITests.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BFDFE7DC352907FC980B868725387E98 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1100;
+				LastUpgradeCheck = 1100;
+			};
+			buildConfigurationList = 4821239608C13582E20E6DA73FD5F1F9 /* Build configuration list for PBXProject "Pods" */;
+			compatibilityVersion = "Xcode 12.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = CF1408CF629C7361332E53B88F7BD30C;
+			productRefGroup = 24ACEDA6DDC71521109EDA2D1AB444D6 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0130B3724283586C0E9D2A112D4F2AA1 /* AFNetworking */,
+				4D3CC842D7C0FA3614FDF3C7B455EA9C /* Pods-BgmDown */,
+				C01041D8853ABFC28C9871A31F216FB3 /* Pods-BgmDown-BgmDownUITests */,
+				4D7D038AE8876B3136244652472DD290 /* Pods-BgmDownTests */,
+				09FABB7D06BB8D3958515FB15B4E7971 /* UMCommon */,
+				CEB9AD2C3CFC208BFBE1F22F5EC3E1FC /* UMDevice */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		303ACA627776950C2561162740823DE4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5AAFF4E9A7FD5CC955CC94BDE27FBA95 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		61958BE46AE170DE2A8B8FDAC2655281 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E8B6049DF7072E4C37732C338F63E38C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0B79E479856733F81B6199C7646F6178 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FBFF84682DCFE5CE69B7C64FBA4B643B /* Pods-BgmDown-BgmDownUITests-dummy.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6F66130117A5CA2EFE69F1739F512499 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4992259A954F174FA8BDB394DB1C8F93 /* AFAutoPurgingImageCache.m in Sources */,
+				8CE480485EFF2F15B7A394C90CFF274A /* AFHTTPSessionManager.m in Sources */,
+				B83B1CA17424975882DA1066536E112B /* AFImageDownloader.m in Sources */,
+				9D3A67B86C6A3A1339783953B3E833B9 /* AFNetworkActivityIndicatorManager.m in Sources */,
+				3EB561D79F76C06AA538872D6302D35D /* AFNetworking-dummy.m in Sources */,
+				2E7446308877A2FA6F48A7E545FFB1B1 /* AFNetworkReachabilityManager.m in Sources */,
+				A6DE5A1B478949FE0444318D47C1A9CC /* AFSecurityPolicy.m in Sources */,
+				BBFB85B525E1E77FCB19C84D911205D8 /* AFURLRequestSerialization.m in Sources */,
+				828919193B61FC103B8846F54EF3131C /* AFURLResponseSerialization.m in Sources */,
+				76536A816A576F08FADD3366A2E40094 /* AFURLSessionManager.m in Sources */,
+				FDA522B328C907FBF9B11C64C1A7C624 /* UIActivityIndicatorView+AFNetworking.m in Sources */,
+				38B57953D8705FA2092852071CD3A462 /* UIButton+AFNetworking.m in Sources */,
+				232B2E8F32708EF2D85000B997FB69A2 /* UIImageView+AFNetworking.m in Sources */,
+				02937E01710489D6668D0C3700E8EADA /* UIProgressView+AFNetworking.m in Sources */,
+				01BEB06B4E262DCEA7A94F4206311BF9 /* UIRefreshControl+AFNetworking.m in Sources */,
+				951B6669114E3C8D2E4961AFE2BB6647 /* WKWebView+AFNetworking.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AFC6230485A9175CD1333E7EAB7C8D38 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				37FEF2AC996D72190CAF2548291694BF /* Pods-BgmDown-dummy.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B8E353F1D5A4BC4CE708A6EBDE453F19 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00F69A69C888C147BB72BDCD3A8EE4B8 /* Pods-BgmDownTests-dummy.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3DBAB8755BB50E20731F51848B82FB51 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = UMDevice;
+			target = CEB9AD2C3CFC208BFBE1F22F5EC3E1FC /* UMDevice */;
+			targetProxy = EA1709BC3CC90AF190E7B10F18A3A848 /* PBXContainerItemProxy */;
+		};
+		4E4409A13E55741797CCFDA8D99F4799 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = AFNetworking;
+			target = 0130B3724283586C0E9D2A112D4F2AA1 /* AFNetworking */;
+			targetProxy = 198F9CFB5593A824528D2C94EDBA0553 /* PBXContainerItemProxy */;
+		};
+		520A6C31FDC28F8862313F7A8880490D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Pods-BgmDown";
+			target = 4D3CC842D7C0FA3614FDF3C7B455EA9C /* Pods-BgmDown */;
+			targetProxy = 9BEE4A063FD9DC77046F3E6F48533D0A /* PBXContainerItemProxy */;
+		};
+		5475C8DA1CBAEB22301F869E39C1425E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = UMDevice;
+			target = CEB9AD2C3CFC208BFBE1F22F5EC3E1FC /* UMDevice */;
+			targetProxy = 3F7A4E05A7122C9081A7B31A41304ADE /* PBXContainerItemProxy */;
+		};
+		57E0AE08D2442E5563EDA5038A44AF83 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = UMDevice;
+			target = CEB9AD2C3CFC208BFBE1F22F5EC3E1FC /* UMDevice */;
+			targetProxy = 3D1D67EEB264B995095416624DC75011 /* PBXContainerItemProxy */;
+		};
+		B726BCA3AE30CB31FA3D9900ED1FC2B1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = AFNetworking;
+			target = 0130B3724283586C0E9D2A112D4F2AA1 /* AFNetworking */;
+			targetProxy = 9B953A752F67E021AB6E5D3D7D628545 /* PBXContainerItemProxy */;
+		};
+		D094D90E304192B0679F34366B346B61 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = UMCommon;
+			target = 09FABB7D06BB8D3958515FB15B4E7971 /* UMCommon */;
+			targetProxy = 2F4D2BEB755BFBC9DE808874F49E8BEC /* PBXContainerItemProxy */;
+		};
+		FC391FBE49B3D45F241D5452DC6EC90E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = UMCommon;
+			target = 09FABB7D06BB8D3958515FB15B4E7971 /* UMCommon */;
+			targetProxy = DC5926455497D7D1B59EC142C4DCBBA3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		024704B57DC051B05738CDF5D1A7B6D7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 526398E2C5D9DE0B3E29A6EC991240C4 /* Pods-BgmDown.release.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INFOPLIST_FILE = "Target Support Files/Pods-BgmDown/Pods-BgmDown-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MODULEMAP_FILE = "Target Support Files/Pods-BgmDown/Pods-BgmDown.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		6FCACE8796889C5331511C9C4855717D /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B11408CBDBF4F510FEAB127B1656227A /* UMCommon.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		701CE92DC96598DA761B5A6C9F4E1822 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 09EE48ECB66AE1D6FAD254A61B670180 /* Pods-BgmDownTests.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INFOPLIST_FILE = "Target Support Files/Pods-BgmDownTests/Pods-BgmDownTests-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MODULEMAP_FILE = "Target Support Files/Pods-BgmDownTests/Pods-BgmDownTests.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		8AE891B0D2CD18CCAA4308A850FCFC79 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5C4ADD16378986B4D844C526E1F90883 /* AFNetworking.release.xcconfig */;
+			buildSettings = {
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_PREFIX_HEADER = "Target Support Files/AFNetworking/AFNetworking-prefix.pch";
+				INFOPLIST_FILE = "Target Support Files/AFNetworking/AFNetworking-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MODULEMAP_FILE = "Target Support Files/AFNetworking/AFNetworking.modulemap";
+				PRODUCT_MODULE_NAME = AFNetworking;
+				PRODUCT_NAME = AFNetworking;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		8DE5143C03248BB6CD542DE3963D6F3A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"POD_CONFIGURATION_DEBUG=1",
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRIP_INSTALLED_PRODUCT = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				SYMROOT = "${SRCROOT}/../build";
+			};
+			name = Debug;
+		};
+		9B512694DDCE3EA755F17C15BA3F7F59 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7A944DDCEAA726A87D45A7EBA6F26952 /* UMCommon.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9DC74E4ECEA773458080D427AB6CA95F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 812D190E3E802B933AAB8CB63885F77F /* Pods-BgmDown-BgmDownUITests.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INFOPLIST_FILE = "Target Support Files/Pods-BgmDown-BgmDownUITests/Pods-BgmDown-BgmDownUITests-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MODULEMAP_FILE = "Target Support Files/Pods-BgmDown-BgmDownUITests/Pods-BgmDown-BgmDownUITests.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		9E406C6AAF85E580207CD97B0044DEAB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"POD_CONFIGURATION_RELEASE=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRIP_INSTALLED_PRODUCT = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				SYMROOT = "${SRCROOT}/../build";
+			};
+			name = Release;
+		};
+		A133926965AB7D21ED32C801979D321D /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C2926D277ED4C42AFCE569CD4A968478 /* UMDevice.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B0376369650FA5748DE877BE404C7B39 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C09E2062E60D5379B44964A3EE1B66C1 /* Pods-BgmDown-BgmDownUITests.release.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INFOPLIST_FILE = "Target Support Files/Pods-BgmDown-BgmDownUITests/Pods-BgmDown-BgmDownUITests-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MODULEMAP_FILE = "Target Support Files/Pods-BgmDown-BgmDownUITests/Pods-BgmDown-BgmDownUITests.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		C5AF8D69ED4F8916D3467C2AF1EF4711 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6FF56C0FA67B04F1ED0337D42EE822B1 /* AFNetworking.debug.xcconfig */;
+			buildSettings = {
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_PREFIX_HEADER = "Target Support Files/AFNetworking/AFNetworking-prefix.pch";
+				INFOPLIST_FILE = "Target Support Files/AFNetworking/AFNetworking-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MODULEMAP_FILE = "Target Support Files/AFNetworking/AFNetworking.modulemap";
+				PRODUCT_MODULE_NAME = AFNetworking;
+				PRODUCT_NAME = AFNetworking;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		D172D24772F9D0E37B867EA2C56D3DAC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A1169AF22CD13F45A56B66D9EEEBA3F6 /* Pods-BgmDown.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INFOPLIST_FILE = "Target Support Files/Pods-BgmDown/Pods-BgmDown-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MODULEMAP_FILE = "Target Support Files/Pods-BgmDown/Pods-BgmDown.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		D3004AD0C55464DE4489204EE6898D2B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6E746C510D626776C08977B2BAF8F355 /* UMDevice.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D5B7BA42A46FE01ED59D8D523B10C066 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D5CE9DADF48EC06A6A17B3CE40D6251A /* Pods-BgmDownTests.release.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INFOPLIST_FILE = "Target Support Files/Pods-BgmDownTests/Pods-BgmDownTests-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MODULEMAP_FILE = "Target Support Files/Pods-BgmDownTests/Pods-BgmDownTests.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		312192972153EE1111E07797A24507A0 /* Build configuration list for PBXNativeTarget "Pods-BgmDownTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				701CE92DC96598DA761B5A6C9F4E1822 /* Debug */,
+				D5B7BA42A46FE01ED59D8D523B10C066 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3E41A3A11FDA3630EE2EE51163318BE7 /* Build configuration list for PBXAggregateTarget "UMDevice" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D3004AD0C55464DE4489204EE6898D2B /* Debug */,
+				A133926965AB7D21ED32C801979D321D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3E5F4475BC85C8EC1FE0BEAEB78E1D63 /* Build configuration list for PBXNativeTarget "Pods-BgmDown" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D172D24772F9D0E37B867EA2C56D3DAC /* Debug */,
+				024704B57DC051B05738CDF5D1A7B6D7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4821239608C13582E20E6DA73FD5F1F9 /* Build configuration list for PBXProject "Pods" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8DE5143C03248BB6CD542DE3963D6F3A /* Debug */,
+				9E406C6AAF85E580207CD97B0044DEAB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		ABC25C2593A65DCA8936A9A31BDF8632 /* Build configuration list for PBXNativeTarget "Pods-BgmDown-BgmDownUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9DC74E4ECEA773458080D427AB6CA95F /* Debug */,
+				B0376369650FA5748DE877BE404C7B39 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D4A4B40CB38ADC88749D1E1C8A945364 /* Build configuration list for PBXNativeTarget "AFNetworking" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C5AF8D69ED4F8916D3467C2AF1EF4711 /* Debug */,
+				8AE891B0D2CD18CCAA4308A850FCFC79 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EE9C0A2584B5E37BDC922A70375E3B05 /* Build configuration list for PBXAggregateTarget "UMCommon" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9B512694DDCE3EA755F17C15BA3F7F59 /* Debug */,
+				6FCACE8796889C5331511C9C4855717D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+}
