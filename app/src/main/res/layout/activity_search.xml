@@ -505,7 +505,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/search_dfys6_text"
-                    android:text="Dfys6"
+                    android:text="⏰ Dfys6"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
             </LinearLayout>
@@ -526,7 +526,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/search_dm233_text"
-                    android:text="233动漫网"
+                    android:text="⏰ 233动漫网"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
             </LinearLayout>

@@ -21,6 +21,9 @@ import m20.bgm.downloader.searchlist.AgeFansDetailsActivity;
 import m20.bgm.downloader.searchlist.AgeFansViewActivity;
 import m20.bgm.downloader.searchlist.Buding520DetailsActivity;
 import m20.bgm.downloader.searchlist.Buding520ViewActivity;
+import m20.bgm.downloader.searchlist.Dfys6ViewActivity;
+import m20.bgm.downloader.searchlist.Dm233DetailsActivity;
+import m20.bgm.downloader.searchlist.Dm233ViewActivity;
 import m20.bgm.downloader.searchlist.Dmd55ViewActivity;
 import m20.bgm.downloader.searchlist.EnliEnliDetailsActivity;
 import m20.bgm.downloader.searchlist.FengchedmViewActivity;
@@ -160,6 +163,12 @@ public class WaitingWatchActivity extends Activity {
                                     break;
                                 case "哈哩哈哩":
                                     startActivity(new Intent(WaitingWatchActivity.this, HaliHaliViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    break;
+                                case "Dfys6":
+                                    startActivity(new Intent(WaitingWatchActivity.this, Dfys6ViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    break;
+                                case "233动漫网":
+                                    startActivity(new Intent(WaitingWatchActivity.this, Dm233ViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                             }
                         }

@@ -108,6 +108,19 @@ public class Dm233ViewActivity extends AppCompatActivity {
             }
         }
 
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+            boolean returnStatus;
+
+            if (request.getUrl().toString().startsWith("https://www.dm233.")) {
+                returnStatus = false;
+            } else {
+                returnStatus = true;
+            }
+
+            return returnStatus;
+        }
+
         @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
         @Override
         public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
