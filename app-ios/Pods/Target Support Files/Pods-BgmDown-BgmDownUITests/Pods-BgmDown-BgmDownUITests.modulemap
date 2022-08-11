@@ -1,0 +1,6 @@
+framework module Pods_BgmDown_BgmDownUITests {
+  umbrella header "Pods-BgmDown-BgmDownUITests-umbrella.h"
+
+  export *
+  module * { export * }
+}
