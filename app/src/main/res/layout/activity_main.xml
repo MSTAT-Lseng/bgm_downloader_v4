@@ -55,6 +55,46 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:paddingLeft="15dp"
+                            android:id="@+id/mainpage_top_hint_msg_frame"
+                            android:paddingRight="15dp"
+                            android:paddingTop="15dp"
+                            android:visibility="gone"
+                            android:orientation="vertical">
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:padding="10dp"
+                                android:id="@+id/mainpage_top_hint_msg_style"
+                                android:orientation="horizontal"
+                                android:background="@drawable/mainpage_top_hint_white">
+                                <TextView
+                                    android:id="@+id/mainpage_top_hint_msg"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="999"
+                                    android:textSize="13sp"
+                                    android:layout_gravity="center_vertical"
+                                    android:text="提示"/>
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:visibility="gone"
+                                    android:text="HID"
+                                    android:id="@+id/mainpage_top_hint_msg_id"/>
+                                <ImageView
+                                    android:layout_marginLeft="5dp"
+                                    android:id="@+id/close_mainpage_top_hint_msg"
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:src="@drawable/ic_baseline_close_black"
+                                    android:layout_weight="1"/>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
                             android:layout_marginBottom="10dp"
                             android:layout_marginLeft="15dp"
                             android:orientation="horizontal"

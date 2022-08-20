@@ -1,9 +1,11 @@
 package m20.bgm.downloader.searchlist;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -27,8 +29,10 @@ import java.util.Map;
 
 import m20.bgm.downloader.BrowserActivity;
 import m20.bgm.downloader.R;
+import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
+import m20.bgm.downloader.utils.WaitingWatchUtils;
 import okhttp3.Call;
 import okhttp3.Callback;
 import okhttp3.FormBody;
@@ -122,10 +126,31 @@ public class MyselfActivity extends Activity {
                                 ((LinearLayout) result_view.findViewById(R.id.mikan_item)).setOnLongClickListener(new View.OnLongClickListener() {
                                     @Override
                                     public boolean onLongClick(View v) {
-                                        ClipboardManager clipboardManager = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-                                        ClipData clipData = ClipData.newPlainText("myself_link", link);
-                                        clipboardManager.setPrimaryClip(clipData); // 复制到剪贴板
-                                        Toast.makeText(MyselfActivity.this, "已复制页面链接到剪贴板", Toast.LENGTH_SHORT).show(); // 提示
+                                        // 稍后再看功能适配
+                                        final String [] longClickSelection ={"在浏览器中打开","添加到稍后再看","复制链接到剪贴板"};
+                                        AlertDialog.Builder items = new AlertDialog.Builder(MyselfActivity.this);
+                                        items.setTitle("选择操作");
+                                        items.setItems(longClickSelection, new DialogInterface.OnClickListener() {
+                                            @Override
+                                            public void onClick(DialogInterface dialog, int which) {
+                                                if (longClickSelection[which].toString().equals("在浏览器中打开")) {
+                                                    IntentUtils.openUrl(link, MyselfActivity.this); // 打开链接
+                                                } else if (longClickSelection[which].toString().equals("添加到稍后再看")) {
+                                                    //添加到稍后再看
+                                                    double id_random = Math.random();
+                                                    String pkgdata = new WaitingWatchUtils().createWWCFormat(id_random, "Myself 动漫", res_name, link);
+                                                    new WaitingWatchUtils().insertKeyword(pkgdata, MyselfActivity.this);
+                                                    Toast.makeText(MyselfActivity.this, "添加到稍后再看成功", Toast.LENGTH_SHORT).show();
+                                                } else if (longClickSelection[which].toString().equals("复制链接到剪贴板")) {
+                                                    ClipboardManager clipboardManager = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                                                    ClipData clipData = ClipData.newPlainText("myself_link", link);
+                                                    clipboardManager.setPrimaryClip(clipData); // 复制到剪贴板
+                                                    Toast.makeText(MyselfActivity.this, "已复制页面链接到剪贴板", Toast.LENGTH_SHORT).show(); // 提示
+                                                }
+                                            }
+                                        });
+                                        items.create().show();
+
                                         return true;
                                     }
                                 });

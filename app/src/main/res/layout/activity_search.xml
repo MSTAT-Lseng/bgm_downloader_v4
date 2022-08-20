@@ -547,7 +547,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/search_myself_text"
-                    android:text="Myself 动漫"
+                    android:text="⏰ Myself 动漫"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
             </LinearLayout>
@@ -609,7 +609,7 @@
                 android:layout_marginRight="15dp"
                 android:id="@+id/moresi_hint"
                 android:layout_marginBottom="15dp"
-                android:text="⏰ 支持稍后再看；\n🪄 可能需要魔法连接；\n更多搜索源仍在适配，在主页面右滑可查看所有搜索源。" />
+                android:text="⏰ 支持稍后再看；\n🪄 可能需要魔法连接；\n更多搜索源仍在适配，在主页面右滑可查看所有搜索源。\n\n提示：通常情况下只有特定的搜索源需要魔法连接，但由于国内各地区网络的不确定性增加，推荐您将所有搜索源都使用魔法连接，以获得最佳体验（可以不开启全局模式）。" />
 
             <LinearLayout
                 android:layout_width="match_parent"

@@ -3,6 +3,7 @@ package m20.bgm.downloader.searchlist;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -25,6 +26,7 @@ import com.just.agentweb.AgentWeb;
 import com.just.agentweb.WebViewClient;
 
 import m20.bgm.downloader.R;
+import m20.bgm.downloader.settings.MainSettingsActivity;
 
 public class Dmd55ViewActivity extends AppCompatActivity {
 
@@ -46,6 +48,14 @@ public class Dmd55ViewActivity extends AppCompatActivity {
         });
 
         String url = getIntent().getStringExtra("url"); // 获取 URL
+
+        SharedPreferences sharedPreferences= getSharedPreferences(MainSettingsActivity.settings_sharedPreferences, this.MODE_PRIVATE);
+        final boolean[] showWebPagePlayer = {sharedPreferences.getBoolean(MainSettingsActivity.show_webpage_player, false)}; // 是否显示原网页
+
+        if (!showWebPagePlayer[0]) {
+            ((LinearLayout) findViewById(R.id.view_agentweb)).setVisibility(View.GONE); // 先隐藏原始页面
+        }
+        Toast.makeText(this, "正在加载中...", Toast.LENGTH_SHORT).show();
 
         agentWeb = AgentWeb.with(this)
                 .setAgentWebParent((LinearLayout) findViewById(R.id.view_agentweb), new LinearLayout.LayoutParams(-1, -1))
@@ -85,6 +95,9 @@ public class Dmd55ViewActivity extends AppCompatActivity {
                         public void onReceiveValue(String value) {
                             String player_url = value.substring(1, value.length() - 1); // 播放器链接截取
                             agentWeb.getUrlLoader().loadUrl(player_url); // 设置链接到 WebView
+
+                            // 显示加载好的播放器
+                            ((LinearLayout) findViewById(R.id.view_agentweb)).setVisibility(View.VISIBLE);
                         }
                     });
                 } catch (Exception e) {

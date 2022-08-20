@@ -214,7 +214,8 @@ public class SearchActivity extends Activity {
         ((LinearLayout) findViewById(R.id.search_fengchedm)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startListActivity(8, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
+                Toast.makeText(SearchActivity.this, "该搜索源原站出现问题，暂时停止使用。", Toast.LENGTH_SHORT).show();
+                //startListActivity(8, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
             }
         });
 

@@ -41,6 +41,7 @@ import m20.bgm.downloader.utils.CollectionUtils;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.calendar.BgmCalendarJSONUtils;
+import m20.bgm.downloader.utils.mainpage_top_hint.MainpageTopHintInfoGet;
 import m20.bgm.downloader.utils.notice.WebNoticeUtils;
 import okhttp3.Call;
 import okhttp3.Callback;
@@ -49,8 +50,6 @@ import okhttp3.Request;
 import okhttp3.Response;
 
 public class MainActivity extends AppCompatActivity {
-
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -91,6 +90,30 @@ public class MainActivity extends AppCompatActivity {
         ApplicationCheck.check(this);
 
         ((TextView) findViewById(R.id.main_appver)).setText("版本 " + Config.appVersion);
+
+        // mainpage_top_hint
+        // 主页顶部提示栏内容加载
+        try {
+            new MainpageTopHintInfoGet().getInfo(this);
+        } catch (Exception e) {
+            Log.e("mainpage_top_hint_error", e.toString());
+        }
+
+        ((ImageView) findViewById(R.id.close_mainpage_top_hint_msg)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                SharedPreferences sharedPreferences = getSharedPreferences("mainpage_tophint_sp", MODE_PRIVATE);
+
+                //步骤2： 实例化SharedPreferences.Editor对象
+                SharedPreferences.Editor editor = sharedPreferences.edit();
+                //步骤3：将获取过来的值放入文件
+                editor.putBoolean("read_" + ((TextView) findViewById(R.id.mainpage_top_hint_msg_id)).getText(), true);
+                //步骤4：提交
+                editor.commit();
+
+                ((LinearLayout) findViewById(R.id.mainpage_top_hint_msg_frame)).setVisibility(View.GONE);
+            }
+        });
 
         // 搜索源列表信息
         String[] searchlist = new String[23];
@@ -403,6 +426,10 @@ public class MainActivity extends AppCompatActivity {
             ((TextView) findViewById(R.id.main_ytsf_text)).setTextColor(getResources().getColor(R.color.grey_500)); //以图搜番
             ((TextView) findViewById(R.id.main_wdsc_text)).setTextColor(getResources().getColor(R.color.grey_500)); //我的收藏
             ((TextView) findViewById(R.id.main_shzk_text)).setTextColor(getResources().getColor(R.color.grey_500)); //稍后再看
+
+            ((LinearLayout) findViewById(R.id.mainpage_top_hint_msg_style)).setBackgroundResource(R.drawable.mainpage_top_hint_black); // 主页顶部提示
+            ((TextView) findViewById(R.id.mainpage_top_hint_msg)).setTextColor(getResources().getColor(R.color.grey_300));
+            ((ImageView) findViewById(R.id.close_mainpage_top_hint_msg)).setImageDrawable(getResources().getDrawable(R.drawable.ic_baseline_close_white));
         }
 
     }

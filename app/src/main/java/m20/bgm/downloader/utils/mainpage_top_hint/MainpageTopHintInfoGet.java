@@ -1,0 +1,63 @@
+package m20.bgm.downloader.utils.mainpage_top_hint;
+
+import android.app.Activity;
+import android.content.SharedPreferences;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import com.google.gson.Gson;
+
+import java.io.IOException;
+
+import m20.bgm.downloader.Config;
+import m20.bgm.downloader.R;
+import m20.bgm.downloader.utils.ApplicationCheckJSONUtils;
+import okhttp3.Call;
+import okhttp3.Callback;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
+
+public class MainpageTopHintInfoGet {
+
+    public void getInfo(Activity activity) {
+        OkHttpClient okHttpClient = new OkHttpClient();
+        final Request request = new Request.Builder()
+                .url(Config.appMainpageTopHintUrl).removeHeader("User-Agent").addHeader("User-Agent", Config.commonUA)
+                .build();
+        Call call = okHttpClient.newCall(request);
+        call.enqueue(new Callback() {
+            @Override
+            public void onFailure(Call call, IOException e) {
+            }
+
+            @Override
+            public void onResponse(Call call, Response response) throws IOException {
+                final String data = response.body().string(); // 获取的数据
+                activity.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        Gson gson = new Gson();
+                        MainpageTopHintJSONUtils mainpageTopHintJSONUtils = gson.fromJson(data, MainpageTopHintJSONUtils.class); // 解析 JSON
+                        String hintId = mainpageTopHintJSONUtils.getHint_id();
+                        String hintMsg = mainpageTopHintJSONUtils.getHint_msg();
+                        if (hintMsg != "") {
+                            // 读取获取的通知是否已读
+                            SharedPreferences sharedPreferences = activity.getSharedPreferences("mainpage_tophint_sp", activity.MODE_PRIVATE);
+                            final boolean[] ifReaded = {sharedPreferences.getBoolean("read_" + hintId, false)}; // 搜索已读记录
+
+                            // 通知未读
+                            if (!ifReaded[0]) {
+                                ((TextView) activity.findViewById(R.id.mainpage_top_hint_msg_id)).setText(hintId);
+                                ((TextView) activity.findViewById(R.id.mainpage_top_hint_msg)).setText(hintMsg);
+                                ((LinearLayout) activity.findViewById(R.id.mainpage_top_hint_msg_frame)).setVisibility(View.VISIBLE);
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+}
