@@ -170,24 +170,24 @@ public class GimyJuMiDetailsActivity extends Activity {
                                         @Override
                                         public boolean onLongClick(View v) {
                                             // 稍后再看功能适配
-                                            /*final String [] longClickSelection ={"在浏览器中打开","添加到稍后再看"};
-                                            AlertDialog.Builder items = new AlertDialog.Builder(QimiqimiDetailsActivity.this);
+                                            final String [] longClickSelection ={"在浏览器中打开","添加到稍后再看"};
+                                            AlertDialog.Builder items = new AlertDialog.Builder(GimyJuMiDetailsActivity.this);
                                             items.setTitle("选择操作");
                                             items.setItems(longClickSelection, new DialogInterface.OnClickListener() {
                                                 @Override
                                                 public void onClick(DialogInterface dialog, int which) {
-                                                    if (longClickSelection[which].toString().equals("在浏览器中打开")) {*/
+                                                    if (longClickSelection[which].toString().equals("在浏览器中打开")) {
                                                         IntentUtils.openUrl(lisurl, GimyJuMiDetailsActivity.this); // 用浏览器打开
-                                                    /*} else if (longClickSelection[which].toString().equals("添加到稍后再看")) {
+                                                    } else if (longClickSelection[which].toString().equals("添加到稍后再看")) {
                                                         //添加到稍后再看
                                                         double id_random = Math.random();
-                                                        String pkgdata = new WaitingWatchUtils().createWWCFormat(id_random, "奇米奇米", name + " " + button.getText(), lisurl);
-                                                        new WaitingWatchUtils().insertKeyword(pkgdata, QimiqimiDetailsActivity.this);
-                                                        Toast.makeText(QimiqimiDetailsActivity.this, "添加到稍后再看成功", Toast.LENGTH_SHORT).show();
+                                                        String pkgdata = new WaitingWatchUtils().createWWCFormat(id_random, "Gimy 剧迷", name + " " + button.getText(), lisurl);
+                                                        new WaitingWatchUtils().insertKeyword(pkgdata, GimyJuMiDetailsActivity.this);
+                                                        Toast.makeText(GimyJuMiDetailsActivity.this, "添加到稍后再看成功", Toast.LENGTH_SHORT).show();
                                                     }
                                                 }
                                             });
-                                            items.create().show();*/
+                                            items.create().show();
 
                                             return true;
                                         }

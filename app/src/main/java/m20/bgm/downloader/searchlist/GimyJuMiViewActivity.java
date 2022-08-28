@@ -47,13 +47,13 @@ public class GimyJuMiViewActivity extends AppCompatActivity {
 
         String url = getIntent().getStringExtra("url"); // 获取 URL
 
-        /*SharedPreferences sharedPreferences= getSharedPreferences(MainSettingsActivity.settings_sharedPreferences, this.MODE_PRIVATE);
+        SharedPreferences sharedPreferences= getSharedPreferences(MainSettingsActivity.settings_sharedPreferences, this.MODE_PRIVATE);
         final boolean[] showWebPagePlayer = {sharedPreferences.getBoolean(MainSettingsActivity.show_webpage_player, false)}; // 是否显示原网页
 
         if (!showWebPagePlayer[0]) {
             ((LinearLayout) findViewById(R.id.view_agentweb)).setVisibility(View.GONE); // 先隐藏原始页面
         }
-        Toast.makeText(this, "正在加载中...", Toast.LENGTH_SHORT).show();*/
+        Toast.makeText(this, "正在加载中...", Toast.LENGTH_SHORT).show();
 
         AgentWeb agentWeb = AgentWeb.with(this)
                 .setAgentWebParent((LinearLayout) findViewById(R.id.view_agentweb), new LinearLayout.LayoutParams(-1, -1))
@@ -89,13 +89,19 @@ public class GimyJuMiViewActivity extends AppCompatActivity {
                 Toast.makeText(GimyJuMiViewActivity.this, "播放视频后立即点击页面右上角可复制视频链接", Toast.LENGTH_LONG).show();
 
                 // 优化播放器
-                /*view.evaluateJavascript("window.location.href = '/qimiqimidz/index.php?url=' + MacPlayer.PlayUrl;", new ValueCallback<String>() {
+                view.evaluateJavascript("document.getElementsByTagName(\"header\")[0].style.display = \"none\";" +
+                        "document.getElementsByClassName(\"myui-player__operate\")[0].style.display = \"none\";" +
+                        "document.getElementById(\"player-sidebar\").style.display = 'none';" +
+                        "document.getElementsByClassName(\"container\")[1].style.display = 'none';" +
+                        "document.getElementsByClassName(\"myui-foot\")[0].style.display = 'none';" +
+                        "document.getElementsByClassName(\"myui-nav__tabbar\")[0].style.display = 'none';" +
+                        "document.getElementsByClassName(\"myui-extra\")[0].style.display = 'none';", new ValueCallback<String>() {
                     @Override
                     public void onReceiveValue(String value) {
                         // 显示加载好的播放器
-                        //((LinearLayout) findViewById(R.id.view_agentweb)).setVisibility(View.VISIBLE);
+                        ((LinearLayout) findViewById(R.id.view_agentweb)).setVisibility(View.VISIBLE);
                     }
-                });*/
+                });
 
                 toolbarHint = true;
             }

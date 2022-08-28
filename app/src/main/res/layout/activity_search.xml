@@ -589,7 +589,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/search_gimyjumi_text"
-                    android:text="🪄 Gimy 剧迷"
+                    android:text="⏰🪄 Gimy 剧迷"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
 

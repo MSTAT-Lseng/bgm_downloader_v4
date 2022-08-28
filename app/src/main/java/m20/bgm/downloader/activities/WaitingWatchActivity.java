@@ -27,6 +27,8 @@ import m20.bgm.downloader.searchlist.Dm233ViewActivity;
 import m20.bgm.downloader.searchlist.Dmd55ViewActivity;
 import m20.bgm.downloader.searchlist.EnliEnliDetailsActivity;
 import m20.bgm.downloader.searchlist.FengchedmViewActivity;
+import m20.bgm.downloader.searchlist.GimyJuMiDetailsActivity;
+import m20.bgm.downloader.searchlist.GimyJuMiViewActivity;
 import m20.bgm.downloader.searchlist.HaliHaliViewActivity;
 import m20.bgm.downloader.searchlist.ImomoeDetailsActivity;
 import m20.bgm.downloader.searchlist.ImomoeViewActivity;
@@ -173,6 +175,9 @@ public class WaitingWatchActivity extends Activity {
                                     break;
                                 case "Myself 动漫":
                                     startActivity(new Intent(WaitingWatchActivity.this, MyselfViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    break;
+                                case "Gimy 剧迷":
+                                    startActivity(new Intent(WaitingWatchActivity.this, GimyJuMiViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                             }
                         }
