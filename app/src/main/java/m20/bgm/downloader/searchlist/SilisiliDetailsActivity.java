@@ -23,6 +23,7 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 
+import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayout;
 
 import org.jsoup.Jsoup;
@@ -70,6 +71,7 @@ public class SilisiliDetailsActivity extends Activity {
         String bgm_image = getIntent().getStringExtra("image"); // 番剧图像
         String bgm_info = getIntent().getStringExtra("info"); // 番剧详细信息
         String bgm_url = getIntent().getStringExtra("url"); // 番剧链接
+        String bgm_introduce = getIntent().getStringExtra("introduce"); // 番剧介绍
 
         ((TextView) findViewById(R.id.details_bgmtitle)).setText(bgm_name); // 设置名称
         ((TextView) findViewById(R.id.details_bgminfo)).setText(bgm_info); // 设置详细信息
@@ -129,27 +131,44 @@ public class SilisiliDetailsActivity extends Activity {
 
                         // 番剧介绍加载
                         try {
-                            String bgm_introduce = Jsoup.clean(Jsoup.parse(data).getElementById("content").html(), "", Whitelist.none(), new Document.OutputSettings().prettyPrint(false)/* 保留换行符设置 */).replace("简介：", ""); // 番剧介绍
                             ((TextView) findViewById(R.id.details_introduce_content)).setText(bgm_introduce); // 设置文本
                             ((LinearLayout) findViewById(R.id.details_introduce)).setVisibility(View.VISIBLE);
                         } catch (Exception e) {
                             Log.e("silisili_introduce", e.toString());
                         }
                         // 分集剧情加载
-                        try {
-                            String playlist_frame = data.substring(data.indexOf("<div class=\"swiper-container xfswiper1\">"), data.lastIndexOf("<div class=\"playjs swiper-pagination\"></div>")); // 截取范围
-                            String[] playlist = playlist_frame.split("<li><a href=\""); // 切割成列表
-                            for (int i = 0; i < playlist.length; i++) {
-                                if (i != 0) {
-                                    String playinfo = playlist[i];
-                                    String playurl = UrlUtils.pathConvert(playinfo.substring(0, playinfo.lastIndexOf("\" target=\"_self\">")), "www.silisili.in", "http"); // 单集链接
-                                    String playname = Jsoup.parse("<p id=\"playname\">" + playinfo.substring(playinfo.indexOf("<span>") + "<span>".length(), playinfo.lastIndexOf("</span>")) + "</p>").getElementById("playname").text(); // 单集名称
+                        //try {
+                            String[] channelList = data.split("<div class=\"play-pannel-box\">");
+                            for (int chlist = 1; chlist < channelList.length; chlist++) {
+                                String channelData = channelList[chlist];
+
+                                String channelName = Jsoup.parse("<p id=\"name\">" + channelData.substring(channelData.indexOf("<span class=\"nore text-muted pull-right\">") + "<span class=\"nore text-muted pull-right\">".length(), channelData.indexOf("</span>")) + "</p>").getElementById("name").text();
+                                TextView textView = new TextView(SilisiliDetailsActivity.this);
+                                textView.setText(channelName);
+                                textView.setPadding(0, 0, 20, 20);
+                                if (UIUtils.isDarkMode(SilisiliDetailsActivity.this)) {
+                                    textView.setTextColor(getResources().getColor(R.color.grey_400));
+                                } else {
+                                    textView.setTextColor(getResources().getColor(R.color.grey_800));
+                                }
+                                ((LinearLayout) findViewById(R.id.details_playlist_frame)).addView(textView);
+
+                                FlexboxLayout flexboxLayout = new FlexboxLayout(SilisiliDetailsActivity.this);
+                                flexboxLayout.setPadding(0, 0, 0, 35);
+                                flexboxLayout.setFlexWrap(FlexWrap.WRAP);
+
+                                String[] playList = channelData.split("<li ><a href=\"");
+                                for (int plist = 1; plist < playList.length; plist++) {
+                                    String playData = playList[plist];
+                                    String playName = Jsoup.parse("<p id=\"name\">" + playData.substring(playData.indexOf("class=\"vo_al\">") + "class=\"vo_al\">".length(), playData.indexOf("</a></li>")) + "</p>").getElementById("name").text();
+                                    String playLink = UrlUtils.pathConvert(playData.substring(0, playData.indexOf("\" class=\"vo_al\"")), "www.silisili.tv", "http");
+
                                     Button button = new Button(SilisiliDetailsActivity.this);
                                     if (UIUtils.isDarkMode(SilisiliDetailsActivity.this)) {
                                         button.setBackgroundColor(getResources().getColor(R.color.grey_900));
                                         button.setTextColor(getResources().getColor(R.color.grey_400));
                                     }
-                                    button.setText(playname); // 设置文本
+                                    button.setText(playName); // 设置文本
                                     button.setOnLongClickListener(new View.OnLongClickListener() {
                                         @Override
                                         public boolean onLongClick(View v) {
@@ -162,11 +181,11 @@ public class SilisiliDetailsActivity extends Activity {
                                                 @Override
                                                 public void onClick(DialogInterface dialog, int which) {
                                                     if (longClickSelection[which].toString().equals("在浏览器中打开")) {
-                                                        IntentUtils.openUrl(playurl, SilisiliDetailsActivity.this); // 用浏览器打开
+                                                        IntentUtils.openUrl(playLink, SilisiliDetailsActivity.this); // 用浏览器打开
                                                     } else if (longClickSelection[which].toString().equals("添加到稍后再看")) {
                                                         //添加到稍后再看
                                                         double id_random = Math.random();
-                                                        String pkgdata = new WaitingWatchUtils().createWWCFormat(id_random, "嘶哩嘶哩", bgm_name + " " + button.getText(), playurl);
+                                                        String pkgdata = new WaitingWatchUtils().createWWCFormat(id_random, "嘶哩嘶哩", bgm_name + " " + button.getText(), playLink);
                                                         new WaitingWatchUtils().insertKeyword(pkgdata, SilisiliDetailsActivity.this);
                                                         Toast.makeText(SilisiliDetailsActivity.this, "添加到稍后再看成功", Toast.LENGTH_SHORT).show();
                                                     }
@@ -179,40 +198,23 @@ public class SilisiliDetailsActivity extends Activity {
                                     button.setOnClickListener(new View.OnClickListener() {
                                         @Override
                                         public void onClick(View v) {
-                                            Toast.makeText(SilisiliDetailsActivity.this, "正在获取视频页面", Toast.LENGTH_SHORT).show();
-                                            OkHttpClient okHttpClient = new OkHttpClient();
-                                            final Request request = new Request.Builder()
-                                                    .url(playurl)
-                                                    .build();
-                                            Call call = okHttpClient.newCall(request);
-                                            call.enqueue(new Callback() {
-                                                @Override
-                                                public void onFailure(Call call, IOException e) {
-                                                    Toast.makeText(SilisiliDetailsActivity.this, "直接获取视频页面失败，请通过长按剧集在线观看视频", Toast.LENGTH_SHORT).show();
-                                                    Log.e("dump_videourl", e.toString());
-                                                }
-
-                                                @Override
-                                                public void onResponse(Call call, Response response) throws IOException {
-                                                    String data = response.body().string();
-                                                    String video_url = parseSilisiliPlayerLink(data);
-                                                    SilisiliDetailsActivity.this.runOnUiThread(new Runnable() {
-                                                        @Override
-                                                        public void run() {
-                                                            startActivity(new Intent(SilisiliDetailsActivity.this, SilisiliViewActivity.class).putExtra("url", video_url)); // 打开视频页面
-                                                        }
-                                                    });
-                                                }
-                                            });
+                                            startActivity(new Intent(SilisiliDetailsActivity.this, SilisiliViewActivity.class).putExtra("url", playLink)); // 打开视频页面
                                         }
                                     });
-                                    ((FlexboxLayout) findViewById(R.id.details_playlist)).addView(button); // 添加剧集
+
+                                    flexboxLayout.addView(button); // 添加剧集
+                                }
+
+                                if (chlist == 1) {
                                     ((LinearLayout) findViewById(R.id.details_playlist_frame)).setVisibility(View.VISIBLE); // 显示剧集列表
                                 }
+                                ((LinearLayout) findViewById(R.id.details_playlist_frame)).addView(flexboxLayout); // 添加剧集列表*/
+
                             }
-                        } catch (Exception e) {
-                            Log.e("silisili_playlist", e.toString());
-                        }
+
+                        //} catch (Exception e) {
+                        //    Log.e("silisili_playlist", e.toString());
+                        //}
 
                     }
                 });
@@ -227,7 +229,6 @@ public class SilisiliDetailsActivity extends Activity {
             ((TextView) findViewById(R.id.details_loading)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.bgmintro)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.details_introduce_content)).setTextColor(getResources().getColor(R.color.grey_600));
-            ((TextView) findViewById(R.id.bgmfjjq)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.details_bgmtitle)).setTextColor(getResources().getColor(R.color.grey_200));
             ((TextView) findViewById(R.id.details_bgminfo)).setTextColor(getResources().getColor(R.color.grey_300));
 

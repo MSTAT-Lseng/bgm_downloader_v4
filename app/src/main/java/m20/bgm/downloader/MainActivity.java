@@ -118,7 +118,7 @@ public class MainActivity extends AppCompatActivity {
         // 搜索源列表信息
         String[] searchlist = new String[23];
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
-        searchlist[1] = "嘶哩嘶哩,http://www.silisili.in/";
+        searchlist[1] = "嘶哩嘶哩,http://www.silisili.tv/";
         searchlist[2] = "樱花动漫,http://www.dmh8.com/";
         searchlist[3] = "AGE动漫,https://www.agemys.com/";
         searchlist[4] = "布丁520,https://buding3.com/";

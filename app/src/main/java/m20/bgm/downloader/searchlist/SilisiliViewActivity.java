@@ -6,6 +6,7 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -27,11 +28,13 @@ import com.just.agentweb.AgentWeb;
 import com.just.agentweb.WebViewClient;
 
 import m20.bgm.downloader.R;
+import m20.bgm.downloader.settings.MainSettingsActivity;
 import m20.bgm.downloader.utils.IntentUtils;
 
 public class SilisiliViewActivity extends AppCompatActivity {
 
     boolean toolBarHint = false;
+    AgentWeb agentWeb;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -48,8 +51,15 @@ public class SilisiliViewActivity extends AppCompatActivity {
             }
         });
 
+        SharedPreferences sharedPreferences= getSharedPreferences(MainSettingsActivity.settings_sharedPreferences, this.MODE_PRIVATE);
+        final boolean[] showWebPagePlayer = {sharedPreferences.getBoolean(MainSettingsActivity.show_webpage_player, false)}; // 是否显示原网页
 
-        AgentWeb agentWeb = AgentWeb.with(this)
+        if (!showWebPagePlayer[0]) {
+            ((LinearLayout) findViewById(R.id.view_agentweb)).setVisibility(View.GONE); // 先隐藏原始页面
+        }
+        Toast.makeText(this, "正在加载中...", Toast.LENGTH_SHORT).show();
+
+        agentWeb = AgentWeb.with(this)
                 .setAgentWebParent((LinearLayout) findViewById(R.id.view_agentweb), new LinearLayout.LayoutParams(-1, -1))
                 .useDefaultIndicator()
                 .setWebViewClient(mWebViewClient)
@@ -86,6 +96,21 @@ public class SilisiliViewActivity extends AppCompatActivity {
         @Override
         public void onPageFinished(WebView view, String url) {
             super.onPageFinished(view, url);
+            agentWeb.getWebCreator().getWebView().evaluateJavascript("document.getElementsByTagName(\"header\")[0].style.display = 'none';" +
+                    "document.getElementById(\"leo-info-tip\").style.display = 'none';" +
+                    "document.getElementsByClassName(\"leo-gonggao-body\")[0].style.display = 'none';" +
+                    "document.getElementsByClassName(\"leo-mod-title\")[2].style.display = 'none';" +
+                    "document.getElementsByClassName(\"leo-po-re leo-bg-a leo-left leo-col-12\")[0].style.display = 'none';" +
+                    "document.getElementsByClassName(\"leo-mod leo-left leo-col-12\")[2].style.display = 'none';" +
+                    "document.getElementsByClassName(\"leo-mod  leo-col-12\")[3].style.display = 'none';" +
+                    "document.getElementsByClassName(\"leo-foot-txt leo-col-12 leo-mt-30 leo-color-e leo-left leo-fs-s\")[0].style.display = 'none';" +
+                    "document.getElementsByClassName(\"leo-foot-wrap leo-bg-a leo-po-fi\")[0].style.display = 'none';", new ValueCallback<String>() {
+                @Override
+                public void onReceiveValue(String value) {
+                    // 显示加载好的播放器
+                    ((LinearLayout) findViewById(R.id.view_agentweb)).setVisibility(View.VISIBLE);
+                }
+            });
             if (!toolBarHint) {
                 Toast.makeText(SilisiliViewActivity.this, "点击页面右上角图标可以复制可供下载的视频链接", Toast.LENGTH_LONG).show();
                 toolBarHint = true;

@@ -4,9 +4,11 @@ import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -22,6 +24,7 @@ import org.jsoup.nodes.Document;
 import org.xutils.x;
 
 import java.io.IOException;
+import java.net.URLEncoder;
 
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.IntentUtils;
@@ -49,17 +52,15 @@ public class SilisiliActivity extends Activity {
         });
 
         String keyword = getIntent().getStringExtra("keyword"); // 获取搜索关键词
+        String page = "1"; // 页数
+        if (getIntent().getStringExtra("page") != null) {
+            page = getIntent().getStringExtra("page");
+        }
+        String page_packed = page;
 
         OkHttpClient okHttpClient = new OkHttpClient();
-        RequestBody requestBody = new FormBody.Builder()
-                .add("show", "title")
-                .add("tbname", "movie")
-                .add("tempid", "1")
-                .add("keyboard", keyword)
-                .build();
         Request request = new Request.Builder()
-                .url("http://www.silisili.in/e/search/index.php")
-                .post(requestBody)
+                .url("http://www.silisili.tv/vodsearch" + URLEncoder.encode(keyword) + "/page/" + URLEncoder.encode(page) + ".html")
                 .build();
 
         okHttpClient.newCall(request).enqueue(new Callback() {
@@ -80,38 +81,41 @@ public class SilisiliActivity extends Activity {
                     @Override
                     public void run() {
                         ((TextView) findViewById(R.id.search_loading)).setVisibility(View.GONE); // 隐藏正在加载提示
-                        if (data.contains("<br><a href=\"javascript:history.go(-1)\">如果您的浏览器没有自动跳转，请点击这里</a>")) {
+                        if (data.contains("<div class=\"text\">请不要频繁操作，搜索时间间隔为3秒</div>")) {
+                            ((LinearLayout) findViewById(R.id.search_noresult)).setVisibility(View.VISIBLE);
+                            // 提交太频繁
+                            ((TextView) findViewById(R.id.search_noresult_text)).setText("搜索提交过于频繁，请三秒后再尝试提交。");
+                        } else if (!data.contains("<article class=\"post-list\">")) {
                             // 没有查询到结果
                             ((LinearLayout) findViewById(R.id.search_noresult)).setVisibility(View.VISIBLE); // 显示提示
                         } else {
                             // 截取搜索结果范围
-                            String result_data = data.substring(data.indexOf("<div class=\"anime_list\">"), data.lastIndexOf("<div class=\"aside_rig movebox\">"));
-                            String[] result_list = result_data.split("<dl>"); // 切割成列表
+                            String[] result_list = data.split("<article class=\"post-list\">"); // 切割成列表
                             for (int i = 0; i < result_list.length; i++) {
                                 if (i != 0) {
                                     String item_data = result_list[i];
                                     // 番剧名称
-                                    String item_name = Jsoup.parse("<div id=\"title\">" + item_data.substring(item_data.indexOf("<h3>"), item_data.lastIndexOf("</h3>")) + "</h3></div>").getElementById("title").text();
+                                    String item_name = Jsoup.parse("<div id=\"title\">" + item_data.substring(item_data.indexOf("<div class=\"entry-title\">") + "<div class=\"entry-title\">".length(), item_data.indexOf("</a></div>")) + "</a></div>").getElementById("title").text();
                                     // 番剧图片
-                                    String item_image = UrlUtils.pathConvert(item_data.substring(item_data.indexOf("<img src=\"") + "<img src=\"".length(), item_data.lastIndexOf("\"/></a></dt>")), "www.silisili.in", "http");
+                                    String item_image = UrlUtils.pathConvert(item_data.substring(item_data.indexOf("<img srcset=\"") + "<img srcset=\"".length(), item_data.lastIndexOf("\" referrerpolicy=\"no-referrer\" alt=\"\">")), "www.silisili.tv", "http");
                                     // 番剧链接
-                                    String item_link = UrlUtils.pathConvert(item_data.substring(item_data.indexOf("<dt><a href=\"") + "<dt><a href=\"".length(), item_data.lastIndexOf("\"><img src=\"")), "www.silisili.in", "http");
+                                    String item_link_frame = item_data.substring(item_data.indexOf("<div class=\"entry-title\"><a href=\"") + "<div class=\"entry-title\"><a href=\"".length(), item_data.lastIndexOf("</a></div>"));
+                                    String item_link = UrlUtils.pathConvert(item_link_frame.substring(0, item_link_frame.indexOf("\">")), "www.silisili.tv", "http");
                                     // 番剧详细信息 Parse
-                                    Document item_info = Jsoup.parse(data);
-                                    // 番剧地区
-                                    String item_area = item_info.getElementsByClass("d_label").get(0).text();
-                                    // 番剧年代
-                                    String item_year = item_info.getElementsByClass("d_label").get(1).text();
-                                    // 番剧标签
-                                    String item_tag = item_info.getElementsByClass("d_label").get(2).text();
+                                    Document item_info = Jsoup.parse(item_data);
                                     // 番剧状态
-                                    String item_status;
-                                    try {
-                                        item_status = Jsoup.parse("<p id=\"status\">" + item_data.substring(item_data.indexOf("<b style=\"color:#F00\">"), item_data.lastIndexOf("</dd>"))).getElementById("status").text();
-                                    } catch (Exception e) {
-                                        item_status = "状态：未知";
+                                    String item_area = item_info.getElementsByClass("entry-meta").get(0).text();
+                                    // 番剧简介
+                                    String item_introduce = item_info.getElementsByClass("entry-summary").get(0).text();
+
+                                    String item_introduce_packed = "";
+                                    if (item_introduce.length() < 40) {
+                                        item_introduce_packed = item_introduce;
+                                    } else {
+                                        item_introduce_packed = item_introduce.substring(0,40) + "...";
                                     }
-                                    String item_info_packed = item_area + "\n" + item_year + "\n" + item_tag + "\n" + item_status;
+
+                                    String item_info_packed = item_area + "\n\n" + item_introduce_packed;
 
                                     ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                                     LayoutInflater layoutInflater = LayoutInflater.from(SilisiliActivity.this);
@@ -138,7 +142,8 @@ public class SilisiliActivity extends Activity {
                                             startActivity(new Intent(SilisiliActivity.this, SilisiliDetailsActivity.class)
                                                     .putExtra("name", item_name)
                                                     .putExtra("image", item_image)
-                                                    .putExtra("info", item_info_packed)
+                                                    .putExtra("info", item_area)
+                                                    .putExtra("introduce", item_introduce)
                                                     .putExtra("url", item_link)); // 打开详细信息页面
                                         }
                                     });
@@ -149,6 +154,76 @@ public class SilisiliActivity extends Activity {
                                     }
                                 }
                             }
+
+                            // 页数判断
+                            TextView endPageTextView = new TextView(SilisiliActivity.this);
+                            endPageTextView.setText("已经到底啦~");
+                            endPageTextView.setPadding(40, 40, 40, 40);
+                            if (UIUtils.isDarkMode(SilisiliActivity.this)) {
+                                endPageTextView.setTextColor(getResources().getColor(R.color.grey_500));
+                            }
+                            endPageTextView.setGravity(Gravity.CENTER);
+                            if (!data.contains("<ul class=\"list-page\">")) {
+                                // 只有一页
+                                ((LinearLayout) findViewById(R.id.search_result)).addView(endPageTextView);
+                            } else {
+                                // 总页数
+                                boolean isLastPage = true;
+                                // 截取范围
+                                String page_container = data.substring(data.indexOf("<ul class=\"list-page\">"), data.indexOf("<div class=\"col-md-3 widget-area\" id=\"secondary\">"));
+                                String[] page_info = page_container.split("</a></li>"); // 切割范围
+                                for (int pagenum = 0; pagenum < page_info.length; pagenum++) {
+                                    String pagenum_info = page_info[pagenum];
+
+                                    // 截取当前页面
+                                    if (pagenum_info.contains("hidden-xs active")) {
+                                        // 匹配当前页面是否为最后页面
+                                        if (pagenum == (page_info.length - 3)) {
+                                            isLastPage = true;
+                                        } else {
+                                            isLastPage = false;
+                                        }
+                                    }
+
+                                }
+
+                                // 判断是否是最后一页
+                                if (isLastPage) {
+                                    ((LinearLayout) findViewById(R.id.search_result)).addView(endPageTextView);
+                                } else {
+                                    TextView textView = new TextView(SilisiliActivity.this);
+                                    textView.setPadding(40, 40, 40, 0);
+                                    textView.setText("当前第 " + page_packed + " 页");
+                                    if (UIUtils.isDarkMode(SilisiliActivity.this)) {
+                                        textView.setTextColor(getResources().getColor(R.color.grey_500));
+                                    }
+                                    textView.setGravity(Gravity.CENTER);
+
+                                    LinearLayout linearLayout = new LinearLayout(SilisiliActivity.this);
+                                    linearLayout.setPadding(40, 10, 40, 60);
+                                    linearLayout.setGravity(Gravity.CENTER);
+
+                                    Button button = new Button(SilisiliActivity.this);
+                                    button.setText("下一页");
+                                    if (UIUtils.isDarkMode(SilisiliActivity.this)) {
+                                        button.setBackgroundColor(getResources().getColor(R.color.grey_800));
+                                        button.setTextColor(getResources().getColor(R.color.grey_400));
+                                    }
+                                    button.setOnClickListener(new View.OnClickListener() {
+                                        @Override
+                                        public void onClick(View v) {
+                                            startActivity(new Intent(SilisiliActivity.this, SilisiliActivity.class).putExtra("keyword", keyword).putExtra("page", (Integer.parseInt(page_packed) + 1) + ""));
+                                            finish(); // 关闭当前页
+                                        }
+                                    });
+
+                                    linearLayout.addView(button);
+
+                                    ((LinearLayout) findViewById(R.id.search_result)).addView(textView);
+                                    ((LinearLayout) findViewById(R.id.search_result)).addView(linearLayout);
+                                }
+                            }
+
                         }
                     }
                 });

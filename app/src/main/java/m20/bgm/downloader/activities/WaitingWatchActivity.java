@@ -114,31 +114,7 @@ public class WaitingWatchActivity extends Activity {
                         public void onClick(View v) {
                             switch (WaitingWatchUtils.getWWCFormatResult(keywordItemData, "si")) {
                                 case "嘶哩嘶哩":
-                                    Toast.makeText(WaitingWatchActivity.this, "正在获取视频页面", Toast.LENGTH_SHORT).show();
-                                    OkHttpClient okHttpClient = new OkHttpClient();
-                                    final Request request = new Request.Builder()
-                                            .url(WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))
-                                            .build();
-                                    Call call = okHttpClient.newCall(request);
-                                    call.enqueue(new Callback() {
-                                        @Override
-                                        public void onFailure(Call call, IOException e) {
-                                            Toast.makeText(WaitingWatchActivity.this, "直接获取视频页面失败，请通过长按剧集在线观看视频", Toast.LENGTH_SHORT).show();
-                                            Log.e("dump_videourl", e.toString());
-                                        }
-
-                                        @Override
-                                        public void onResponse(Call call, Response response) throws IOException {
-                                            String data = response.body().string();
-                                            String video_url = SilisiliDetailsActivity.parseSilisiliPlayerLink(data);
-                                            WaitingWatchActivity.this.runOnUiThread(new Runnable() {
-                                                @Override
-                                                public void run() {
-                                                    startActivity(new Intent(WaitingWatchActivity.this, SilisiliViewActivity.class).putExtra("url", video_url)); // 打开视频页面
-                                                }
-                                            });
-                                        }
-                                    });
+                                    startActivity(new Intent(WaitingWatchActivity.this, SilisiliViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开视频页面
                                     break;
                                 case "樱花动漫":
                                     startActivity(new Intent(WaitingWatchActivity.this, ImomoeViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 在线观看页面跳转
