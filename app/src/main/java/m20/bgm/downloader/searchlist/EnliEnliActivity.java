@@ -55,7 +55,7 @@ public class EnliEnliActivity extends Activity {
         // 请求数据
         OkHttpClient okHttpClient = new OkHttpClient();
         final Request request = new Request.Builder()
-                .url("https://enlienli.com/index.php/vod/search/page/" + page + "/wd/" + URLEncoder.encode(keyword) + ".html")
+                .url("https://enlienli.com/vodsearch/" + URLEncoder.encode(keyword) + "----------" + page + "---.html")
                 .build();
         Call call = okHttpClient.newCall(request);
         call.enqueue(new Callback() {
@@ -76,25 +76,34 @@ public class EnliEnliActivity extends Activity {
                     @Override
                     public void run() {
                         // 判断频繁搜索
-                        if (data.contains("</b></a> 等待时间： <b id=\"wait\">")) {
-                            ((TextView) findViewById(R.id.search_loading)).setText("搜索过于频繁，请等待10秒后重新提交搜索"); // 设置加载失败提示
-                        } else if (!data.contains("module-search-item")) {
+                        if (data.contains("<img src=\"/mxtheme/images/nofound.svg\">")) {
                             // 没有找到搜索结果
                             ((TextView) findViewById(R.id.search_loading)).setText("没有找到匹配数据");
                         } else {
-                            //try {
-                                String item_container = data.substring(data.indexOf("<div class=\"module-items\">"), data.indexOf("<footer id=\"footer\""));
-                                String item[] = item_container.split("module-search-item");
+                            try {
+                                String item_container = data.substring(data.indexOf("<div class=\"module-items module-card-items\">"), data.indexOf("<div class=\"fixedGroup\">"));
+                                String item[] = item_container.split("<div class=\"module-card-item module-item\">");
                                 ((TextView) findViewById(R.id.search_loading)).setVisibility(View.GONE);
                                 ((LinearLayout) findViewById(R.id.search_result)).setVisibility(View.VISIBLE);
                                 for (int i = 1; i < item.length; i++) {
                                     String item_data = item[i];
-                                    String name_area = item_data.substring(item_data.indexOf("<h3><a href=\""), item_data.indexOf("</a></h3>") + "</a></h3>".length());
-                                    String name = Jsoup.parse(name_area).getElementsByTag("h3").first().text();
-                                    String image = UrlUtils.pathConvert(item_data.substring(item_data.indexOf("<img class=\"lazy lazyload\" data-src=\"") + "<img class=\"lazy lazyload\" data-src=\"".length(), item_data.indexOf("\" src=\"")), "enlienli.com", "https");
-                                    String details = Jsoup.parse(item_data).getElementsByClass("video-info-main").first().text();
-                                    String link = UrlUtils.pathConvert(item_data.substring(item_data.indexOf("<div class=\"module-item-pic\"><a href=\"") + "<div class=\"module-item-pic\"><a href=\"".length(), item_data.indexOf("\" title=\"")), "enlienli.com", "https");
-                                    String detailLink = "https://enlienli.com/index.php/vod/detail/id/" + link.substring(link.indexOf("play/id/") + "play/id/".length(), link.indexOf("/sid/")) + ".html";
+                                    String name = Jsoup.parse("<h3>" + item_data.substring(item_data.indexOf("<strong>") + "<strong>".length(), item_data.indexOf("</strong></a>")) + "<h3>").getElementsByTag("h3").first().text();
+                                    String image = UrlUtils.pathConvert(item_data.substring(item_data.indexOf("<img class=\"lazy lazyload\" data-original=\"") + "<img class=\"lazy lazyload\" data-original=\"".length(), item_data.indexOf("\" alt=\"")), "enlienli.com", "https");
+
+                                    String details = "";
+                                    try {
+                                        String[] details_container = item_data.split("<div class=\"module-info-item-content\">");
+                                        for (int denum = 1; denum < details_container.length; denum++) {
+                                            String de_item = details_container[denum];
+                                            String details_item = Jsoup.parse("<p id=\"details\">" + de_item.substring(0, de_item.indexOf("</div>")) + "</p>").getElementById("details").text();
+                                            details = details + details_item + "\n";
+                                        }
+                                    } catch (Exception e) {
+                                        Log.e("enlienli_details_error", e.toString());
+                                    }
+
+                                    String link = UrlUtils.pathConvert(item_data.substring(item_data.indexOf("<a href=\"") + "<a href=\"".length(), item_data.indexOf("\" class=\"module-card-item-poster\">")), "enlienli.com", "https");
+                                    String detailLink = link;
 
                                     ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                                     LayoutInflater layoutInflater = LayoutInflater.from(EnliEnliActivity.this);
@@ -153,13 +162,14 @@ public class EnliEnliActivity extends Activity {
                                 endPageTextView.setGravity(Gravity.CENTER);
 
                                 // 分页判断
-                                if (!data.contains("\" class=\"page-number page-previous\" title=\"首页\">首页</a>")) {
+                                if (!data.contains("class=\"page-link page-next\" title=\"尾页\">尾页</a>")) {
                                     // 只有一页
                                     ((LinearLayout) findViewById(R.id.search_result)).addView(endPageTextView);
                                 } else {
-
-                                    String tpage_frame = data.substring(data.indexOf("class=\"page-number page-next\" title=\"下一页\">下一页</a>"), data.indexOf("title=\"尾页\">尾页</a>"));
-                                    int total_page = Integer.parseInt(tpage_frame.substring(tpage_frame.indexOf("<a href=\"/index.php/vod/search/page/") + "<a href=\"/index.php/vod/search/page/".length(), tpage_frame.indexOf("/wd/")));
+                                    String result_container = data.substring(data.indexOf("$('.mac_total').html('") + "$('.mac_total').html('".length());
+                                    String result_number = result_container.substring(0, result_container.indexOf("');"));
+                                    int resnumber = Integer.parseInt(result_number);
+                                    int total_page = (int) Math.ceil((double) resnumber / 16);
 
                                     if (total_page == Integer.parseInt(page)) {
                                         // 最后一页
@@ -197,10 +207,10 @@ public class EnliEnliActivity extends Activity {
                                         ((LinearLayout) findViewById(R.id.search_result)).addView(linearLayout);
                                     }
                                 }
-                            /*} catch (Exception e) {
+                            } catch (Exception e) {
                                 ((TextView) findViewById(R.id.search_loading)).setVisibility(View.VISIBLE);
                                 ((TextView) findViewById(R.id.search_loading)).setText("解析数据失败");
-                            }*/
+                            }
                         }
                     }
                 });
