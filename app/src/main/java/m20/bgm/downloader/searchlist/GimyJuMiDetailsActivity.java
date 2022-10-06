@@ -124,7 +124,6 @@ public class GimyJuMiDetailsActivity extends Activity {
                             Log.e("gimyjumi_bgminfo", e.toString());
                         }
 
-
                         try {
                             // 加载剧集
                             String plist_container = data.substring(data.indexOf("<div class=\"col-md-wide-7 col-xs-1 padding-0\">"), data.indexOf("<!-- 下載地址-->"));

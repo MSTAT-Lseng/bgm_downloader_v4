@@ -526,7 +526,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/search_dm233_text"
-                    android:text="⏰ 233动漫网"
+                    android:text="⏰🪄 233动漫网"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
             </LinearLayout>
@@ -599,6 +599,27 @@
                     android:id="@+id/search_gimyjumi_sub"
                     android:text="动漫、电视剧、电影搜素"
                     android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- 动漫啦 -->
+            <LinearLayout
+                android:id="@+id/search_yhdmp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:paddingLeft="20dp"
+                android:paddingTop="15dp"
+                android:paddingRight="20dp"
+                android:orientation="vertical"
+                android:paddingBottom="15dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/search_yhdmp_text"
+                    android:text="🪄 Yhdmp"
+                    android:textColor="@color/black"
+                    android:textSize="15sp" />
             </LinearLayout>
 
             <TextView

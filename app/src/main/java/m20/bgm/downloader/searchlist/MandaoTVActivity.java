@@ -151,7 +151,7 @@ public class MandaoTVActivity extends Activity {
                                 endPageTextView.setGravity(Gravity.CENTER);
 
                                 String page_frame = data.substring(data.indexOf("<div class=\"page mb clearfix\">"), data.indexOf("<div class=\"footer clearfix\">"));
-                                if (!page_frame.contains("2") && t_page.equals("0")) {
+                                if (!page_frame.contains("<a href=\"")) {
                                     // 只有一页
                                     ((LinearLayout) findViewById(R.id.search_result)).addView(endPageTextView);
                                 } else {

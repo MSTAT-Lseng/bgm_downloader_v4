@@ -47,6 +47,7 @@ import m20.bgm.downloader.searchlist.MioBTActivity;
 import m20.bgm.downloader.searchlist.MyselfActivity;
 import m20.bgm.downloader.searchlist.QimiqimiActivity;
 import m20.bgm.downloader.searchlist.SilisiliActivity;
+import m20.bgm.downloader.searchlist.YhdmpActivity;
 import m20.bgm.downloader.searchlist.ZzzFunActivity;
 import m20.bgm.downloader.settings.MainSettingsActivity;
 import m20.bgm.downloader.utils.CollectionUtils;
@@ -331,6 +332,14 @@ public class SearchActivity extends Activity {
             }
         });
 
+        // Yhdmp
+        ((LinearLayout) findViewById(R.id.search_yhdmp)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startListActivity(22, searchEditText.getText().toString(), SearchActivity.this); // 打开 yhdmp 搜索源
+            }
+        });
+
         // 深色模式适配
         if (UIUtils.isDarkMode(this)) {
 
@@ -375,6 +384,7 @@ public class SearchActivity extends Activity {
             ((TextView) findViewById(R.id.search_dm233_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_myself_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_dmla_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_yhdmp_text)).setTextColor(getResources().getColor(R.color.grey_400));
 
             ((TextView) findViewById(R.id.search_gimyjumi_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_gimyjumi_sub)).setTextColor(getResources().getColor(R.color.grey_600));
@@ -507,6 +517,11 @@ public class SearchActivity extends Activity {
                     // Gimy 剧迷
                     startActivity(new Intent(activity, GimyJuMiActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
                     addSearchHistory(keyword, "Gimy 剧迷", activity);
+                    break;
+                case 22:
+                    // Yhdmp
+                    startActivity(new Intent(activity, YhdmpActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
+                    addSearchHistory(keyword, "Yhdmp", activity);
                     break;
             }
         }

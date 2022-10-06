@@ -137,7 +137,7 @@ public class SilisiliDetailsActivity extends Activity {
                             Log.e("silisili_introduce", e.toString());
                         }
                         // 分集剧情加载
-                        //try {
+                        try {
                             String[] channelList = data.split("<div class=\"play-pannel-box\">");
                             for (int chlist = 1; chlist < channelList.length; chlist++) {
                                 String channelData = channelList[chlist];
@@ -158,7 +158,7 @@ public class SilisiliDetailsActivity extends Activity {
                                 flexboxLayout.setFlexWrap(FlexWrap.WRAP);
 
                                 String[] playList = channelData.split("<li ><a href=\"");
-                                for (int plist = 1; plist < playList.length; plist++) {
+                                for (int plist = 1; plist < (playList.length - 3); plist++) {
                                     String playData = playList[plist];
                                     String playName = Jsoup.parse("<p id=\"name\">" + playData.substring(playData.indexOf("class=\"vo_al\">") + "class=\"vo_al\">".length(), playData.indexOf("</a></li>")) + "</p>").getElementById("name").text();
                                     String playLink = UrlUtils.pathConvert(playData.substring(0, playData.indexOf("\" class=\"vo_al\"")), "www.silisili.tv", "http");
@@ -212,9 +212,9 @@ public class SilisiliDetailsActivity extends Activity {
 
                             }
 
-                        //} catch (Exception e) {
-                        //    Log.e("silisili_playlist", e.toString());
-                        //}
+                        } catch (Exception e) {
+                            Log.e("silisili_playlist", e.toString());
+                        }
 
                     }
                 });

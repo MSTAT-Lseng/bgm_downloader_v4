@@ -120,7 +120,7 @@ public class MainActivity extends AppCompatActivity {
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
         searchlist[1] = "嘶哩嘶哩,http://www.silisili.tv/";
         searchlist[2] = "樱花动漫,http://www.dmh8.com/";
-        searchlist[3] = "AGE动漫,https://www.agemys.com/";
+        searchlist[3] = "AGE动漫,https://www.agemys.cc/";
         searchlist[4] = "布丁520,https://buding3.com/";
         searchlist[5] = "ACG.RIP,https://acg.rip/";
         searchlist[6] = "奇米奇米,http://www.qimiqimi.net/";

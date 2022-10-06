@@ -118,7 +118,6 @@ public class ImomoeActivity extends Activity {
                                         // 详细信息
                                         String bgmInfo = Jsoup.parse(bgm_info).getElementsByClass("detail").first().text();
 
-
                                         // 番剧链接
                                         String bgm_link = UrlUtils.pathConvert(bgm_data.substring(bgm_data.indexOf("\"btn btn-sm btn-default hidden-xs\" href=\"") + "\"btn btn-sm btn-default hidden-xs\" href=\"".length(), bgm_data.lastIndexOf("\">查看详情 <i ")), "www.dmh8.com", "http");
 
