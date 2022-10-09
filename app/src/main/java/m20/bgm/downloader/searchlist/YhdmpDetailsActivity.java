@@ -121,7 +121,7 @@ public class YhdmpDetailsActivity extends Activity {
 
                         // 切割播放列表内容
                         int playChannel = 1;
-                        String playListDataContainer = data.substring(0, data.indexOf("<script id=\"DEF_PLAYINDEX\">"));
+                        String playListDataContainer = data.substring(data.indexOf("<div class=\"main0\" id=\"main0\">"), data.indexOf("<script id=\"DEF_PLAYINDEX\">"));
                         String[] playListData = playListDataContainer.split("<div class=\"movurl\"");
                         for (int i = 1; i < playListData.length; i++) {
                             String playData = playListData[i];
@@ -151,7 +151,18 @@ public class YhdmpDetailsActivity extends Activity {
                                     String epData = playEpData[ep];
 
                                     String epName = Jsoup.parse(epData).getElementsByTag("a").first().text();
-                                    String epLink = UrlUtils.pathConvert(epData.substring(epData.indexOf("<a href=\"") + "<a href=\"".length(), epData.indexOf("\" title=\"")), "www.yhdmp.net", "https");
+                                    String epLinkCache;
+                                    try {
+                                        epLinkCache = UrlUtils.pathConvert(epData.substring(epData.indexOf("<a href=\"") + "<a href=\"".length(), epData.indexOf("\" title=\"")), "www.yhdmp.net", "https");
+                                    } catch (StringIndexOutOfBoundsException e) {
+                                        try {
+                                            epLinkCache = UrlUtils.pathConvert(epData.substring(epData.indexOf("<a href=\"") + "<a href=\"".length(), epData.indexOf("\">")), "www.yhdmp.net", "https");
+                                        } catch (StringIndexOutOfBoundsException err) {
+                                            epLinkCache = "http://b.mstat.top/";
+                                            epName = "加载失败";
+                                        }
+                                    }
+                                    String epLink = epLinkCache;
 
                                     Button button = new Button(YhdmpDetailsActivity.this);
                                     button.setText(epName);
