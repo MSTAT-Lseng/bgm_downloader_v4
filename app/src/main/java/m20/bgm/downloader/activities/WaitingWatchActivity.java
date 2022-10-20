@@ -14,38 +14,23 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 
-import java.io.IOException;
-
 import m20.bgm.downloader.R;
-import m20.bgm.downloader.searchlist.AgeFansDetailsActivity;
 import m20.bgm.downloader.searchlist.AgeFansViewActivity;
-import m20.bgm.downloader.searchlist.Buding520DetailsActivity;
 import m20.bgm.downloader.searchlist.Buding520ViewActivity;
 import m20.bgm.downloader.searchlist.Dfys6ViewActivity;
-import m20.bgm.downloader.searchlist.Dm233DetailsActivity;
 import m20.bgm.downloader.searchlist.Dm233ViewActivity;
 import m20.bgm.downloader.searchlist.Dmd55ViewActivity;
 import m20.bgm.downloader.searchlist.EnliEnliDetailsActivity;
-import m20.bgm.downloader.searchlist.FengchedmViewActivity;
-import m20.bgm.downloader.searchlist.GimyJuMiDetailsActivity;
 import m20.bgm.downloader.searchlist.GimyJuMiViewActivity;
 import m20.bgm.downloader.searchlist.HaliHaliViewActivity;
-import m20.bgm.downloader.searchlist.ImomoeDetailsActivity;
 import m20.bgm.downloader.searchlist.ImomoeViewActivity;
-import m20.bgm.downloader.searchlist.MandaoTVDetailsActivity;
 import m20.bgm.downloader.searchlist.MandaoTViewActivity;
 import m20.bgm.downloader.searchlist.MyselfViewActivity;
 import m20.bgm.downloader.searchlist.QimiqimiViewActivity;
-import m20.bgm.downloader.searchlist.SilisiliDetailsActivity;
 import m20.bgm.downloader.searchlist.SilisiliViewActivity;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.WaitingWatchUtils;
 import m20.bgm.downloader.utils.db.WaitingWatchDatabaseHelper;
-import okhttp3.Call;
-import okhttp3.Callback;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.Response;
 
 public class WaitingWatchActivity extends Activity {
 
@@ -132,7 +117,8 @@ public class WaitingWatchActivity extends Activity {
                                     startActivity(new Intent(WaitingWatchActivity.this, MandaoTViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "风车动漫":
-                                    startActivity(new Intent(WaitingWatchActivity.this, FengchedmViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    Toast.makeText(WaitingWatchActivity.this, "该搜索源已被废弃，无法查看", Toast.LENGTH_SHORT).show();
+                                    // startActivity(new Intent(WaitingWatchActivity.this, FengchedmViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "动漫岛":
                                     startActivity(new Intent(WaitingWatchActivity.this, Dmd55ViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面

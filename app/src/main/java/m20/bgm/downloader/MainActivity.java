@@ -116,7 +116,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         // 搜索源列表信息
-        String[] searchlist = new String[23];
+        String[] searchlist = new String[22];
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
         searchlist[1] = "嘶哩嘶哩,http://www.silisili.tv/";
         searchlist[2] = "樱花动漫,http://www.dmh8.com/";
@@ -124,22 +124,21 @@ public class MainActivity extends AppCompatActivity {
         searchlist[4] = "布丁520,https://buding3.com/";
         searchlist[5] = "ACG.RIP,https://acg.rip/";
         searchlist[6] = "奇米奇米,http://www.qimiqimi.net/";
-        searchlist[7] = "风车动漫,http://fengchedm.tv/";
-        searchlist[8] = "漫岛TV,https://www.mandao.tv/";
-        searchlist[9] = "动漫岛,http://www.dmd85.com/";
-        searchlist[10] = "ZzzFun,http://www.zzzfun.com/";
-        searchlist[11] = "EnliEnli,https://www.enlienli.com/";
-        searchlist[12] = "AcFun 弹幕视频网,https://www.acfun.cn/";
-        searchlist[13] = "MioBT,http://miobt.com/";
-        searchlist[14] = "哈哩哈哩,http://halihali1.com/";
-        searchlist[15] = "末日动漫库,https://share.acgnx.se/";
-        searchlist[16] = "Dfys6,http://dfys6.com/";
-        searchlist[17] = "233动漫网,https://www.dm233.cc/";
-        searchlist[18] = "Myself动漫,https://myself-bbs.com/";
-        searchlist[19] = "动漫啦,http://www.dmla.cc/";
-        searchlist[20] = "Gimy剧迷,https://gimytv.co/";
-        searchlist[21] = "Yhdmp,https://www.yhdmp.net/";
-        searchlist[22] = "Omofun,https://omofun.tv/";
+        searchlist[7] = "漫岛TV,https://www.mandao.tv/";
+        searchlist[8] = "动漫岛,http://www.dmd85.com/";
+        searchlist[9] = "ZzzFun,http://www.zzzfun.com/";
+        searchlist[10] = "EnliEnli,https://www.enlienli.com/";
+        searchlist[11] = "AcFun 弹幕视频网,https://www.acfun.cn/";
+        searchlist[12] = "MioBT,http://miobt.com/";
+        searchlist[13] = "哈哩哈哩,http://halihali1.com/";
+        searchlist[14] = "末日动漫库,https://share.acgnx.se/";
+        searchlist[15] = "Dfys6,http://dfys6.com/";
+        searchlist[16] = "233动漫网,https://www.dm233.cc/";
+        searchlist[17] = "Myself动漫,https://myself-bbs.com/";
+        searchlist[18] = "动漫啦,http://www.dmla.cc/";
+        searchlist[19] = "Gimy剧迷,https://gimytv.co/";
+        searchlist[20] = "Yhdmp,https://www.yhdmp.net/";
+        searchlist[21] = "Omofun,https://omofun.tv/";
 
         // 循环添加搜索源到侧边栏
         for (String s : searchlist) {
@@ -248,7 +247,13 @@ public class MainActivity extends AppCompatActivity {
                 MainActivity.this.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        ((TextView) findViewById(R.id.main_calendar_loading)).setText("番剧日历加载错误：" + e.toString());
+                        if (e.toString().contains("UnknownHostException")) {
+                            // 断网情况下打开软件
+                            ((TextView) findViewById(R.id.main_calendar_loading)).setText("番剧日历加载错误：" + e.toString() + "\n\n" + "请检查网络连接。");
+                        } else {
+                            // 可能需要魔法上网
+                            ((TextView) findViewById(R.id.main_calendar_loading)).setText("番剧日历加载错误：" + e.toString() + "\n\n" + "网络环境不稳定，可以尝试魔法上网后再次打开软件。");
+                        }
                     }
                 });
             }

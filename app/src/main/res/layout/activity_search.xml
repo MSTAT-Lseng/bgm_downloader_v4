@@ -92,6 +92,60 @@
                 android:id="@+id/main_hr_2"
                 android:background="@color/grey_300" />
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:background="?attr/selectableItemBackground"
+                android:id="@+id/hint_show_webpage_player_frame">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="right">
+                    <ImageButton
+                        android:layout_marginRight="15dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/close_swp_hint_btn"
+                        android:src="@drawable/ic_baseline_close_black"/>
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingLeft="25dp"
+                    android:paddingRight="25dp"
+                    android:paddingBottom="25dp"
+                    android:paddingTop="10dp"
+                    android:gravity="center">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:id="@+id/hint_swp_text"
+                        android:textSize="14sp"
+                        android:layout_marginBottom="15dp"
+                        android:text="如果在线观看页面长时间空白，可点我前往设置并打开 “加载播放器时显示原网页” 选项。"/>
+
+                    <ImageView
+                        android:layout_width="285dp"
+                        android:layout_height="wrap_content"
+                        android:adjustViewBounds="true"
+                        android:src="@drawable/open_show_webpage_player"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="1px"
+                    android:orientation="vertical"
+                    android:id="@+id/main_hr_swp"
+                    android:background="@color/grey_300" />
+            </LinearLayout>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -266,7 +320,8 @@
             </LinearLayout>
 
             <!-- 风车动漫 -->
-            <LinearLayout
+            <!-- 该搜索源已经废弃 -->
+            <!-- <LinearLayout
             android:id="@+id/search_fengchedm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -291,7 +346,7 @@
                 android:text="仅预览"
                 android:id="@+id/search_fengchedm_sub"
                 android:textSize="13sp" />
-        </LinearLayout>
+            </LinearLayout>-->
 
             <!-- 漫岛TV -->
             <LinearLayout

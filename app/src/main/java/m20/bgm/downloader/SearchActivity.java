@@ -37,11 +37,11 @@ import m20.bgm.downloader.searchlist.Dm233Activity;
 import m20.bgm.downloader.searchlist.Dmd55Activity;
 import m20.bgm.downloader.searchlist.DmlaActivity;
 import m20.bgm.downloader.searchlist.EnliEnliActivity;
-import m20.bgm.downloader.searchlist.FengchedmActivity;
 import m20.bgm.downloader.searchlist.GimyJuMiActivity;
 import m20.bgm.downloader.searchlist.HaliHaliActivity;
 import m20.bgm.downloader.searchlist.ImomoeActivity;
 import m20.bgm.downloader.searchlist.MandaoTVActivity;
+import m20.bgm.downloader.searchlist.MandaoTVDetailsActivity;
 import m20.bgm.downloader.searchlist.MikanActivity;
 import m20.bgm.downloader.searchlist.MioBTActivity;
 import m20.bgm.downloader.searchlist.MyselfActivity;
@@ -155,6 +155,41 @@ public class SearchActivity extends Activity {
             }
         }
 
+        SharedPreferences sharedPreferences= getSharedPreferences("search_hint_prfs", this.MODE_PRIVATE);
+        final boolean[] showWebPagePlayer = {sharedPreferences.getBoolean("show_swp_hint", true)}; // 是否显示原网页提示
+
+        if (showWebPagePlayer[0]) {
+            ((LinearLayout) findViewById(R.id.hint_show_webpage_player_frame)).setVisibility(View.VISIBLE); // 隐藏提示
+            ((LinearLayout) findViewById(R.id.main_hr_swp)).setVisibility(View.VISIBLE); // 隐藏提示
+        }
+
+        // 关闭 "加载播放器时显示原网页" 提示
+        ((ImageButton) findViewById(R.id.close_swp_hint_btn)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                //步骤1：创建一个SharedPreferences对象
+                SharedPreferences sharedPreferences= getSharedPreferences("search_hint_prfs",Context.MODE_PRIVATE);
+                //步骤2： 实例化SharedPreferences.Editor对象
+                SharedPreferences.Editor editor = sharedPreferences.edit();
+                //步骤3：将获取过来的值放入文件
+                editor.putBoolean("show_swp_hint", false);
+                //步骤4：提交
+                editor.commit();
+
+                ((LinearLayout) findViewById(R.id.hint_show_webpage_player_frame)).setVisibility(View.GONE);
+                ((LinearLayout) findViewById(R.id.main_hr_swp)).setVisibility(View.GONE);
+            }
+        });
+
+        // 设置显示原网页
+        ((LinearLayout) findViewById(R.id.hint_show_webpage_player_frame)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Toast.makeText(SearchActivity.this, "打开“加载播放器时显示原网页”开关即可实时预览。", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(SearchActivity.this, MainSettingsActivity.class).putExtra("highlight", "show_webpage_player"));
+            }
+        });
+
         // 蜜柑计划
         ((LinearLayout) findViewById(R.id.search_mikan)).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -212,13 +247,14 @@ public class SearchActivity extends Activity {
         });
 
         // 风车动漫
-        ((LinearLayout) findViewById(R.id.search_fengchedm)).setOnClickListener(new View.OnClickListener() {
+        // 该搜索源已经废弃。
+        /*((LinearLayout) findViewById(R.id.search_fengchedm)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Toast.makeText(SearchActivity.this, "该搜索源原站出现问题，暂时停止使用。", Toast.LENGTH_SHORT).show();
                 //startListActivity(8, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
             }
-        });
+        });*/
 
         // 漫岛TV
         ((LinearLayout) findViewById(R.id.search_mandaotv)).setOnClickListener(new View.OnClickListener() {
@@ -364,8 +400,9 @@ public class SearchActivity extends Activity {
             ((TextView) findViewById(R.id.search_acgrip_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_acgrip_sub)).setTextColor(getResources().getColor(R.color.grey_600));
             ((TextView) findViewById(R.id.search_qimiqimi_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            /* 风车动漫 该搜索源已经废弃
             ((TextView) findViewById(R.id.search_fengchedm_text)).setTextColor(getResources().getColor(R.color.grey_400));
-            ((TextView) findViewById(R.id.search_fengchedm_sub)).setTextColor(getResources().getColor(R.color.grey_600));
+            ((TextView) findViewById(R.id.search_fengchedm_sub)).setTextColor(getResources().getColor(R.color.grey_600));*/
             ((TextView) findViewById(R.id.search_mandaotv_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_dmd55_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_zzzfun_text)).setTextColor(getResources().getColor(R.color.grey_400));
@@ -395,10 +432,18 @@ public class SearchActivity extends Activity {
 
             ((LinearLayout) findViewById(R.id.main_hr_1)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线1
             ((LinearLayout) findViewById(R.id.main_hr_2)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线2
+            ((LinearLayout) findViewById(R.id.main_hr_swp)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线2
+
+
+            ((TextView) findViewById(R.id.hint_swp_text)).setTextColor(getResources().getColor(R.color.grey_600));
 
             // 添加自定义搜索源按钮
             ((ImageButton) findViewById(R.id.add_custom_searchindex)).setBackgroundColor(getResources().getColor(R.color.grey_900));
             ((ImageButton) findViewById(R.id.add_custom_searchindex)).setImageDrawable(getResources().getDrawable(R.drawable.add_icon_light));
+
+            // 关闭加载时显示原网页提示按钮
+            ((ImageButton) findViewById(R.id.close_swp_hint_btn)).setBackgroundColor(getResources().getColor(R.color.grey_900));
+            ((ImageButton) findViewById(R.id.close_swp_hint_btn)).setImageDrawable(getResources().getDrawable(R.drawable.ic_baseline_close_white));
 
         }
     }
@@ -446,8 +491,9 @@ public class SearchActivity extends Activity {
                     break;
                 case 8:
                     // 风车动漫
-                    startActivity(new Intent(activity, FengchedmActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
-                    addSearchHistory(keyword, "风车动漫", activity); // 添加历史记录
+                    // 该搜索源已经废弃
+                    /*startActivity(new Intent(activity, FengchedmActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
+                    addSearchHistory(keyword, "风车动漫", activity); // 添加历史记录*/
                     break;
                 case 9:
                     // 漫岛TV

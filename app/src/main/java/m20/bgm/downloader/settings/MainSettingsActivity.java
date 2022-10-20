@@ -17,6 +17,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.Toolbar;
 
+import m20.bgm.downloader.Config;
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.activities.SearchHistoryActivity;
 import m20.bgm.downloader.utils.SearchHistoryUtils;
@@ -28,6 +29,7 @@ public class MainSettingsActivity extends Activity {
     public static String settings_search_history = "search_history";
     public static String settings_darkmode = "darkmode";
     public static String show_webpage_player = "show_webpage_player";
+    public static String joinTestVersion = "join_test_version";
 
     public static String settings_darkmode_changed = "darkmode_changed";
 
@@ -64,12 +66,30 @@ public class MainSettingsActivity extends Activity {
         final int[] darkmode = {sharedPreferences.getInt(settings_darkmode, 0)}; // 深色模式
         final boolean[] showWebPagePlayer = {sharedPreferences.getBoolean(show_webpage_player, false)}; // 加载播放器时显示原网页
 
+        final boolean[] joinTestVerionProgram = {sharedPreferences.getBoolean(joinTestVersion, false)}; // 加载播放器时显示原网页
+        boolean joinTestVersionProgramFinal = false;
+        // 是测试版本
+        if (Config.isTestVersionType) {
+            joinTestVersionProgramFinal = true;
+            if (!joinTestVerionProgram[0]) {
+                // 测试版默认开启加入测试版计划
+                switchJoinTestVersionProgram(true);
+            }
+            ((Switch) findViewById(R.id.settings_join_test)).setEnabled(false); // 锁定切换按钮
+        } else {
+            joinTestVersionProgramFinal = joinTestVerionProgram[0];
+        }
+        boolean joinTestVersionStatic = joinTestVersionProgramFinal;
+
         // 配置界面开关
         if (searchHistory[0]) {
             ((Switch) findViewById(R.id.settings_searchistory)).setChecked(true); // 搜索历史记录
         }
         if (showWebPagePlayer[0]) {
             ((Switch) findViewById(R.id.settings_show_webpage_player)).setChecked(true); // 加载播放器时显示原网页
+        }
+        if (joinTestVersionProgramFinal) {
+            ((Switch) findViewById(R.id.settings_join_test)).setChecked(true); // 加载播放器时显示原网页
         }
 
         // 配置深色模式
@@ -122,6 +142,37 @@ public class MainSettingsActivity extends Activity {
         });
 
 
+        // 加入测试版体验计划
+        ((Switch) findViewById(R.id.settings_join_test)).setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                if (joinTestVersionStatic) {
+                    switchJoinTestVersionProgram(false);
+                    Toast.makeText(MainSettingsActivity.this, "取消加入测试版体验计划", Toast.LENGTH_SHORT).show();
+                    recreate();
+                } else {
+                    Toast.makeText(MainSettingsActivity.this, "加入测试版体验计划", Toast.LENGTH_SHORT).show();
+                    switchJoinTestVersionProgram(true);
+                    recreate();
+                }
+            }
+        });
+        ((LinearLayout) findViewById(R.id.settings_join_test_frame)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (Config.isTestVersionType) {
+                    Toast.makeText(MainSettingsActivity.this, "测试版默认开启该选项且不可更改", Toast.LENGTH_SHORT).show();
+                } else {
+                    if (joinTestVersionStatic) {
+                        ((Switch) findViewById(R.id.settings_join_test)).setChecked(false);
+                    } else {
+                        ((Switch) findViewById(R.id.settings_join_test)).setChecked(true);
+                    }
+                }
+            }
+        });
+
+
         // 深色模式适配
         ((LinearLayout) findViewById(R.id.settings_darkmode_frame)).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -169,10 +220,12 @@ public class MainSettingsActivity extends Activity {
             ((TextView) findViewById(R.id.settings_searchistory_text)).setTextColor(getResources().getColor(R.color.grey_300)); // 记录搜索历史
             ((TextView) findViewById(R.id.settings_darkmode_text)).setTextColor(getResources().getColor(R.color.grey_300)); // 深色模式
             ((TextView) findViewById(R.id.settings_show_webpage_player_text)).setTextColor(getResources().getColor(R.color.grey_300)); // 加载播放器时显示原网页
+            ((TextView) findViewById(R.id.settings_join_test_text)).setTextColor(getResources().getColor(R.color.grey_300)); // 加入测试版
 
             ((LinearLayout) findViewById(R.id.main_hr_1)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线1
             ((LinearLayout) findViewById(R.id.main_hr_2)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线2
             ((LinearLayout) findViewById(R.id.main_hr_3)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线3
+            ((LinearLayout) findViewById(R.id.main_hr_4)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线3
         }
 
     }
@@ -224,6 +277,18 @@ public class MainSettingsActivity extends Activity {
         SharedPreferences.Editor editor = sharedPreferences.edit();
         //步骤3：将获取过来的值放入文件
         editor.putBoolean(show_webpage_player, enabled);
+        //步骤4：提交
+        editor.commit();
+    }
+
+    // 加入测试版体验计划功能，传入是否开启
+    public void switchJoinTestVersionProgram(boolean enabled) {
+        //步骤1：创建一个SharedPreferences对象
+        SharedPreferences sharedPreferences= getSharedPreferences(settings_sharedPreferences,Context.MODE_PRIVATE);
+        //步骤2： 实例化SharedPreferences.Editor对象
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        //步骤3：将获取过来的值放入文件
+        editor.putBoolean(joinTestVersion, enabled);
         //步骤4：提交
         editor.commit();
     }

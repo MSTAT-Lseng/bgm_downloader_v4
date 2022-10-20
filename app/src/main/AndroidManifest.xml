@@ -39,9 +39,10 @@
         <activity android:name=".searchlist.QimiqimiActivity"/>
         <activity android:name=".searchlist.QimiqimiDetailsActivity"/>
         <activity android:name=".searchlist.QimiqimiViewActivity"/>
+        <!-- 风车动漫 搜索源已被废弃
         <activity android:name=".searchlist.FengchedmActivity"/>
         <activity android:name=".searchlist.FengchedmDetailsActivity"/>
-        <activity android:name=".searchlist.FengchedmViewActivity"/>
+        <activity android:name=".searchlist.FengchedmViewActivity"/>-->
         <activity android:name=".searchlist.MandaoTVActivity"/>
         <activity android:name=".searchlist.MandaoTVDetailsActivity"/>
         <activity android:name=".searchlist.MandaoTViewActivity"/>

@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:id="@+id/main_frame"
-    tools:context=".searchlist.FengchedmActivity">
+    tools:context=".searchlist.DmlaActivity">
 
     <!--标题栏样式-->
     <androidx.appcompat.widget.Toolbar
