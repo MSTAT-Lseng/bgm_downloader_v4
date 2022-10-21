@@ -445,6 +445,8 @@ public class SearchActivity extends Activity {
             ((ImageButton) findViewById(R.id.close_swp_hint_btn)).setBackgroundColor(getResources().getColor(R.color.grey_900));
             ((ImageButton) findViewById(R.id.close_swp_hint_btn)).setImageDrawable(getResources().getDrawable(R.drawable.ic_baseline_close_white));
 
+            // 关闭加载时显示原网页提示图片
+            ((ImageView) findViewById(R.id.open_swp_hint_image)).setImageDrawable(getResources().getDrawable(R.drawable.open_show_webpage_player_dark));
         }
     }
 

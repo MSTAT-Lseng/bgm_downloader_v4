@@ -20,6 +20,7 @@ import androidx.appcompat.widget.Toolbar;
 import m20.bgm.downloader.Config;
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.activities.SearchHistoryActivity;
+import m20.bgm.downloader.utils.ApplicationCheck;
 import m20.bgm.downloader.utils.SearchHistoryUtils;
 import m20.bgm.downloader.utils.UIUtils;
 
@@ -30,6 +31,7 @@ public class MainSettingsActivity extends Activity {
     public static String settings_darkmode = "darkmode";
     public static String show_webpage_player = "show_webpage_player";
     public static String joinTestVersion = "join_test_version";
+
 
     public static String settings_darkmode_changed = "darkmode_changed";
 
@@ -46,40 +48,46 @@ public class MainSettingsActivity extends Activity {
 
         String highlight_item = getIntent().getStringExtra("highlight");
         // 高亮配置
-        if (highlight_item != null && highlight_item.equals("search_history")) {
-            if (UIUtils.isDarkMode(MainSettingsActivity.this)) {
-                ((LinearLayout) findViewById(R.id.settings_searchistory_frame)).setBackgroundColor(getResources().getColor(R.color.grey_800));
-            } else {
-                ((LinearLayout) findViewById(R.id.settings_searchistory_frame)).setBackgroundColor(getResources().getColor(R.color.yellow_50));
-            }
-        } else if (highlight_item != null && highlight_item.equals("show_webpage_player")) {
-            if (UIUtils.isDarkMode(MainSettingsActivity.this)) {
-                ((LinearLayout) findViewById(R.id.settings_show_webpage_player_frame)).setBackgroundColor(getResources().getColor(R.color.grey_800));
-            } else {
-                ((LinearLayout) findViewById(R.id.settings_show_webpage_player_frame)).setBackgroundColor(getResources().getColor(R.color.yellow_50));
+        if (highlight_item != null) {
+            switch (highlight_item) {
+                case "search_history":
+                    if (UIUtils.isDarkMode(MainSettingsActivity.this)) {
+                        ((LinearLayout) findViewById(R.id.settings_searchistory_frame)).setBackgroundColor(getResources().getColor(R.color.grey_800));
+                    } else {
+                        ((LinearLayout) findViewById(R.id.settings_searchistory_frame)).setBackgroundColor(getResources().getColor(R.color.yellow_50));
+                    }
+                    break;
+                case "show_webpage_player":
+                    if (UIUtils.isDarkMode(MainSettingsActivity.this)) {
+                        ((LinearLayout) findViewById(R.id.settings_show_webpage_player_frame)).setBackgroundColor(getResources().getColor(R.color.grey_800));
+                    } else {
+                        ((LinearLayout) findViewById(R.id.settings_show_webpage_player_frame)).setBackgroundColor(getResources().getColor(R.color.yellow_50));
+                    }
+                    break;
+                case "join_test_program":
+                    if (UIUtils.isDarkMode(MainSettingsActivity.this)) {
+                        ((LinearLayout) findViewById(R.id.settings_join_test_frame)).setBackgroundColor(getResources().getColor(R.color.grey_800));
+                    } else {
+                        ((LinearLayout) findViewById(R.id.settings_join_test_frame)).setBackgroundColor(getResources().getColor(R.color.yellow_50));
+                    }
+                    break;
+                default:
             }
         }
 
         // 读取相关配置信息
         SharedPreferences sharedPreferences= getSharedPreferences(settings_sharedPreferences, this.MODE_PRIVATE);
-        final boolean[] searchHistory = {sharedPreferences.getBoolean(settings_search_history, true)}; // 搜索历史记录
-        final int[] darkmode = {sharedPreferences.getInt(settings_darkmode, 0)}; // 深色模式
-        final boolean[] showWebPagePlayer = {sharedPreferences.getBoolean(show_webpage_player, false)}; // 加载播放器时显示原网页
+        final boolean[] searchHistory = {SettingsInfo.getSearchHistorySettings(MainSettingsActivity.this)}; // 搜索历史记录
+        final int[] darkmode = {SettingsInfo.getDarkModeSettings(MainSettingsActivity.this)}; // 深色模式
+        final boolean[] showWebPagePlayer = {SettingsInfo.getShowWebPagePlayer(MainSettingsActivity.this)}; // 加载播放器时显示原网页
 
-        final boolean[] joinTestVerionProgram = {sharedPreferences.getBoolean(joinTestVersion, false)}; // 加载播放器时显示原网页
-        boolean joinTestVersionProgramFinal = false;
+        final boolean[] joinTestVerionProgram = {SettingsInfo.getJoinTestProgram(MainSettingsActivity.this)}; // 加入测试版计划
         // 是测试版本
         if (Config.isTestVersionType) {
-            joinTestVersionProgramFinal = true;
-            if (!joinTestVerionProgram[0]) {
-                // 测试版默认开启加入测试版计划
-                switchJoinTestVersionProgram(true);
-            }
+            // 测试版默认开启加入测试版计划
+            switchJoinTestVersionProgram(true);
             ((Switch) findViewById(R.id.settings_join_test)).setEnabled(false); // 锁定切换按钮
-        } else {
-            joinTestVersionProgramFinal = joinTestVerionProgram[0];
         }
-        boolean joinTestVersionStatic = joinTestVersionProgramFinal;
 
         // 配置界面开关
         if (searchHistory[0]) {
@@ -88,7 +96,7 @@ public class MainSettingsActivity extends Activity {
         if (showWebPagePlayer[0]) {
             ((Switch) findViewById(R.id.settings_show_webpage_player)).setChecked(true); // 加载播放器时显示原网页
         }
-        if (joinTestVersionProgramFinal) {
+        if (joinTestVerionProgram[0]) {
             ((Switch) findViewById(R.id.settings_join_test)).setChecked(true); // 加载播放器时显示原网页
         }
 
@@ -113,7 +121,8 @@ public class MainSettingsActivity extends Activity {
                     Toast.makeText(MainSettingsActivity.this, "已记录的搜索不会清除，将停止记录新的搜索事件", Toast.LENGTH_SHORT).show();
                 searchHistory[0] = false;((Switch) findViewById(R.id.settings_searchistory)).setChecked(false); } else {
                     Toast.makeText(MainSettingsActivity.this, "将继续记录新的搜索事件", Toast.LENGTH_SHORT).show();
-                    switchSearchHistory(true);searchHistory[0] = true;((Switch) findViewById(R.id.settings_searchistory)).setChecked(true);
+                    switchSearchHistory(true);
+                    searchHistory[0] = true;((Switch) findViewById(R.id.settings_searchistory)).setChecked(true);
                 }
             }
         });
@@ -146,14 +155,16 @@ public class MainSettingsActivity extends Activity {
         ((Switch) findViewById(R.id.settings_join_test)).setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if (joinTestVersionStatic) {
+                if (joinTestVerionProgram[0]) {
                     switchJoinTestVersionProgram(false);
                     Toast.makeText(MainSettingsActivity.this, "取消加入测试版体验计划", Toast.LENGTH_SHORT).show();
-                    recreate();
+                    joinTestVerionProgram[0] = false;((Switch) findViewById(R.id.settings_join_test)).setChecked(false);
                 } else {
                     Toast.makeText(MainSettingsActivity.this, "加入测试版体验计划", Toast.LENGTH_SHORT).show();
                     switchJoinTestVersionProgram(true);
-                    recreate();
+                    joinTestVerionProgram[0] = true;((Switch) findViewById(R.id.settings_join_test)).setChecked(true);
+                    // 检查测试版更新
+                    ApplicationCheck.checkUpd(MainSettingsActivity.this);
                 }
             }
         });
@@ -163,7 +174,7 @@ public class MainSettingsActivity extends Activity {
                 if (Config.isTestVersionType) {
                     Toast.makeText(MainSettingsActivity.this, "测试版默认开启该选项且不可更改", Toast.LENGTH_SHORT).show();
                 } else {
-                    if (joinTestVersionStatic) {
+                    if (joinTestVerionProgram[0]) {
                         ((Switch) findViewById(R.id.settings_join_test)).setChecked(false);
                     } else {
                         ((Switch) findViewById(R.id.settings_join_test)).setChecked(true);

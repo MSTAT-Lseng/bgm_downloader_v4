@@ -22,6 +22,7 @@ import com.google.gson.Gson;
 import java.io.IOException;
 
 import m20.bgm.downloader.activities.SearchHistoryActivity;
+import m20.bgm.downloader.settings.SettingsInfo;
 import m20.bgm.downloader.utils.ApplicationCheck;
 import m20.bgm.downloader.utils.ApplicationCheckJSONUtils;
 import m20.bgm.downloader.utils.IntentUtils;
@@ -46,7 +47,20 @@ public class AboutActivity extends Activity {
         });
 
         // 设置版本
-        ((TextView) findViewById(R.id.app_version)).setText("Version " + Config.appVersion);
+        if (Config.isTestVersionType) {
+            // 测试版
+            ((TextView) findViewById(R.id.app_version)).setText("Version " + Config.appVersion + "（" + Config.testAppVersion + " 测试版）");
+        } else {
+            ((TextView) findViewById(R.id.app_version)).setText("Version " + Config.appVersion);
+        }
+
+        // 加入测试版计划状态：
+        if (SettingsInfo.getJoinTestProgram(AboutActivity.this)) {
+            ((TextView) findViewById(R.id.checkupd_en)).setText("Check for updates （已加入测试版体验计划）");
+        } else {
+            ((TextView) findViewById(R.id.checkupd_en)).setText("Check for updates （未加入测试版体验计划）");
+        }
+
         // 设置版权
         ((TextView) findViewById(R.id.app_copyright)).setText(Config.copyright);
         // 显示包类型

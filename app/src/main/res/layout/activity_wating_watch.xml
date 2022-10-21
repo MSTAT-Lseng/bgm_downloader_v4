@@ -93,6 +93,7 @@
                     android:layout_height="wrap_content"
                     android:adjustViewBounds="true"
                     android:layout_marginTop="15dp"
+                    android:id="@+id/waiting_watch_guide_image"
                     android:src="@drawable/waiting_watch_guide"/>
 
                 <TextView

@@ -12,6 +12,7 @@ import java.io.IOException;
 
 import m20.bgm.downloader.Config;
 import m20.bgm.downloader.MainActivity;
+import m20.bgm.downloader.settings.SettingsInfo;
 import okhttp3.Call;
 import okhttp3.Callback;
 import okhttp3.OkHttpClient;
@@ -60,8 +61,53 @@ public class ApplicationCheck {
                         }
 
                         // 判断是否有更新
-                        if (!applicationCheckJSONUtils.getLatest_version().equals(Config.appVersion)) {
-                            showUpdate(activity, applicationCheckJSONUtils.getLatest_version(), applicationCheckJSONUtils.getUpdate_log(), applicationCheckJSONUtils.getDownload_url(), applicationCheckJSONUtils.getForce_update()); // 显示更新信息
+                        // 判断是否加入测试版计划
+                        if (SettingsInfo.getJoinTestProgram(activity)) {
+                            // 加入了测试版计划
+                            OkHttpClient okHttpClient = new OkHttpClient();
+                            final Request request = new Request.Builder()
+                                    .url(Config.betaVersionUpdateChannel).removeHeader("User-Agent").addHeader("User-Agent", Config.commonUA)
+                                    .build();
+                            Call call = okHttpClient.newCall(request);
+                            call.enqueue(new Callback() {
+                                @Override
+                                public void onFailure(Call call, IOException e) {
+                                }
+
+                                @Override
+                                public void onResponse(Call call, Response response) throws IOException {
+                                    final String data = response.body().string(); // 获取的数据
+
+                                    activity.runOnUiThread(new Runnable() {
+                                        @Override
+                                        public void run() {
+                                            Gson gson = new Gson();
+                                            ApplicationCheckBetaJSONUtils applicationCheckBetaJSONUtils = gson.fromJson(data, ApplicationCheckBetaJSONUtils.class); // 解析 JSON
+
+                                            // 判断是否有更新
+                                            if (applicationCheckBetaJSONUtils.getVersion_code() != Config.appVersionCode) {
+                                                // 不是最新版本，可能是测试版或者正式版
+                                                // 判断测试版或者正式版
+                                                if (applicationCheckBetaJSONUtils.getIs_test_version()) {
+                                                    // 测试版
+                                                    showUpdate(activity, applicationCheckBetaJSONUtils.getVersion_based() + "（" + applicationCheckBetaJSONUtils.getVersion_name() + " 测试版）", applicationCheckBetaJSONUtils.getVersion_log(), applicationCheckBetaJSONUtils.getDownload_url(), false/* 测试版禁用强制更新 */); // 显示测试版更新信息
+                                                } else {
+                                                    // 正式版，获取正式版信息
+                                                    if (!applicationCheckJSONUtils.getLatest_version().equals(Config.appVersion)) {
+                                                        showUpdate(activity, applicationCheckJSONUtils.getLatest_version(), applicationCheckJSONUtils.getUpdate_log(), applicationCheckJSONUtils.getDownload_url(), applicationCheckJSONUtils.getForce_update()); // 显示更新信息
+                                                    }
+                                                }
+                                            } else {
+                                            }
+                                        }
+                                    });
+                                }
+                            });
+                        } else {
+                            // 未加入测试版计划，直接检查稳定版更新
+                            if (!applicationCheckJSONUtils.getLatest_version().equals(Config.appVersion)) {
+                                showUpdate(activity, applicationCheckJSONUtils.getLatest_version(), applicationCheckJSONUtils.getUpdate_log(), applicationCheckJSONUtils.getDownload_url(), applicationCheckJSONUtils.getForce_update()); // 显示更新信息
+                            }
                         }
                     }
                 });
@@ -71,6 +117,54 @@ public class ApplicationCheck {
 
     // 检查更新，传参 Activity
     public static void checkUpd(Activity activity) {
+        if (SettingsInfo.getJoinTestProgram(activity)) {
+            // 参加了测试版计划
+            OkHttpClient okHttpClient = new OkHttpClient();
+            final Request request = new Request.Builder()
+                    .url(Config.betaVersionUpdateChannel).removeHeader("User-Agent").addHeader("User-Agent", Config.commonUA)
+                    .build();
+            Call call = okHttpClient.newCall(request);
+            call.enqueue(new Callback() {
+                @Override
+                public void onFailure(Call call, IOException e) {
+                }
+
+                @Override
+                public void onResponse(Call call, Response response) throws IOException {
+                    final String data = response.body().string(); // 获取的数据
+
+                    activity.runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            Gson gson = new Gson();
+                            ApplicationCheckBetaJSONUtils applicationCheckBetaJSONUtils = gson.fromJson(data, ApplicationCheckBetaJSONUtils.class); // 解析 JSON
+
+                            // 判断是否有更新
+                            if (applicationCheckBetaJSONUtils.getVersion_code() != Config.appVersionCode) {
+                                // 不是最新版本，可能是测试版或者正式版
+                                // 判断测试版或者正式版
+                                if (applicationCheckBetaJSONUtils.getIs_test_version()) {
+                                    // 测试版
+                                    showUpdate(activity, applicationCheckBetaJSONUtils.getVersion_based() + "（" + applicationCheckBetaJSONUtils.getVersion_name() + " 测试版）", applicationCheckBetaJSONUtils.getVersion_log(), applicationCheckBetaJSONUtils.getDownload_url(), false/* 测试版禁用强制更新 */); // 显示测试版更新信息
+                                } else {
+                                    // 正式版，获取正式版信息
+                                    checkUpdStable(activity);
+                                }
+                            } else {
+                                Toast.makeText(activity, "已经是最新版本了", Toast.LENGTH_SHORT).show(); // 显示没有更新
+                            }
+                        }
+                    });
+                }
+            });
+        } else {
+            // 直接检查稳定版更新
+            checkUpdStable(activity);
+        }
+    }
+
+    // 检查稳定版更新
+    public static void checkUpdStable(Activity activity) {
         OkHttpClient okHttpClient = new OkHttpClient();
         final Request request = new Request.Builder()
                 .url(Config.appCheckUrl).removeHeader("User-Agent").addHeader("User-Agent", Config.commonUA)

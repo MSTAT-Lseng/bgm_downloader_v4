@@ -27,6 +27,7 @@ import com.just.agentweb.WebViewClient;
 
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.settings.MainSettingsActivity;
+import m20.bgm.downloader.settings.SettingsInfo;
 
 public class Dmd55ViewActivity extends AppCompatActivity {
 
@@ -49,8 +50,7 @@ public class Dmd55ViewActivity extends AppCompatActivity {
 
         String url = getIntent().getStringExtra("url"); // 获取 URL
 
-        SharedPreferences sharedPreferences= getSharedPreferences(MainSettingsActivity.settings_sharedPreferences, this.MODE_PRIVATE);
-        final boolean[] showWebPagePlayer = {sharedPreferences.getBoolean(MainSettingsActivity.show_webpage_player, false)}; // 是否显示原网页
+        final boolean[] showWebPagePlayer = {SettingsInfo.getShowWebPagePlayer(Dmd55ViewActivity.this)}; // 是否显示原网页
 
         if (!showWebPagePlayer[0]) {
             ((LinearLayout) findViewById(R.id.view_agentweb)).setVisibility(View.GONE); // 先隐藏原始页面

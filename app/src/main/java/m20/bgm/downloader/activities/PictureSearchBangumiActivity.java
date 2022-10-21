@@ -54,17 +54,13 @@ public class PictureSearchBangumiActivity extends Activity {
         public void onPageFinished(WebView view, String url) {
             super.onPageFinished(view, url);
 
-            /*agentWeb.getWebCreator().getWebView().evaluateJavascript("document.getElementsByClassName(\"search-bar_greet__dLVME\")[0].innerText = \"选择本地的一张图片，或者粘贴网络上的图片链接，然后开始查找。\";" +
-                    "document.getElementsByClassName(\"search-bar_greet__dLVME\")[0].style.padding = \"20px\";" +
-                    "document.getElementsByClassName(\"search-bar_searchBar__eQjuS\")[0].style.padding = \"15px\";" +
-                    "document.getElementsByTagName(\"footer\")[0].style.display = \"none\";" +
-                    "document.getElementsByClassName(\"search-bar_searchBarContent__jXDFp\")[0].style.background = \"0\";" +
-                    "document.getElementsByClassName(\"search-bar_searchBarContent__jXDFp\")[0].style.boxShadow = \"0 0 0px #fff\";", new ValueCallback<String>() {
+            agentWeb.getWebCreator().getWebView().evaluateJavascript("document.getElementsByTagName('footer')[0].style.display = 'none';" +
+                    "", new ValueCallback<String>() {
                 @Override
                 public void onReceiveValue(String s) {
 
                 }
-            });*/
+            });
 
         }
     };

@@ -7,6 +7,7 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -196,6 +197,8 @@ public class WaitingWatchActivity extends Activity {
             ((TextView) findViewById(R.id.wating_watch_nolist)).setTextColor(getResources().getColor(R.color.grey_400)); // 没有添加稍后再看提示
             ((TextView) findViewById(R.id.waiting_watch_guide_text)).setTextColor(getResources().getColor(R.color.grey_600)); // 添加指引1
             ((TextView) findViewById(R.id.waiting_watch_guide_text2)).setTextColor(getResources().getColor(R.color.grey_600)); // 添加指引2
+
+            ((ImageView) findViewById(R.id.waiting_watch_guide_image)).setImageDrawable(getResources().getDrawable(R.drawable.waiting_watch_guide_dark));
         }
 
     }
