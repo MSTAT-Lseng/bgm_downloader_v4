@@ -54,35 +54,71 @@ public class WebNoticeUtils {
                                 // 读取获取的通知是否已读
                                 SharedPreferences sharedPreferences = activity.getSharedPreferences("notice_sp", activity.MODE_PRIVATE);
                                 final boolean[] ifReaded = {sharedPreferences.getBoolean("read_" + webNoticeJSONUtils.getNotice_id(), false)}; // 搜索已读记录
+                                final boolean[] ifMustViewisOpened = {sharedPreferences.getBoolean("read_once_" + webNoticeJSONUtils.getNotice_id(), false)}; // 必须浏览一次是否浏览了
 
                                 // 通知未读
                                 if (!ifReaded[0]) {
                                     AlertDialog.Builder builder = new AlertDialog.Builder(activity);
                                     builder.setTitle(webNoticeJSONUtils.getNotice_title());
                                     builder.setMessage(webNoticeJSONUtils.getNotice_content());
-                                    builder.setCancelable(true);
+                                    // 是否必须查看一次
+                                    if (webNoticeJSONUtils.getMust_view_once()) {
+                                        builder.setCancelable(false);
+                                    } else {
+                                        builder.setCancelable(true);
+                                    }
                                     if (webNoticeJSONUtils.getNotice_enabled_button()) {
                                         builder.setPositiveButton(webNoticeJSONUtils.getNotice_button_text(), new DialogInterface.OnClickListener() {
                                             @Override
                                             public void onClick(DialogInterface dialog, int which) {
+                                                if (webNoticeJSONUtils.getMust_view_once()) {
+                                                    // 必须浏览一次设置已经浏览完毕
+                                                    //步骤2： 实例化SharedPreferences.Editor对象
+                                                    SharedPreferences.Editor editor = sharedPreferences.edit();
+                                                    //步骤3：将获取过来的值放入文件
+                                                    editor.putBoolean("read_once_" + webNoticeJSONUtils.getNotice_id(), true);
+                                                    //步骤4：提交
+                                                    editor.commit();
+
+                                                    dialog.dismiss();
+                                                }
                                                 IntentUtils.openUrl(webNoticeJSONUtils.getNotice_button_link(), activity); // 打开链接
                                             }
                                         });
                                     }
-                                    builder.setNegativeButton("知道了", new DialogInterface.OnClickListener() {
-                                        @Override
-                                        public void onClick(DialogInterface dialog, int which) {
+                                    if (webNoticeJSONUtils.getMust_view_once()) {
+                                        if (ifMustViewisOpened[0]) {
+                                            builder.setNegativeButton("知道了", new DialogInterface.OnClickListener() {
+                                                @Override
+                                                public void onClick(DialogInterface dialog, int which) {
 
-                                            //步骤2： 实例化SharedPreferences.Editor对象
-                                            SharedPreferences.Editor editor = sharedPreferences.edit();
-                                            //步骤3：将获取过来的值放入文件
-                                            editor.putBoolean("read_" + webNoticeJSONUtils.getNotice_id(), true);
-                                            //步骤4：提交
-                                            editor.commit();
+                                                    //步骤2： 实例化SharedPreferences.Editor对象
+                                                    SharedPreferences.Editor editor = sharedPreferences.edit();
+                                                    //步骤3：将获取过来的值放入文件
+                                                    editor.putBoolean("read_" + webNoticeJSONUtils.getNotice_id(), true);
+                                                    //步骤4：提交
+                                                    editor.commit();
 
-                                            dialog.dismiss();
+                                                    dialog.dismiss();
+                                                }
+                                            });
                                         }
-                                    });
+                                    } else {
+                                        builder.setNegativeButton("知道了", new DialogInterface.OnClickListener() {
+                                            @Override
+                                            public void onClick(DialogInterface dialog, int which) {
+
+                                                //步骤2： 实例化SharedPreferences.Editor对象
+                                                SharedPreferences.Editor editor = sharedPreferences.edit();
+                                                //步骤3：将获取过来的值放入文件
+                                                editor.putBoolean("read_" + webNoticeJSONUtils.getNotice_id(), true);
+                                                //步骤4：提交
+                                                editor.commit();
+
+                                                dialog.dismiss();
+                                            }
+                                        });
+                                    }
                                     AlertDialog dialog = builder.create();
                                     dialog.show(); // 显示弹窗
                                 }

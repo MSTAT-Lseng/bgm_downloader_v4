@@ -168,14 +168,39 @@
                     android:textColor="@color/grey_500"
                     android:textSize="13sp" />
 
-                <TextView
-                    android:id="@+id/app_private_info"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12.5dp"
-                    android:text="隐私声明"
-                    android:textColor="@color/blue_grey_500"
-                    android:textSize="13sp" />
+                    android:orientation="horizontal">
+                    <TextView
+                        android:id="@+id/app_private_info"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12.5dp"
+                        android:text="隐私声明"
+                        android:textColor="@color/blue_grey_500"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/app_open_website"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12.5dp"
+                        android:layout_marginLeft="10dp"
+                        android:text="官方博客"
+                        android:textColor="@color/blue_grey_500"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/app_open_bilibili"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12.5dp"
+                        android:layout_marginLeft="10dp"
+                        android:text="哔哩哔哩"
+                        android:textColor="@color/blue_grey_500"
+                        android:textSize="13sp" />
+                </LinearLayout>
             </LinearLayout>
 
         </LinearLayout>

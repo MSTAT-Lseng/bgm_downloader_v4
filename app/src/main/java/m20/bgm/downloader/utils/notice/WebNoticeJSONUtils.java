@@ -1,10 +1,10 @@
 /**
- * Copyright 2021 bejson.com
+ * Copyright 2022 bejson.com
  */
 package m20.bgm.downloader.utils.notice;
 
 /**
- * Auto-generated: 2021-09-26 8:26:19
+ * Auto-generated: 2022-10-22 19:8:26
  *
  * @author bejson.com (i@bejson.com)
  * @website http://www.bejson.com/java2pojo/
@@ -18,6 +18,7 @@ public class WebNoticeJSONUtils {
     private boolean notice_enabled_button;
     private String notice_button_text;
     private String notice_button_link;
+    private boolean must_view_once;
     private int json_version;
     public void setNotice_enabled(boolean notice_enabled) {
         this.notice_enabled = notice_enabled;
@@ -66,6 +67,13 @@ public class WebNoticeJSONUtils {
     }
     public String getNotice_button_link() {
         return notice_button_link;
+    }
+
+    public void setMust_view_once(boolean must_view_once) {
+        this.must_view_once = must_view_once;
+    }
+    public boolean getMust_view_once() {
+        return must_view_once;
     }
 
     public void setJson_version(int json_version) {

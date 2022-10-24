@@ -117,6 +117,22 @@ public class AboutActivity extends Activity {
             }
         });
 
+        // 打开博客
+        ((TextView) findViewById(R.id.app_open_website)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                IntentUtils.openUrl(Config.blogWebsite, AboutActivity.this);
+            }
+        });
+
+        // 哔哩哔哩
+        ((TextView) findViewById(R.id.app_open_bilibili)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                IntentUtils.openUrl(Config.bilibiliUserURL, AboutActivity.this);
+            }
+        });
+
         // 深色模式适配
         if (UIUtils.isDarkMode(this)) {
             ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 背景颜色
@@ -137,6 +153,8 @@ public class AboutActivity extends Activity {
             ((LinearLayout) findViewById(R.id.main_hr_2)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线2
 
             ((TextView) findViewById(R.id.app_private_info)).setTextColor(getResources().getColor(R.color.blue_grey_400)); // 隐私声明
+            ((TextView) findViewById(R.id.app_open_website)).setTextColor(getResources().getColor(R.color.blue_grey_400)); // 隐私声明
+            ((TextView) findViewById(R.id.app_open_bilibili)).setTextColor(getResources().getColor(R.color.blue_grey_400)); // 隐私声明
         }
     }
 

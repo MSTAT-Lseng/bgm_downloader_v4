@@ -238,7 +238,7 @@ public class MainActivity extends AppCompatActivity {
         // 加载番剧日历
         OkHttpClient okHttpClient = new OkHttpClient();
         final Request request = new Request.Builder()
-                .url(Config.bgmCalendarUrl)
+                .url(Config.bgmCalendarUrl).removeHeader("User-Agent").addHeader("User-Agent", Config.commonUA)
                 .build();
         Call call = okHttpClient.newCall(request);
         call.enqueue(new Callback() {
@@ -252,7 +252,7 @@ public class MainActivity extends AppCompatActivity {
                             ((TextView) findViewById(R.id.main_calendar_loading)).setText("番剧日历加载错误：" + e.toString() + "\n\n" + "请检查网络连接。");
                         } else {
                             // 可能需要魔法上网
-                            ((TextView) findViewById(R.id.main_calendar_loading)).setText("番剧日历加载错误：" + e.toString() + "\n\n" + "网络环境不稳定，可以尝试魔法上网后再次打开软件。");
+                            ((TextView) findViewById(R.id.main_calendar_loading)).setText("番剧日历加载错误：" + e.toString() + "\n\n" + "网络环境不稳定。");
                         }
                     }
                 });
