@@ -60,7 +60,11 @@ public class WebNoticeUtils {
                                 if (!ifReaded[0]) {
                                     AlertDialog.Builder builder = new AlertDialog.Builder(activity);
                                     builder.setTitle(webNoticeJSONUtils.getNotice_title());
-                                    builder.setMessage(webNoticeJSONUtils.getNotice_content());
+                                    if (webNoticeJSONUtils.getMust_view_once()) {
+                                        builder.setMessage(webNoticeJSONUtils.getNotice_content() + "\n\n该通知要求您必须查看一次。");
+                                    } else {
+                                        builder.setMessage(webNoticeJSONUtils.getNotice_content());
+                                    }
                                     // 是否必须查看一次
                                     if (webNoticeJSONUtils.getMust_view_once()) {
                                         builder.setCancelable(false);
