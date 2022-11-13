@@ -116,7 +116,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         // 搜索源列表信息
-        String[] searchlist = new String[24];
+        String[] searchlist = new String[25];
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
         searchlist[1] = "嘶哩嘶哩,http://www.silisili.tv/";
         searchlist[2] = "樱花动漫,http://www.dmh8.com/";
@@ -127,20 +127,21 @@ public class MainActivity extends AppCompatActivity {
         searchlist[7] = "漫岛TV,https://www.mandao.tv/";
         searchlist[8] = "动漫岛,http://www.dmd85.com/";
         searchlist[9] = "ZzzFun,http://www.zzzfun.com/";
-        searchlist[10] = "EnliEnli,https://www.enlienli.com/";
-        searchlist[11] = "AcFun 弹幕视频网,https://www.acfun.cn/";
-        searchlist[12] = "MioBT,http://miobt.com/";
-        searchlist[13] = "哈哩哈哩,http://halihali1.com/";
-        searchlist[14] = "末日动漫库,https://share.acgnx.se/";
-        searchlist[15] = "Dfys6,http://dfys6.com/";
-        searchlist[16] = "233动漫网,https://www.dm233.cc/";
-        searchlist[17] = "Myself动漫,https://myself-bbs.com/";
-        searchlist[18] = "动漫啦,http://www.dmla.cc/";
-        searchlist[19] = "Gimy剧迷,https://gimytv.co/";
-        searchlist[20] = "Yhdmp,https://www.yhdmp.net/";
-        searchlist[21] = "Omofun,https://omofun.tv/";
-        searchlist[22] = "OCOC,https://ococ.me/";
-        searchlist[23] = "异世界动漫,https://www.ysjdm.net/";
+        searchlist[10] = "AcFun 弹幕视频网,https://www.acfun.cn/";
+        searchlist[11] = "MioBT,http://miobt.com/";
+        searchlist[12] = "哈哩哈哩,http://halihali1.com/";
+        searchlist[13] = "末日动漫库,https://share.acgnx.se/";
+        searchlist[14] = "Dfys6,http://dfys6.com/";
+        searchlist[15] = "233动漫网,https://www.dm233.cc/";
+        searchlist[16] = "Myself动漫,https://myself-bbs.com/";
+        searchlist[17] = "动漫啦,http://www.dmla.cc/";
+        searchlist[18] = "Gimy剧迷,https://gimytv.tv/";
+        searchlist[19] = "Yhdmp,https://www.yhdmp.net/";
+        searchlist[20] = "Omofun,https://omofun.tv/";
+        searchlist[21] = "OCOC,https://ococ.me/";
+        searchlist[22] = "异世界动漫,https://www.ysjdm.net/";
+        searchlist[23] = "鸭奈飞影视,https://yanetflix.com/";
+        searchlist[24] = "恐怖鸭影视,https://kongbuya.com/";
 
         // 循环添加搜索源到侧边栏
         for (String s : searchlist) {

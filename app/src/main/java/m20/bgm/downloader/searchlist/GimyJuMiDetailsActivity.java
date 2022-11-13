@@ -155,7 +155,7 @@ public class GimyJuMiDetailsActivity extends Activity {
                                 for (int lis = 1; lis < list.length; lis++) {
                                     String lisdata = list[lis];
                                     // 分集URL
-                                    String lisurl = UrlUtils.pathConvert(lisdata.substring(lisdata.indexOf("<a class=\"btn btn-default\" href=\"") + "<a class=\"btn btn-default\" href=\"".length(), lisdata.indexOf("\">")), "gimytv.co", "https");
+                                    String lisurl = UrlUtils.pathConvert(lisdata.substring(lisdata.indexOf("<a class=\"btn btn-default\" href=\"") + "<a class=\"btn btn-default\" href=\"".length(), lisdata.indexOf("\">")), "gimytv.tv", "https");
                                     // 分集名称
                                     String lisname = Jsoup.parse(lisdata).getElementsByTag("a").first().text();
 

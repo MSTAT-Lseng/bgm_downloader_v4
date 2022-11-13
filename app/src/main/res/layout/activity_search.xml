@@ -237,7 +237,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="⏰ AGE 动漫"
+                    android:text="⏰🪄 AGE 动漫"
                     android:id="@+id/search_agefans_text"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
@@ -420,6 +420,7 @@
             </LinearLayout>
 
             <!-- EnliEnli -->
+            <!-- 该搜索源已被废弃
             <LinearLayout
                 android:id="@+id/search_enlienli"
                 android:layout_width="match_parent"
@@ -438,7 +439,7 @@
                     android:text="⏰ EnliEnli"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
-            </LinearLayout>
+            </LinearLayout>-->
 
             <!-- AcFun -->
             <LinearLayout
@@ -657,7 +658,7 @@
                     android:textSize="13sp" />
             </LinearLayout>
 
-            <!-- 动漫啦 -->
+            <!-- Yhdmp -->
             <LinearLayout
                 android:id="@+id/search_yhdmp"
                 android:layout_width="match_parent"
@@ -674,6 +675,27 @@
                     android:layout_height="wrap_content"
                     android:id="@+id/search_yhdmp_text"
                     android:text="🪄 Yhdmp"
+                    android:textColor="@color/black"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <!-- OCOC -->
+            <LinearLayout
+                android:id="@+id/search_ococ"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:paddingLeft="20dp"
+                android:paddingTop="15dp"
+                android:paddingRight="20dp"
+                android:orientation="vertical"
+                android:paddingBottom="15dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/search_ococ_text"
+                    android:text="OCOC"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
             </LinearLayout>

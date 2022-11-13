@@ -53,7 +53,7 @@ public class GimyJuMiActivity extends Activity {
         // 请求数据
         OkHttpClient okHttpClient = new OkHttpClient();
         final Request request = new Request.Builder()
-                .url("https://gimytv.co/search/" + URLEncoder.encode(keyword) + "----------" + URLEncoder.encode(page) + "---.html")
+                .url("https://gimytv.tv/search/" + URLEncoder.encode(keyword) + "----------" + URLEncoder.encode(page) + "---.html")
                 .build();
         Call call = okHttpClient.newCall(request);
         call.enqueue(new Callback() {
@@ -93,9 +93,9 @@ public class GimyJuMiActivity extends Activity {
                                     // 番剧标题
                                     String il_name = Jsoup.parse(il_data).getElementsByClass("title").first().text();
                                     // 番剧链接
-                                    String il_link = UrlUtils.pathConvert(il_data.substring(il_data.indexOf("<a class=\"btn btn-sm btn-default hidden-xs\" href=\"") + "<a class=\"btn btn-sm btn-default hidden-xs\" href=\"".length(), il_data.indexOf("\">查看詳情 <i class=\"fa fa-angle-right\"></i></a>")), "gimytv.co", "https");
+                                    String il_link = UrlUtils.pathConvert(il_data.substring(il_data.indexOf("<a class=\"btn btn-sm btn-default hidden-xs\" href=\"") + "<a class=\"btn btn-sm btn-default hidden-xs\" href=\"".length(), il_data.indexOf("\">查看詳情 <i class=\"fa fa-angle-right\"></i></a>")), "gimytv.tv", "https");
                                     // 番剧图像
-                                    String il_image = UrlUtils.pathConvert(il_data.substring(il_data.indexOf("\" data-original=\"") + "\" data-original=\"".length(), il_data.indexOf("<span class=\"play hidden-xs\"></span>")).replace("\">", "").replace("\n", "").replace(" ", "").replace("\t", ""), "gimytv.co", "https");
+                                    String il_image = UrlUtils.pathConvert(il_data.substring(il_data.indexOf("\" data-original=\"") + "\" data-original=\"".length(), il_data.indexOf("<span class=\"play hidden-xs\"></span>")).replace("\">", "").replace("\n", "").replace(" ", "").replace("\t", ""), "gimytv.tv", "https");
                                     // 番剧介绍
                                     String introduce_data = il_data.substring(il_data.indexOf("<div class=\"detail\">"));
                                     String[] introduce_container = introduce_data.split("<p>");
@@ -199,7 +199,7 @@ public class GimyJuMiActivity extends Activity {
                                     }
                                 }
                             } catch (Exception e) {
-                                Toast.makeText(GimyJuMiActivity.this, "解析该搜索源时出现问题。", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(GimyJuMiActivity.this, "解析该搜索源时出现问题。该搜索源不建议使用魔法上网，建议关闭魔法上网后再试！", Toast.LENGTH_SHORT).show();
                                 ((TextView) findViewById(R.id.search_loading)).setVisibility(View.VISIBLE); // 隐藏加载提示
                                 ((TextView) findViewById(R.id.search_loading)).setText("解析该搜索源时出现问题。"); // 隐藏加载提示
                             }

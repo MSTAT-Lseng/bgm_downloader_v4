@@ -21,7 +21,6 @@ import m20.bgm.downloader.searchlist.Buding520ViewActivity;
 import m20.bgm.downloader.searchlist.Dfys6ViewActivity;
 import m20.bgm.downloader.searchlist.Dm233ViewActivity;
 import m20.bgm.downloader.searchlist.Dmd55ViewActivity;
-import m20.bgm.downloader.searchlist.EnliEnliDetailsActivity;
 import m20.bgm.downloader.searchlist.GimyJuMiViewActivity;
 import m20.bgm.downloader.searchlist.HaliHaliViewActivity;
 import m20.bgm.downloader.searchlist.ImomoeViewActivity;
@@ -125,7 +124,8 @@ public class WaitingWatchActivity extends Activity {
                                     startActivity(new Intent(WaitingWatchActivity.this, Dmd55ViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "EnliEnli":
-                                    startActivity(new Intent(WaitingWatchActivity.this, EnliEnliDetailsActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    Toast.makeText(WaitingWatchActivity.this, "该搜索源已被废弃，无法查看", Toast.LENGTH_SHORT).show();
+                                    // startActivity(new Intent(WaitingWatchActivity.this, EnliEnliDetailsActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "哈哩哈哩":
                                     startActivity(new Intent(WaitingWatchActivity.this, HaliHaliViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面

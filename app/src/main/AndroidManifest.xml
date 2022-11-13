@@ -55,8 +55,10 @@
         <activity android:name=".customsi.AddCustomSearchIndexActivity"/>
         <activity android:name=".customsi.CustomSearchIndexViewActivity"/>
         <activity android:name=".customsi.EditCustomSearchIndexActivity"/>
+        <!-- EnliEnli 搜索源已被废弃
         <activity android:name=".searchlist.EnliEnliActivity"/>
         <activity android:name=".searchlist.EnliEnliDetailsActivity"/>
+        -->
         <activity android:name=".searchlist.MioBTActivity"/>
         <activity android:name=".searchlist.HaliHaliActivity"/>
         <activity android:name=".searchlist.HaliHaliDetailsActivity"/>

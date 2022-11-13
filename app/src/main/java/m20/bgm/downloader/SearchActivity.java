@@ -36,7 +36,6 @@ import m20.bgm.downloader.searchlist.Dfys6Activity;
 import m20.bgm.downloader.searchlist.Dm233Activity;
 import m20.bgm.downloader.searchlist.Dmd55Activity;
 import m20.bgm.downloader.searchlist.DmlaActivity;
-import m20.bgm.downloader.searchlist.EnliEnliActivity;
 import m20.bgm.downloader.searchlist.GimyJuMiActivity;
 import m20.bgm.downloader.searchlist.HaliHaliActivity;
 import m20.bgm.downloader.searchlist.ImomoeActivity;
@@ -96,6 +95,9 @@ public class SearchActivity extends Activity {
                 }
             }
         });
+
+        // 先隐藏 OCOC 搜索源列表
+        ((LinearLayout) findViewById(R.id.search_ococ)).setVisibility(View.GONE);
 
         Cursor customsiCursor = new CustomSIUtils().queryKeyword(this); // 自定义搜索源读取
         if (!(customsiCursor.getCount() == 0)) {
@@ -281,12 +283,13 @@ public class SearchActivity extends Activity {
         });
 
         // EnliEnli
+        /* 该搜索源已被废弃
         ((LinearLayout) findViewById(R.id.search_enlienli)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 startListActivity(12, searchEditText.getText().toString(), SearchActivity.this); // 打开搜索源
             }
-        });
+        });*/
 
         // AcFun
         ((LinearLayout) findViewById(R.id.search_acfun)).setOnClickListener(new View.OnClickListener() {
@@ -407,7 +410,8 @@ public class SearchActivity extends Activity {
             ((TextView) findViewById(R.id.search_dmd55_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_zzzfun_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_zzzfun_sub)).setTextColor(getResources().getColor(R.color.grey_600));
-            ((TextView) findViewById(R.id.search_enlienli_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            /* EnliEnli 该搜索源已被废弃
+            ((TextView) findViewById(R.id.search_enlienli_text)).setTextColor(getResources().getColor(R.color.grey_400));*/
             ((TextView) findViewById(R.id.search_miobt_sub)).setTextColor(getResources().getColor(R.color.grey_600));
             ((TextView) findViewById(R.id.search_miobt_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_halihali_text)).setTextColor(getResources().getColor(R.color.grey_400));
@@ -422,6 +426,7 @@ public class SearchActivity extends Activity {
             ((TextView) findViewById(R.id.search_myself_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_dmla_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_yhdmp_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_ococ_text)).setTextColor(getResources().getColor(R.color.grey_400));
 
             ((TextView) findViewById(R.id.search_gimyjumi_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_gimyjumi_sub)).setTextColor(getResources().getColor(R.color.grey_600));
@@ -513,9 +518,9 @@ public class SearchActivity extends Activity {
                     addSearchHistory(keyword, "ZzzFun", activity); // 添加历史记录
                     break;
                 case 12:
-                    // EnliEnli
-                    startActivity(new Intent(activity, EnliEnliActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
-                    addSearchHistory(keyword, "EnliEnli", activity);
+                    // EnliEnli 该搜索源已被废弃
+                    // startActivity(new Intent(activity, EnliEnliActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
+                    // addSearchHistory(keyword, "EnliEnli", activity);
                     break;
                 case 13:
                     // AcFun
