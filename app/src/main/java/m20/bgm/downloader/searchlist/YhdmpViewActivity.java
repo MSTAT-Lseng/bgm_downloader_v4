@@ -90,7 +90,13 @@ public class YhdmpViewActivity extends AppCompatActivity {
                 Toast.makeText(YhdmpViewActivity.this, "播放视频后立即点击页面右上角可复制视频链接", Toast.LENGTH_LONG).show();
 
                 // 优化播放器
-                view.evaluateJavascript("", new ValueCallback<String>() {
+                view.evaluateJavascript("document.getElementsByClassName(\"head\")[0].style.display = 'none';" +
+                        "document.getElementsByClassName(\"tit\")[0].style.display = 'none';" +
+                        "document.getElementsByClassName(\"playbg\")[0].style.display = 'none';" +
+                        "document.getElementById(\"play_tabs\").style.display = 'none';" +
+                        "document.getElementsByClassName(\"report-on\")[1].style.display = 'none';" +
+                        "document.getElementsByClassName(\"list\")[0].style.display = 'none';" +
+                        "document.getElementsByClassName(\"footer\")[0].style.display = 'none';", new ValueCallback<String>() {
                     @Override
                     public void onReceiveValue(String value) {
                         // 显示加载好的播放器
