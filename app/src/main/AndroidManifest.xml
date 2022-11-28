@@ -86,6 +86,9 @@
         <activity android:name=".searchlist.YhdmpActivity"/>
         <activity android:name=".searchlist.YhdmpDetailsActivity"/>
         <activity android:name=".searchlist.YhdmpViewActivity"/>
+        <activity android:name=".searchlist.OCOCActivity"/>
+        <activity android:name=".searchlist.OCOCDetailsActivity"/>
+        <activity android:name=".searchlist.OCOCViewActivity"/>
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>

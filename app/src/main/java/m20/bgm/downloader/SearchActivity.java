@@ -44,6 +44,7 @@ import m20.bgm.downloader.searchlist.MandaoTVDetailsActivity;
 import m20.bgm.downloader.searchlist.MikanActivity;
 import m20.bgm.downloader.searchlist.MioBTActivity;
 import m20.bgm.downloader.searchlist.MyselfActivity;
+import m20.bgm.downloader.searchlist.OCOCActivity;
 import m20.bgm.downloader.searchlist.QimiqimiActivity;
 import m20.bgm.downloader.searchlist.SilisiliActivity;
 import m20.bgm.downloader.searchlist.YhdmpActivity;
@@ -95,9 +96,6 @@ public class SearchActivity extends Activity {
                 }
             }
         });
-
-        // 先隐藏 OCOC 搜索源列表
-        ((LinearLayout) findViewById(R.id.search_ococ)).setVisibility(View.GONE);
 
         Cursor customsiCursor = new CustomSIUtils().queryKeyword(this); // 自定义搜索源读取
         if (!(customsiCursor.getCount() == 0)) {
@@ -379,6 +377,14 @@ public class SearchActivity extends Activity {
             }
         });
 
+        // OCOC
+        ((LinearLayout) findViewById(R.id.search_ococ)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startListActivity(23, searchEditText.getText().toString(), SearchActivity.this); // 打开 OCOC 搜索源
+            }
+        });
+
         // 深色模式适配
         if (UIUtils.isDarkMode(this)) {
 
@@ -575,6 +581,11 @@ public class SearchActivity extends Activity {
                     // Yhdmp
                     startActivity(new Intent(activity, YhdmpActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
                     addSearchHistory(keyword, "Yhdmp", activity);
+                    break;
+                case 23:
+                    // OCOC
+                    startActivity(new Intent(activity, OCOCActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
+                    addSearchHistory(keyword, "OCOC", activity);
                     break;
             }
         }

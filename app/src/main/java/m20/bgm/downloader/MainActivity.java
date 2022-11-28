@@ -30,6 +30,7 @@ import org.xutils.x;
 
 import java.io.IOException;
 import java.util.Calendar;
+import java.util.Objects;
 
 import m20.bgm.downloader.activities.PictureSearchBangumiActivity;
 import m20.bgm.downloader.activities.SearchHistoryActivity;
@@ -116,7 +117,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         // 搜索源列表信息
-        String[] searchlist = new String[25];
+        String[] searchlist = new String[26];
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
         searchlist[1] = "嘶哩嘶哩,http://www.silisili.tv/";
         searchlist[2] = "樱花动漫,http://www.dmh8.com/";
@@ -142,6 +143,7 @@ public class MainActivity extends AppCompatActivity {
         searchlist[22] = "异世界动漫,https://www.ysjdm.net/";
         searchlist[23] = "鸭奈飞影视,https://yanetflix.com/";
         searchlist[24] = "恐怖鸭影视,https://kongbuya.com/";
+        searchlist[25] = "提交搜索源,https://wj.qq.com/s2/10995725/92ad/";
 
         // 循环添加搜索源到侧边栏
         for (String s : searchlist) {
@@ -168,7 +170,11 @@ public class MainActivity extends AppCompatActivity {
 
             String[] siInfo = s.split(","); // 切割搜索源名称和搜索源网址
             siName.setText(siInfo[0]); // 设置搜索源名称
-            siUrl.setText(siInfo[1]); // 设置搜索源网址
+            if (Objects.equals(siInfo[0], "提交搜索源")) {
+                siUrl.setText("可以提交网站让资源更丰富！");
+            } else {
+                siUrl.setText(siInfo[1]); // 设置搜索源网址
+            }
 
             siLinear.setOnClickListener(new View.OnClickListener() {
                 @Override
