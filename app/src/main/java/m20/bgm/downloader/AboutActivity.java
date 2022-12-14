@@ -198,6 +198,12 @@ public class AboutActivity extends Activity {
 
             ((TextView) dialogView.findViewById(R.id.uapp)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) dialogView.findViewById(R.id.uapp_info)).setTextColor(getResources().getColor(R.color.grey_600));
+
+            ((TextView) dialogView.findViewById(R.id.banner)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) dialogView.findViewById(R.id.banner_info)).setTextColor(getResources().getColor(R.color.grey_600));
+
+            ((TextView) dialogView.findViewById(R.id.glide_img)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) dialogView.findViewById(R.id.glide_info)).setTextColor(getResources().getColor(R.color.grey_600));
         }
     }
 }

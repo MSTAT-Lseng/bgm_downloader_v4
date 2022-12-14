@@ -21,10 +21,18 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
+import com.bumptech.glide.request.RequestOptions;
 import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayout;
 import com.google.android.material.navigation.NavigationView;
 import com.google.gson.Gson;
+import com.youth.banner.Banner;
+import com.youth.banner.adapter.BannerImageAdapter;
+import com.youth.banner.holder.BannerImageHolder;
+import com.youth.banner.indicator.CircleIndicator;
+import com.youth.banner.listener.OnBannerListener;
 
 import org.xutils.x;
 
@@ -41,6 +49,8 @@ import m20.bgm.downloader.utils.ApplicationCheck;
 import m20.bgm.downloader.utils.CollectionUtils;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
+import m20.bgm.downloader.utils.banner.BannerClickAction;
+import m20.bgm.downloader.utils.banner.BannerDataBean;
 import m20.bgm.downloader.utils.calendar.BgmCalendarJSONUtils;
 import m20.bgm.downloader.utils.mainpage_top_hint.MainpageTopHintInfoGet;
 import m20.bgm.downloader.utils.notice.WebNoticeUtils;
@@ -85,6 +95,61 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
                 ((DrawerLayout) findViewById(R.id.main_drawer)).openDrawer(Gravity.LEFT);
             }
+        });
+
+        // Banner 相关
+        OkHttpClient bannerOkHttpClient = new OkHttpClient();
+        final Request bannerRequest = new Request.Builder()
+                .url(Config.bannerUrl).removeHeader("User-Agent").addHeader("User-Agent", Config.commonUA)
+                .build();
+        Call bannerCall = bannerOkHttpClient.newCall(bannerRequest);
+        bannerCall.enqueue(new Callback() {
+            @Override
+            public void onFailure(Call call, IOException e) {
+                MainActivity.this.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                    }
+                });
+            }
+
+            @Override
+            public void onResponse(Call call, Response response) throws IOException {
+                final String confdata = response.body().string(); // 获取的数据
+                MainActivity.this.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+
+                        ((Banner) findViewById(R.id.main_banner)).setAdapter(new BannerImageAdapter<BannerDataBean>(BannerDataBean.getTestData3(confdata, MainActivity.this)) {
+                                    @Override
+                                    public void onBindView(BannerImageHolder holder, BannerDataBean data, int position, int size) {
+                                        //图片加载自己实现
+                                        Glide.with(holder.itemView)
+                                                .load(data.imageUrl)
+                                                .into(holder.imageView);
+                                    }
+                                })
+                                .setOnBannerListener(new OnBannerListener() {
+                                    @Override
+                                    public void OnBannerClick(Object data, int position) {
+                                        String configDataClick = confdata.split("\n")[position].split(":m2bg_split:")[2];
+
+                                        if (configDataClick.startsWith("http") || configDataClick.startsWith("https")) {
+                                            IntentUtils.openUrl(configDataClick, MainActivity.this);
+                                        } else {
+                                            new BannerClickAction().taskAction(MainActivity.this, configDataClick);
+                                        }
+                                    }
+                                })
+                                .addBannerLifecycleObserver(MainActivity.this)//添加生命周期观察者
+                                .setIndicator(new CircleIndicator(MainActivity.this));
+
+                        ((CardView) findViewById(R.id.main_banner_frame)).setVisibility(View.VISIBLE);
+
+                    }
+                });
+            }
+
         });
 
         // 进行启动时检查
@@ -287,10 +352,20 @@ public class MainActivity extends AppCompatActivity {
                         int weekstart = 0;
 
                         // 星期对应起始符映射表
-                        if("1".equals(sysweek)){ weekstart = 6; }else if("2".equals(sysweek)){ }
-                        else if("3".equals(sysweek)){ weekstart = 1; }else if("4".equals(sysweek)){ weekstart = 2; }
-                        else if("5".equals(sysweek)){ weekstart = 3; }else if("6".equals(sysweek)){ weekstart = 4; }
-                        else if("7".equals(sysweek)){ weekstart = 5; }
+                        if ("1".equals(sysweek)) {
+                            weekstart = 6;
+                        } else if ("2".equals(sysweek)) {
+                        } else if ("3".equals(sysweek)) {
+                            weekstart = 1;
+                        } else if ("4".equals(sysweek)) {
+                            weekstart = 2;
+                        } else if ("5".equals(sysweek)) {
+                            weekstart = 3;
+                        } else if ("6".equals(sysweek)) {
+                            weekstart = 4;
+                        } else if ("7".equals(sysweek)) {
+                            weekstart = 5;
+                        }
 
                         for (int i114514 = weekstart; i114514 < bgmCalendarJSONUtils.length + weekstart; i114514++) {
                             // 起始符对应星期符映射表
@@ -342,13 +417,13 @@ public class MainActivity extends AppCompatActivity {
                                 linearLayout.setOrientation(LinearLayout.VERTICAL); // 设置水平布局
                                 linearLayout.setPadding(15, 15, 15, 15); // 设置内边距
                                 LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                                layoutParams.width = 235;
+                                layoutParams.width = 245;
                                 linearLayout.setLayoutParams(layoutParams);
 
                                 CardView cardView = new CardView(MainActivity.this);
                                 ViewGroup.LayoutParams layoutParams1 = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                                layoutParams1.width = 210;
-                                layoutParams1.height = 210;
+                                layoutParams1.width = 220;
+                                layoutParams1.height = 220;
                                 cardView.setLayoutParams(layoutParams1);
                                 cardView.setUseCompatPadding(true); // 解决阴影问题
                                 cardView.setCardElevation(5); // 设置阴影
@@ -453,7 +528,7 @@ public class MainActivity extends AppCompatActivity {
         super.onRestart();
 
         // 检测深色模式状态是否更改
-        SharedPreferences sharedPreferences= getSharedPreferences(MainSettingsActivity.settings_sharedPreferences, this.MODE_PRIVATE);
+        SharedPreferences sharedPreferences = getSharedPreferences(MainSettingsActivity.settings_sharedPreferences, this.MODE_PRIVATE);
         final boolean haveSiEdits = sharedPreferences.getBoolean(MainSettingsActivity.settings_darkmode_changed, false);
 
         if (haveSiEdits) {

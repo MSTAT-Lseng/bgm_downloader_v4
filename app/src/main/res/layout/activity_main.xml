@@ -55,10 +55,10 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:paddingLeft="15dp"
+                            android:paddingLeft="10dp"
                             android:id="@+id/mainpage_top_hint_msg_frame"
-                            android:paddingRight="15dp"
-                            android:paddingTop="15dp"
+                            android:paddingRight="10dp"
+                            android:paddingTop="10dp"
                             android:visibility="gone"
                             android:orientation="vertical">
                             <LinearLayout
@@ -91,6 +91,26 @@
                                     android:layout_weight="1"/>
                             </LinearLayout>
                         </LinearLayout>
+
+                        <!-- Banner -->
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginRight="10dp"
+                            android:id="@+id/main_banner_frame"
+                            android:visibility="gone"
+                            app:cardCornerRadius="7dp"
+                            app:cardElevation="4dp">
+                            <com.youth.banner.Banner
+                                xmlns:app="http://schemas.android.com/apk/res-auto"
+                                android:id="@+id/main_banner"
+                                app:banner_loop_time="5000"
+                                android:layout_width="match_parent"
+                                app:banner_indicator_normal_color="@color/grey_400"
+                                android:layout_height="155dp" />
+                        </androidx.cardview.widget.CardView>
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -167,11 +187,11 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:paddingLeft="15dp"
+                            android:paddingLeft="10dp"
                             android:id="@+id/main_calendar"
                             android:orientation="vertical"
-                            android:paddingRight="15dp"
-                            android:paddingBottom="25dp">
+                            android:paddingRight="10dp"
+                            android:paddingBottom="20dp">
 
                             <!-- 加载日历提示 -->
                             <TextView

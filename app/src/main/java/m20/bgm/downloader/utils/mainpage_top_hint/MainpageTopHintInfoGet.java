@@ -9,6 +9,7 @@ import android.widget.TextView;
 import com.google.gson.Gson;
 
 import java.io.IOException;
+import java.util.Objects;
 
 import m20.bgm.downloader.Config;
 import m20.bgm.downloader.R;
@@ -42,7 +43,7 @@ public class MainpageTopHintInfoGet {
                         MainpageTopHintJSONUtils mainpageTopHintJSONUtils = gson.fromJson(data, MainpageTopHintJSONUtils.class); // 解析 JSON
                         String hintId = mainpageTopHintJSONUtils.getHint_id();
                         String hintMsg = mainpageTopHintJSONUtils.getHint_msg();
-                        if (hintMsg != "") {
+                        if (!Objects.equals(hintMsg, "")) {
                             // 读取获取的通知是否已读
                             SharedPreferences sharedPreferences = activity.getSharedPreferences("mainpage_tophint_sp", activity.MODE_PRIVATE);
                             final boolean[] ifReaded = {sharedPreferences.getBoolean("read_" + hintId, false)}; // 搜索已读记录

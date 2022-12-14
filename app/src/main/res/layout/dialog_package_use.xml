@@ -134,6 +134,40 @@
                 android:layout_marginTop="5dp"
                 android:id="@+id/uapp_info"
                 android:text="友盟推出的免费的数据分析与业务增长闭环运营工具" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:text="Banner"
+                android:textColor="@color/black"
+                android:id="@+id/banner"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:id="@+id/banner_info"
+                android:text="Android 图片轮播控件" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:text="Glide"
+                android:textColor="@color/black"
+                android:id="@+id/glide_img"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:id="@+id/glide_info"
+                android:text="Glide是一个快速高效的Android图片加载库。" />
         </LinearLayout>
     </ScrollView>
 
