@@ -26,6 +26,7 @@ import m20.bgm.downloader.searchlist.HaliHaliViewActivity;
 import m20.bgm.downloader.searchlist.ImomoeViewActivity;
 import m20.bgm.downloader.searchlist.MandaoTViewActivity;
 import m20.bgm.downloader.searchlist.MyselfViewActivity;
+import m20.bgm.downloader.searchlist.OCOCViewActivity;
 import m20.bgm.downloader.searchlist.QimiqimiViewActivity;
 import m20.bgm.downloader.searchlist.SilisiliViewActivity;
 import m20.bgm.downloader.searchlist.YhdmpViewActivity;
@@ -145,6 +146,9 @@ public class WaitingWatchActivity extends Activity {
                                     break;
                                 case "Yhdmp":
                                     startActivity(new Intent(WaitingWatchActivity.this, YhdmpViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    break;
+                                case "OCOC":
+                                    startActivity(new Intent(WaitingWatchActivity.this, OCOCViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                             }
                         }

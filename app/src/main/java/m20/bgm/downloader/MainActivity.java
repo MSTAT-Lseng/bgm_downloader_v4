@@ -182,7 +182,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         // 搜索源列表信息
-        String[] searchlist = new String[26];
+        String[] searchlist = new String[27];
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
         searchlist[1] = "嘶哩嘶哩,http://www.silisili.tv/";
         searchlist[2] = "樱花动漫,http://www.dmh8.com/";
@@ -208,7 +208,8 @@ public class MainActivity extends AppCompatActivity {
         searchlist[22] = "异世界动漫,https://www.ysjdm.net/";
         searchlist[23] = "鸭奈飞影视,https://yanetflix.com/";
         searchlist[24] = "恐怖鸭影视,https://kongbuya.com/";
-        searchlist[25] = "提交搜索源,https://wj.qq.com/s2/10995725/92ad/";
+        searchlist[25] = "cokemv,http://cokemv.me/";
+        searchlist[26] = "提交搜索源,https://wj.qq.com/s2/10995725/92ad/";
 
         // 循环添加搜索源到侧边栏
         for (String s : searchlist) {

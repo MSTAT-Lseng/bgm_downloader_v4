@@ -654,7 +654,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/search_gimyjumi_sub"
-                    android:text="动漫、电视剧、电影搜素"
+                    android:text="动漫、电视剧、电影搜索"
                     android:textSize="13sp" />
             </LinearLayout>
 
@@ -695,7 +695,27 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/search_ococ_text"
-                    android:text="OCOC"
+                    android:text="⏰ OCOC"
+                    android:textColor="@color/black"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <!-- 鸭奈飞 -->
+            <LinearLayout
+                android:id="@+id/search_yanetflix"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:paddingLeft="20dp"
+                android:paddingTop="15dp"
+                android:paddingRight="20dp"
+                android:orientation="vertical"
+                android:paddingBottom="15dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/search_yanetflix_text"
+                    android:text="鸭奈飞影视"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
             </LinearLayout>

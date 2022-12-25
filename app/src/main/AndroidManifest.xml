@@ -89,6 +89,9 @@
         <activity android:name=".searchlist.OCOCActivity"/>
         <activity android:name=".searchlist.OCOCDetailsActivity"/>
         <activity android:name=".searchlist.OCOCViewActivity"/>
+        <activity android:name=".searchlist.YanetflixActivity"/>
+        <activity android:name=".searchlist.YanetflixDetailsActivity"/>
+        <activity android:name=".searchlist.YanetflixViewActivity"/>
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>

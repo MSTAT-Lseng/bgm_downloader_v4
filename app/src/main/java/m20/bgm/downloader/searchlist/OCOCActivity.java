@@ -77,34 +77,43 @@ public class OCOCActivity extends Activity {
                 OCOCActivity.this.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
+
+                        // 页数判断
+                        int itemNum = Integer.parseInt(data.substring(data.indexOf("$('.total').html('") + "$('.total').html('".length(), data.indexOf("');")));
+
                         // 判断是否有搜索结果
-                        if (data.contains("<i class=\"iconfont hl-icon-wushuju\"></i><p>没有找到匹配数据</p>")) {
+                        if (itemNum == 0) {
                             ((TextView) findViewById(R.id.search_loading)).setText("没有找到任何记录"); // 设置加载失败提示
                         } else {
                             ((TextView) findViewById(R.id.search_loading)).setVisibility(View.GONE);
                             ((LinearLayout) findViewById(R.id.search_result)).setVisibility(View.VISIBLE); // 显示搜索结果区域
 
-                            String[] datalist = data.split("<div class=\"hl-item-div\">");
+                            String[] datalist = data.split("<li class=\"search list\">");
                             for (int i = 1; i < datalist.length; i++) {
                                 String dataItem = datalist[i];
 
-                                String name = Jsoup.parse(dataItem.substring(dataItem.indexOf("<div class=\"hl-item-title hl-text-site hl-lc-2\">") + "<div class=\"hl-item-title hl-text-site hl-lc-2\">".length(), dataItem.indexOf("</a></div>")) + "</a>").getElementsByTag("a").first().text();
-                                String link = UrlUtils.pathConvert(dataItem.substring(dataItem.indexOf("<a class=\"hl-item-thumb hl-lazy\" href=\"") + "<a class=\"hl-item-thumb hl-lazy\" href=\"".length(), dataItem.indexOf("\" title=\"")), "ococ.me", "https");
-                                String image = UrlUtils.pathConvert(dataItem.substring(dataItem.indexOf("\" data-original=\"") + "\" data-original=\"".length(), dataItem.indexOf("<div class=\"hl-pic-icon hl-hidden-xs\">")).replace("\">", "").replace("  ", "").replace("\n", ""), "ococ.me", "https");
+                                String name = Jsoup.parse(dataItem).getElementsByClass("title").first().text();
+
+                                String link_data = dataItem.substring(dataItem.indexOf("<a href=\"") + "<a href=\"".length(), dataItem.indexOf("target=\"_blank\""));
+
+                                String link = UrlUtils.pathConvert(link_data.substring(0, link_data.indexOf("\"")), "ococ.me", "https");
+                                String image = UrlUtils.pathConvert(dataItem.substring(dataItem.indexOf("data-echo=\"") + "data-echo=\"".length(), dataItem.indexOf("\" alt=\"")), "ococ.me", "https");
                                 String details1 = "";
                                 String details2 = "";
                                 String details3 ="";
 
                                 try {
-                                    details3 = Jsoup.parse(dataItem.substring(dataItem.indexOf("<p class=\"hl-item-sub hl-text-muted hl-lc-2\">"), dataItem.indexOf("<div class=\"hl-item-btn\">"))).getElementsByTag("p").first().text();
+                                    details3 = Jsoup.parse(dataItem.substring(dataItem.indexOf("<div class=\"type hide\">"), dataItem.indexOf("<div class=\"tags\">"))).getElementsByTag("div").first().text();
                                 } catch (Exception e) {}
 
                                 try {
-                                    details1 = Jsoup.parse(dataItem.substring(dataItem.indexOf("<p class=\"hl-item-sub hl-lc-1\">"), dataItem.indexOf("<p class=\"hl-item-sub hl-text-muted hl-lc-1 hl-hidden-xs\">"))).getElementsByTag("p").first().text();
+                                    details1 = Jsoup.parse(dataItem.substring(dataItem.indexOf("<span title=\"更新时间\""), dataItem.indexOf("<span title=\"观看\""))).getElementsByTag("span").first().text();
+                                    details1 = details1 + " " + Jsoup.parse(dataItem.substring(dataItem.indexOf("<span title=\"观看\""), dataItem.indexOf("<span title=\"年代\""))).getElementsByTag("span").first().text();
+                                    details1 = details1 + " " + Jsoup.parse(dataItem.substring(dataItem.indexOf("<span title=\"年代\""), dataItem.indexOf("<span title=\"演员\""))).getElementsByTag("span").first().text();
                                 } catch (Exception e) {}
 
                                 try {
-                                    details2 = Jsoup.parse(dataItem.substring(dataItem.indexOf("<p class=\"hl-item-sub hl-text-muted hl-lc-1 hl-hidden-xs\">"), dataItem.indexOf("<p class=\"hl-item-sub hl-text-muted hl-lc-2\">"))).getElementsByTag("p").first().text();
+                                    details2 = Jsoup.parse(dataItem.substring(dataItem.indexOf("<span title=\"演员\""))).getElementsByTag("span").first().text();
                                 } catch (Exception e) {}
 
                                 String task3 = "";
@@ -149,9 +158,6 @@ public class OCOCActivity extends Activity {
                             }
 
                             // 页数判断
-                            int itemNum = Integer.parseInt(data.substring(data.indexOf("$('.hl-total').html('") + "$('.hl-total').html('".length(), data.indexOf("');")));
-
-                            // 页数判断
                             TextView endPageTextView = new TextView(OCOCActivity.this);
                             endPageTextView.setText("已经到底啦~");
                             endPageTextView.setPadding(40, 40, 40, 40);
@@ -160,12 +166,12 @@ public class OCOCActivity extends Activity {
                             }
                             endPageTextView.setGravity(Gravity.CENTER);
 
-                            if (itemNum < 13) {
+                            if (itemNum < 9) {
                                 // 只有一页
                                 ((LinearLayout) findViewById(R.id.search_result)).addView(endPageTextView);
                             } else {
                                 // 多页
-                                int total_page = (int) Math.ceil((double) itemNum / (double) 12);
+                                int total_page = (int) Math.ceil((double) itemNum / (double) 8);
                                 if (Objects.equals(page, total_page + "")) {
                                     // 最后一页
                                     ((LinearLayout) findViewById(R.id.search_result)).addView(endPageTextView);

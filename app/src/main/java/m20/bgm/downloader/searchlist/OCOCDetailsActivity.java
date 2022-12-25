@@ -60,7 +60,7 @@ public class OCOCDetailsActivity extends Activity {
         String url = getIntent().getStringExtra("url"); // 番剧 URL
 
         ((TextView) findViewById(R.id.details_bgmtitle)).setText(name); // 设置名称
-        ((TextView) findViewById(R.id.details_bgminfo)).setText(introduce2); // 设置详细信息
+        ((TextView) findViewById(R.id.details_bgminfo)).setText(introduce1 + "\n" + introduce2); // 设置详细信息
 
         x.image().bind(((ImageView) findViewById(R.id.details_bgmimage)), image, new ImageOptions.Builder().setRadius(DensityUtil.dip2px(5)).build()); // 设置番剧图像
         OkHttpClient imageHttpClient = new OkHttpClient();
@@ -117,17 +117,18 @@ public class OCOCDetailsActivity extends Activity {
                         ((LinearLayout) findViewById(R.id.details_playlist_frame)).setVisibility(View.VISIBLE); // 显示剧集列表
 
                         // 设置介绍
-                        ((TextView) findViewById(R.id.details_introduce_content)).setText(introduce1 + "\n" + introduce3); // 设置文本
+                        ((TextView) findViewById(R.id.details_introduce_content)).setText(introduce3); // 设置文本
                         ((LinearLayout) findViewById(R.id.details_introduce)).setVisibility(View.VISIBLE);
 
                         try {
                             // 加载剧集
-                            String[] plist = data.split("<ul class=\"hl-plays-list hl-sort-list hl-list-hide-xs");
+                            String data_frame = data.substring(data.indexOf("<div class=\"column-lft\">"), data.lastIndexOf("<div class=\"column-lft\">"));
+                            String[] plist = data_frame.split("<div class=\"playbox playlist clearfix\"");
                             for (int pl = 1; pl < plist.length; pl++) {
                                 String plist_data = plist[pl];
 
                                 // 播放列表标题
-                                String title = Jsoup.parse("<a class=\"" + data.split("<a class=\"hl-tabs-btn hl-slide-swiper")[pl]).getElementsByTag("a").first().text();
+                                String title = "播放源 " + pl;
 
                                 TextView textView = new TextView(OCOCDetailsActivity.this);
                                 textView.setText(title);
@@ -146,13 +147,13 @@ public class OCOCDetailsActivity extends Activity {
                                 flexboxLayout.setFlexWrap(FlexWrap.WRAP);
 
                                 // 分集列表
-                                String[] list = plist_data.split("<li class=\"hl-col-xs-4 hl-col-sm-2\"><a href=\"");
+                                String[] list = plist_data.split("<li>");
                                 for (int lis = 1; lis < list.length; lis++) {
                                     String lisdata = list[lis];
                                     // 分集URL
-                                    String lisurl = UrlUtils.pathConvert(lisdata.substring(0, lisdata.indexOf("\">")), "ococ.me", "https");
+                                    String lisurl = UrlUtils.pathConvert(lisdata.substring(lisdata.indexOf("' href='") + "' href='".length(), lisdata.indexOf("'>")), "ococ.me", "https");
                                     // 分集名称
-                                    String lisname = Jsoup.parse("<a href=\"" + lisdata).getElementsByTag("a").first().text();
+                                    String lisname = Jsoup.parse(lisdata).getElementsByTag("a").first().text();
 
                                     Button button = new Button(OCOCDetailsActivity.this);
                                     button.setText(lisname);
@@ -164,24 +165,24 @@ public class OCOCDetailsActivity extends Activity {
                                         @Override
                                         public boolean onLongClick(View v) {
                                             // 稍后再看功能适配
-                                            /*final String [] longClickSelection ={"在浏览器中打开","添加到稍后再看"};
-                                            AlertDialog.Builder items = new AlertDialog.Builder(QimiqimiDetailsActivity.this);
+                                            final String [] longClickSelection ={"在浏览器中打开","添加到稍后再看"};
+                                            AlertDialog.Builder items = new AlertDialog.Builder(OCOCDetailsActivity.this);
                                             items.setTitle("选择操作");
                                             items.setItems(longClickSelection, new DialogInterface.OnClickListener() {
                                                 @Override
                                                 public void onClick(DialogInterface dialog, int which) {
-                                                    if (longClickSelection[which].toString().equals("在浏览器中打开")) {*/
+                                                    if (longClickSelection[which].toString().equals("在浏览器中打开")) {
                                                         IntentUtils.openUrl(lisurl, OCOCDetailsActivity.this); // 用浏览器打开
-                                                    /*} else if (longClickSelection[which].toString().equals("添加到稍后再看")) {
+                                                    } else if (longClickSelection[which].toString().equals("添加到稍后再看")) {
                                                         //添加到稍后再看
                                                         double id_random = Math.random();
-                                                        String pkgdata = new WaitingWatchUtils().createWWCFormat(id_random, "奇米奇米", name + " " + button.getText(), lisurl);
-                                                        new WaitingWatchUtils().insertKeyword(pkgdata, QimiqimiDetailsActivity.this);
-                                                        Toast.makeText(QimiqimiDetailsActivity.this, "添加到稍后再看成功", Toast.LENGTH_SHORT).show();
+                                                        String pkgdata = new WaitingWatchUtils().createWWCFormat(id_random, "OCOC", name + " " + button.getText(), lisurl);
+                                                        new WaitingWatchUtils().insertKeyword(pkgdata, OCOCDetailsActivity.this);
+                                                        Toast.makeText(OCOCDetailsActivity.this, "添加到稍后再看成功", Toast.LENGTH_SHORT).show();
                                                     }
                                                 }
                                             });
-                                            items.create().show();*/
+                                            items.create().show();
 
                                             return true;
                                         }

@@ -47,6 +47,7 @@ import m20.bgm.downloader.searchlist.MyselfActivity;
 import m20.bgm.downloader.searchlist.OCOCActivity;
 import m20.bgm.downloader.searchlist.QimiqimiActivity;
 import m20.bgm.downloader.searchlist.SilisiliActivity;
+import m20.bgm.downloader.searchlist.YanetflixActivity;
 import m20.bgm.downloader.searchlist.YhdmpActivity;
 import m20.bgm.downloader.searchlist.ZzzFunActivity;
 import m20.bgm.downloader.settings.MainSettingsActivity;
@@ -385,6 +386,14 @@ public class SearchActivity extends Activity {
             }
         });
 
+        // 鸭奈飞影视
+        ((LinearLayout) findViewById(R.id.search_yanetflix)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startListActivity(24, searchEditText.getText().toString(), SearchActivity.this); // 打开 鸭奈飞影视 搜索源
+            }
+        });
+
         // 深色模式适配
         if (UIUtils.isDarkMode(this)) {
 
@@ -433,6 +442,7 @@ public class SearchActivity extends Activity {
             ((TextView) findViewById(R.id.search_dmla_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_yhdmp_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_ococ_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_yanetflix_text)).setTextColor(getResources().getColor(R.color.grey_400));
 
             ((TextView) findViewById(R.id.search_gimyjumi_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_gimyjumi_sub)).setTextColor(getResources().getColor(R.color.grey_600));
@@ -586,6 +596,11 @@ public class SearchActivity extends Activity {
                     // OCOC
                     startActivity(new Intent(activity, OCOCActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
                     addSearchHistory(keyword, "OCOC", activity);
+                    break;
+                case 24:
+                    // 鸭奈飞影视
+                    startActivity(new Intent(activity, YanetflixActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
+                    addSearchHistory(keyword, "鸭奈飞影视", activity);
                     break;
             }
         }
