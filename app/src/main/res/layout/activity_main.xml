@@ -27,7 +27,7 @@
 
                 <View
                     android:id="@+id/statusBarView"
-                    android:background="#33691e"
+                    android:background="#546e7a"
                     android:layout_width="match_parent"
                     android:layout_height="0dp" />
 
@@ -36,7 +36,7 @@
                     android:id="@+id/main_toolbar"
                     android:layout_width="match_parent"
                     android:layout_height="?actionBarSize"
-                    android:background="#689f38"
+                    android:background="#78909c"
                     app:navigationIcon="@drawable/menu_icon_light"
                     android:elevation="5dp"
                     app:title="发现"
