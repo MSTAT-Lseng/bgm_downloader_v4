@@ -188,7 +188,7 @@ public class MainActivity extends AppCompatActivity {
         String[] searchlist = new String[27];
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
         searchlist[1] = "嘶哩嘶哩,http://www.silisili.tv/";
-        searchlist[2] = "樱花动漫,http://www.dmh8.com/";
+        searchlist[2] = "樱花动漫,http://www.dm88.me/";
         searchlist[3] = "AGE动漫,https://www.agemys.cc/";
         searchlist[4] = "布丁520,https://buding3.com/";
         searchlist[5] = "ACG.RIP,https://acg.rip/";
@@ -330,7 +330,7 @@ public class MainActivity extends AppCompatActivity {
                         public void run() {
                             String info = Jsoup.parse("<p>" + data.substring(data.indexOf("<title>") + "<title>".length(), data.indexOf("</title>")) + "</p>").getElementsByTag("p").first().text();
                             if (!info.equals("备用通知关闭中...")) {
-                                Toast.makeText(MainActivity.this, info, Toast.LENGTH_SHORT).show();
+                                Toast.makeText(MainActivity.this, info, Toast.LENGTH_LONG).show();
                             }
                         }
                     });

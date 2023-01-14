@@ -29,6 +29,7 @@ import m20.bgm.downloader.searchlist.MyselfViewActivity;
 import m20.bgm.downloader.searchlist.OCOCViewActivity;
 import m20.bgm.downloader.searchlist.QimiqimiViewActivity;
 import m20.bgm.downloader.searchlist.SilisiliViewActivity;
+import m20.bgm.downloader.searchlist.YanetflixViewActivity;
 import m20.bgm.downloader.searchlist.YhdmpViewActivity;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.WaitingWatchUtils;
@@ -149,6 +150,9 @@ public class WaitingWatchActivity extends Activity {
                                     break;
                                 case "OCOC":
                                     startActivity(new Intent(WaitingWatchActivity.this, OCOCViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    break;
+                                case "鸭奈飞影视":
+                                    startActivity(new Intent(WaitingWatchActivity.this, YanetflixViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                             }
                         }

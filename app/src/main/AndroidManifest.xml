@@ -92,6 +92,10 @@
         <activity android:name=".searchlist.YanetflixActivity"/>
         <activity android:name=".searchlist.YanetflixDetailsActivity"/>
         <activity android:name=".searchlist.YanetflixViewActivity"/>
+
+        <activity android:name=".searchlist.module_scriptor.common_onlinevideo.SearchResultShowerActivity"/>
+        <activity android:name=".searchlist.module_scriptor.common_onlinevideo.DetailsBrowseActivity"/>
+        <activity android:name=".searchlist.module_scriptor.common_onlinevideo.ContentPlayerActivity"/>
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>

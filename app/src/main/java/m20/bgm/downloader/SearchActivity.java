@@ -50,6 +50,7 @@ import m20.bgm.downloader.searchlist.SilisiliActivity;
 import m20.bgm.downloader.searchlist.YanetflixActivity;
 import m20.bgm.downloader.searchlist.YhdmpActivity;
 import m20.bgm.downloader.searchlist.ZzzFunActivity;
+import m20.bgm.downloader.searchlist.module_scriptor.ModuleOpener;
 import m20.bgm.downloader.settings.MainSettingsActivity;
 import m20.bgm.downloader.utils.CollectionUtils;
 import m20.bgm.downloader.utils.CustomSIParser;
@@ -394,6 +395,14 @@ public class SearchActivity extends Activity {
             }
         });
 
+        // 恐怖鸭影视
+        ((LinearLayout) findViewById(R.id.search_kongbuya)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startListActivity(25, searchEditText.getText().toString(), SearchActivity.this); // 打开 恐怖鸭影视 搜索源
+            }
+        });
+
         // 深色模式适配
         if (UIUtils.isDarkMode(this)) {
 
@@ -443,6 +452,7 @@ public class SearchActivity extends Activity {
             ((TextView) findViewById(R.id.search_yhdmp_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_ococ_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_yanetflix_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_kongbuya_text)).setTextColor(getResources().getColor(R.color.grey_400));
 
             ((TextView) findViewById(R.id.search_gimyjumi_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_gimyjumi_sub)).setTextColor(getResources().getColor(R.color.grey_600));
@@ -602,7 +612,23 @@ public class SearchActivity extends Activity {
                     startActivity(new Intent(activity, YanetflixActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
                     addSearchHistory(keyword, "鸭奈飞影视", activity);
                     break;
+                case 25:
+                    // 恐怖鸭影视
+                    showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "kongbuya", keyword));
+                    addSearchHistory(keyword, "恐怖鸭影视", activity);
+                    break;
             }
+        }
+    }
+
+    private static void showTaskSearchlistModuleResult(Activity activity, int code) {
+        switch (code) {
+            case ModuleOpener.ERROR_MODULE_PARSER_VERSION_TOO_LOW:
+                Toast.makeText(activity, "模块打开失败：当前模块不兼容此解析器，请将本软件更新到最新版本后重试。", Toast.LENGTH_LONG).show();
+                break;
+            case ModuleOpener.SUCCESSFUL:
+                // 搜索成功
+                break;
         }
     }
 

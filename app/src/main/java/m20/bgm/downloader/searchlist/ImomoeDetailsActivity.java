@@ -156,7 +156,7 @@ public class ImomoeDetailsActivity extends Activity {
                                         for (int bgmi = 1; bgmi < list_bgm_list.length; bgmi++) {
                                             String indexBgmList = list_bgm_list[bgmi];
                                             // 剧集链接
-                                            String list_link = UrlUtils.pathConvert(indexBgmList.substring(indexBgmList.indexOf("\" href=\"") + "\" href=\"".length(), indexBgmList.lastIndexOf("\">")), "www.dmh8.com", "http");
+                                            String list_link = UrlUtils.pathConvert(indexBgmList.substring(indexBgmList.indexOf("\" href=\"") + "\" href=\"".length(), indexBgmList.lastIndexOf("\">")), "www.dm88.me", "http");
                                             // 剧集名称
                                             String list_name = Jsoup.parse("<p id=\"name\">" + indexBgmList.substring(indexBgmList.indexOf("\">") + "\">".length(), indexBgmList.lastIndexOf("</a></li>")) + "</p>").getElementById("name").text();
 

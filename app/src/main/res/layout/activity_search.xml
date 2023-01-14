@@ -715,7 +715,27 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/search_yanetflix_text"
-                    android:text="鸭奈飞影视"
+                    android:text="⏰ 鸭奈飞影视"
+                    android:textColor="@color/black"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <!-- 恐怖鸭影视 -->
+            <LinearLayout
+                android:id="@+id/search_kongbuya"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:paddingLeft="20dp"
+                android:paddingTop="15dp"
+                android:paddingRight="20dp"
+                android:orientation="vertical"
+                android:paddingBottom="15dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/search_kongbuya_text"
+                    android:text="恐怖鸭影视"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
             </LinearLayout>

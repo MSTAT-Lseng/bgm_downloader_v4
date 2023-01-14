@@ -62,7 +62,7 @@ public class ImomoeActivity extends Activity {
             keyMap.put("page", page);
             keyMap.put("searchword", keyword_urlencode); // 初始化 URL 参数
 
-            String urlPacked = UrlUtils.getParamUrl("http://www.dmh8.com/search.asp", keyMap).replace("%25", "%");
+            String urlPacked = UrlUtils.getParamUrl("http://www.dm88.me/search.asp", keyMap).replace("%25", "%");
 
             // 请求数据
             OkHttpClient okHttpClient = new OkHttpClient();
@@ -112,14 +112,14 @@ public class ImomoeActivity extends Activity {
                                         String bgm_name = Jsoup.parse("<p id=\"title\">" + bgm_data.substring(bgm_data.indexOf("<h4 class=\"title\">") + "<h4 class=\"title\">".length(), bgm_data.lastIndexOf("</h4>")) + "</p>").getElementById("title").text();
                                         // 番剧图像
                                         String image_str = bgm_data.substring(bgm_data.indexOf("data-original=\"") + "data-original=\"".length(), bgm_data.lastIndexOf("<span class=\"play hidden-xs\"></span>"));
-                                        String bgm_image = UrlUtils.pathConvert(image_str.substring(0, image_str.indexOf("\">")), "www.dmh8.com", "http");
+                                        String bgm_image = UrlUtils.pathConvert(image_str.substring(0, image_str.indexOf("\">")), "www.dm88.me", "http");
 
                                         String bgm_info = bgm_data.substring(bgm_data.indexOf("<div class=\"detail\">"), bgm_data.indexOf("<p class=\"margin-0\">")).replace("</p>", "</p>[bgmintbr]");
                                         // 详细信息
                                         String bgmInfo = Jsoup.parse(bgm_info).getElementsByClass("detail").first().text();
 
                                         // 番剧链接
-                                        String bgm_link = UrlUtils.pathConvert(bgm_data.substring(bgm_data.indexOf("\"btn btn-sm btn-default hidden-xs\" href=\"") + "\"btn btn-sm btn-default hidden-xs\" href=\"".length(), bgm_data.lastIndexOf("\">查看详情 <i ")), "www.dmh8.com", "http");
+                                        String bgm_link = UrlUtils.pathConvert(bgm_data.substring(bgm_data.indexOf("\"btn btn-sm btn-default hidden-xs\" href=\"") + "\"btn btn-sm btn-default hidden-xs\" href=\"".length(), bgm_data.lastIndexOf("\">查看详情 <i ")), "www.dm88.me", "http");
 
                                         String item_info_packed = bgmInfo.replaceFirst(bgm_name, "").replace("[bgmintbr]", "\n").replace("地区：", " 地区：").replace("年份：", " 年份：").replace("详情 >", ""); // 封装详细信息
 
