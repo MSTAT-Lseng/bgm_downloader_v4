@@ -11,28 +11,25 @@ public class SettingsInfo {
 
     // 搜索历史记录
     public static boolean getSearchHistorySettings(Activity activity) {
-        SharedPreferences sharedPreferences= activity.getSharedPreferences(MainSettingsActivity.settings_sharedPreferences, activity.MODE_PRIVATE);
-        final boolean[] searchHistory = {sharedPreferences.getBoolean(MainSettingsActivity.settings_search_history, true)}; // 搜索历史记录
-        return searchHistory[0];
+        SharedPreferences sharedPreferences = getCommonSP(activity);
+        return new boolean[]{sharedPreferences.getBoolean(MainSettingsActivity.settings_search_history, true)}[0];
     }
 
     // 深色模式
     public static int getDarkModeSettings(Activity activity) {
-        SharedPreferences sharedPreferences= activity.getSharedPreferences(MainSettingsActivity.settings_sharedPreferences, activity.MODE_PRIVATE);
-        final int[] darkmode = {sharedPreferences.getInt(MainSettingsActivity.settings_darkmode, 0)}; // 深色模式
-        return darkmode[0];
+        SharedPreferences sharedPreferences = getCommonSP(activity);
+        return new int[]{sharedPreferences.getInt(MainSettingsActivity.settings_darkmode, 0)}[0];
     }
 
     // 加载播放器时显示原网页
     public static boolean getShowWebPagePlayer(Activity activity) {
-        SharedPreferences sharedPreferences= activity.getSharedPreferences(MainSettingsActivity.settings_sharedPreferences, activity.MODE_PRIVATE);
-        final boolean[] showWebPagePlayer = {sharedPreferences.getBoolean(MainSettingsActivity.show_webpage_player, false)}; // 加载播放器时显示原网页
-        return showWebPagePlayer[0];
+        SharedPreferences sharedPreferences = getCommonSP(activity);
+        return new boolean[]{sharedPreferences.getBoolean(MainSettingsActivity.show_webpage_player, false)}[0];
     }
 
     // 加入测试版体验计划
     public static boolean getJoinTestProgram(Activity activity) {
-        SharedPreferences sharedPreferences= activity.getSharedPreferences(MainSettingsActivity.settings_sharedPreferences, activity.MODE_PRIVATE);
+        SharedPreferences sharedPreferences = getCommonSP(activity);
         final boolean[] joinTestVerionProgram = {sharedPreferences.getBoolean(MainSettingsActivity.joinTestVersion, false)}; // 加载播放器时显示原网页
         boolean statusPacked = false;
         if (Config.isTestVersionType) {
@@ -42,6 +39,16 @@ public class SettingsInfo {
             statusPacked = joinTestVerionProgram[0];
         }
         return statusPacked;
+    }
+
+    // 番剧日历回退
+    public static boolean getCalendarBack(Activity activity) {
+        SharedPreferences sharedPreferences = getCommonSP(activity);
+        return new boolean[]{sharedPreferences.getBoolean(MainSettingsActivity.calendarBack, false)}[0];
+    }
+
+    public static SharedPreferences getCommonSP(Activity activity) {
+        return activity.getSharedPreferences(MainSettingsActivity.settings_sharedPreferences, activity.MODE_PRIVATE);
     }
 
 }

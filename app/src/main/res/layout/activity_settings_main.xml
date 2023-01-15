@@ -148,6 +148,35 @@
                 android:id="@+id/main_hr_4"
                 android:background="@color/grey_300"/>
 
+            <!-- 开启/关闭加入测试版 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:padding="15dp"
+                android:id="@+id/settings_calendar_back_frame"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="16dp"
+                    android:id="@+id/settings_calendar_back_text"
+                    android:textColor="@color/black"
+                    android:layout_weight="9999"
+                    android:text="番剧日历以昨天为首排序"/>
+                <Switch
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/settings_calendar_back"
+                    android:layout_weight="1"/>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="1px"
+                android:orientation="vertical"
+                android:id="@+id/main_hr_5"
+                android:background="@color/grey_300"/>
+
         </LinearLayout>
     </ScrollView>
 

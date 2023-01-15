@@ -46,6 +46,7 @@ import m20.bgm.downloader.activities.SearchHistoryActivity;
 import m20.bgm.downloader.activities.TVConnectActivity;
 import m20.bgm.downloader.activities.WaitingWatchActivity;
 import m20.bgm.downloader.settings.MainSettingsActivity;
+import m20.bgm.downloader.settings.SettingsInfo;
 import m20.bgm.downloader.utils.ApplicationCheck;
 import m20.bgm.downloader.utils.CollectionUtils;
 import m20.bgm.downloader.utils.IntentUtils;
@@ -159,6 +160,22 @@ public class MainActivity extends AppCompatActivity {
         ApplicationCheck.check(this);
 
         ((TextView) findViewById(R.id.main_appver)).setText("版本 " + Config.appVersion);
+
+        // 新手指引
+        // 获取是否是第一次打开软件
+        SharedPreferences sharedPreferences = getSharedPreferences("app_flags", MODE_PRIVATE);
+        final boolean[] isFirstOpenApplication = {sharedPreferences.getBoolean("first_open", true)};
+        if (isFirstOpenApplication[0]) {
+            // 打开新手指引
+            startActivity(new Intent(MainActivity.this, BrowserActivity.class).putExtra("url", "file:///android_asset/user_guideline.htm").putExtra("title", "新手指引"));
+
+            // 设置不是第一次打开了
+            SharedPreferences.Editor editor = sharedPreferences.edit();
+            //步骤3：将获取过来的值放入文件
+            editor.putBoolean("first_open", false);
+            //步骤4：提交
+            editor.commit();
+        }
 
         // mainpage_top_hint
         // 主页顶部提示栏内容加载
@@ -387,19 +404,39 @@ public class MainActivity extends AppCompatActivity {
                             int weekstart = 0;
 
                             // 星期对应起始符映射表
-                            if ("1".equals(sysweek)) {
-                                weekstart = 6;
-                            } else if ("2".equals(sysweek)) {
-                            } else if ("3".equals(sysweek)) {
-                                weekstart = 1;
-                            } else if ("4".equals(sysweek)) {
-                                weekstart = 2;
-                            } else if ("5".equals(sysweek)) {
-                                weekstart = 3;
-                            } else if ("6".equals(sysweek)) {
-                                weekstart = 4;
-                            } else if ("7".equals(sysweek)) {
-                                weekstart = 5;
+                            // 是否开启番剧日历回退功能
+                            if (SettingsInfo.getCalendarBack(MainActivity.this)) {
+                                // 回退定位
+                                if ("2".equals(sysweek)) {
+                                    weekstart = 6;
+                                } else if ("3".equals(sysweek)) {
+                                } else if ("4".equals(sysweek)) {
+                                    weekstart = 1;
+                                } else if ("5".equals(sysweek)) {
+                                    weekstart = 2;
+                                } else if ("6".equals(sysweek)) {
+                                    weekstart = 3;
+                                } else if ("7".equals(sysweek)) {
+                                    weekstart = 4;
+                                } else if ("1".equals(sysweek)) {
+                                    weekstart = 5;
+                                }
+                            } else {
+                                // 正常定位
+                                if ("1".equals(sysweek)) {
+                                    weekstart = 6;
+                                } else if ("2".equals(sysweek)) {
+                                } else if ("3".equals(sysweek)) {
+                                    weekstart = 1;
+                                } else if ("4".equals(sysweek)) {
+                                    weekstart = 2;
+                                } else if ("5".equals(sysweek)) {
+                                    weekstart = 3;
+                                } else if ("6".equals(sysweek)) {
+                                    weekstart = 4;
+                                } else if ("7".equals(sysweek)) {
+                                    weekstart = 5;
+                                }
                             }
 
                             for (int i114514 = weekstart; i114514 < bgmCalendarJSONUtils.length + weekstart; i114514++) {

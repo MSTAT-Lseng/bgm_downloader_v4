@@ -3,8 +3,10 @@ package m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -25,6 +27,8 @@ import com.just.agentweb.AgentWeb;
 import com.just.agentweb.WebViewClient;
 
 import java.io.IOException;
+import java.util.Date;
+import java.util.Map;
 
 import m20.bgm.downloader.Config;
 import m20.bgm.downloader.R;
@@ -39,7 +43,8 @@ import okhttp3.Response;
 
 public class ContentPlayerActivity extends AppCompatActivity {
 
-    public static String commonModuleType, commonModuleName, videoRecord;
+    public static String commonModuleType, commonModuleName, videoRecord = "";
+    public static boolean trackerHint = false;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -114,10 +119,17 @@ public class ContentPlayerActivity extends AppCompatActivity {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
                 // 此处还有极大的优化空间，实现匹配m3u8资源记录，过滤等操作。
-                ClipboardManager clipboardManager = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+
+                if (videoRecord.equals("")) {
+                    Toast.makeText(ContentPlayerActivity.this, "暂未抓取到视频资源", Toast.LENGTH_SHORT).show();
+                } else {
+                    startActivity(new Intent(ContentPlayerActivity.this, ResourceTrackerActivity.class).putExtra("tracker_data", videoRecord));
+                }
+
+                /*ClipboardManager clipboardManager = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
                 ClipData clipData = ClipData.newPlainText("videourl", videoRecord);
                 clipboardManager.setPrimaryClip(clipData); // 复制到剪贴板
-                Toast.makeText(ContentPlayerActivity.this, "已复制视频链接到剪贴板", Toast.LENGTH_SHORT).show(); // 提示
+                Toast.makeText(ContentPlayerActivity.this, "已复制视频链接到剪贴板", Toast.LENGTH_SHORT).show(); // 提示*/
                 return true;
             }
         });
@@ -136,8 +148,34 @@ public class ContentPlayerActivity extends AppCompatActivity {
         @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
         @Override
         public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+
             // 拦截视频资源
-            videoRecord = request.getUrl().toString();
+            String tasked_link = request.getUrl().toString();
+            if (tasked_link.contains("#")) {
+                tasked_link = tasked_link.split("#")[0]; // 切掉锚点；
+            }
+            if (tasked_link.contains("?")) {
+                tasked_link = tasked_link.split("\\?")[0]; // 切掉get；
+            }
+
+            String mediaTracker = "mp4,flv,f4v,webm,m4v,mov,rmvb,wmv,avi,mpeg,ts,mkv,flc,m3u8";
+            String[] mediaTrackerList = mediaTracker.split(",");
+
+            for (int i = 0; i < mediaTrackerList.length; i++) {
+                if (tasked_link.endsWith("." + mediaTrackerList[i])) {
+                    videoRecord = videoRecord + request.getUrl().toString() + "{bgd_mime_type}" + mediaTrackerList[i] + "{bgd_res_time}" + new Date() + "{bgd_tracker_split}";
+                    if (!trackerHint) {
+                        ContentPlayerActivity.this.runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                Toast.makeText(ContentPlayerActivity.this, "截取到视频资源，点击右上角箭头图标查看详细链接", Toast.LENGTH_LONG).show();
+                            }
+                        });
+                        trackerHint = true;
+                    }
+                }
+            }
+
             return super.shouldInterceptRequest(view, request);
         }
     };

@@ -95,7 +95,10 @@
 
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.SearchResultShowerActivity"/>
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.DetailsBrowseActivity"/>
-        <activity android:name=".searchlist.module_scriptor.common_onlinevideo.ContentPlayerActivity"/>
+        <activity android:name=".searchlist.module_scriptor.common_onlinevideo.ContentPlayerActivity"
+            android:hardwareAccelerated="true"
+            android:configChanges="orientation|screenSize"/>
+        <activity android:name=".searchlist.module_scriptor.common_onlinevideo.ResourceTrackerActivity"/>
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>
