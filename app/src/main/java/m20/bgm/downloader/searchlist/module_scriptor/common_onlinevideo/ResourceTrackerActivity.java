@@ -28,7 +28,14 @@ public class ResourceTrackerActivity extends Activity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         setContentView(R.layout.activity_common_onlinevideo_resource_tracker);
+        ((Toolbar) findViewById(R.id.main_toolbar)).setNavigationOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish(); // 关闭页面
+            }
+        }); // 标题栏返回按钮设置
 
         String trackerData = getIntent().getStringExtra("tracker_data");
 

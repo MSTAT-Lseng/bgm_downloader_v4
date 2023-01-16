@@ -28,6 +28,8 @@ import org.xutils.x;
 import java.io.IOException;
 
 import m20.bgm.downloader.R;
+import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.ContentPlayerActivity;
+import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.DetailsBrowseActivity;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
@@ -147,7 +149,7 @@ public class AgeFansDetailsActivity extends Activity {
                                 for (int ipl = 1; ipl < itemplaylist.length; ipl++) {
                                     String ipl_data = itemplaylist[ipl];
                                     String ipl_name = Jsoup.parse("<li>" + ipl_data).getElementsByTag("li").first().text();
-                                    String ipl_link = UrlUtils.pathConvert(ipl_data.substring(ipl_data.indexOf("<a href=\"") + "<a href=\"".length(), ipl_data.indexOf("\" target=\"_self\" ")), "www.agemys.cc", "https");
+                                    String ipl_link = UrlUtils.pathConvert(ipl_data.substring(ipl_data.indexOf("<a href=\"") + "<a href=\"".length(), ipl_data.indexOf("\" target=\"_self\" ")), "www.agemys.net", "https");
 
                                     Button button = new Button(AgeFansDetailsActivity.this);
                                     button.setText(ipl_name);
@@ -184,7 +186,25 @@ public class AgeFansDetailsActivity extends Activity {
                                     button.setOnClickListener(new View.OnClickListener() {
                                         @Override
                                         public void onClick(View v) {
-                                            startActivity(new Intent(AgeFansDetailsActivity.this, AgeFansViewActivity.class).putExtra("url", ipl_link)); // 打开剧集页面
+                                            startActivity(new Intent(AgeFansDetailsActivity.this, ContentPlayerActivity.class).putExtra("play_url", ipl_link).putExtra("module_name", "agefans").putExtra("module_type", "{PARAM_JS_CODE}" + "_bgd_function(function(){document.getElementById(\"cpraid\").style.display = 'none';" +
+                                                    "document.getElementById(\"age_playfram\").style.display = 'block';" +
+                                                    "document.getElementById(\"root\").style.width = '100%';" +
+                                                    "document.getElementById(\"top\").style.display = 'none';" +
+                                                    "document.getElementById(\"nav\").style.display = 'none';" +
+                                                    "document.getElementById(\"new_tip1\").style.display = 'none';" +
+                                                    "document.getElementsByClassName(\"app-dl-m\")[0].style.display = 'none';" +
+                                                    "document.getElementById(\"playlist-div\").style.display = 'none';" +
+                                                    "document.getElementsByTagName(\"body\")[0].style.background = '#202020';" +
+                                                    "document.getElementById(\"container\").style.border = '0';" +
+                                                    "document.getElementById(\"footer\").style.display = 'none';" +
+                                                    "document.getElementsByClassName(\"baseblock\")[0].style.display = 'none';" +
+                                                    "document.getElementsByClassName(\"baseblock\")[2].style.display = 'none';" +
+                                                    "document.getElementsByClassName(\"baseblock\")[3].style.display = 'none';" +
+                                                    "document.getElementsByClassName(\"baseblock\")[4].style.display = 'none';" +
+                                                    "document.getElementsByClassName(\"baseblock\")[5].style.display = 'none';" +
+                                                    "document.getElementsByClassName(\"baseblock\")[6].style.display = 'none';" +
+                                                    "document.getElementsByClassName(\"baseblock\")[7].style.display = 'none';" +
+                                                    "document.getElementsByClassName(\"baseblock\")[8].style.display = 'none';});")); // 打开剧集页面
                                         }
                                     });
 

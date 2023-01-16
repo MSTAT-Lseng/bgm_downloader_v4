@@ -11,9 +11,12 @@ import androidx.appcompat.app.AlertDialog;
 
 import com.google.gson.Gson;
 
+import org.jsoup.Jsoup;
+
 import java.io.IOException;
 
 import m20.bgm.downloader.Config;
+import m20.bgm.downloader.MainActivity;
 import m20.bgm.downloader.utils.ApplicationCheckJSONUtils;
 import m20.bgm.downloader.utils.IntentUtils;
 import okhttp3.Call;
@@ -27,7 +30,7 @@ public class WebNoticeUtils {
     public static int Notice_JSON_Version = 1; // 兼容的公告 JSON 版本
 
     // 请求显示公告，传参 Activity
-    public void showNotice(Activity activity) {
+    public static void showNotice(Activity activity) {
         OkHttpClient okHttpClient = new OkHttpClient();
         final Request request = new Request.Builder()
                 .url(Config.appNoticeUrl).removeHeader("User-Agent").addHeader("User-Agent", Config.commonUA)
@@ -139,4 +142,36 @@ public class WebNoticeUtils {
             }
         });
     }
+
+    public static void showBackupNotice(Activity activity) {
+        OkHttpClient bakNoticeokHttpClient = new OkHttpClient();
+        final Request bakNoticerequest = new Request.Builder()
+                .url("https://docs.qq.com/doc/DTnp5TUJjS0VnZkNG").removeHeader("User-Agent").addHeader("User-Agent", Config.commonUA)
+                .build();
+        Call bakNoticecall = bakNoticeokHttpClient.newCall(bakNoticerequest);
+        bakNoticecall.enqueue(new Callback() {
+            @Override
+            public void onFailure(Call call, IOException e) {
+            }
+
+            @Override
+            public void onResponse(Call call, Response response) throws IOException {
+                try {
+                    String data = response.body().string(); // 获取的数据
+                    activity.runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            String info = Jsoup.parse("<p>" + data.substring(data.indexOf("<title>") + "<title>".length(), data.indexOf("</title>")) + "</p>").getElementsByTag("p").first().text();
+                            if (!info.equals("备用通知关闭中...")) {
+                                Toast.makeText(activity, info, Toast.LENGTH_LONG).show();
+                            }
+                        }
+                    });
+                } catch (Exception e) {
+                    Log.e("bak_notice_err", e.toString());
+                }
+            }
+        });
+    }
+
 }

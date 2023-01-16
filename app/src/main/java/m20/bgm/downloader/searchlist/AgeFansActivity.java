@@ -57,7 +57,7 @@ public class AgeFansActivity extends Activity {
         // 请求数据
         OkHttpClient okHttpClient = new OkHttpClient();
         final Request request = new Request.Builder()
-                .url(UrlUtils.getParamUrl("https://www.agemys.cc/search", keyMap))
+                .url(UrlUtils.getParamUrl("https://www.agemys.net/search", keyMap))
                 .build();
         Call call = okHttpClient.newCall(request);
         call.enqueue(new Callback() {
@@ -102,9 +102,9 @@ public class AgeFansActivity extends Activity {
                                 // 番剧简介
                                 String item_introduce = Jsoup.parse(item_data).getElementsByClass("cell_imform_desc").first().text();
                                 // 番剧图像
-                                String item_image = UrlUtils.pathConvert(item_data.substring(item_data.indexOf("\" src=\"") + "\" src=\"".length(), item_data.indexOf("\" alt=\"")), "www.agemys.cc", "https");
+                                String item_image = UrlUtils.pathConvert(item_data.substring(item_data.indexOf("\" src=\"") + "\" src=\"".length(), item_data.indexOf("\" alt=\"")), "www.agemys.net", "https");
                                 // 番剧链接
-                                String item_link = UrlUtils.pathConvert(item_data.substring(item_data.indexOf("<a href=\"") + "<a href=\"".length(), item_data.indexOf("\" class=\"cell_poster\">")), "www.agemys.cc", "https");
+                                String item_link = UrlUtils.pathConvert(item_data.substring(item_data.indexOf("<a href=\"") + "<a href=\"".length(), item_data.indexOf("\" class=\"cell_poster\">")), "www.agemys.net", "https");
 
                                 ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                                 LayoutInflater layoutInflater = LayoutInflater.from(AgeFansActivity.this);
