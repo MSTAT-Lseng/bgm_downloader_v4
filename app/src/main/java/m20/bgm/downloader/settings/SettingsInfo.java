@@ -47,6 +47,12 @@ public class SettingsInfo {
         return new boolean[]{sharedPreferences.getBoolean(MainSettingsActivity.calendarBack, false)}[0];
     }
 
+    // 番剧日历渠道
+    public static int getCalendarChannel(Activity activity) {
+        SharedPreferences sharedPreferences = getCommonSP(activity);
+        return new int[]{sharedPreferences.getInt(MainSettingsActivity.calendarChannel, 0)}[0];
+    }
+
     public static SharedPreferences getCommonSP(Activity activity) {
         return activity.getSharedPreferences(MainSettingsActivity.settings_sharedPreferences, activity.MODE_PRIVATE);
     }

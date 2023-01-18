@@ -6,7 +6,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -26,8 +25,6 @@ import com.just.agentweb.AgentWeb;
 import com.just.agentweb.WebViewClient;
 
 import m20.bgm.downloader.R;
-import m20.bgm.downloader.searchlist.AgeFansViewActivity;
-import m20.bgm.downloader.searchlist.ImomoeViewActivity;
 import m20.bgm.downloader.utils.CustomSIParser;
 
 public class CustomSearchIndexViewActivity extends AppCompatActivity {

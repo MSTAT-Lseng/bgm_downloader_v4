@@ -27,6 +27,7 @@ import org.xutils.x;
 import java.io.IOException;
 
 import m20.bgm.downloader.R;
+import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.ContentPlayerActivity;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
@@ -193,7 +194,11 @@ public class QimiqimiDetailsActivity extends Activity {
                                     button.setOnClickListener(new View.OnClickListener() {
                                         @Override
                                         public void onClick(View v) {
-                                            startActivity(new Intent(QimiqimiDetailsActivity.this, QimiqimiViewActivity.class).putExtra("url", lisurl)); // 打开剧集页面
+                                            startActivity(new Intent(QimiqimiDetailsActivity.this, ContentPlayerActivity.class).putExtra("play_url", lisurl).putExtra("module_name", "qimiqimi").putExtra("module_type", "{PARAM_JS_CODE}" + "setInterval(function(){\n" +
+                                                    "    if (typeof MacPlayer.PlayUrl === 'undefined') {} else {" +
+                                                    "window.location.href = '/qimiqimidz/index.php?url=' + MacPlayer.PlayUrl;" +
+                                                    "}" +
+                                                    "}, 500);")); // 打开剧集页面
                                         }
                                     });
 

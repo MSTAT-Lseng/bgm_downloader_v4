@@ -30,6 +30,7 @@ import java.io.IOException;
 import m20.bgm.downloader.Config;
 import m20.bgm.downloader.MainActivity;
 import m20.bgm.downloader.R;
+import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.ContentPlayerActivity;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
@@ -196,7 +197,12 @@ public class ImomoeDetailsActivity extends Activity {
                                             button.setOnClickListener(new View.OnClickListener() {
                                                 @Override
                                                 public void onClick(View v) {
-                                                    startActivity(new Intent(ImomoeDetailsActivity.this, ImomoeViewActivity.class).putExtra("url", list_link)); // 在线观看页面跳转
+                                                    startActivity(new Intent(ImomoeDetailsActivity.this, ContentPlayerActivity.class).putExtra("play_url", list_link).putExtra("module_name", "imomoe").putExtra("module_type", "{PARAM_JS_CODE}" + "setInterval(function(){\n" +
+                                                            "    if ((typeof MacPlayer.Parse === 'undefined') || (typeof MacPlayer.PlayUrl === 'undefined')) {\n" +
+                                                            "    } else {\n" +
+                                                            "        window.location.href = MacPlayer.Parse + MacPlayer.PlayUrl;\n" +
+                                                            "    }\n" +
+                                                            "}, 500);")); // 打开剧集页面
                                                 }
                                             });
 

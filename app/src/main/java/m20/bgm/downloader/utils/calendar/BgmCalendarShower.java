@@ -38,9 +38,19 @@ import okhttp3.Response;
 public class BgmCalendarShower {
 
     public static void showCalendar(Activity activity) {
+
+        String calendarLoadChannel = "";
+        if (SettingsInfo.getCalendarChannel(activity) == 0) {
+            // 国内 CDN
+            calendarLoadChannel = Config.bgmCalendarUrl;
+        } else {
+            // 源站
+            calendarLoadChannel = Config.getBgmCalendarUrlNotCDN;
+        }
+
         OkHttpClient okHttpClient = new OkHttpClient();
         final Request request = new Request.Builder()
-                .url(Config.bgmCalendarUrl).removeHeader("User-Agent").addHeader("User-Agent", Config.commonUA)
+                .url(calendarLoadChannel).removeHeader("User-Agent").addHeader("User-Agent", Config.commonUA)
                 .build();
         Call call = okHttpClient.newCall(request);
         call.enqueue(new Callback() {

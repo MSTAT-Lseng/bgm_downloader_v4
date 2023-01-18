@@ -92,61 +92,6 @@
                 android:id="@+id/main_hr_2"
                 android:background="@color/grey_300" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="gone"
-                android:background="?attr/selectableItemBackground"
-                android:id="@+id/hint_show_webpage_player_frame">
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="right">
-                    <ImageButton
-                        android:layout_marginRight="15dp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:id="@+id/close_swp_hint_btn"
-                        android:src="@drawable/ic_baseline_close_black"/>
-                </LinearLayout>
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:paddingLeft="25dp"
-                    android:paddingRight="25dp"
-                    android:paddingBottom="25dp"
-                    android:paddingTop="10dp"
-                    android:gravity="center">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:id="@+id/hint_swp_text"
-                        android:textSize="14sp"
-                        android:layout_marginBottom="15dp"
-                        android:text="如果在线观看页面长时间空白，可点我前往设置并打开 “加载播放器时显示原网页” 选项。"/>
-
-                    <ImageView
-                        android:layout_width="285dp"
-                        android:layout_height="wrap_content"
-                        android:adjustViewBounds="true"
-                        android:id="@+id/open_swp_hint_image"
-                        android:src="@drawable/open_show_webpage_player"/>
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="1px"
-                    android:orientation="vertical"
-                    android:id="@+id/main_hr_swp"
-                    android:background="@color/grey_300" />
-            </LinearLayout>
-
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -237,7 +182,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="⏰🪄 AGE 动漫"
+                    android:text="⏰ AGE 动漫"
                     android:id="@+id/search_agefans_text"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
@@ -534,7 +479,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/search_acgnx_text"
-                    android:text="🪄 末日动漫库"
+                    android:text="末日动漫库"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
                 <TextView
@@ -583,7 +528,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/search_dm233_text"
-                    android:text="⏰🪄 233动漫网"
+                    android:text="⏰ 233动漫网"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
             </LinearLayout>
@@ -646,7 +591,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/search_gimyjumi_text"
-                    android:text="⏰🪄 Gimy 剧迷"
+                    android:text="⏰ Gimy 剧迷"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
 
@@ -674,7 +619,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/search_yhdmp_text"
-                    android:text="⏰🪄 Yhdmp"
+                    android:text="⏰ Yhdmp"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
             </LinearLayout>
@@ -748,7 +693,7 @@
                 android:layout_marginRight="15dp"
                 android:id="@+id/moresi_hint"
                 android:layout_marginBottom="15dp"
-                android:text="⏰ 支持稍后再看；\n🪄 可能需要魔法连接；\n更多搜索源仍在适配，在主页面右滑可查看所有搜索源。\n\n提示：通常情况下只有特定的搜索源需要魔法连接，但由于国内各地区网络的不确定性增加，推荐您将所有搜索源都使用魔法连接，以获得最佳体验（可以不开启全局模式）。" />
+                android:text="⏰ 支持稍后再看；\n\n更多搜索源仍在适配，在主页面右滑可查看所有搜索源。" />
 
             <LinearLayout
                 android:layout_width="match_parent"

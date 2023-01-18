@@ -29,6 +29,7 @@ import org.xutils.x;
 import java.io.IOException;
 
 import m20.bgm.downloader.R;
+import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.ContentPlayerActivity;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
@@ -179,7 +180,12 @@ public class Buding520DetailsActivity extends Activity {
                             button.setOnClickListener(new View.OnClickListener() {
                                 @Override
                                 public void onClick(View v) {
-                                    startActivity(new Intent(Buding520DetailsActivity.this, Buding520ViewActivity.class).putExtra("url", link));
+                                    startActivity(new Intent(Buding520DetailsActivity.this, ContentPlayerActivity.class).putExtra("play_url", link).putExtra("module_name", "buding520").putExtra("module_type", "{PARAM_JS_CODE}" + "setInterval(function(){\n" +
+                                            "    if (document.getElementById(\"playiframe\") == null) {\n" +
+                                            "    } else {\n" +
+                                            "        window.location.href = document.getElementById(\"playiframe\").src;\n" +
+                                            "    }\n" +
+                                            "}, 500);")); // 打开剧集页面
                                 }
                             });
                             flexboxLayout.addView(button);

@@ -25,20 +25,15 @@
         <activity android:name=".searchlist.SilisiliActivity"/>
         <activity android:name=".BrowserActivity"/>
         <activity android:name=".searchlist.SilisiliDetailsActivity"/>
-        <activity android:name=".searchlist.SilisiliViewActivity"/>
         <activity android:name=".searchlist.ImomoeActivity"/>
         <activity android:name=".searchlist.ImomoeDetailsActivity"/>
-        <activity android:name=".searchlist.ImomoeViewActivity"/>
         <activity android:name=".searchlist.AgeFansActivity"/>
         <activity android:name=".searchlist.AgeFansDetailsActivity"/>
-        <activity android:name=".searchlist.AgeFansViewActivity"/>
         <activity android:name=".searchlist.Buding520Activity"/>
         <activity android:name=".searchlist.Buding520DetailsActivity"/>
-        <activity android:name=".searchlist.Buding520ViewActivity"/>
         <activity android:name=".searchlist.AcgRipActivity"/>
         <activity android:name=".searchlist.QimiqimiActivity"/>
         <activity android:name=".searchlist.QimiqimiDetailsActivity"/>
-        <activity android:name=".searchlist.QimiqimiViewActivity"/>
         <!-- 风车动漫 搜索源已被废弃
         <activity android:name=".searchlist.FengchedmActivity"/>
         <activity android:name=".searchlist.FengchedmDetailsActivity"/>

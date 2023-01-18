@@ -40,6 +40,7 @@ import m20.bgm.downloader.MainActivity;
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.activities.WaitingWatchActivity;
 import m20.bgm.downloader.customsi.AddCustomSearchIndexActivity;
+import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.ContentPlayerActivity;
 import m20.bgm.downloader.utils.CustomSIUtils;
 import m20.bgm.downloader.utils.FastBlur;
 import m20.bgm.downloader.utils.IntentUtils;
@@ -198,7 +199,16 @@ public class SilisiliDetailsActivity extends Activity {
                                     button.setOnClickListener(new View.OnClickListener() {
                                         @Override
                                         public void onClick(View v) {
-                                            startActivity(new Intent(SilisiliDetailsActivity.this, SilisiliViewActivity.class).putExtra("url", playLink)); // 打开视频页面
+                                            startActivity(new Intent(SilisiliDetailsActivity.this, ContentPlayerActivity.class).putExtra("play_url", playLink).putExtra("module_name", "silisili").putExtra("module_type", "{PARAM_JS_CODE}" + "_bgd_function(function(){" +
+                                                    "document.getElementsByClassName('conch-headwrap conch-hasconch hl-hide-sm')[0].style.display = 'none';" +
+                                                    "document.getElementsByClassName('hl-player-notice hl-this-box hl-text-white')[0].style.display = 'none';" +
+                                                    "document.getElementsByClassName('hl-setups-op')[0].style.display = 'none';" +
+                                                    "document.getElementsByClassName('hl-col-xs-12 hl-playinfo-wrap')[0].style.display = 'none';" +
+                                                    "document.getElementsByClassName('hl-col-xs-12 hl-col-md-30w hl-col-lg-3 hl-playside-wrap')[0].style.display = 'none';" +
+                                                    "document.getElementsByClassName('conch-ctwrap hl-pa0')[0].style.display = 'none';" +
+                                                    "document.getElementById('conch-footer').style.display = 'none';" +
+                                                    "document.getElementById('conch-header').style.display = 'none';" +
+                                                    "});")); // 打开剧集页面
                                         }
                                     });
 

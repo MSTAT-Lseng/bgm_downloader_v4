@@ -1,16 +1,12 @@
 package m20.bgm.downloader.activities;
 
-import android.annotation.TargetApi;
 import android.app.Activity;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.webkit.ValueCallback;
-import android.webkit.WebResourceRequest;
-import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.widget.LinearLayout;
-import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
@@ -20,7 +16,6 @@ import com.just.agentweb.AgentWeb;
 import com.just.agentweb.WebViewClient;
 
 import m20.bgm.downloader.R;
-import m20.bgm.downloader.searchlist.Buding520ViewActivity;
 
 public class PictureSearchBangumiActivity extends Activity {
 

@@ -8,11 +8,10 @@ import android.content.SharedPreferences;
 import androidx.appcompat.app.AlertDialog;
 
 import m20.bgm.downloader.BrowserActivity;
-import m20.bgm.downloader.MainActivity;
 
 public class MainUserGuidelineShower {
 
-    public static void showUserGuideline (Activity activity) {
+    public static void showUserGuideline(Activity activity) {
         // 获取是否是第一次打开软件
         SharedPreferences sharedPreferences = activity.getSharedPreferences("app_flags", activity.MODE_PRIVATE);
         final boolean[] isFirstOpenApplication = {sharedPreferences.getBoolean("first_open", true)};
@@ -45,4 +44,35 @@ public class MainUserGuidelineShower {
         }
     }
 
+    public static boolean isFirstActionSearch(Activity activity) {
+        SharedPreferences sharedPreferences = activity.getSharedPreferences("app_flags", activity.MODE_PRIVATE);
+        final boolean[] isFirstOpenApplication = {sharedPreferences.getBoolean("first_search", true)};
+        return isFirstOpenApplication[0];
+    }
+
+    public static void showSearchNetworkHint(Activity activity) {
+        // 获取是否是第一次进行搜索
+        SharedPreferences sharedPreferences = activity.getSharedPreferences("app_flags", activity.MODE_PRIVATE);
+        // 打开新手指引
+        AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+        builder.setTitle("搜索提示");
+        builder.setMessage("由于国内网络环境不一，某些搜索源可能使用国内网络无法访问，此时建议尝试使用魔法上网来进行搜索。");
+        builder.setNegativeButton("知道了", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                dialog.dismiss();
+            }
+        });
+        AlertDialog dialog = builder.create();
+        dialog.show(); // 显示弹窗
+
+        // 设置不是第一次打开了
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        //步骤3：将获取过来的值放入文件
+        editor.putBoolean("first_search", false);
+        //步骤4：提交
+        editor.commit();
+    }
 }
+
+

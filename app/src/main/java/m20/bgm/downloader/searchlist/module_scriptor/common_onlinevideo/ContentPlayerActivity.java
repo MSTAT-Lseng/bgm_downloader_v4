@@ -79,6 +79,10 @@ public class ContentPlayerActivity extends AppCompatActivity {
                 .ready()
                 .go("about:blank");
 
+        // 开启调试，可选择关闭
+        // 调试教程可前往 https://www.jianshu.com/p/f3606a1a1c87 查看。
+        agentWeb.getWebCreator().getWebView().setWebContentsDebuggingEnabled(true);
+
         agentWeb.getUrlLoader().loadData("<span style=\"display: block; padding: 5px; font-size: 14px\">加载中...</span>", "text/html", "UTF-8");
 
         // 加载数据

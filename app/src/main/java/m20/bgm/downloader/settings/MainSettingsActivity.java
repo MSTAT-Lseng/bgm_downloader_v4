@@ -26,7 +26,7 @@ import m20.bgm.downloader.utils.UIUtils;
 
 public class MainSettingsActivity extends Activity {
 
-    public static String settings_sharedPreferences = "settings_sp", settings_search_history = "search_history", settings_darkmode = "darkmode", show_webpage_player = "show_webpage_player", joinTestVersion = "join_test_version", calendarBack = "calendar_back", settings_darkmode_changed = "darkmode_changed";
+    public static String settings_sharedPreferences = "settings_sp", settings_search_history = "search_history", settings_darkmode = "darkmode", show_webpage_player = "show_webpage_player", joinTestVersion = "join_test_version", calendarBack = "calendar_back", calendarChannel = "calendar_channel", settings_darkmode_changed = "darkmode_changed";
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -56,16 +56,20 @@ public class MainSettingsActivity extends Activity {
                 case "calendar_back":
                     highLightItem(this, findViewById(R.id.settings_calendar_back_frame));
                     break;
+                case "calendar_channel":
+                    highLightItem(this, findViewById(R.id.settings_calendar_channel_frame));
+                    break;
                 default:
             }
         }
 
         // 读取相关配置信息
-        final boolean[] searchHistory = {SettingsInfo.getSearchHistorySettings(MainSettingsActivity.this)} // 搜索历史记录
-                , showWebPagePlayer = {SettingsInfo.getShowWebPagePlayer(MainSettingsActivity.this)} // 加载播放器时显示原网页
-                , joinTestVerionProgram = {SettingsInfo.getJoinTestProgram(MainSettingsActivity.this)} // 加入测试版计划
-                , calendarBackConfig = {SettingsInfo.getCalendarBack(MainSettingsActivity.this)}; // 番剧日历回退
-        final int[] darkmode = {SettingsInfo.getDarkModeSettings(MainSettingsActivity.this)}; // 深色模式
+        final boolean[] searchHistory = {SettingsInfo.getSearchHistorySettings(this)} // 搜索历史记录
+                , showWebPagePlayer = {SettingsInfo.getShowWebPagePlayer(this)} // 加载播放器时显示原网页
+                , joinTestVerionProgram = {SettingsInfo.getJoinTestProgram(this)} // 加入测试版计划
+                , calendarBackConfig = {SettingsInfo.getCalendarBack(this)}; // 番剧日历回退
+        final int[] darkmode = {SettingsInfo.getDarkModeSettings(this)} // 深色模式
+                , configCalendarChannel = {SettingsInfo.getCalendarChannel(this)}; // 番剧日历加载渠道
 
         // 是测试版本
         if (Config.isTestVersionType) {
@@ -90,6 +94,8 @@ public class MainSettingsActivity extends Activity {
 
         // 配置深色模式
         setDarkModeText(darkmode, this);
+        // 配置搜索源渠道
+        setCalendarChannelText(configCalendarChannel, this);
 
         // 搜索历史记录
         findViewById(R.id.settings_searchistory_frame).setOnClickListener(new View.OnClickListener() {
@@ -248,6 +254,38 @@ public class MainSettingsActivity extends Activity {
             }
         });
 
+        // 番剧日历回退
+        findViewById(R.id.settings_calendar_channel_frame).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                AlertDialog.Builder builder;
+                if (UIUtils.isDarkMode(MainSettingsActivity.this)) {
+                    builder = new AlertDialog.Builder(MainSettingsActivity.this, R.style.Theme_MaterialComponents_DayNight_Dialog_Alert);
+                } else {
+                    builder = new AlertDialog.Builder(MainSettingsActivity.this);
+                }
+                builder.setTitle("番剧日历加载渠道选择");
+                builder.setMessage("国内CDN加载速度快，但是日历内容可能更新不及时；源站内容保持最新，但是部分网络环境下可能加载日历出错。");
+                builder.setCancelable(true);
+                builder.setPositiveButton("国内CDN", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        switchCalendarChannel(MainSettingsActivity.this, 0);
+                        recreate();
+                    }
+                });
+                builder.setNegativeButton("源站", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        switchCalendarChannel(MainSettingsActivity.this, 1);
+                        recreate();
+                    }
+                });
+                AlertDialog dialog = builder.create();
+                dialog.show(); // 显示弹窗
+            }
+        });
+
         // 深色模式适配
         if (UIUtils.isDarkMode(this)) {
             ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 背景颜色
@@ -258,12 +296,14 @@ public class MainSettingsActivity extends Activity {
             ((TextView) findViewById(R.id.settings_show_webpage_player_text)).setTextColor(getResources().getColor(R.color.grey_300)); // 加载播放器时显示原网页
             ((TextView) findViewById(R.id.settings_join_test_text)).setTextColor(getResources().getColor(R.color.grey_300)); // 加入测试版
             ((TextView) findViewById(R.id.settings_calendar_back_text)).setTextColor(getResources().getColor(R.color.grey_300)); // 番剧日历回退
+            ((TextView) findViewById(R.id.settings_calendar_channel_text)).setTextColor(getResources().getColor(R.color.grey_300)); // 番剧日历回退
 
             ((LinearLayout) findViewById(R.id.main_hr_1)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线1
             ((LinearLayout) findViewById(R.id.main_hr_2)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线2
             ((LinearLayout) findViewById(R.id.main_hr_3)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线3
             ((LinearLayout) findViewById(R.id.main_hr_4)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线4
             ((LinearLayout) findViewById(R.id.main_hr_5)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线5
+            ((LinearLayout) findViewById(R.id.main_hr_6)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线6
         }
     }
 
@@ -294,10 +334,30 @@ public class MainSettingsActivity extends Activity {
         }
     }
 
+    // 番剧日历加载渠道文本
+    public static void setCalendarChannelText(int[] channelCode, Activity activity) {
+        switch (channelCode[0]) {
+            case 0:
+                // 0：国内CDN
+                ((TextView) activity.findViewById(R.id.settings_calendar_channel)).setText("国内CDN");
+                break;
+            case 1:
+                // 1：源站
+                ((TextView) activity.findViewById(R.id.settings_calendar_channel)).setText("源站");
+                break;
+        }
+    }
+
     // 切换软件深色模式，传入代号
     public static void switchDarkMode(Activity activity, int code) {
         commonEditSP(activity, settings_darkmode, code);
         commonEditSP(activity, settings_darkmode_changed, true);
+    }
+
+    // 切换番剧日历加载渠道，传入代号
+    public static void switchCalendarChannel(Activity activity, int code) {
+        commonEditSP(activity, calendarChannel, code);
+        Toast.makeText(activity, "更改成功，重启软件即可生效", Toast.LENGTH_SHORT).show();
     }
 
     // 切换搜索历史记录功能，传入是否开启

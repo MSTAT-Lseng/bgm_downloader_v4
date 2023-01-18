@@ -16,21 +16,17 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 
 import m20.bgm.downloader.R;
-import m20.bgm.downloader.searchlist.AgeFansViewActivity;
-import m20.bgm.downloader.searchlist.Buding520ViewActivity;
 import m20.bgm.downloader.searchlist.Dfys6ViewActivity;
 import m20.bgm.downloader.searchlist.Dm233ViewActivity;
 import m20.bgm.downloader.searchlist.Dmd55ViewActivity;
 import m20.bgm.downloader.searchlist.GimyJuMiViewActivity;
 import m20.bgm.downloader.searchlist.HaliHaliViewActivity;
-import m20.bgm.downloader.searchlist.ImomoeViewActivity;
 import m20.bgm.downloader.searchlist.MandaoTViewActivity;
 import m20.bgm.downloader.searchlist.MyselfViewActivity;
 import m20.bgm.downloader.searchlist.OCOCViewActivity;
-import m20.bgm.downloader.searchlist.QimiqimiViewActivity;
-import m20.bgm.downloader.searchlist.SilisiliViewActivity;
 import m20.bgm.downloader.searchlist.YanetflixViewActivity;
 import m20.bgm.downloader.searchlist.YhdmpViewActivity;
+import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.ContentPlayerActivity;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.WaitingWatchUtils;
 import m20.bgm.downloader.utils.db.WaitingWatchDatabaseHelper;
@@ -63,7 +59,7 @@ public class WaitingWatchActivity extends Activity {
                 String keywordItemData = waitingwatchCursor.getString(waitingwatchCursor.getColumnIndex(WaitingWatchDatabaseHelper.KeywordTableBgmName)); // 稍后再看数据
                 try {
                     LinearLayout keywordItem = new LinearLayout(this);
-                    keywordItem.setPadding(45,35,45,35);
+                    keywordItem.setPadding(45, 35, 45, 35);
                     keywordItem.setOrientation(LinearLayout.VERTICAL);
                     keywordItem.setBackground(UIUtils.getSelectableItemBackground(this)); // 设置水波纹
 
@@ -102,19 +98,60 @@ public class WaitingWatchActivity extends Activity {
                         public void onClick(View v) {
                             switch (WaitingWatchUtils.getWWCFormatResult(keywordItemData, "si")) {
                                 case "嘶哩嘶哩":
-                                    startActivity(new Intent(WaitingWatchActivity.this, SilisiliViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开视频页面
+                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("module_name", "silisili").putExtra("module_type", "{PARAM_JS_CODE}" + "_bgd_function(function(){" +
+                                            "document.getElementsByClassName('conch-headwrap conch-hasconch hl-hide-sm')[0].style.display = 'none';" +
+                                            "document.getElementsByClassName('hl-player-notice hl-this-box hl-text-white')[0].style.display = 'none';" +
+                                            "document.getElementsByClassName('hl-setups-op')[0].style.display = 'none';" +
+                                            "document.getElementsByClassName('hl-col-xs-12 hl-playinfo-wrap')[0].style.display = 'none';" +
+                                            "document.getElementsByClassName('hl-col-xs-12 hl-col-md-30w hl-col-lg-3 hl-playside-wrap')[0].style.display = 'none';" +
+                                            "document.getElementsByClassName('conch-ctwrap hl-pa0')[0].style.display = 'none';" +
+                                            "document.getElementById('conch-footer').style.display = 'none';" +
+                                            "document.getElementById('conch-header').style.display = 'none';" +
+                                            "});")); // 打开剧集页面
                                     break;
                                 case "樱花动漫":
-                                    startActivity(new Intent(WaitingWatchActivity.this, ImomoeViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 在线观看页面跳转
+                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("module_name", "imomoe").putExtra("module_type", "{PARAM_JS_CODE}" + "setInterval(function(){\n" +
+                                            "    if ((typeof MacPlayer.Parse === 'undefined') || (typeof MacPlayer.PlayUrl === 'undefined')) {\n" +
+                                            "    } else {\n" +
+                                            "        window.location.href = MacPlayer.Parse + MacPlayer.PlayUrl;\n" +
+                                            "    }\n" +
+                                            "}, 500);")); // 打开剧集页面
                                     break;
                                 case "AGE 动漫":
-                                    startActivity(new Intent(WaitingWatchActivity.this, AgeFansViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("module_name", "agefans").putExtra("module_type", "{PARAM_JS_CODE}" + "_bgd_function(function(){document.getElementById(\"cpraid\").style.display = 'none';" +
+                                            "document.getElementById(\"age_playfram\").style.display = 'block';" +
+                                            "document.getElementById(\"root\").style.width = '100%';" +
+                                            "document.getElementById(\"top\").style.display = 'none';" +
+                                            "document.getElementById(\"nav\").style.display = 'none';" +
+                                            "document.getElementById(\"new_tip1\").style.display = 'none';" +
+                                            "document.getElementsByClassName(\"app-dl-m\")[0].style.display = 'none';" +
+                                            "document.getElementById(\"playlist-div\").style.display = 'none';" +
+                                            "document.getElementsByTagName(\"body\")[0].style.background = '#202020';" +
+                                            "document.getElementById(\"container\").style.border = '0';" +
+                                            "document.getElementById(\"footer\").style.display = 'none';" +
+                                            "document.getElementsByClassName(\"baseblock\")[0].style.display = 'none';" +
+                                            "document.getElementsByClassName(\"baseblock\")[2].style.display = 'none';" +
+                                            "document.getElementsByClassName(\"baseblock\")[3].style.display = 'none';" +
+                                            "document.getElementsByClassName(\"baseblock\")[4].style.display = 'none';" +
+                                            "document.getElementsByClassName(\"baseblock\")[5].style.display = 'none';" +
+                                            "document.getElementsByClassName(\"baseblock\")[6].style.display = 'none';" +
+                                            "document.getElementsByClassName(\"baseblock\")[7].style.display = 'none';" +
+                                            "document.getElementsByClassName(\"baseblock\")[8].style.display = 'none';});")); // 打开剧集页面
                                     break;
                                 case "布丁520":
-                                    startActivity(new Intent(WaitingWatchActivity.this, Buding520ViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("module_name", "buding520").putExtra("module_type", "{PARAM_JS_CODE}" + "setInterval(function(){\n" +
+                                            "    if (document.getElementById(\"playiframe\") == null) {\n" +
+                                            "    } else {\n" +
+                                            "        window.location.href = document.getElementById(\"playiframe\").src;\n" +
+                                            "    }\n" +
+                                            "}, 500);")); // 打开剧集页面
                                     break;
                                 case "奇米奇米":
-                                    startActivity(new Intent(WaitingWatchActivity.this, QimiqimiViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("module_name", "qimiqimi").putExtra("module_type", "{PARAM_JS_CODE}" + "setInterval(function(){\n" +
+                                            "    if (typeof MacPlayer.PlayUrl === 'undefined') {} else {" +
+                                            "window.location.href = '/qimiqimidz/index.php?url=' + MacPlayer.PlayUrl;" +
+                                            "}" +
+                                            "}, 500);")); // 打开剧集页面
                                     break;
                                 case "漫岛TV":
                                     startActivity(new Intent(WaitingWatchActivity.this, MandaoTViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
@@ -175,7 +212,7 @@ public class WaitingWatchActivity extends Activity {
                     ((LinearLayout) findViewById(R.id.waiting_watch_list_container)).addView(keywordItem); // 添加条目
                     ((LinearLayout) findViewById(R.id.waiting_watch_list_container)).addView(itemHrLinear); // 添加分割线
 
-                } catch (Exception e){
+                } catch (Exception e) {
                     Toast.makeText(WaitingWatchActivity.this, "解析数据时发生错误，请联系开发者报告问题", Toast.LENGTH_SHORT).show();
                     Log.e("waiting_watch_parse", e.toString());
                 }

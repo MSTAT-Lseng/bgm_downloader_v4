@@ -148,7 +148,7 @@
                 android:id="@+id/main_hr_4"
                 android:background="@color/grey_300"/>
 
-            <!-- 开启/关闭加入测试版 -->
+            <!-- 番剧日历回退 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -175,6 +175,40 @@
                 android:layout_height="1px"
                 android:orientation="vertical"
                 android:id="@+id/main_hr_5"
+                android:background="@color/grey_300"/>
+
+            <!-- 番剧日历加载渠道 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:padding="15dp"
+                android:id="@+id/settings_calendar_channel_frame"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="16dp"
+                    android:id="@+id/settings_calendar_channel_text"
+                    android:textColor="@color/black"
+                    android:layout_weight="9999"
+                    android:text="番剧日历加载渠道"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="16dp"
+                    android:id="@+id/settings_calendar_channel"
+                    android:textColor="@color/grey_600"
+                    android:gravity="right"
+                    android:layout_weight="9999"
+                    android:text="国内CDN"/>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="1px"
+                android:orientation="vertical"
+                android:id="@+id/main_hr_6"
                 android:background="@color/grey_300"/>
 
         </LinearLayout>
