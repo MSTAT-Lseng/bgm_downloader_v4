@@ -9,7 +9,6 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
-import android.view.Gravity;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageButton;
@@ -33,14 +32,12 @@ import m20.bgm.downloader.searchlist.AcgnxActivity;
 import m20.bgm.downloader.searchlist.AgeFansActivity;
 import m20.bgm.downloader.searchlist.Buding520Activity;
 import m20.bgm.downloader.searchlist.Dfys6Activity;
-import m20.bgm.downloader.searchlist.Dm233Activity;
 import m20.bgm.downloader.searchlist.Dmd55Activity;
 import m20.bgm.downloader.searchlist.DmlaActivity;
 import m20.bgm.downloader.searchlist.GimyJuMiActivity;
 import m20.bgm.downloader.searchlist.HaliHaliActivity;
 import m20.bgm.downloader.searchlist.ImomoeActivity;
 import m20.bgm.downloader.searchlist.MandaoTVActivity;
-import m20.bgm.downloader.searchlist.MandaoTVDetailsActivity;
 import m20.bgm.downloader.searchlist.MikanActivity;
 import m20.bgm.downloader.searchlist.MioBTActivity;
 import m20.bgm.downloader.searchlist.MyselfActivity;
@@ -59,7 +56,6 @@ import m20.bgm.downloader.utils.MainUserGuidelineShower;
 import m20.bgm.downloader.utils.SearchHistoryUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
-import m20.bgm.downloader.utils.db.CollectionDatabaseHelper;
 import m20.bgm.downloader.utils.db.CustomSIDatabaseHelper;
 
 public class SearchActivity extends Activity {
@@ -121,7 +117,8 @@ public class SearchActivity extends Activity {
         // Dfys6
         runSearchlistCode(this, findViewById(R.id.search_dfys6), 17);
         // 233 动漫网
-        runSearchlistCode(this, findViewById(R.id.search_dm233), 18);
+        // 该搜索源已经废弃
+        // runSearchlistCode(this, findViewById(R.id.search_dm233), 18);
         // Myself 动漫
         runSearchlistCode(this, findViewById(R.id.search_myself), 19);
         // 动漫啦
@@ -259,7 +256,7 @@ public class SearchActivity extends Activity {
             ((TextView) findViewById(R.id.search_acfun_sub)).setTextColor(getResources().getColor(R.color.grey_600));
 
             ((TextView) findViewById(R.id.search_dfys6_text)).setTextColor(getResources().getColor(R.color.grey_400));
-            ((TextView) findViewById(R.id.search_dm233_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            // ((TextView) findViewById(R.id.search_dm233_text)).setTextColor(getResources().getColor(R.color.grey_400)); 233动漫网 搜索源已经废弃
             ((TextView) findViewById(R.id.search_myself_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_dmla_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_yhdmp_text)).setTextColor(getResources().getColor(R.color.grey_400));
@@ -341,8 +338,8 @@ public class SearchActivity extends Activity {
                     case 8:
                         // 风车动漫
                         // 该搜索源已经废弃
-                    /*startActivity(new Intent(activity, FengchedmActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
-                    addSearchHistory(keyword, "风车动漫", activity); // 添加历史记录*/
+                        /*startActivity(new Intent(activity, FengchedmActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
+                        addSearchHistory(keyword, "风车动漫", activity); // 添加历史记录*/
                         break;
                     case 9:
                         // 漫岛TV
@@ -395,8 +392,9 @@ public class SearchActivity extends Activity {
                         break;
                     case 18:
                         // Dm233
-                        activity.startActivity(new Intent(activity, Dm233Activity.class).putExtra("keyword", keyword).putExtra("page", "1"));
-                        addSearchHistory(keyword, "233动漫网", activity); // 添加搜索记录
+                        // 该搜索源已经废弃
+                        // activity.startActivity(new Intent(activity, Dm233Activity.class).putExtra("keyword", keyword).putExtra("page", "1"));
+                        // addSearchHistory(keyword, "233动漫网", activity); // 添加搜索记录
                         break;
                     case 19:
                         // Myself 动漫

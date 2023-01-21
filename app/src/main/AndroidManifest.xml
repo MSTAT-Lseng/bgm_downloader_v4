@@ -64,9 +64,11 @@
         <activity android:name=".searchlist.Dfys6Activity"/>
         <activity android:name=".searchlist.Dfys6DetailsActivity"/>
         <activity android:name=".searchlist.Dfys6ViewActivity"/>
+        <!-- 233 动漫网
+        搜索源已经废弃
         <activity android:name=".searchlist.Dm233Activity"/>
         <activity android:name=".searchlist.Dm233DetailsActivity"/>
-        <activity android:name=".searchlist.Dm233ViewActivity"/>
+        <activity android:name=".searchlist.Dm233ViewActivity"/> -->
         <activity android:name=".activities.TVConnectActivity"/>
         <activity android:name=".activities.TVConnectSuccessActivity"/>
         <activity android:name=".searchlist.MyselfActivity"/>

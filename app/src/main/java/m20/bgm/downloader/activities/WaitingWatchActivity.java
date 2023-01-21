@@ -17,7 +17,6 @@ import androidx.appcompat.widget.Toolbar;
 
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.searchlist.Dfys6ViewActivity;
-import m20.bgm.downloader.searchlist.Dm233ViewActivity;
 import m20.bgm.downloader.searchlist.Dmd55ViewActivity;
 import m20.bgm.downloader.searchlist.GimyJuMiViewActivity;
 import m20.bgm.downloader.searchlist.HaliHaliViewActivity;
@@ -174,7 +173,9 @@ public class WaitingWatchActivity extends Activity {
                                     startActivity(new Intent(WaitingWatchActivity.this, Dfys6ViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "233动漫网":
-                                    startActivity(new Intent(WaitingWatchActivity.this, Dm233ViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    // 该搜索源已经废弃
+                                    Toast.makeText(WaitingWatchActivity.this, "该搜索源已被废弃，无法查看", Toast.LENGTH_SHORT).show();
+                                    // startActivity(new Intent(WaitingWatchActivity.this, Dm233ViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "Myself 动漫":
                                     startActivity(new Intent(WaitingWatchActivity.this, MyselfViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
