@@ -26,6 +26,7 @@ import m20.bgm.downloader.searchlist.OCOCViewActivity;
 import m20.bgm.downloader.searchlist.YanetflixViewActivity;
 import m20.bgm.downloader.searchlist.YhdmpViewActivity;
 import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.ContentPlayerActivity;
+import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.DetailsBrowseActivity;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.WaitingWatchUtils;
 import m20.bgm.downloader.utils.db.WaitingWatchDatabaseHelper;
@@ -97,24 +98,10 @@ public class WaitingWatchActivity extends Activity {
                         public void onClick(View v) {
                             switch (WaitingWatchUtils.getWWCFormatResult(keywordItemData, "si")) {
                                 case "嘶哩嘶哩":
-                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("module_name", "silisili").putExtra("module_type", "{PARAM_JS_CODE}" + "_bgd_function(function(){" +
-                                            "document.getElementsByClassName('conch-headwrap conch-hasconch hl-hide-sm')[0].style.display = 'none';" +
-                                            "document.getElementsByClassName('hl-player-notice hl-this-box hl-text-white')[0].style.display = 'none';" +
-                                            "document.getElementsByClassName('hl-setups-op')[0].style.display = 'none';" +
-                                            "document.getElementsByClassName('hl-col-xs-12 hl-playinfo-wrap')[0].style.display = 'none';" +
-                                            "document.getElementsByClassName('hl-col-xs-12 hl-col-md-30w hl-col-lg-3 hl-playside-wrap')[0].style.display = 'none';" +
-                                            "document.getElementsByClassName('conch-ctwrap hl-pa0')[0].style.display = 'none';" +
-                                            "document.getElementById('conch-footer').style.display = 'none';" +
-                                            "document.getElementById('conch-header').style.display = 'none';" +
-                                            "});")); // 打开剧集页面
+                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("module_name", "silisili").putExtra("module_type", "assets")); // 打开剧集页面
                                     break;
                                 case "樱花动漫":
-                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("module_name", "imomoe").putExtra("module_type", "{PARAM_JS_CODE}" + "setInterval(function(){\n" +
-                                            "    if ((typeof MacPlayer.Parse === 'undefined') || (typeof MacPlayer.PlayUrl === 'undefined')) {\n" +
-                                            "    } else {\n" +
-                                            "        window.location.href = MacPlayer.Parse + MacPlayer.PlayUrl;\n" +
-                                            "    }\n" +
-                                            "}, 500);")); // 打开剧集页面
+                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("module_name", "imomoe").putExtra("module_type", "assets")); // 打开剧集页面
                                     break;
                                 case "AGE 动漫":
                                     startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("module_name", "agefans").putExtra("module_type", "{PARAM_JS_CODE}" + "_bgd_function(function(){document.getElementById(\"cpraid\").style.display = 'none';" +

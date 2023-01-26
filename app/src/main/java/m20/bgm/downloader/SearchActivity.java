@@ -43,7 +43,6 @@ import m20.bgm.downloader.searchlist.MioBTActivity;
 import m20.bgm.downloader.searchlist.MyselfActivity;
 import m20.bgm.downloader.searchlist.OCOCActivity;
 import m20.bgm.downloader.searchlist.QimiqimiActivity;
-import m20.bgm.downloader.searchlist.SilisiliActivity;
 import m20.bgm.downloader.searchlist.YanetflixActivity;
 import m20.bgm.downloader.searchlist.YhdmpActivity;
 import m20.bgm.downloader.searchlist.ZzzFunActivity;
@@ -307,12 +306,12 @@ public class SearchActivity extends Activity {
                         break;
                     case 2:
                         // Silisili
-                        activity.startActivity(new Intent(activity, SilisiliActivity.class).putExtra("keyword", keyword)); // 跳转页面
+                        showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "silisili", keyword));
                         addSearchHistory(keyword, "嘶哩嘶哩", activity); // 添加历史记录
                         break;
                     case 3:
                         // 樱花动漫
-                        activity.startActivity(new Intent(activity, ImomoeActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
+                        showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "imomoe", keyword));
                         addSearchHistory(keyword, "樱花动漫", activity); // 添加历史记录
                         break;
                     case 4:

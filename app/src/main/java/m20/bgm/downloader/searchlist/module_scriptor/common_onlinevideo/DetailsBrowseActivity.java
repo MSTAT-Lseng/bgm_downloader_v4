@@ -206,8 +206,8 @@ public class DetailsBrowseActivity extends Activity {
                         @Override
                         public void onReceiveValue(String value) {
 
-                            String value_tasked = value.substring(1, value.length() - 1).replace("\\n", "\n").replace("{bgd_script}", "script");
-                            ;
+                            String value_tasked = value.substring(1, value.length() - 1).replace("\\n", "\n").replace("{bgd_script}", "script").replace("{bgd_br}", "\n");
+
                             if (!value_tasked.equals("NONE")) {
                                 ((TextView) findViewById(R.id.details_introduce_content)).setText(value_tasked); // 设置文本
                                 ((LinearLayout) findViewById(R.id.details_introduce)).setVisibility(View.VISIBLE);
@@ -224,87 +224,90 @@ public class DetailsBrowseActivity extends Activity {
                                         String[] channel_tasked = value_tasked.split("\\{bgd_item_split\\}");
 
                                         for (int i = 0; i < channel_tasked.length - 1; i++) {
-                                            String channelData = channel_tasked[i];
+                                            // 针对单条解析结果设置异常捕获，防止一条错误影响到整个列表的显示。
+                                            try {
+                                                String channelData = channel_tasked[i];
 
-                                            String channelName = channelData.substring(0, channelData.indexOf("{bgd_name_tag}"));
-                                            TextView textView = new TextView(DetailsBrowseActivity.this);
-                                            textView.setText(channelName);
-                                            if (UIUtils.isDarkMode(DetailsBrowseActivity.this)) {
-                                                textView.setTextColor(getResources().getColor(R.color.grey_400));
-                                            } else {
-                                                textView.setTextColor(getResources().getColor(R.color.grey_800));
-                                            }
-                                            textView.setTextSize(15);
-                                            textView.setPadding(0, 0, 0, 15);
-
-                                            ((LinearLayout) findViewById(R.id.details_playlist_frame)).addView(textView);
-
-                                            FlexboxLayout flexboxLayout = new FlexboxLayout(DetailsBrowseActivity.this);
-                                            flexboxLayout.setPadding(0, 0, 0, 35);
-                                            flexboxLayout.setFlexWrap(FlexWrap.WRAP);
-
-                                            String[] tasked_itemlist = channelData.split("\\{bgd_name_tag\\}");
-                                            for (int i2 = 1; i2 < tasked_itemlist.length; i2++) {
-                                                String itemlistData = tasked_itemlist[i2];
-
-                                                String itemName = itemlistData.substring(0, itemlistData.indexOf("{bgd_link_tag}"));
-                                                String itemLink = itemlistData.substring(itemlistData.indexOf("{bgd_link_tag}") + "{bgd_link_tag}".length());
-
-                                                Button button = new Button(DetailsBrowseActivity.this);
-                                                button.setText(itemName);
+                                                String channelName = channelData.substring(0, channelData.indexOf("{bgd_name_tag}"));
+                                                TextView textView = new TextView(DetailsBrowseActivity.this);
+                                                textView.setText(channelName);
                                                 if (UIUtils.isDarkMode(DetailsBrowseActivity.this)) {
-                                                    button.setBackgroundColor(getResources().getColor(R.color.grey_900));
-                                                    button.setTextColor(getResources().getColor(R.color.grey_400));
+                                                    textView.setTextColor(getResources().getColor(R.color.grey_400));
+                                                } else {
+                                                    textView.setTextColor(getResources().getColor(R.color.grey_800));
                                                 }
-                                                button.setOnLongClickListener(new View.OnLongClickListener() {
-                                                    @Override
-                                                    public boolean onLongClick(View v) {
+                                                textView.setTextSize(15);
+                                                textView.setPadding(0, 0, 0, 15);
 
-                                                        // 稍后再看功能适配
-                                                        view.evaluateJavascript("javascript:waitingWatchSupport();", new ValueCallback<String>() {
-                                                            @Override
-                                                            public void onReceiveValue(String value) {
-                                                                if (!value.substring(1, value.length() - 1).equals("NONE")) {
-                                                                    final String[] longClickSelection = {"在浏览器中打开", "添加到稍后再看"};
-                                                                    AlertDialog.Builder items = new AlertDialog.Builder(DetailsBrowseActivity.this);
-                                                                    items.setTitle("选择操作");
-                                                                    items.setItems(longClickSelection, new DialogInterface.OnClickListener() {
-                                                                        @Override
-                                                                        public void onClick(DialogInterface dialog, int which) {
-                                                                            if (longClickSelection[which].toString().equals("在浏览器中打开")) {
-                                                                                IntentUtils.openUrl(itemLink, DetailsBrowseActivity.this); // 用浏览器打开
-                                                                            } else if (longClickSelection[which].toString().equals("添加到稍后再看")) {
-                                                                                //添加到稍后再看
-                                                                                double id_random = Math.random();
-                                                                                String pkgdata = new WaitingWatchUtils().createWWCFormat(id_random, value.substring(0, value.length() - 1), commonItemName + " " + button.getText(), itemLink);
-                                                                                new WaitingWatchUtils().insertKeyword(pkgdata, DetailsBrowseActivity.this);
-                                                                                Toast.makeText(DetailsBrowseActivity.this, "添加到稍后再看成功", Toast.LENGTH_SHORT).show();
+                                                ((LinearLayout) findViewById(R.id.details_playlist_frame)).addView(textView);
+
+                                                FlexboxLayout flexboxLayout = new FlexboxLayout(DetailsBrowseActivity.this);
+                                                flexboxLayout.setPadding(0, 0, 0, 35);
+                                                flexboxLayout.setFlexWrap(FlexWrap.WRAP);
+
+                                                String[] tasked_itemlist = channelData.split("\\{bgd_name_tag\\}");
+                                                for (int i2 = 1; i2 < tasked_itemlist.length; i2++) {
+                                                    String itemlistData = tasked_itemlist[i2];
+
+                                                    String itemName = itemlistData.substring(0, itemlistData.indexOf("{bgd_link_tag}"));
+                                                    String itemLink = itemlistData.substring(itemlistData.indexOf("{bgd_link_tag}") + "{bgd_link_tag}".length());
+
+                                                    Button button = new Button(DetailsBrowseActivity.this);
+                                                    button.setText(itemName);
+                                                    if (UIUtils.isDarkMode(DetailsBrowseActivity.this)) {
+                                                        button.setBackgroundColor(getResources().getColor(R.color.grey_900));
+                                                        button.setTextColor(getResources().getColor(R.color.grey_400));
+                                                    }
+                                                    button.setOnLongClickListener(new View.OnLongClickListener() {
+                                                        @Override
+                                                        public boolean onLongClick(View v) {
+
+                                                            // 稍后再看功能适配
+                                                            view.evaluateJavascript("javascript:waitingWatchSupport();", new ValueCallback<String>() {
+                                                                @Override
+                                                                public void onReceiveValue(String value) {
+                                                                    if (!value.substring(1, value.length() - 1).equals("NONE")) {
+                                                                        final String[] longClickSelection = {"在浏览器中打开", "添加到稍后再看"};
+                                                                        AlertDialog.Builder items = new AlertDialog.Builder(DetailsBrowseActivity.this);
+                                                                        items.setTitle("选择操作");
+                                                                        items.setItems(longClickSelection, new DialogInterface.OnClickListener() {
+                                                                            @Override
+                                                                            public void onClick(DialogInterface dialog, int which) {
+                                                                                if (longClickSelection[which].toString().equals("在浏览器中打开")) {
+                                                                                    IntentUtils.openUrl(itemLink, DetailsBrowseActivity.this); // 用浏览器打开
+                                                                                } else if (longClickSelection[which].toString().equals("添加到稍后再看")) {
+                                                                                    //添加到稍后再看
+                                                                                    double id_random = Math.random();
+                                                                                    String pkgdata = new WaitingWatchUtils().createWWCFormat(id_random, value.substring(1, value.length() - 1), commonItemName + " " + button.getText(), itemLink);
+                                                                                    new WaitingWatchUtils().insertKeyword(pkgdata, DetailsBrowseActivity.this);
+                                                                                    Toast.makeText(DetailsBrowseActivity.this, "添加到稍后再看成功", Toast.LENGTH_SHORT).show();
+                                                                                }
                                                                             }
-                                                                        }
-                                                                    });
-                                                                    items.create().show();
-                                                                } else {
-                                                                    // 暂未适配稍后再看
-                                                                    IntentUtils.openUrl(itemLink, DetailsBrowseActivity.this);
+                                                                        });
+                                                                        items.create().show();
+                                                                    } else {
+                                                                        // 暂未适配稍后再看
+                                                                        IntentUtils.openUrl(itemLink, DetailsBrowseActivity.this);
+                                                                    }
                                                                 }
-                                                            }
-                                                        });
+                                                            });
 
-                                                        return true;
-                                                    }
-                                                });
-                                                button.setOnClickListener(new View.OnClickListener() {
-                                                    @Override
-                                                    public void onClick(View v) {
-                                                        startActivity(new Intent(DetailsBrowseActivity.this, ContentPlayerActivity.class).putExtra("play_url", itemLink).putExtra("module_name", commonModuleName).putExtra("module_type", commonModuleType)); // 打开剧集页面
-                                                    }
-                                                });
+                                                            return true;
+                                                        }
+                                                    });
+                                                    button.setOnClickListener(new View.OnClickListener() {
+                                                        @Override
+                                                        public void onClick(View v) {
+                                                            startActivity(new Intent(DetailsBrowseActivity.this, ContentPlayerActivity.class).putExtra("play_url", itemLink).putExtra("module_name", commonModuleName).putExtra("module_type", commonModuleType)); // 打开剧集页面
+                                                        }
+                                                    });
 
-                                                flexboxLayout.addView(button);
+                                                    flexboxLayout.addView(button);
 
-                                            }
+                                                }
 
-                                            ((LinearLayout) findViewById(R.id.details_playlist_frame)).addView(flexboxLayout);
+                                                ((LinearLayout) findViewById(R.id.details_playlist_frame)).addView(flexboxLayout);
+                                            } catch (Exception ignore) {}
                                         }
 
                                     } else {

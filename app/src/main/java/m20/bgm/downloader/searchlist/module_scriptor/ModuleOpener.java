@@ -12,7 +12,8 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 
 import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.SearchResultShowerActivity;
-import m20.bgm.downloader.searchlist.module_scriptor.module_opener.ManifestJsonParser;
+import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.scriptor.SearchTaskerInterpreter;
+import m20.bgm.downloader.searchlist.module_scriptor.module_opener.ManifestJSONParser;
 
 public class ModuleOpener {
 
@@ -23,26 +24,26 @@ public class ModuleOpener {
     public static final int ERROR_MODULE_PARSER_VERSION_TOO_LOW = 0x10001; // 错误：当前解析器版本过低
 
     /* 打开 Assets 内置搜索源模块
-    * 传参 Activity，模块名称，搜索关键词
-    * 返回响应代码，处理正确或错误。*/
+     * 传参 Activity，模块名称，搜索关键词
+     * 返回响应代码，处理正确或错误。*/
     public static int openAssetsModule(Activity activity, String module_name, String keyword) {
         String manifestJson = getAssetsStringData(activity, module_name, "Manifest.json");
 
         // 解析 Manifest
         Gson gson = new Gson();
-        ManifestJsonParser manifestJsonParsers = gson.fromJson(manifestJson, ManifestJsonParser.class); // 解析 JSON
+        ManifestJSONParser manifestJSONParsers = gson.fromJson(manifestJson, ManifestJSONParser.class); // 解析 JSON
 
         // 判断解析器版本是否过低
-        if (manifestJsonParsers.getMin_version() > PARSER_VERSION) {
+        if (manifestJSONParsers.getMin_version() > PARSER_VERSION) {
             return ERROR_MODULE_PARSER_VERSION_TOO_LOW; // 版本过低，返回错误并停止执行
         }
 
         // 版本正常，继续进行解析
-        String moduleType = manifestJsonParsers.getConfig().getType(); // 获取模块类型
-        int modulePageTag = manifestJsonParsers.getConfig().getDefault_page_tag(); // 获取默认模块页面下标
+        String moduleType = manifestJSONParsers.getConfig().getType(); // 获取模块类型
+        int modulePageTag = manifestJSONParsers.getConfig().getDefault_page_tag(); // 获取默认模块页面下标
 
         if (moduleType.equals("common-onlinevideo")) {
-            activity.startActivity(new Intent(activity, SearchResultShowerActivity.class).putExtra("configData", manifestJson).putExtra("moduleName", module_name).putExtra("keyword", keyword).putExtra("page", modulePageTag).putExtra("module_type", "assets"));
+            activity.startActivity(new Intent(activity, SearchResultShowerActivity.class).putExtra("type", SearchTaskerInterpreter.MODULE_TYPE_ASSETS).putExtra("page", modulePageTag).putExtra("keyword", keyword).putExtra("path", module_name));
         }
 
         return SUCCESSFUL;

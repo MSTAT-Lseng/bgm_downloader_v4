@@ -1,6 +1,6 @@
 package m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.scriptor;
 
-public class SearchTaskerConfigParser {
+public class SearchTaskerConfigJSONParser {
 
     private String search_method;
     private String search_link;

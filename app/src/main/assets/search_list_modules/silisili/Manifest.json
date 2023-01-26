@@ -1,0 +1,14 @@
+{
+    "info": {
+        "id": "silisili",
+        "name": "嘶哩嘶哩"
+    },
+    "config": {
+        "domain": "www.silisili.tv",
+        "protocol": "https",
+        "type": "common-onlinevideo",
+        "pages": 3,
+        "default_page_tag": 1
+    },
+    "min_version": 1
+}
