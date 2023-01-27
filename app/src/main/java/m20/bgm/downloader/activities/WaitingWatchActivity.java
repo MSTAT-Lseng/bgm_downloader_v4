@@ -27,6 +27,7 @@ import m20.bgm.downloader.searchlist.YanetflixViewActivity;
 import m20.bgm.downloader.searchlist.YhdmpViewActivity;
 import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.ContentPlayerActivity;
 import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.DetailsBrowseActivity;
+import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.scriptor.SearchTaskerInterpreter;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.WaitingWatchUtils;
 import m20.bgm.downloader.utils.db.WaitingWatchDatabaseHelper;
@@ -98,34 +99,16 @@ public class WaitingWatchActivity extends Activity {
                         public void onClick(View v) {
                             switch (WaitingWatchUtils.getWWCFormatResult(keywordItemData, "si")) {
                                 case "嘶哩嘶哩":
-                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("module_name", "silisili").putExtra("module_type", "assets")); // 打开剧集页面
+                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "silisili").putExtra("type", SearchTaskerInterpreter.MODULE_TYPE_ASSETS)); // 打开剧集页面
                                     break;
                                 case "樱花动漫":
-                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("module_name", "imomoe").putExtra("module_type", "assets")); // 打开剧集页面
+                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "imomoe").putExtra("type", SearchTaskerInterpreter.MODULE_TYPE_ASSETS)); // 打开剧集页面
                                     break;
                                 case "AGE 动漫":
-                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("module_name", "agefans").putExtra("module_type", "{PARAM_JS_CODE}" + "_bgd_function(function(){document.getElementById(\"cpraid\").style.display = 'none';" +
-                                            "document.getElementById(\"age_playfram\").style.display = 'block';" +
-                                            "document.getElementById(\"root\").style.width = '100%';" +
-                                            "document.getElementById(\"top\").style.display = 'none';" +
-                                            "document.getElementById(\"nav\").style.display = 'none';" +
-                                            "document.getElementById(\"new_tip1\").style.display = 'none';" +
-                                            "document.getElementsByClassName(\"app-dl-m\")[0].style.display = 'none';" +
-                                            "document.getElementById(\"playlist-div\").style.display = 'none';" +
-                                            "document.getElementsByTagName(\"body\")[0].style.background = '#202020';" +
-                                            "document.getElementById(\"container\").style.border = '0';" +
-                                            "document.getElementById(\"footer\").style.display = 'none';" +
-                                            "document.getElementsByClassName(\"baseblock\")[0].style.display = 'none';" +
-                                            "document.getElementsByClassName(\"baseblock\")[2].style.display = 'none';" +
-                                            "document.getElementsByClassName(\"baseblock\")[3].style.display = 'none';" +
-                                            "document.getElementsByClassName(\"baseblock\")[4].style.display = 'none';" +
-                                            "document.getElementsByClassName(\"baseblock\")[5].style.display = 'none';" +
-                                            "document.getElementsByClassName(\"baseblock\")[6].style.display = 'none';" +
-                                            "document.getElementsByClassName(\"baseblock\")[7].style.display = 'none';" +
-                                            "document.getElementsByClassName(\"baseblock\")[8].style.display = 'none';});")); // 打开剧集页面
+                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "agefans").putExtra("type", SearchTaskerInterpreter.MODULE_TYPE_ASSETS)); // 打开剧集页面
                                     break;
                                 case "布丁520":
-                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("module_name", "buding520").putExtra("module_type", "{PARAM_JS_CODE}" + "setInterval(function(){\n" +
+                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "buding520").putExtra("type", "{PARAM_JS_CODE}" + "setInterval(function(){\n" +
                                             "    if (document.getElementById(\"playiframe\") == null) {\n" +
                                             "    } else {\n" +
                                             "        window.location.href = document.getElementById(\"playiframe\").src;\n" +

@@ -1,0 +1,21 @@
+_bgd_function(function(){
+    document.getElementById("cpraid").style.display = 'none';
+    document.getElementById("age_playfram").style.display = 'block';
+    document.getElementById("root").style.width = '100%';
+    document.getElementById("top").style.display = 'none';
+    document.getElementById("nav").style.display = 'none';
+    document.getElementById("new_tip1").style.display = 'none';
+    document.getElementsByClassName("app-dl-m")[0].style.display = 'none';
+    document.getElementById("playlist-div").style.display = 'none';
+    document.getElementsByTagName("body")[0].style.background = '#202020';
+    document.getElementById("container").style.border = '0';
+    document.getElementById("footer").style.display = 'none';
+    document.getElementsByClassName("baseblock")[0].style.display = 'none';
+    document.getElementsByClassName("baseblock")[2].style.display = 'none';
+    document.getElementsByClassName("baseblock")[3].style.display = 'none';
+    document.getElementsByClassName("baseblock")[4].style.display = 'none';
+    document.getElementsByClassName("baseblock")[5].style.display = 'none';
+    document.getElementsByClassName("baseblock")[6].style.display = 'none';
+    document.getElementsByClassName("baseblock")[7].style.display = 'none';
+    document.getElementsByClassName("baseblock")[8].style.display = 'none';
+});

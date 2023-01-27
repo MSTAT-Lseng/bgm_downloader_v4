@@ -29,14 +29,12 @@ import m20.bgm.downloader.customsi.AddCustomSearchIndexActivity;
 import m20.bgm.downloader.customsi.CustomSearchIndexViewActivity;
 import m20.bgm.downloader.searchlist.AcgRipActivity;
 import m20.bgm.downloader.searchlist.AcgnxActivity;
-import m20.bgm.downloader.searchlist.AgeFansActivity;
 import m20.bgm.downloader.searchlist.Buding520Activity;
 import m20.bgm.downloader.searchlist.Dfys6Activity;
 import m20.bgm.downloader.searchlist.Dmd55Activity;
 import m20.bgm.downloader.searchlist.DmlaActivity;
 import m20.bgm.downloader.searchlist.GimyJuMiActivity;
 import m20.bgm.downloader.searchlist.HaliHaliActivity;
-import m20.bgm.downloader.searchlist.ImomoeActivity;
 import m20.bgm.downloader.searchlist.MandaoTVActivity;
 import m20.bgm.downloader.searchlist.MikanActivity;
 import m20.bgm.downloader.searchlist.MioBTActivity;
@@ -316,7 +314,7 @@ public class SearchActivity extends Activity {
                         break;
                     case 4:
                         // AGE 动漫
-                        activity.startActivity(new Intent(activity, AgeFansActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
+                        showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "agefans", keyword));
                         addSearchHistory(keyword, "AGE 动漫", activity); // 添加历史记录
                         break;
                     case 5:

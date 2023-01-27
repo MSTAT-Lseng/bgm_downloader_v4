@@ -200,7 +200,15 @@ public class SearchResultShowerActivity extends Activity {
             public void onClick(View v) {
                 // 获取模块页数
                 if ($modulePage == 3) {
-                    activity.startActivity(new Intent(activity, DetailsBrowseActivity.class).putExtra("info_link", result[2]).putExtra("item_name", result[0]).putExtra("item_image", result[1]).putExtra("item_introduce", result[3]).putExtra("module_type", $moduleType).putExtra("module_name", $modulePath).putExtra("module_domain", $manifestDomain).putExtra("module_protocol", $manifestProtocol));
+                    activity.startActivity(new Intent(activity, DetailsBrowseActivity.class)
+                            .putExtra("info_link", result[2])
+                            .putExtra("item_name", result[0])
+                            .putExtra("item_image", result[1])
+                            .putExtra("item_introduce", result[3])
+                            .putExtra("type", $moduleType)
+                            .putExtra("path", $modulePath)
+                            .putExtra("domain", $manifestDomain)
+                            .putExtra("protocol", $manifestProtocol));
                 } else if ($modulePage == 2) {
                     // 只有两页，直接跳转到 View 界面
                 }

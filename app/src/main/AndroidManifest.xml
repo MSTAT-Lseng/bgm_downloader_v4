@@ -25,8 +25,6 @@
         <activity android:name=".BrowserActivity"/>
         <activity android:name=".searchlist.ImomoeActivity"/>
         <activity android:name=".searchlist.ImomoeDetailsActivity"/>
-        <activity android:name=".searchlist.AgeFansActivity"/>
-        <activity android:name=".searchlist.AgeFansDetailsActivity"/>
         <activity android:name=".searchlist.Buding520Activity"/>
         <activity android:name=".searchlist.Buding520DetailsActivity"/>
         <activity android:name=".searchlist.AcgRipActivity"/>

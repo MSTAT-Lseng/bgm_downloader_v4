@@ -1,5 +1,6 @@
 package m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo;
 
+import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -35,6 +36,7 @@ import m20.bgm.downloader.Config;
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.searchlist.OCOCViewActivity;
 import m20.bgm.downloader.searchlist.module_scriptor.ModuleOpener;
+import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.scriptor.SearchTaskerInterpreter;
 import m20.bgm.downloader.utils.FileUtils;
 import okhttp3.Call;
 import okhttp3.Callback;
@@ -44,8 +46,9 @@ import okhttp3.Response;
 
 public class ContentPlayerActivity extends AppCompatActivity {
 
-    public static String commonModuleType, commonModuleName, videoRecord, commonPlayUrl, commonTaskedHTML;
-    public static boolean trackerHint = false;
+    private static String $path, $videoRecord, $playUrl, $taskedHTML;
+    private static int $moduleType;
+    public static boolean $trackerHint = false;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -60,16 +63,11 @@ public class ContentPlayerActivity extends AppCompatActivity {
             }
         }); // 标题栏返回按钮设置
 
-        // 初始化 videoRecord, commonTaskedHTML
-        videoRecord = "";
-        commonTaskedHTML = "";
-
-        String playUrl = getIntent().getStringExtra("play_url"); // 获取 URL
-        commonPlayUrl = playUrl;
-        String moduleName = getIntent().getStringExtra("module_name"); // 获取模块名称
-        commonModuleName = moduleName;
-        String moduleType = getIntent().getStringExtra("module_type"); // 获取模块类型
-        commonModuleType = moduleType;
+        $videoRecord = "";
+        $taskedHTML = "";
+        $playUrl = getIntent().getStringExtra("play_url"); // 获取 URL
+        $path = getIntent().getStringExtra("path"); // 获取模块名称
+        $moduleType = getIntent().getIntExtra("type", SearchTaskerInterpreter.MODULE_TYPE_ASSETS); // 获取模块类型
 
         AgentWeb agentWeb = AgentWeb.with(ContentPlayerActivity.this)
                 .setAgentWebParent((LinearLayout) findViewById(R.id.view_agentweb), new LinearLayout.LayoutParams(-1, -1))
@@ -88,7 +86,7 @@ public class ContentPlayerActivity extends AppCompatActivity {
         // 加载数据
         OkHttpClient okHttpClient = new OkHttpClient();
         final Request request = new Request.Builder()
-                .url(playUrl).removeHeader("User-Agent").addHeader("User-Agent", Config.commonMobileUA)
+                .url($playUrl).removeHeader("User-Agent").addHeader("User-Agent", Config.commonMobileUA)
                 .build();
         Call call = okHttpClient.newCall(request);
         call.enqueue(new Callback() {
@@ -109,21 +107,7 @@ public class ContentPlayerActivity extends AppCompatActivity {
                 ContentPlayerActivity.this.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        // 获取匹配脚本
-                        String searchTasker = "";
-                        if (commonModuleType.equals("assets")) {
-                            // assets 插件形式
-                            searchTasker = ModuleOpener.getAssetsStringData(ContentPlayerActivity.this, commonModuleName, "player_scriptor.js");
-                        } else if (commonModuleType.startsWith("{PARAM_JS_CODE}")) {
-                            // 直接传参JS_Code
-                            searchTasker = moduleType.substring("{PARAM_JS_CODE}".length());
-                        }
-                        // 获取环境脚本
-                        String moduleScriptor = ModuleOpener.getAssetsStringData_freePath(ContentPlayerActivity.this, "module_scriptor/player_scriptor_api.js");
-
-                        commonTaskedHTML = data + "<script>" + moduleScriptor + searchTasker + "</script>";
-
-                        agentWeb.getUrlLoader().loadUrl(playUrl);
+                        loadResponse(ContentPlayerActivity.this, data, agentWeb);
                     }
                 });
             }
@@ -134,15 +118,28 @@ public class ContentPlayerActivity extends AppCompatActivity {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
                 // 视频抓取跳转
-                if (videoRecord.equals("")) {
+                if ($videoRecord.equals("")) {
                     Toast.makeText(ContentPlayerActivity.this, "暂未抓取到视频资源", Toast.LENGTH_SHORT).show();
                 } else {
-                    startActivity(new Intent(ContentPlayerActivity.this, ResourceTrackerActivity.class).putExtra("tracker_data", videoRecord));
+                    startActivity(new Intent(ContentPlayerActivity.this, ResourceTrackerActivity.class).putExtra("tracker_data", $videoRecord));
                 }
                 return true;
             }
         });
 
+    }
+
+    private static void loadResponse(Activity activity, String data, AgentWeb agentWeb) {
+        // 获取匹配脚本
+        String searchTasker = "";
+        if ($moduleType == SearchTaskerInterpreter.MODULE_TYPE_ASSETS) {
+            // assets 插件形式
+            searchTasker = ModuleOpener.getAssetsStringData(activity, $path, "player_scriptor.js");
+        }
+        // 获取环境脚本
+        String moduleScriptor = ModuleOpener.getAssetsStringData_freePath(activity, "module_scriptor/player_scriptor_api.js");
+        $taskedHTML = data + "<script>" + moduleScriptor + searchTasker + "</script>";
+        agentWeb.getUrlLoader().loadUrl($playUrl);
     }
 
     private WebViewClient mWebViewClient = new WebViewClient() {
@@ -172,28 +169,28 @@ public class ContentPlayerActivity extends AppCompatActivity {
 
             for (int i = 0; i < mediaTrackerList.length; i++) {
                 if (tasked_link.endsWith("." + mediaTrackerList[i])) {
-                    videoRecord = videoRecord + request.getUrl().toString() + "{bgd_mime_type}" + mediaTrackerList[i] + "{bgd_res_time}" + new Date() + "{bgd_tracker_split}";
-                    if (!trackerHint) {
+                    $videoRecord = $videoRecord + request.getUrl().toString() + "{bgd_mime_type}" + mediaTrackerList[i] + "{bgd_res_time}" + new Date() + "{bgd_tracker_split}";
+                    if (!$trackerHint) {
                         ContentPlayerActivity.this.runOnUiThread(new Runnable() {
                             @Override
                             public void run() {
                                 Toast.makeText(ContentPlayerActivity.this, "截取到视频资源，点击右上角箭头图标查看详细链接", Toast.LENGTH_LONG).show();
                             }
                         });
-                        trackerHint = true;
+                        $trackerHint = true;
                     }
                 }
             }
 
             // 匹配目标注入的网址链接
             // 由于这些搜索源的域名会经常变化，暂不对域名进行完全匹配。
-            String vdo_tasked_link = commonPlayUrl.replaceFirst("//", "");
+            String vdo_tasked_link = $playUrl.replaceFirst("//", "");
             vdo_tasked_link = vdo_tasked_link.substring(vdo_tasked_link.indexOf("/"));
             if (request.getUrl().toString().contains(vdo_tasked_link)) {
                 // 加载含有自定义注入代码的HTML
                 // 返回处理过的 WebResourceResponse
                 Log.i("load_tasked_html", "OKAY");
-                return new WebResourceResponse("text/html", "UTF-8", new ByteArrayInputStream(commonTaskedHTML.getBytes()));
+                return new WebResourceResponse("text/html", "UTF-8", new ByteArrayInputStream($taskedHTML.getBytes()));
             }
 
             return super.shouldInterceptRequest(view, request);

@@ -37,6 +37,7 @@ import m20.bgm.downloader.R;
 import m20.bgm.downloader.searchlist.OCOCDetailsActivity;
 import m20.bgm.downloader.searchlist.OCOCViewActivity;
 import m20.bgm.downloader.searchlist.module_scriptor.ModuleOpener;
+import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.scriptor.SearchTaskerInterpreter;
 import m20.bgm.downloader.utils.FileUtils;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
@@ -50,7 +51,8 @@ import okhttp3.Response;
 
 public class DetailsBrowseActivity extends Activity {
 
-    private static String commonModuleType, commonModuleName, commonModuleProtocol, commonModuleDomain, commonItemIntroduce, commonItemName;
+    private static String $modulePath, $configProtocol, $configDomain, $itemIntroduce, $itemName;
+    private static int $moduleType;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -65,22 +67,16 @@ public class DetailsBrowseActivity extends Activity {
         }); // 标题栏关闭按钮设置
 
         // 传参获取
-        String moduleName = getIntent().getStringExtra("module_name");
-        commonModuleName = moduleName;
-        String moduleType = getIntent().getStringExtra("module_type");
-        commonModuleType = moduleType;
-        String moduleProtocol = getIntent().getStringExtra("module_protocol");
-        commonModuleProtocol = moduleProtocol;
-        String moduleDomain = getIntent().getStringExtra("module_domain");
-        commonModuleDomain = moduleDomain;
-        String infoLink = getIntent().getStringExtra("info_link");
-        String itemName = getIntent().getStringExtra("item_name");
-        commonItemName = itemName;
+        $modulePath = getIntent().getStringExtra("path");
+        $moduleType = getIntent().getIntExtra("type", SearchTaskerInterpreter.MODULE_TYPE_ASSETS);
+        $configProtocol = getIntent().getStringExtra("protocol");
+        $configDomain = getIntent().getStringExtra("domain");
+        $itemName = getIntent().getStringExtra("item_name");
+        $itemIntroduce = getIntent().getStringExtra("item_introduce");
         String itemImage = getIntent().getStringExtra("item_image");
-        String itemIntroduce = getIntent().getStringExtra("item_introduce");
-        commonItemIntroduce = itemIntroduce;
+        String infoLink = getIntent().getStringExtra("info_link");
 
-        ((TextView) findViewById(R.id.details_bgmtitle)).setText(itemName); // 设置名称
+        ((TextView) findViewById(R.id.details_bgmtitle)).setText($itemName); // 设置名称
 
         // 设置番剧图像
         x.image().bind(((ImageView) findViewById(R.id.details_bgmimage)), itemImage, new ImageOptions.Builder().setRadius(DensityUtil.dip2px(5)).build()); // 设置番剧图像
@@ -134,34 +130,7 @@ public class DetailsBrowseActivity extends Activity {
                 DetailsBrowseActivity.this.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        ((TextView) findViewById(R.id.details_loading)).setVisibility(View.GONE); // 隐藏加载提示
-                        ((LinearLayout) findViewById(R.id.details_bgminfo_frame)).setVisibility(View.VISIBLE); // 显示番剧信息
-                        ((LinearLayout) findViewById(R.id.details_playlist_frame)).setVisibility(View.VISIBLE); // 显示剧集列表
-
-                        // 写入缓存配置
-                        // 获取匹配脚本
-                        String searchTasker = "";
-                        if (commonModuleType.equals("assets")) {
-                            searchTasker = ModuleOpener.getAssetsStringData(DetailsBrowseActivity.this, commonModuleName, "browse_parser.js");
-                        }
-                        // 获取环境脚本
-                        String moduleScriptor = ModuleOpener.getAssetsStringData_freePath(DetailsBrowseActivity.this, "module_scriptor/search_tasker.js");
-                        // 制作HTML字段
-                        String tasked_data = data.replace("\r\n", "{bgd_br}").replace("\n", "{bgd_br}").replace("\"", "\\\"").replace("script", "{bgd_script}");
-                        String moduleCacheStr = "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"UTF-8\">\n</head>\n<body>\n<script>\nvar moduleProtocol = \"" + commonModuleProtocol + "\";\nvar moduleDomain = \"" + commonModuleDomain + "\";\n\n" + moduleScriptor + "\n\nvar data = \"" + tasked_data + "\";\n\n" + searchTasker + "\n</script>\n</body>\n</html>";
-                        // 先删除以前的缓存文件
-                        FileUtils.clearCacheFile(DetailsBrowseActivity.this, "module_scriptor_cache/browse_runner.htm", FileUtils.getCacheDirectory(DetailsBrowseActivity.this, ""));
-                        // 写入模板 HTML
-                        FileUtils.writeDataToFile(moduleCacheStr, FileUtils.getCacheDirectory(DetailsBrowseActivity.this, ""), "module_scriptor_cache/browse_runner.htm");
-                        // 运行模板
-                        AgentWeb agentWeb = AgentWeb.with(DetailsBrowseActivity.this)
-                                .setAgentWebParent((LinearLayout) findViewById(R.id.view_agentweb), new LinearLayout.LayoutParams(-1, -1))
-                                .useDefaultIndicator()
-                                .setWebViewClient(mWebViewClient)
-                                .createAgentWeb()
-                                .ready()
-                                .go("file://" + FileUtils.getCacheDirectory(DetailsBrowseActivity.this, "") + "module_scriptor_cache/browse_runner.htm");
-
+                        configResponse(DetailsBrowseActivity.this, data, mWebViewClient);
                     }
                 });
             }
@@ -181,6 +150,36 @@ public class DetailsBrowseActivity extends Activity {
         }
     }
 
+    private static void configResponse(Activity activity, String data, WebViewClient webViewClient) {
+        ((TextView) activity.findViewById(R.id.details_loading)).setVisibility(View.GONE); // 隐藏加载提示
+        ((LinearLayout) activity.findViewById(R.id.details_bgminfo_frame)).setVisibility(View.VISIBLE); // 显示番剧信息
+        ((LinearLayout) activity.findViewById(R.id.details_playlist_frame)).setVisibility(View.VISIBLE); // 显示剧集列表
+
+        // 写入缓存配置
+        // 获取匹配脚本
+        String searchTasker = "";
+        if ($moduleType == SearchTaskerInterpreter.MODULE_TYPE_ASSETS) {
+            searchTasker = ModuleOpener.getAssetsStringData(activity, $modulePath, "browse_parser.js");
+        }
+        // 获取环境脚本
+        String moduleScriptor = ModuleOpener.getAssetsStringData_freePath(activity, "module_scriptor/search_tasker.js");
+        // 制作HTML字段
+        String tasked_data = data.replace("\r\n", "{bgd_br}").replace("\n", "{bgd_br}").replace("\"", "\\\"").replace("script", "{bgd_script}");
+        String moduleCacheStr = "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"UTF-8\">\n</head>\n<body>\n<script>\nvar moduleProtocol = \"" + $configProtocol + "\";\nvar moduleDomain = \"" + $configDomain + "\";\n\n" + moduleScriptor + "\n\nvar data = \"" + tasked_data + "\";\n\n" + searchTasker + "\n</script>\n</body>\n</html>";
+        // 先删除以前的缓存文件
+        FileUtils.clearCacheFile(activity, "module_scriptor_cache/browse_runner.htm", FileUtils.getCacheDirectory(activity, ""));
+        // 写入模板 HTML
+        FileUtils.writeDataToFile(moduleCacheStr, FileUtils.getCacheDirectory(activity, ""), "module_scriptor_cache/browse_runner.htm");
+        // 运行模板
+        AgentWeb agentWeb = AgentWeb.with(activity)
+                .setAgentWebParent((LinearLayout) activity.findViewById(R.id.view_agentweb), new LinearLayout.LayoutParams(-1, -1))
+                .useDefaultIndicator()
+                .setWebViewClient(webViewClient)
+                .createAgentWeb()
+                .ready()
+                .go("file://" + FileUtils.getCacheDirectory(activity, "") + "module_scriptor_cache/browse_runner.htm");
+    }
+
     private WebViewClient mWebViewClient = new WebViewClient() {
         @Override
         public void onPageFinished(WebView view, String url) {
@@ -190,140 +189,164 @@ public class DetailsBrowseActivity extends Activity {
             view.evaluateJavascript("javascript:getIntroductionInfo();", new ValueCallback<String>() {
                 @Override
                 public void onReceiveValue(String value) {
-
-                    String value_tasked = value.substring(1, value.length() - 1).replace("\\n", "\n").replace("{bgd_script}", "script");
-                    if (value_tasked.equals("STRING_EXTRA")) {
-                        // 使用传参过来的信息
-                        ((TextView) findViewById(R.id.details_bgminfo)).setText(commonItemIntroduce); // 设置简介信息
-                    } else if (value_tasked.equals("NONE")) {
-                        // 不显示番剧简介信息
-                    } else {
-                        ((TextView) findViewById(R.id.details_bgminfo)).setText(value_tasked); // 设置简介信息
-                    }
-
-                    // 获取介绍信息
-                    view.evaluateJavascript("javascript:getIntroduceInfo();", new ValueCallback<String>() {
-                        @Override
-                        public void onReceiveValue(String value) {
-
-                            String value_tasked = value.substring(1, value.length() - 1).replace("\\n", "\n").replace("{bgd_script}", "script").replace("{bgd_br}", "\n");
-
-                            if (!value_tasked.equals("NONE")) {
-                                ((TextView) findViewById(R.id.details_introduce_content)).setText(value_tasked); // 设置文本
-                                ((LinearLayout) findViewById(R.id.details_introduce)).setVisibility(View.VISIBLE);
-                            }
-
-                            // 进行结果解析
-                            view.evaluateJavascript("javascript:parserBrowseData();", new ValueCallback<String>() {
-                                @Override
-                                public void onReceiveValue(String value) {
-
-                                    String value_tasked = value.substring(1, value.length() - 1);
-                                    if (value_tasked.endsWith("{STR_DATA_CHECKED}")) {
-
-                                        String[] channel_tasked = value_tasked.split("\\{bgd_item_split\\}");
-
-                                        for (int i = 0; i < channel_tasked.length - 1; i++) {
-                                            // 针对单条解析结果设置异常捕获，防止一条错误影响到整个列表的显示。
-                                            try {
-                                                String channelData = channel_tasked[i];
-
-                                                String channelName = channelData.substring(0, channelData.indexOf("{bgd_name_tag}"));
-                                                TextView textView = new TextView(DetailsBrowseActivity.this);
-                                                textView.setText(channelName);
-                                                if (UIUtils.isDarkMode(DetailsBrowseActivity.this)) {
-                                                    textView.setTextColor(getResources().getColor(R.color.grey_400));
-                                                } else {
-                                                    textView.setTextColor(getResources().getColor(R.color.grey_800));
-                                                }
-                                                textView.setTextSize(15);
-                                                textView.setPadding(0, 0, 0, 15);
-
-                                                ((LinearLayout) findViewById(R.id.details_playlist_frame)).addView(textView);
-
-                                                FlexboxLayout flexboxLayout = new FlexboxLayout(DetailsBrowseActivity.this);
-                                                flexboxLayout.setPadding(0, 0, 0, 35);
-                                                flexboxLayout.setFlexWrap(FlexWrap.WRAP);
-
-                                                String[] tasked_itemlist = channelData.split("\\{bgd_name_tag\\}");
-                                                for (int i2 = 1; i2 < tasked_itemlist.length; i2++) {
-                                                    String itemlistData = tasked_itemlist[i2];
-
-                                                    String itemName = itemlistData.substring(0, itemlistData.indexOf("{bgd_link_tag}"));
-                                                    String itemLink = itemlistData.substring(itemlistData.indexOf("{bgd_link_tag}") + "{bgd_link_tag}".length());
-
-                                                    Button button = new Button(DetailsBrowseActivity.this);
-                                                    button.setText(itemName);
-                                                    if (UIUtils.isDarkMode(DetailsBrowseActivity.this)) {
-                                                        button.setBackgroundColor(getResources().getColor(R.color.grey_900));
-                                                        button.setTextColor(getResources().getColor(R.color.grey_400));
-                                                    }
-                                                    button.setOnLongClickListener(new View.OnLongClickListener() {
-                                                        @Override
-                                                        public boolean onLongClick(View v) {
-
-                                                            // 稍后再看功能适配
-                                                            view.evaluateJavascript("javascript:waitingWatchSupport();", new ValueCallback<String>() {
-                                                                @Override
-                                                                public void onReceiveValue(String value) {
-                                                                    if (!value.substring(1, value.length() - 1).equals("NONE")) {
-                                                                        final String[] longClickSelection = {"在浏览器中打开", "添加到稍后再看"};
-                                                                        AlertDialog.Builder items = new AlertDialog.Builder(DetailsBrowseActivity.this);
-                                                                        items.setTitle("选择操作");
-                                                                        items.setItems(longClickSelection, new DialogInterface.OnClickListener() {
-                                                                            @Override
-                                                                            public void onClick(DialogInterface dialog, int which) {
-                                                                                if (longClickSelection[which].toString().equals("在浏览器中打开")) {
-                                                                                    IntentUtils.openUrl(itemLink, DetailsBrowseActivity.this); // 用浏览器打开
-                                                                                } else if (longClickSelection[which].toString().equals("添加到稍后再看")) {
-                                                                                    //添加到稍后再看
-                                                                                    double id_random = Math.random();
-                                                                                    String pkgdata = new WaitingWatchUtils().createWWCFormat(id_random, value.substring(1, value.length() - 1), commonItemName + " " + button.getText(), itemLink);
-                                                                                    new WaitingWatchUtils().insertKeyword(pkgdata, DetailsBrowseActivity.this);
-                                                                                    Toast.makeText(DetailsBrowseActivity.this, "添加到稍后再看成功", Toast.LENGTH_SHORT).show();
-                                                                                }
-                                                                            }
-                                                                        });
-                                                                        items.create().show();
-                                                                    } else {
-                                                                        // 暂未适配稍后再看
-                                                                        IntentUtils.openUrl(itemLink, DetailsBrowseActivity.this);
-                                                                    }
-                                                                }
-                                                            });
-
-                                                            return true;
-                                                        }
-                                                    });
-                                                    button.setOnClickListener(new View.OnClickListener() {
-                                                        @Override
-                                                        public void onClick(View v) {
-                                                            startActivity(new Intent(DetailsBrowseActivity.this, ContentPlayerActivity.class).putExtra("play_url", itemLink).putExtra("module_name", commonModuleName).putExtra("module_type", commonModuleType)); // 打开剧集页面
-                                                        }
-                                                    });
-
-                                                    flexboxLayout.addView(button);
-
-                                                }
-
-                                                ((LinearLayout) findViewById(R.id.details_playlist_frame)).addView(flexboxLayout);
-                                            } catch (Exception ignore) {}
-                                        }
-
-                                    } else {
-                                        Toast.makeText(DetailsBrowseActivity.this, "解析资源列表时出现错误，可能是暂无片源。", Toast.LENGTH_SHORT).show();
-                                    }
-
-                                }
-                            });
-
-                        }
-                    });
-
+                    runInterpreterStep(DetailsBrowseActivity.this, value, view);
                 }
             });
 
         }
     };
+
+    private static void runInterpreterStep(Activity activity, String value, WebView view) {
+        String value_tasked = value.substring(1, value.length() - 1).replace("\\n", "\n").replace("{bgd_script}", "script");
+        if (value_tasked.equals("STRING_EXTRA")) {
+            // 使用传参过来的信息
+            ((TextView) activity.findViewById(R.id.details_bgminfo)).setText($itemIntroduce); // 设置简介信息
+        } else if (value_tasked.equals("NONE")) {
+            // 不显示番剧简介信息
+        } else if (value_tasked.equals(SearchTaskerInterpreter.TASK_NULL)) {
+            ((TextView) activity.findViewById(R.id.details_bgminfo)).setText("简介信息加载错误：返回值异常");
+        } else {
+            ((TextView) activity.findViewById(R.id.details_bgminfo)).setText(value_tasked); // 设置简介信息
+        }
+
+        runInterpreterStep2(activity, view);
+    }
+
+    private static void runInterpreterStep2(Activity activity, WebView view) {
+        // 获取介绍信息
+        view.evaluateJavascript("javascript:getIntroduceInfo();", new ValueCallback<String>() {
+            @Override
+            public void onReceiveValue(String value) {
+
+                String value_tasked = value.substring(1, value.length() - 1).replace("\\n", "\n").replace("{bgd_script}", "script").replace("{bgd_br}", "\n");
+                if (!value_tasked.equals("NONE")) {
+                    if (value_tasked.equals(SearchTaskerInterpreter.TASK_NULL)) {
+                        ((TextView) activity.findViewById(R.id.details_introduce_content)).setText("番剧介绍接在错误：返回值异常"); // 设置文本
+                    } else {
+                        ((TextView) activity.findViewById(R.id.details_introduce_content)).setText(value_tasked); // 设置文本
+                    }
+                    ((LinearLayout) activity.findViewById(R.id.details_introduce)).setVisibility(View.VISIBLE);
+                }
+
+                runInterpreterStep3(activity, view);
+
+            }
+        });
+    }
+
+    private static void runInterpreterStep3(Activity activity, WebView view) {
+        // 进行结果解析
+        view.evaluateJavascript("javascript:parserBrowseData();", new ValueCallback<String>() {
+            @Override
+            public void onReceiveValue(String value) {
+
+                String value_tasked = value.substring(1, value.length() - 1);
+                if (value_tasked.endsWith("{STR_DATA_CHECKED}")) {
+                    runInterpreterStep3(activity, value_tasked, view);
+                } else {
+                    Toast.makeText(activity, "解析资源列表时出现错误，可能是暂无片源。", Toast.LENGTH_SHORT).show();
+                }
+
+            }
+        });
+    }
+
+    private static void runInterpreterStep3(Activity activity, String value_tasked, WebView view) {
+        String[] channel_tasked = value_tasked.split("\\{bgd_item_split\\}");
+
+        for (int i = 0; i < channel_tasked.length - 1; i++) {
+            // 针对单条解析结果设置异常捕获，防止一条错误影响到整个列表的显示。
+            try {
+                String channelData = channel_tasked[i];
+
+                String channelName = channelData.substring(0, channelData.indexOf("{bgd_name_tag}"));
+                TextView textView = new TextView(activity);
+                textView.setText(channelName);
+                if (UIUtils.isDarkMode(activity)) {
+                    textView.setTextColor(activity.getResources().getColor(R.color.grey_400));
+                } else {
+                    textView.setTextColor(activity.getResources().getColor(R.color.grey_800));
+                }
+                textView.setTextSize(15);
+                textView.setPadding(0, 0, 0, 15);
+
+                ((LinearLayout) activity.findViewById(R.id.details_playlist_frame)).addView(textView);
+
+                FlexboxLayout flexboxLayout = new FlexboxLayout(activity);
+                flexboxLayout.setPadding(0, 0, 0, 35);
+                flexboxLayout.setFlexWrap(FlexWrap.WRAP);
+
+                String[] tasked_itemlist = channelData.split("\\{bgd_name_tag\\}");
+                for (int i2 = 1; i2 < tasked_itemlist.length; i2++) {
+                    String itemlistData = tasked_itemlist[i2];
+
+                    String itemName = itemlistData.substring(0, itemlistData.indexOf("{bgd_link_tag}"));
+                    String itemLink = itemlistData.substring(itemlistData.indexOf("{bgd_link_tag}") + "{bgd_link_tag}".length());
+
+                    Button button = new Button(activity);
+                    button.setText(itemName);
+                    if (UIUtils.isDarkMode(activity)) {
+                        button.setBackgroundColor(activity.getResources().getColor(R.color.grey_900));
+                        button.setTextColor(activity.getResources().getColor(R.color.grey_400));
+                    }
+                    button.setOnLongClickListener(new View.OnLongClickListener() {
+                        @Override
+                        public boolean onLongClick(View v) {
+                            runInterpreterWaitingWatch(activity, view, itemLink, button);
+                            return true;
+                        }
+                    });
+                    button.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            activity.startActivity(new Intent(activity, ContentPlayerActivity.class)
+                                    .putExtra("play_url", itemLink)
+                                    .putExtra("path", $modulePath)
+                                    .putExtra("type", $moduleType)); // 打开剧集页面
+                        }
+                    });
+
+                    flexboxLayout.addView(button);
+
+                }
+                ((LinearLayout) activity.findViewById(R.id.details_playlist_frame)).addView(flexboxLayout);
+            } catch (Exception ignore) {
+            }
+        }
+    }
+
+    private static void runInterpreterWaitingWatch(Activity activity, WebView view, String itemLink, Button button) {
+
+        // 稍后再看功能适配
+        view.evaluateJavascript("javascript:waitingWatchSupport();", new ValueCallback<String>() {
+            @Override
+            public void onReceiveValue(String value) {
+                if (!value.substring(1, value.length() - 1).equals("NONE")) {
+                    final String[] longClickSelection = {"在浏览器中打开", "添加到稍后再看"};
+                    AlertDialog.Builder items = new AlertDialog.Builder(activity);
+                    items.setTitle("选择操作");
+                    items.setItems(longClickSelection, new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+                            if (longClickSelection[which].toString().equals("在浏览器中打开")) {
+                                IntentUtils.openUrl(itemLink, activity); // 用浏览器打开
+                            } else if (longClickSelection[which].toString().equals("添加到稍后再看")) {
+                                //添加到稍后再看
+                                double id_random = Math.random();
+                                String pkgdata = new WaitingWatchUtils().createWWCFormat(id_random, value.substring(1, value.length() - 1), $itemName + " " + button.getText(), itemLink);
+                                new WaitingWatchUtils().insertKeyword(pkgdata, activity);
+                                Toast.makeText(activity, "添加到稍后再看成功", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                    });
+                    items.create().show();
+                } else {
+                    // 暂未适配稍后再看
+                    IntentUtils.openUrl(itemLink, activity);
+                }
+            }
+        });
+
+    }
 
 }
