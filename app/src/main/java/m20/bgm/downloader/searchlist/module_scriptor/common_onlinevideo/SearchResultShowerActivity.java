@@ -211,6 +211,11 @@ public class SearchResultShowerActivity extends Activity {
                             .putExtra("protocol", $manifestProtocol));
                 } else if ($modulePage == 2) {
                     // 只有两页，直接跳转到 View 界面
+                    activity.startActivity(new Intent(activity, ContentPlayerActivity.class)
+                            .putExtra("play_url", result[2])
+                            .putExtra("path", $modulePath)
+                            .putExtra("type", $moduleType)
+                            .putExtra("two_page", 1));
                 }
             }
         });

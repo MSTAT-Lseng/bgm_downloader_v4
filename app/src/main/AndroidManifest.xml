@@ -23,10 +23,6 @@
         <activity android:name=".searchlist.MikanActivity"/>
         <activity android:name=".searchlist.MikanDetailsActivity"/>
         <activity android:name=".BrowserActivity"/>
-        <activity android:name=".searchlist.ImomoeActivity"/>
-        <activity android:name=".searchlist.ImomoeDetailsActivity"/>
-        <activity android:name=".searchlist.Buding520Activity"/>
-        <activity android:name=".searchlist.Buding520DetailsActivity"/>
         <activity android:name=".searchlist.AcgRipActivity"/>
         <activity android:name=".searchlist.QimiqimiActivity"/>
         <activity android:name=".searchlist.QimiqimiDetailsActivity"/>
@@ -72,7 +68,6 @@
         <activity android:name=".searchlist.DmlaActivity"/>
         <activity android:name=".searchlist.DmlaDetailsActivity"/>
         <activity android:name=".searchlist.DmlaViewActivity"/>
-        <activity android:name=".searchlist.ImomoeCheckActivity"/>
         <activity android:name=".searchlist.GimyJuMiActivity"/>
         <activity android:name=".searchlist.GimyJuMiDetailsActivity"/>
         <activity android:name=".searchlist.GimyJuMiViewActivity"/>
@@ -92,6 +87,7 @@
             android:hardwareAccelerated="true"
             android:configChanges="orientation|screenSize"/>
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.ResourceTrackerActivity"/>
+
     </application>
 
     <uses-permission android:name="android.permission.INTERNET"/>

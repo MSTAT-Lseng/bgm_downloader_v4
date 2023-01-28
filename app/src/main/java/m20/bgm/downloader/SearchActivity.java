@@ -29,7 +29,6 @@ import m20.bgm.downloader.customsi.AddCustomSearchIndexActivity;
 import m20.bgm.downloader.customsi.CustomSearchIndexViewActivity;
 import m20.bgm.downloader.searchlist.AcgRipActivity;
 import m20.bgm.downloader.searchlist.AcgnxActivity;
-import m20.bgm.downloader.searchlist.Buding520Activity;
 import m20.bgm.downloader.searchlist.Dfys6Activity;
 import m20.bgm.downloader.searchlist.Dmd55Activity;
 import m20.bgm.downloader.searchlist.DmlaActivity;
@@ -319,7 +318,7 @@ public class SearchActivity extends Activity {
                         break;
                     case 5:
                         // 布丁 520
-                        activity.startActivity(new Intent(activity, Buding520Activity.class).putExtra("keyword", keyword)); // 跳转页面
+                        showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "buding520", keyword));
                         addSearchHistory(keyword, "布丁520", activity); // 添加历史记录
                         break;
                     case 6:

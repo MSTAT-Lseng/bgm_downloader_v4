@@ -14,6 +14,7 @@
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_buding520_view.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_common_onlinevideo_contentplayer.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_common_onlinevideo_details_browse.xml" value="0.23097826086956522" />
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_common_onlinevideo_details_webscriptor.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_common_onlinevideo_resource_tracker.xml" value="0.297008547008547" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_common_onlinevideo_restracker_item.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_common_onlinevideo_searchresult_shower.xml" value="0.3619791666666667" />
@@ -67,6 +68,8 @@
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/menu/agefans_dump_video.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/menu/buding520_dump_video.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/menu/common_onlinevideo_player_dump_video.xml" value="0.3619791666666667" />
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/menu/cusi_control_menu.xml" value="0.3619791666666667" />
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/menu/dfys6_dump_video.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/menu/dfys6_dump_viedeo.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/menu/dmla_dump_video.xml" value="0.3078125" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/menu/gimyjumi_dump_video.xml" value="0.3619791666666667" />

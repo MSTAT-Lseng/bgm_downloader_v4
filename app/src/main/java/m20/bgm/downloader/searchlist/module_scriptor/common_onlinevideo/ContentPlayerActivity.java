@@ -5,6 +5,7 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -47,8 +48,8 @@ import okhttp3.Response;
 public class ContentPlayerActivity extends AppCompatActivity {
 
     private static String $path, $videoRecord, $playUrl, $taskedHTML;
-    private static int $moduleType;
-    public static boolean $trackerHint = false;
+    private static int $moduleType, $onlyTwoPages;
+    public static boolean $trackerHint = false, $isFirstJsLoad;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -65,9 +66,11 @@ public class ContentPlayerActivity extends AppCompatActivity {
 
         $videoRecord = "";
         $taskedHTML = "";
+        $isFirstJsLoad = false;
         $playUrl = getIntent().getStringExtra("play_url"); // 获取 URL
         $path = getIntent().getStringExtra("path"); // 获取模块名称
         $moduleType = getIntent().getIntExtra("type", SearchTaskerInterpreter.MODULE_TYPE_ASSETS); // 获取模块类型
+        $onlyTwoPages = getIntent().getIntExtra("two_page", 0); // 是否只有两个页面
 
         AgentWeb agentWeb = AgentWeb.with(ContentPlayerActivity.this)
                 .setAgentWebParent((LinearLayout) findViewById(R.id.view_agentweb), new LinearLayout.LayoutParams(-1, -1))
@@ -144,7 +147,41 @@ public class ContentPlayerActivity extends AppCompatActivity {
 
     private WebViewClient mWebViewClient = new WebViewClient() {
 
-        // 待完善内容：限制页面跳转次数，防止跳转到其他页面。
+        // 待完善内容：限制页面跳转次数，防止跳转到其他页面。（非只有两个页面组成的搜索源模块）
+
+        @Override
+        public void onPageStarted(WebView view, String url, Bitmap favicon) {
+            super.onPageStarted(view, url, favicon);
+            // 只有两页组成的搜索源模块，额外拓展代码注入
+            // 拦截视频资源
+            String tasked_link = url;
+            tasked_link = taskURL(tasked_link);
+
+            // 如果只有两个页面，则需要拓宽一下可以注入代码的页面，匹配的是去掉了get参数和锚点的页面后缀名，如.html，.php等。
+            boolean twoPagesExtend = false;
+            if ($onlyTwoPages == 1 && $moduleType == SearchTaskerInterpreter.MODULE_TYPE_ASSETS) {
+                String extended = ModuleOpener.getAssetsStringData(ContentPlayerActivity.this, $path, "script_extra_extended.txt");
+                if (!extended.equals("disable")) {
+                    String[] format = extended.split(",");
+                    for (String s : format) {
+                        if (tasked_link.endsWith(s)) {
+                            twoPagesExtend = true;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (twoPagesExtend) {
+                view.evaluateJavascript(ModuleOpener.getAssetsStringData(ContentPlayerActivity.this, $path, "player_scriptor_extra.js"), new ValueCallback<String>() {
+                    @Override
+                    public void onReceiveValue(String s) {
+
+                    }
+                });
+            }
+
+        }
 
         @Override
         public void onPageFinished(WebView view, String url) {
@@ -157,12 +194,7 @@ public class ContentPlayerActivity extends AppCompatActivity {
 
             // 拦截视频资源
             String tasked_link = request.getUrl().toString();
-            if (tasked_link.contains("#")) {
-                tasked_link = tasked_link.split("#")[0]; // 切掉锚点；
-            }
-            if (tasked_link.contains("?")) {
-                tasked_link = tasked_link.split("\\?")[0]; // 切掉get；
-            }
+            tasked_link = taskURL(tasked_link);
 
             String mediaTracker = "mp4,flv,f4v,webm,m4v,mov,rmvb,wmv,avi,mpeg,ts,mkv,flc,m3u8";
             String[] mediaTrackerList = mediaTracker.split(",");
@@ -186,10 +218,11 @@ public class ContentPlayerActivity extends AppCompatActivity {
             // 由于这些搜索源的域名会经常变化，暂不对域名进行完全匹配。
             String vdo_tasked_link = $playUrl.replaceFirst("//", "");
             vdo_tasked_link = vdo_tasked_link.substring(vdo_tasked_link.indexOf("/"));
-            if (request.getUrl().toString().contains(vdo_tasked_link)) {
+            if (request.getUrl().toString().contains(vdo_tasked_link) && !$isFirstJsLoad) {
                 // 加载含有自定义注入代码的HTML
                 // 返回处理过的 WebResourceResponse
                 Log.i("load_tasked_html", "OKAY");
+                $isFirstJsLoad = true;
                 return new WebResourceResponse("text/html", "UTF-8", new ByteArrayInputStream($taskedHTML.getBytes()));
             }
 
@@ -201,6 +234,17 @@ public class ContentPlayerActivity extends AppCompatActivity {
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.common_onlinevideo_player_dump_video, menu);
         return true;
+    }
+
+    private static String taskURL(String url) {
+        String tasked_link = url;
+        if (tasked_link.contains("#")) {
+            tasked_link = tasked_link.split("#")[0]; // 切掉锚点；
+        }
+        if (tasked_link.contains("?")) {
+            tasked_link = tasked_link.split("\\?")[0]; // 切掉get；
+        }
+        return tasked_link;
     }
 
 }
