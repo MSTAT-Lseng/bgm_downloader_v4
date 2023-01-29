@@ -107,14 +107,6 @@ public class WaitingWatchActivity extends Activity {
                                 case "AGE 动漫":
                                     startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "agefans").putExtra("type", SearchTaskerInterpreter.MODULE_TYPE_ASSETS)); // 打开剧集页面
                                     break;
-                                case "布丁520":
-                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "buding520").putExtra("type", "{PARAM_JS_CODE}" + "setInterval(function(){\n" +
-                                            "    if (document.getElementById(\"playiframe\") == null) {\n" +
-                                            "    } else {\n" +
-                                            "        window.location.href = document.getElementById(\"playiframe\").src;\n" +
-                                            "    }\n" +
-                                            "}, 500);")); // 打开剧集页面
-                                    break;
                                 case "奇米奇米":
                                     startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("module_name", "qimiqimi").putExtra("module_type", "{PARAM_JS_CODE}" + "setInterval(function(){\n" +
                                             "    if (typeof MacPlayer.PlayUrl === 'undefined') {} else {" +

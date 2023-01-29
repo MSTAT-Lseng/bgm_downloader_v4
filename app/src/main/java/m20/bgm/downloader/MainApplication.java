@@ -1,22 +1,24 @@
 package m20.bgm.downloader;
 
 import android.app.Application;
+import android.widget.Toast;
 
 import com.umeng.analytics.MobclickAgent;
 import com.umeng.commonsdk.UMConfigure;
 
 import org.xutils.x;
 
-public class MainApplication extends Application {
-    @Override
-    public void onCreate() {
-        super.onCreate();
-        x.Ext.init(this);
+public class MainApplication {
+
+    // LuaApplication调用此方法
+    public void onCreateConfig(Application application) {
+        x.Ext.init(application);
         x.Ext.setDebug(false); // 不启用调试模式
 
         // 友盟配置
-        UMConfigure.preInit(this, Config.umeng_appkey, Config.umeng_channel);
-        UMConfigure.init(this, Config.umeng_appkey, Config.umeng_channel, UMConfigure.DEVICE_TYPE_PHONE, null); // 初始化
+        UMConfigure.preInit(application, Config.umeng_appkey, Config.umeng_channel);
+        UMConfigure.init(application, Config.umeng_appkey, Config.umeng_channel, UMConfigure.DEVICE_TYPE_PHONE, null); // 初始化
         MobclickAgent.setPageCollectionMode(MobclickAgent.PageMode.AUTO); // 设置自动采集
     }
+
 }

@@ -48,6 +48,8 @@ import m20.bgm.downloader.settings.MainSettingsActivity;
 import m20.bgm.downloader.utils.CollectionUtils;
 import m20.bgm.downloader.utils.CustomSIParser;
 import m20.bgm.downloader.utils.CustomSIUtils;
+import m20.bgm.downloader.utils.FileUtils;
+import m20.bgm.downloader.utils.JavaLuaModuleExchangeUtils;
 import m20.bgm.downloader.utils.MainUserGuidelineShower;
 import m20.bgm.downloader.utils.SearchHistoryUtils;
 import m20.bgm.downloader.utils.UIUtils;
@@ -206,7 +208,8 @@ public class SearchActivity extends Activity {
         ((ImageButton) findViewById(R.id.add_custom_searchindex)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(SearchActivity.this, AddCustomSearchIndexActivity.class));
+                //startActivity(new Intent(SearchActivity.this, AddCustomSearchIndexActivity.class));
+                JavaLuaModuleExchangeUtils.runLuaModule(SearchActivity.this, "custom_sl");
             }
         });
 

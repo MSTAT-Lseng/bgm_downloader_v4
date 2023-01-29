@@ -16,6 +16,10 @@
         <!-- Customize your theme here. -->
     </style>
 
+    <!-- AndroLua+ Theme -->
+    <style name="app_theme" parent="android:Theme.Holo.Light.NoActionBar">
+    </style>
+
     <style name="DarkEditTextStyle" parent="Theme.AppCompat.Light">
         <item name="colorControlNormal">@color/grey_600</item>
         <item name="colorControlActivated">@color/blue_600</item>
