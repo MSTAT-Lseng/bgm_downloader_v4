@@ -24,8 +24,6 @@
         <activity android:name=".searchlist.MikanDetailsActivity"/>
         <activity android:name=".BrowserActivity"/>
         <activity android:name=".searchlist.AcgRipActivity"/>
-        <activity android:name=".searchlist.QimiqimiActivity"/>
-        <activity android:name=".searchlist.QimiqimiDetailsActivity"/>
         <!-- 风车动漫 搜索源已被废弃
         <activity android:name=".searchlist.FengchedmActivity"/>
         <activity android:name=".searchlist.FengchedmDetailsActivity"/>
@@ -37,7 +35,7 @@
         <activity android:name=".searchlist.Dmd55DetailsActivity"/>
         <activity android:name=".searchlist.Dmd55ViewActivity"/>
         <activity android:name=".searchlist.ZzzFunActivity"/>
-        <activity android:name=".activities.SearchHistoryActivity"/>
+        <activity android:name=".activities.HistorySearchActivity"/>
         <activity android:name=".settings.MainSettingsActivity"/>
         <activity android:name=".customsi.AddCustomSearchIndexActivity"/>
         <activity android:name=".customsi.CustomSearchIndexViewActivity"/>
@@ -50,8 +48,8 @@
         <activity android:name=".searchlist.HaliHaliActivity"/>
         <activity android:name=".searchlist.HaliHaliDetailsActivity"/>
         <activity android:name=".searchlist.HaliHaliViewActivity"/>
-        <activity android:name=".activities.PictureSearchBangumiActivity"/>
-        <activity android:name=".activities.WaitingWatchActivity"/>
+        <activity android:name=".activities.PicBgmFinderActivity"/>
+        <activity android:name=".activities.LaterSeeActivity"/>
         <activity android:name=".searchlist.AcgnxActivity"/>
         <activity android:name=".searchlist.Dfys6Activity"/>
         <activity android:name=".searchlist.Dfys6DetailsActivity"/>
@@ -81,7 +79,7 @@
         <activity android:name=".searchlist.YanetflixDetailsActivity"/>
         <activity android:name=".searchlist.YanetflixViewActivity"/>
 
-        <activity android:name=".searchlist.module_scriptor.common_onlinevideo.SearchResultShowerActivity"/>
+        <activity android:name=".searchlist.module_scriptor.common_onlinevideo.SearchTaskerActivity"/>
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.DetailsBrowseActivity"/>
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.ContentPlayerActivity"
             android:hardwareAccelerated="true"

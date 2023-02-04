@@ -1,42 +1,33 @@
 package m20.bgm.downloader.activities;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.graphics.Color;
-import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.SearchActivity;
-import m20.bgm.downloader.searchlist.Dmd55ViewActivity;
 import m20.bgm.downloader.settings.MainSettingsActivity;
-import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.SearchHistoryUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.db.SearchHistoryDatabaseHelper;
 
-public class SearchHistoryActivity extends AppCompatActivity {
+public class HistorySearchActivity extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -58,7 +49,7 @@ public class SearchHistoryActivity extends AppCompatActivity {
         disabledSearchHistory.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(SearchHistoryActivity.this, MainSettingsActivity.class).putExtra("highlight", "search_history"));
+                startActivity(new Intent(HistorySearchActivity.this, MainSettingsActivity.class).putExtra("highlight", "search_history"));
             }
         });
 
@@ -87,7 +78,7 @@ public class SearchHistoryActivity extends AppCompatActivity {
             TextView keywordInfo = new TextView(this);
             keywordInfo.setText("点击执行快速搜索，长按删除条目");
             keywordInfo.setTextSize(14);
-            if (UIUtils.isDarkMode(SearchHistoryActivity.this)) {
+            if (UIUtils.isDarkMode(HistorySearchActivity.this)) {
                 keywordInfo.setTextColor(getResources().getColor(R.color.grey_400));
             }
             keywordInfo.setPadding(0, 5, 0, 10); // 设置边距
@@ -109,7 +100,7 @@ public class SearchHistoryActivity extends AppCompatActivity {
 
                     LinearLayout itemHrLinear = new LinearLayout(this); // 条目分隔线
                     itemHrLinear.setMinimumHeight(1);
-                    if (UIUtils.isDarkMode(SearchHistoryActivity.this)) {
+                    if (UIUtils.isDarkMode(HistorySearchActivity.this)) {
                         itemHrLinear.setBackgroundColor(getResources().getColor(R.color.grey_800)); // 设置背景
                     } else {
                         itemHrLinear.setBackgroundColor(getResources().getColor(R.color.grey_300)); // 设置背景
@@ -118,7 +109,7 @@ public class SearchHistoryActivity extends AppCompatActivity {
                     TextView keywordItemText = new TextView(this);
                     keywordItemText.setText(keywordItemData.substring(0, keywordItemData.indexOf("m20bdown_sinde"))); // 设置数据
                     keywordItemText.setTextSize(16); // 设置文字大小
-                    if (UIUtils.isDarkMode(SearchHistoryActivity.this)) {
+                    if (UIUtils.isDarkMode(HistorySearchActivity.this)) {
                         keywordItemText.setTextColor(getResources().getColor(R.color.grey_400)); // 设置文字颜色
                     } else {
                         keywordItemText.setTextColor(Color.BLACK); // 设置文字颜色
@@ -132,7 +123,7 @@ public class SearchHistoryActivity extends AppCompatActivity {
                             + keywordItemData.substring(keywordItemData.indexOf("m20bdown_stime") + "m20bdown_stime".length())
                     ); // 设置数据
                     keywordItemDetailsText.setTextSize(14); // 设置文字大小
-                    if (UIUtils.isDarkMode(SearchHistoryActivity.this)) {
+                    if (UIUtils.isDarkMode(HistorySearchActivity.this)) {
                         keywordItemDetailsText.setTextColor(getResources().getColor(R.color.grey_600)); // 设置文字颜色
                     } else {
                         keywordItemDetailsText.setTextColor(0xff555555); // 设置文字颜色
@@ -144,18 +135,18 @@ public class SearchHistoryActivity extends AppCompatActivity {
                     keywordItem.setOnClickListener(new View.OnClickListener() {
                         @Override
                         public void onClick(View v) {
-                            startActivity(new Intent(SearchHistoryActivity.this, SearchActivity.class).putExtra("keyword", keywordItemData.substring(0, keywordItemData.indexOf("m20bdown_sinde")))); // 打开搜索页
+                            startActivity(new Intent(HistorySearchActivity.this, SearchActivity.class).putExtra("keyword", keywordItemData.substring(0, keywordItemData.indexOf("m20bdown_sinde")))); // 打开搜索页
                         }
                     });
                     keywordItem.setOnLongClickListener(new View.OnLongClickListener() {
                         @Override
                         public boolean onLongClick(View v) {
                             try {
-                                new SearchHistoryUtils().removeKeyword(keywordItemData, SearchHistoryActivity.this); // 执行删除数据
-                                Toast.makeText(SearchHistoryActivity.this, "删除历史记录成功", Toast.LENGTH_SHORT).show(); // 显示成功提示
-                                SearchHistoryActivity.this.recreate(); // 更新界面
+                                new SearchHistoryUtils().removeKeyword(keywordItemData, HistorySearchActivity.this); // 执行删除数据
+                                Toast.makeText(HistorySearchActivity.this, "删除历史记录成功", Toast.LENGTH_SHORT).show(); // 显示成功提示
+                                HistorySearchActivity.this.recreate(); // 更新界面
                             } catch (Exception e) {
-                                Toast.makeText(SearchHistoryActivity.this, "删除历史记录失败，请联系开发者报告问题：" + e.toString(), Toast.LENGTH_SHORT).show(); // 提示失败
+                                Toast.makeText(HistorySearchActivity.this, "删除历史记录失败，请联系开发者报告问题：" + e.toString(), Toast.LENGTH_SHORT).show(); // 提示失败
                                 Log.e("keyword_search_history", e.toString()); // 打印 Log
                             }
                             return true;
@@ -185,18 +176,18 @@ public class SearchHistoryActivity extends AppCompatActivity {
                     keywordItem.setOnClickListener(new View.OnClickListener() {
                         @Override
                         public void onClick(View v) {
-                            startActivity(new Intent(SearchHistoryActivity.this, SearchActivity.class).putExtra("keyword", keywordItemData)); // 打开搜索页
+                            startActivity(new Intent(HistorySearchActivity.this, SearchActivity.class).putExtra("keyword", keywordItemData)); // 打开搜索页
                         }
                     });
                     keywordItem.setOnLongClickListener(new View.OnLongClickListener() {
                         @Override
                         public boolean onLongClick(View v) {
                             try {
-                                new SearchHistoryUtils().removeKeyword(keywordItemData, SearchHistoryActivity.this); // 执行删除数据
-                                Toast.makeText(SearchHistoryActivity.this, "删除历史记录成功", Toast.LENGTH_SHORT).show(); // 显示成功提示
-                                SearchHistoryActivity.this.recreate(); // 更新界面
+                                new SearchHistoryUtils().removeKeyword(keywordItemData, HistorySearchActivity.this); // 执行删除数据
+                                Toast.makeText(HistorySearchActivity.this, "删除历史记录成功", Toast.LENGTH_SHORT).show(); // 显示成功提示
+                                HistorySearchActivity.this.recreate(); // 更新界面
                             } catch (Exception e) {
-                                Toast.makeText(SearchHistoryActivity.this, "删除历史记录失败，请联系开发者报告问题：" + e.toString(), Toast.LENGTH_SHORT).show(); // 提示失败
+                                Toast.makeText(HistorySearchActivity.this, "删除历史记录失败，请联系开发者报告问题：" + e.toString(), Toast.LENGTH_SHORT).show(); // 提示失败
                                 Log.e("keyword_search_history", e.toString()); // 打印 Log
                             }
                             return true;
@@ -214,10 +205,10 @@ public class SearchHistoryActivity extends AppCompatActivity {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
                 AlertDialog.Builder builder;
-                if (UIUtils.isDarkMode(SearchHistoryActivity.this)) {
-                     builder = new AlertDialog.Builder(SearchHistoryActivity.this, R.style.Theme_MaterialComponents_DayNight_Dialog_Alert);
+                if (UIUtils.isDarkMode(HistorySearchActivity.this)) {
+                     builder = new AlertDialog.Builder(HistorySearchActivity.this, R.style.Theme_MaterialComponents_DayNight_Dialog_Alert);
                 } else {
-                     builder = new AlertDialog.Builder(SearchHistoryActivity.this);
+                     builder = new AlertDialog.Builder(HistorySearchActivity.this);
                 }
                 builder.setTitle("清空搜索历史");
                 builder.setMessage("确定要删除所有搜索历史记录吗？");
@@ -225,8 +216,8 @@ public class SearchHistoryActivity extends AppCompatActivity {
                 builder.setPositiveButton("确定", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
-                        new SearchHistoryUtils().clearTable(SearchHistoryActivity.this); // 执行删除操作
-                        Toast.makeText(SearchHistoryActivity.this, "清空搜索历史完成", Toast.LENGTH_SHORT).show();
+                        new SearchHistoryUtils().clearTable(HistorySearchActivity.this); // 执行删除操作
+                        Toast.makeText(HistorySearchActivity.this, "清空搜索历史完成", Toast.LENGTH_SHORT).show();
                         ((TextView) findViewById(R.id.no_search_history)).setVisibility(View.VISIBLE); // 显示无搜索记录
                         ((LinearLayout) findViewById(R.id.search_history_container)).setVisibility(View.GONE); // 隐藏搜索记录
                     }

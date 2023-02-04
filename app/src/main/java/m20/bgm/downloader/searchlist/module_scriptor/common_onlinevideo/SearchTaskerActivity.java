@@ -24,25 +24,18 @@ import com.just.agentweb.WebViewClient;
 import org.xutils.x;
 
 import java.io.IOException;
-import java.net.URLEncoder;
-import java.util.concurrent.TimeUnit;
 
-import m20.bgm.downloader.Config;
 import m20.bgm.downloader.R;
-import m20.bgm.downloader.searchlist.module_scriptor.ModuleOpener;
 import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.scriptor.SearchTaskerInterpreter;
-import m20.bgm.downloader.utils.FileUtils;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import okhttp3.Call;
 import okhttp3.Callback;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
 import okhttp3.Response;
 
-public class SearchResultShowerActivity extends Activity {
+public class SearchTaskerActivity extends Activity {
 
-    private static int $modulePage, $indexPage, $moduleType;
+    private static int $modulePage, $indexPage;
     private static String $modulePath, $keyword, $manifestDomain, $manifestProtocol;
     private static boolean $moduleEnabledPagesMode;
 
@@ -51,11 +44,10 @@ public class SearchResultShowerActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         $indexPage = getIntent().getIntExtra("page", 1);
-        $moduleType = getIntent().getIntExtra("type", SearchTaskerInterpreter.MODULE_TYPE_ASSETS);
         $modulePath = getIntent().getStringExtra("path");
         $keyword = getIntent().getStringExtra("keyword");
 
-        SearchTaskerInterpreter searchTaskerInterpreter = new SearchTaskerInterpreter(this, $moduleType, $modulePath, $keyword, $indexPage);
+        SearchTaskerInterpreter searchTaskerInterpreter = new SearchTaskerInterpreter(this, $modulePath, $keyword, $indexPage);
         $modulePage = searchTaskerInterpreter.getModuleManifest().getConfig().getPages();
         $moduleEnabledPagesMode = searchTaskerInterpreter.getTaskerConfig().getEnabled_pages_mode();
         $manifestDomain = searchTaskerInterpreter.getModuleManifest().getConfig().getDomain();
@@ -75,7 +67,7 @@ public class SearchResultShowerActivity extends Activity {
         call.enqueue(new Callback() {
             @Override
             public void onFailure(Call call, IOException e) {
-                SearchResultShowerActivity.this.runOnUiThread(new Runnable() {
+                SearchTaskerActivity.this.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
                         ((TextView) findViewById(R.id.search_loading)).setText("加载失败：" + e.toString()); // UI interface set loading failed hint.
@@ -86,10 +78,10 @@ public class SearchResultShowerActivity extends Activity {
             @Override
             public void onResponse(Call call, Response response) throws IOException {
                 String data = response.body().string();
-                SearchResultShowerActivity.this.runOnUiThread(new Runnable() {
+                SearchTaskerActivity.this.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        AgentWeb agentWeb = AgentWeb.with(SearchResultShowerActivity.this)
+                        AgentWeb agentWeb = AgentWeb.with(SearchTaskerActivity.this)
                                 .setAgentWebParent((LinearLayout) findViewById(R.id.view_agentweb), new LinearLayout.LayoutParams(-1, -1))
                                 .useDefaultIndicator()
                                 .setWebViewClient(mWebViewClient)
@@ -123,7 +115,7 @@ public class SearchResultShowerActivity extends Activity {
             view.evaluateJavascript(SearchTaskerInterpreter.TASKER_CHECK_DATA_RESULTS, new ValueCallback<String>() {
                 @Override
                 public void onReceiveValue(String value) {
-                    runInterpreter(SearchResultShowerActivity.this, value, view);
+                    runInterpreter(SearchTaskerActivity.this, value, view);
                 }
             });
 
@@ -205,7 +197,6 @@ public class SearchResultShowerActivity extends Activity {
                             .putExtra("item_name", result[0])
                             .putExtra("item_image", result[1])
                             .putExtra("item_introduce", result[3])
-                            .putExtra("type", $moduleType)
                             .putExtra("path", $modulePath)
                             .putExtra("domain", $manifestDomain)
                             .putExtra("protocol", $manifestProtocol));
@@ -214,7 +205,6 @@ public class SearchResultShowerActivity extends Activity {
                     activity.startActivity(new Intent(activity, ContentPlayerActivity.class)
                             .putExtra("play_url", result[2])
                             .putExtra("path", $modulePath)
-                            .putExtra("type", $moduleType)
                             .putExtra("two_page", 1));
                 }
             }
@@ -282,7 +272,7 @@ public class SearchResultShowerActivity extends Activity {
             button.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    activity.startActivity(new Intent(activity, SearchResultShowerActivity.class).putExtra("type", $moduleType).putExtra("path", $modulePath).putExtra("keyword", $keyword).putExtra("page", $indexPage + 1).putExtra("module_type", "assets"));
+                    activity.startActivity(new Intent(activity, SearchTaskerActivity.class).putExtra("path", $modulePath).putExtra("keyword", $keyword).putExtra("page", $indexPage + 1).putExtra("module_type", "assets"));
                     activity.finish(); // 关闭当前页
                 }
             });

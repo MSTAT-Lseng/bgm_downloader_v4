@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:id="@+id/main_frame"
-    tools:context=".searchlist.module_scriptor.common_onlinevideo.SearchResultShowerActivity">
+    tools:context=".searchlist.module_scriptor.common_onlinevideo.SearchTaskerActivity">
 
     <!--标题栏样式-->
     <androidx.appcompat.widget.Toolbar

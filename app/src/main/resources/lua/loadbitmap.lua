@@ -1,1 +1,16 @@
-=IAPYthkQWr2DFAH7uAABwAAA5BA10aAGv/rgoQWDRgEn/RhZxVxAYGiIwEAPz+AgHFwAIFw8CYe3iC46BEQ8ChKAOD4uzr9awCA5mYBbZXZsAXbqZ8buKrkWQKTo1Y38kdhRAhMcUlw+KHt4HdwhWup7kpFR1T/cXY+Uu0i1PDi48PLZru/aitbpJwkpnTWq195cSAg2/0JbIzD6ZRqGCl+d87vO7xXQJBpGXLgwbIzrT4GtkXfi1XeAgIAmuplEX4A8K39AEgqpS8GyScYCBa24HHJ/HYHqQGBRwsiTryjrwWIXasNAgPrKM1aR+gRHExYQBhAGCgcTOFTuLpmweVDvdemgEAHyns7p1YA8hf2uJYHFkzQMgKWl948NIbvn8s9GUUG0bKM/jpIEyyOkCDMVp1vGxP+CgloTyMwYRKqxKLqcfjfGJhCNLxbmx0D73+UhC6zqnV3t9brvVRsXneF0onASXmBj3/hYMDlu9m/equ1AJntULmWPI9hn9rysKWuY8pccIQGJs7RF0wAZFlGmw==
+local context=activity or service
+
+local LuaBitmap=luajava.bindClass "com.androlua.LuaBitmap"
+local function loadbitmap(path)
+  if not path:find("^https*://") and not path:find("%.%a%a%a%a?$") then
+    path=path..".png"
+  end
+ if path:find("^https*://") then
+    return LuaBitmap.getHttpBitmap(context,path)
+ elseif not path:find("^/") then
+    return LuaBitmap.getLocalBitmap(context,string.format("%s/%s",luajava.luadir,path))
+ else
+    return LuaBitmap.getLocalBitmap(context,path)
+  end
+end
+return loadbitmap

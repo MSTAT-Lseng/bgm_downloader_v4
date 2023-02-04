@@ -1,19 +1,14 @@
 package m20.bgm.downloader;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
-import androidx.cardview.widget.CardView;
 import androidx.drawerlayout.widget.DrawerLayout;
 
 import android.app.Activity;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.text.TextUtils;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -22,54 +17,22 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import com.androlua.Main;
-import com.androlua.Welcome;
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
-import com.bumptech.glide.request.RequestOptions;
-import com.google.android.flexbox.FlexWrap;
-import com.google.android.flexbox.FlexboxLayout;
 import com.google.android.material.navigation.NavigationView;
-import com.google.gson.Gson;
-import com.youth.banner.Banner;
-import com.youth.banner.adapter.BannerImageAdapter;
-import com.youth.banner.holder.BannerImageHolder;
-import com.youth.banner.indicator.CircleIndicator;
-import com.youth.banner.listener.OnBannerListener;
 
-import org.jsoup.Jsoup;
-import org.xutils.x;
-
-import java.io.IOException;
-import java.util.Calendar;
-import java.util.Objects;
-
-import m20.bgm.downloader.activities.PictureSearchBangumiActivity;
-import m20.bgm.downloader.activities.SearchHistoryActivity;
+import m20.bgm.downloader.activities.PicBgmFinderActivity;
+import m20.bgm.downloader.activities.HistorySearchActivity;
 import m20.bgm.downloader.activities.TVConnectActivity;
-import m20.bgm.downloader.activities.WaitingWatchActivity;
+import m20.bgm.downloader.activities.LaterSeeActivity;
 import m20.bgm.downloader.settings.MainSettingsActivity;
-import m20.bgm.downloader.settings.SettingsInfo;
 import m20.bgm.downloader.utils.ApplicationCheck;
-import m20.bgm.downloader.utils.CollectionUtils;
-import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.MainSearchlistUtils;
 import m20.bgm.downloader.utils.MainUserGuidelineShower;
 import m20.bgm.downloader.utils.UIUtils;
-import m20.bgm.downloader.utils.banner.BannerClickAction;
-import m20.bgm.downloader.utils.banner.BannerDataBean;
 import m20.bgm.downloader.utils.banner.MainBannerShower;
-import m20.bgm.downloader.utils.calendar.BgmCalendarJSONUtils;
 import m20.bgm.downloader.utils.calendar.BgmCalendarShower;
 import m20.bgm.downloader.utils.mainpage_top_hint.MainpageTopHintInfoGet;
 import m20.bgm.downloader.utils.notice.WebNoticeUtils;
-import okhttp3.Call;
-import okhttp3.Callback;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.Response;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -139,15 +102,15 @@ public class MainActivity extends AppCompatActivity {
         // 使用教程
         setViewClickStartActivity(findViewById(R.id.main_tutorials), new Intent(this, BrowserActivity.class).putExtra("title", "使用教程").putExtra("url", "http://b.mstat.top/forum/?tid=12"), this);
         // 稍后再看
-        setViewClickStartActivity(findViewById(R.id.main_wating_watch), new Intent(this, WaitingWatchActivity.class), this);
+        setViewClickStartActivity(findViewById(R.id.main_wating_watch), new Intent(this, LaterSeeActivity.class), this);
         // 跳转关于界面
         setViewClickStartActivity(findViewById(R.id.main_about_app), new Intent(this, AboutActivity.class), this);
         // 以图搜番
-        setViewClickStartActivity(findViewById(R.id.main_picture_search_bangumi), new Intent(this, PictureSearchBangumiActivity.class), this);
+        setViewClickStartActivity(findViewById(R.id.main_picture_search_bangumi), new Intent(this, PicBgmFinderActivity.class), this);
         // 进入收藏页面
         setViewClickStartActivity(findViewById(R.id.main_collection), new Intent(this, CollectionActivity.class), this);
         // 跳转搜索历史
-        setViewClickStartActivity(findViewById(R.id.main_search_history), new Intent(this, SearchHistoryActivity.class), this);
+        setViewClickStartActivity(findViewById(R.id.main_search_history), new Intent(this, HistorySearchActivity.class), this);
         // 跳转到设置页
         setViewClickStartActivity(findViewById(R.id.main_settings), new Intent(this, MainSettingsActivity.class), this);
 

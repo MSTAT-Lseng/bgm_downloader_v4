@@ -1,1 +1,676 @@
-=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
+local require=require
+local luajava = luajava
+local table=require "table"
+luajava.ids=luajava.ids or {id=0x7f000000}
+local ids = luajava.ids
+local _G=_G
+local insert = table.insert
+local new = luajava.new
+local bindClass = luajava.bindClass
+--local ids={}
+local ltrs={}
+local type=type
+local context=activity or service
+
+local ViewGroup=bindClass("android.view.ViewGroup")
+local String=bindClass("java.lang.String")
+local Gravity=bindClass("android.view.Gravity")
+local OnClickListener=bindClass("android.view.View$OnClickListener")
+local TypedValue=luajava.bindClass("android.util.TypedValue")
+local BitmapDrawable=luajava.bindClass("android.graphics.drawable.BitmapDrawable")
+local LuaDrawable=luajava.bindClass "com.androlua.LuaDrawable"
+local LuaBitmapDrawable=luajava.bindClass "com.androlua.LuaBitmapDrawable"
+local LuaAdapter=luajava.bindClass "com.androlua.LuaAdapter"
+local ArrayListAdapter=bindClass("android.widget.ArrayListAdapter")
+local ArrayPageAdapter=bindClass("android.widget.ArrayPageAdapter")
+local AdapterView=bindClass("android.widget.AdapterView")
+local ScaleType=bindClass("android.widget.ImageView$ScaleType")
+local TruncateAt=bindClass("android.text.TextUtils$TruncateAt")
+local scaleTypes=ScaleType.values()
+local android_R=bindClass("android.R")
+android={R=android_R}
+
+local Context=bindClass "android.content.Context"
+local DisplayMetrics=bindClass "android.util.DisplayMetrics"
+
+local wm =context.getSystemService(Context.WINDOW_SERVICE);
+local outMetrics = DisplayMetrics();
+wm.getDefaultDisplay().getMetrics(outMetrics);
+local W = outMetrics.widthPixels;
+local H = outMetrics.heightPixels;
+
+local function alyloader(path)
+  local alypath=package.path:gsub("%.lua;",".aly;")
+  local path,msg=package.searchpath(path,alypath)
+  if msg then
+    return msg
+  end
+  local f=io.open(path)
+  local s=f:read("*a")
+  f:close()
+  if string.sub(s,1,4)=="\27Lua" then
+    return assert(loadfile(path)),path
+  else
+    --return assert(loadstring("return "..s, path:match("[^/]+/[^/]+$"),"bt")),path
+    local f,st=loadstring("return "..s, path:match("[^/]+/[^/]+$"),"bt")
+    if st then
+      error(st:gsub("%b[]",path,1),0)
+    end
+    return f,st
+  end
+end
+table.insert(package.searchers,alyloader)
+
+
+local dm=context.getResources().getDisplayMetrics()
+local id=0x7f000000
+local toint={
+  --android:drawingCacheQuality
+  auto=0,
+  low=1,
+  high=2,
+
+  --android:importantForAccessibility
+  auto=0,
+  yes=1,
+  no=2,
+
+  --android:layerType
+  none=0,
+  software=1,
+  hardware=2,
+
+  --android:layoutDirection
+  ltr=0,
+  rtl=1,
+  inherit=2,
+  locale=3,
+
+  --android:scrollbarStyle
+  insideOverlay=0x0,
+  insideInset=0x01000000,
+  outsideOverlay=0x02000000,
+  outsideInset=0x03000000,
+
+  --android:visibility
+  visible=0,
+  invisible=4,
+  gone=8,
+
+  wrap_content=-2,
+  fill_parent=-1,
+  match_parent=-1,
+  wrap=-2,
+  fill=-1,
+  match=-1,
+
+  --android:autoLink
+  none=0x00,
+  web=0x01,
+  email=0x02,
+  phon=0x04,
+  map=0x08,
+  all=0x0f,
+
+  --android:orientation
+  vertical=1,
+  horizontal= 0,
+
+  --android:gravity
+  axis_clip = 8,
+  axis_pull_after = 4,
+  axis_pull_before = 2,
+  axis_specified = 1,
+  axis_x_shift = 0,
+  axis_y_shift = 4,
+  bottom = 80,
+  center = 17,
+  center_horizontal = 1,
+  center_vertical = 16,
+  clip_horizontal = 8,
+  clip_vertical = 128,
+  display_clip_horizontal = 16777216,
+  display_clip_vertical = 268435456,
+  --fill = 119,
+  fill_horizontal = 7,
+  fill_vertical = 112,
+  horizontal_gravity_mask = 7,
+  left = 3,
+  no_gravity = 0,
+  relative_horizontal_gravity_mask = 8388615,
+  relative_layout_direction = 8388608,
+  right = 5,
+  start = 8388611,
+  top = 48,
+  vertical_gravity_mask = 112,
+  ["end"] = 8388613,
+
+  --android:textAlignment
+  inherit=0,
+  gravity=1,
+  textStart=2,
+  textEnd=3,
+  textCenter=4,
+  viewStart=5,
+  viewEnd=6,
+
+  --android:inputType
+  none=0x00000000,
+  text=0x00000001,
+  textCapCharacters=0x00001001,
+  textCapWords=0x00002001,
+  textCapSentences=0x00004001,
+  textAutoCorrect=0x00008001,
+  textAutoComplete=0x00010001,
+  textMultiLine=0x00020001,
+  textImeMultiLine=0x00040001,
+  textNoSuggestions=0x00080001,
+  textUri=0x00000011,
+  textEmailAddress=0x00000021,
+  textEmailSubject=0x00000031,
+  textShortMessage=0x00000041,
+  textLongMessage=0x00000051,
+  textPersonName=0x00000061,
+  textPostalAddress=0x00000071,
+  textPassword=0x00000081,
+  textVisiblePassword=0x00000091,
+  textWebEditText=0x000000a1,
+  textFilter=0x000000b1,
+  textPhonetic=0x000000c1,
+  textWebEmailAddress=0x000000d1,
+  textWebPassword=0x000000e1,
+  number=0x00000002,
+  numberSigned=0x00001002,
+  numberDecimal=0x00002002,
+  numberPassword=0x00000012,
+  phone=0x00000003,
+  datetime=0x00000004,
+  date=0x00000014,
+  time=0x00000024,
+
+  --android:imeOptions
+  normal=0x00000000,
+  actionUnspecified=0x00000000,
+  actionNone=0x00000001,
+  actionGo=0x00000002,
+  actionSearch=0x00000003,
+  actionSend=0x00000004,
+  actionNext=0x00000005,
+  actionDone=0x00000006,
+  actionPrevious=0x00000007,
+  flagNoFullscreen=0x2000000,
+  flagNavigatePrevious=0x4000000,
+  flagNavigateNext=0x8000000,
+  flagNoExtractUi=0x10000000,
+  flagNoAccessoryAction=0x20000000,
+  flagNoEnterAction=0x40000000,
+  flagForceAscii=0x80000000,
+
+}
+
+local scaleType={
+  --android:scaleType
+  matrix=0,
+  fitXY=1,
+  fitStart=2,
+  fitCenter=3,
+  fitEnd=4,
+  center=5,
+  centerCrop=6,
+  centerInside=7,
+}
+
+
+local rules={
+  layout_above=2,
+  layout_alignBaseline=4,
+  layout_alignBottom=8,
+  layout_alignEnd=19,
+  layout_alignLeft=5,
+  layout_alignParentBottom=12,
+  layout_alignParentEnd=21,
+  layout_alignParentLeft=9,
+  layout_alignParentRight=11,
+  layout_alignParentStart=20,
+  layout_alignParentTop=10,
+  layout_alignRight=7,
+  layout_alignStart=18,
+  layout_alignTop=6,
+  layout_alignWithParentIfMissing=0,
+  layout_below=3,
+  layout_centerHorizontal=14,
+  layout_centerInParent=13,
+  layout_centerVertical=15,
+  layout_toEndOf=17,
+  layout_toLeftOf=0,
+  layout_toRightOf=1,
+  layout_toStartOf=16
+}
+
+
+local types={
+  px=0,
+  dp=1,
+  sp=2,
+  pt=3,
+  ["in"]=4,
+  mm=5
+}
+
+local function checkType(v)
+  local n,ty=string.match(v,"^(%-?[%.%d]+)(%a%a)$")
+  return tonumber(n),types[ty]
+end
+
+local function checkPercent(v)
+  local n,ty=string.match(v,"^(%-?[%.%d]+)%%([wh])$")
+  if ty==nil then
+    return nil
+  elseif ty=="w" then
+    return tonumber(n)*W/100
+  elseif ty=="h" then
+    return tonumber(n)*H/100
+  end
+end
+
+
+local function split(s,t)
+  local idx=1
+  local l=#s
+  return function()
+    local i=s:find(t,idx)
+    if idx>=l then
+      return nil
+    end
+    if i==nil then
+      i=l+1
+    end
+    local sub=s:sub(idx,i-1)
+    idx=i+1
+    return sub
+  end
+end
+local function checkint(s)
+  local ret=0
+  for n in split(s,"|") do
+    if toint[n] then
+      ret=ret | toint[n]
+    else
+      return nil
+    end
+  end
+  return ret
+end
+
+
+
+local function checkNumber(var)
+  if type(var) == "string" then
+    if var=="true" then
+      return true
+    elseif var=="false" then
+      return false
+    end
+
+    if toint[var] then
+      return toint[var]
+    end
+
+    local p=checkPercent(var)
+    if p then
+      return p
+    end
+
+    local i=checkint(var)
+    if i then
+      return i
+    end
+
+    local h=string.match(var,"^#(%x+)$")
+    if h then
+      local c=tonumber(h,16)
+      if c then
+        if #h<=6 then
+          return c-0x1000000
+        elseif #h<=8 then
+          if c>0x7fffffff then
+            return c-0x100000000
+          else
+            return c
+          end
+        end
+      end
+    end
+
+    local n,ty=checkType(var)
+    if ty then
+      return TypedValue.applyDimension(ty,n,dm)
+    end
+  end
+  -- return var
+end
+
+local function checkValue(var)
+  return tonumber(var) or checkNumber(var) or var
+end
+
+local function checkValues(...)
+  local vars={...}
+  for n=1,#vars do
+    vars[n]=checkValue(vars[n])
+  end
+  return unpack(vars)
+end
+
+local function getattr(s)
+  return android_R.attr[s]
+end
+
+local function checkattr(s)
+  local e,s=pcall(getattr,s)
+  if e then
+    return s
+  end
+  return nil
+end
+
+local function getIdentifier(name)
+  return context.getResources().getIdentifier(name,null,null)
+end
+
+local function dump2 (t)
+  local _t={}
+  table.insert(_t,tostring(t))
+  table.insert(_t,"\t{")
+  for k,v in pairs(t) do
+    if type(v)=="table" then
+      table.insert(_t,"\t\t"..tostring(k).."={"..tostring(v[1]).." ...}")
+    else
+      table.insert(_t,"\t\t"..tostring(k).."="..tostring(v))
+    end
+  end
+  table.insert(_t,"\t}")
+  t=table.concat(_t,"\n")
+  return t
+end
+
+local ver = luajava.bindClass("android.os.Build").VERSION.SDK_INT;
+local function setBackground(view,bg)
+  if ver<16 then
+    view.setBackgroundDrawable(bg)
+  else
+    view.setBackground(bg)
+  end
+end
+
+local function setattribute(root,view,params,k,v,ids)
+  if k=="layout_x" then
+    params.x=checkValue(v)
+  elseif k=="layout_y" then
+    params.y=checkValue(v)
+  elseif k=="layout_weight" then
+    params.weight=checkValue(v)
+  elseif k=="layout_gravity" then
+    params.gravity=checkValue(v)
+  elseif k=="layout_marginStart" then
+    params.setMarginStart(checkValue(v))
+  elseif k=="layout_marginEnd" then
+    params.setMarginEnd(checkValue(v))
+  elseif rules[k] and (v==true or v=="true") then
+    params.addRule(rules[k])
+  elseif rules[k] then
+    params.addRule(rules[k],ids[v])
+  elseif k=="items" then --创建列表项目
+    if type(v)=="table" then
+      if view.adapter then
+        view.adapter.addAll(v)
+      else
+        local adapter=ArrayListAdapter(context,android_R.layout.simple_list_item_1, String(v))
+        view.setAdapter(adapter)
+      end
+    elseif type(v)=="function" then
+      if view.adapter then
+        view.adapter.addAll(v())
+      else
+        local adapter=ArrayListAdapter(context,android_R.layout.simple_list_item_1, String(v()))
+        view.setAdapter(adapter)
+      end
+    elseif type(v)=="string" then
+      local v=rawget(root,v) or rawget(_G,v)
+      if view.adapter then
+        view.adapter.addAll(v())
+      else
+        local adapter=ArrayListAdapter(context,android_R.layout.simple_list_item_1, String(v()))
+        view.setAdapter(adapter)
+      end
+    end
+  elseif k=="pages" and type(v)=="table" then --创建页项目
+    local ps={}
+    for n,o in ipairs(v) do
+      local tp=type(o)
+      if tp=="string" or tp=="table" then
+        table.insert(ps,loadlayout(o,root))
+      else
+        table.insert(ps,o)
+      end
+    end
+    local adapter=ArrayPageAdapter(View(ps))
+    view.setAdapter(adapter)
+  elseif k=="textSize" then
+    if tonumber(v) then
+      view.setTextSize(tonumber(v))
+    elseif type(v)=="string" then
+      local n,ty=checkType(v)
+      if ty then
+        view.setTextSize(ty,n)
+      else
+        view.setTextSize(v)
+      end
+    else
+      view.setTextSize(v)
+    end
+  elseif k=="textAppearance" then
+    view.setTextAppearance(context,checkattr(v))
+  elseif k=="ellipsize" then
+    view.setEllipsize(TruncateAt[string.upper(v)])
+  elseif k=="url" then
+    view.loadUrl(url)
+  elseif k=="src" then
+    if v:find("^%?") then
+      view.setImageResource(getIdentifier(v:sub(2,-1)))
+    elseif v:find("^https?://") then
+      task([[require "import" url=... return loadbitmap(url)]],v,function(bmp)view.setImageBitmap(bmp)end)
+    else
+      view.setImageBitmap(loadbitmap(v))
+    end
+  elseif k=="scaleType" then
+    view.setScaleType(scaleTypes[scaleType[v]])
+  elseif k=="background" then
+    if type(v)=="string" then
+      if v:find("^%?") then
+        view.setBackgroundResource(getIdentifier(v:sub(2,-1)))
+      elseif v:find("^#") then
+        view.setBackgroundColor(checkNumber(v))
+      elseif rawget(root,v) or rawget(_G,v) then
+        v=rawget(root,v) or rawget(_G,v)
+        if type(v)=="function" then
+          setBackground(view,LuaDrawable(v))
+        elseif type(v)=="userdata" then
+          setBackground(view,v)
+        end
+      else
+        if (not v:find("^/")) and luadir then
+          v=luadir..v
+        end
+        if v:find("%.9%.png") then
+          setBackground(view,NineBitmapDrawable(loadbitmap(v)))
+        else
+          setBackground(view,LuaBitmapDrawable(context,v))
+        end
+      end
+    elseif type(v)=="userdata" then
+      setBackground(view,v)
+    elseif type(v)=="number" then
+      setBackground(view,v)
+    end
+  elseif k=="onClick" then --设置onClick事件接口
+    local listener
+    if type(v)=="function" then
+      listener=OnClickListener{onClick=v}
+    elseif type(v)=="userdata" then
+      listener=v
+    elseif type(v)=="string" then
+      if ltrs[v] then
+        listener=ltrs[v]
+      else
+        local l=rawget(root,v) or rawget(_G,v)
+        if type(l)=="function" then
+          listener=OnClickListener{onClick=l}
+        elseif type(l)=="userdata" then
+          listener=l
+        else
+          listener=OnClickListener{onClick=function(a)(root[v] or _G[v])(a)end}
+        end
+        ltrs[v]=listener
+      end
+    end
+    view.setOnClickListener(listener)
+  elseif k=="password" and (v=="true" or v==true) then
+    view.setInputType(0x81)
+  elseif type(k)=="string" and not(k:find("layout_")) and not(k:find("padding")) and k~="style" then --设置属性
+    k=string.gsub(k,"^(%w)",function(s)return string.upper(s)end)
+    if k=="Text" or k=="Title" or k=="Subtitle" then
+      view["set"..k](v)
+    elseif not k:find("^On") and not k:find("^Tag") and type(v)=="table" then
+      view["set"..k](checkValues(unpack(v)))
+    else
+      view["set"..k](checkValue(v))
+    end
+  end
+end
+
+local function copytable(f,t,b)
+  for k,v in pairs(f) do
+    if k==1 then
+    elseif b or t[k]==nil then
+      t[k]=v
+    end
+  end
+end
+
+
+local function setstyle(c,t,root,view,params,ids)
+  local mt=getmetatable(t)
+  if not mt or not mt.__index then
+    return
+    end
+  local m=mt.__index
+  if c[m] then
+    return
+    end
+  c[m]=true
+  for k,v in pairs(m) do
+    if not rawget(c,k) then
+      pcall(setattribute,root,view,params,k,v,ids)
+    end
+    c[k]=true
+  end
+  setstyle(c,m,root,view,params,ids)
+end
+
+
+local function loadlayout(t,root,group)
+  if type(t)=="string" then
+    t=require(t)
+  elseif type(t)~="table" then
+    error(string.format("loadlayout error: Fist value Must be a table, checked import layout.",0))
+    end
+  root=root or _G
+  local view,style
+
+  if t.style then
+    if t.style:find("^%?") then
+      style=getIdentifier(t.style:sub(2,-1))
+    else
+      local st,sty=pcall(require,t.style)
+      if st then
+        --copytable(sty,t)
+        setmetatable(t,{__index=sty})
+      else
+        style=checkattr(t.style)
+      end
+    end
+  end
+  if not t[1] then
+    error(string.format("loadlayout error: Fist value Must be a Class, checked import package.\n\tat %s",dump2(t)),0)
+  end
+
+  if style then
+    view = t[1](context,nil,style)
+  else
+    view = t[1](context) --创建view
+  end
+
+  local params=ViewGroup.LayoutParams(checkValue(t.layout_width) or -2,checkValue(t.layout_height) or -2) --设置layout属性
+  if group then
+    params=group.LayoutParams(params)
+  end
+
+  --设置layout_margin属性
+  if t.layout_margin or t.layout_marginStart or t.layout_marginEnd or t.layout_marginLeft or t.layout_marginTop or t.layout_marginRight or t.layout_marginBottom then
+    params.setMargins(checkValues( t.layout_marginLeft or t.layout_margin or 0,t.layout_marginTop or t.layout_margin or 0,t.layout_marginRight or t.layout_margin or 0,t.layout_marginBottom or t.layout_margin or 0))
+  end
+
+  --设置padding属性
+  if t.padding and type(t.padding)=="table" then
+    view.setPadding(checkValues(unpack(t.padding)))
+  elseif t.padding or t.paddingLeft or t.paddingTop or t.paddingRight or t.paddingBottom then
+    view.setPadding(checkValues(t.paddingLeft or t.padding or 0, t.paddingTop or t.padding or 0, t.paddingRight or t.padding or 0, t.paddingBottom or t.padding or 0))
+  end
+  if t.paddingStart or t.paddingEnd then
+    view.setPaddingRelative(checkValues(t.paddingStart or t.padding or 0, t.paddingTop or t.padding or 0, t.paddingEnd or t.padding or 0, t.paddingBottom or t.padding or 0))
+  end
+
+  local c={}
+  setmetatable(c,{__index=t})
+  setstyle(c,t,root,view,params,ids)
+
+  for k,v in pairs(t) do
+    if tonumber(k) and (type(v)=="table" or type(v)=="string") then --创建子view
+      if luajava.instanceof(view,AdapterView) then
+        if type(v)=="string" then
+          v=require(v)
+        end
+        view.adapter=LuaAdapter(context,v)
+      else
+        view.addView(loadlayout(v,root,t[1]))
+      end
+    elseif k=="id" then --创建view的全局变量
+      rawset(root,v,view)
+      local id=ids.id
+      ids.id=ids.id+1
+      view.setId(id)
+      ids[v]=id
+
+    else
+      local e,s=pcall(setattribute,root,view,params,k,v,ids)
+      if not e then
+        local _,i=s:find(":%d+:")
+        s=s:sub(i or 1,-1)
+        local t,du=pcall(dump2,t)
+        print(string.format("loadlayout error %s \n\tat %s\n\tat  key=%s value=%s\n\tat %s",s,view.toString(),k,v,du or ""),0)
+      end
+    end
+  end
+
+  --if group then
+  --group.addView(view,params)
+  --else
+  view.setLayoutParams(params)
+  return view
+  --end
+end
+
+
+return loadlayout
+

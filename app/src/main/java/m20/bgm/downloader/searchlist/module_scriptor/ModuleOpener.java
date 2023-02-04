@@ -11,7 +11,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 
-import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.SearchResultShowerActivity;
+import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.SearchTaskerActivity;
 import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.scriptor.SearchTaskerInterpreter;
 import m20.bgm.downloader.searchlist.module_scriptor.module_opener.ManifestJSONParser;
 
@@ -43,7 +43,7 @@ public class ModuleOpener {
         int modulePageTag = manifestJSONParsers.getConfig().getDefault_page_tag(); // 获取默认模块页面下标
 
         if (moduleType.equals("common-onlinevideo")) {
-            activity.startActivity(new Intent(activity, SearchResultShowerActivity.class).putExtra("type", SearchTaskerInterpreter.MODULE_TYPE_ASSETS).putExtra("page", modulePageTag).putExtra("keyword", keyword).putExtra("path", module_name));
+            activity.startActivity(new Intent(activity, SearchTaskerActivity.class).putExtra("page", modulePageTag).putExtra("keyword", keyword).putExtra("path", module_name));
         }
 
         return SUCCESSFUL;

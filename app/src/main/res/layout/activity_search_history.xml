@@ -6,7 +6,7 @@
     android:id="@+id/main_frame"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".activities.SearchHistoryActivity">
+    tools:context=".activities.HistorySearchActivity">
 
     <!--标题栏样式-->
     <androidx.appcompat.widget.Toolbar

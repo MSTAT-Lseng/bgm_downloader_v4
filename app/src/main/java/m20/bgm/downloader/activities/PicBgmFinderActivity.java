@@ -17,7 +17,7 @@ import com.just.agentweb.WebViewClient;
 
 import m20.bgm.downloader.R;
 
-public class PictureSearchBangumiActivity extends Activity {
+public class PicBgmFinderActivity extends Activity {
 
     AgentWeb agentWeb;
 

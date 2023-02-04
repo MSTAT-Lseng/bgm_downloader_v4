@@ -8,7 +8,6 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.CompoundButton;
 import android.widget.LinearLayout;
-import android.widget.RadioGroup;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -19,9 +18,7 @@ import androidx.appcompat.widget.Toolbar;
 
 import m20.bgm.downloader.Config;
 import m20.bgm.downloader.R;
-import m20.bgm.downloader.activities.SearchHistoryActivity;
 import m20.bgm.downloader.utils.ApplicationCheck;
-import m20.bgm.downloader.utils.SearchHistoryUtils;
 import m20.bgm.downloader.utils.UIUtils;
 
 public class MainSettingsActivity extends Activity {

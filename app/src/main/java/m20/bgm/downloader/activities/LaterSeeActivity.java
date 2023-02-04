@@ -26,13 +26,11 @@ import m20.bgm.downloader.searchlist.OCOCViewActivity;
 import m20.bgm.downloader.searchlist.YanetflixViewActivity;
 import m20.bgm.downloader.searchlist.YhdmpViewActivity;
 import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.ContentPlayerActivity;
-import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.DetailsBrowseActivity;
-import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.scriptor.SearchTaskerInterpreter;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.WaitingWatchUtils;
 import m20.bgm.downloader.utils.db.WaitingWatchDatabaseHelper;
 
-public class WaitingWatchActivity extends Activity {
+public class LaterSeeActivity extends Activity {
 
     private int showWaitingState = 0;
 
@@ -66,7 +64,7 @@ public class WaitingWatchActivity extends Activity {
 
                     LinearLayout itemHrLinear = new LinearLayout(this); // 条目分隔线
                     itemHrLinear.setMinimumHeight(1);
-                    if (UIUtils.isDarkMode(WaitingWatchActivity.this)) {
+                    if (UIUtils.isDarkMode(LaterSeeActivity.this)) {
                         itemHrLinear.setBackgroundColor(getResources().getColor(R.color.grey_800)); // 设置背景
                     } else {
                         itemHrLinear.setBackgroundColor(getResources().getColor(R.color.grey_300)); // 设置背景
@@ -75,7 +73,7 @@ public class WaitingWatchActivity extends Activity {
                     TextView keywordItemText = new TextView(this);
                     keywordItemText.setText(WaitingWatchUtils.getWWCFormatResult(keywordItemData, "name")); // 设置数据
                     keywordItemText.setTextSize(16); // 设置文字大小
-                    if (UIUtils.isDarkMode(WaitingWatchActivity.this)) {
+                    if (UIUtils.isDarkMode(LaterSeeActivity.this)) {
                         keywordItemText.setTextColor(getResources().getColor(R.color.grey_400)); // 设置文字颜色
                     } else {
                         keywordItemText.setTextColor(Color.BLACK); // 设置文字颜色
@@ -85,7 +83,7 @@ public class WaitingWatchActivity extends Activity {
                     TextView keywordItemDetailsText = new TextView(this);
                     keywordItemDetailsText.setText(WaitingWatchUtils.getWWCFormatResult(keywordItemData, "si")); // 设置数据
                     keywordItemDetailsText.setTextSize(14); // 设置文字大小
-                    if (UIUtils.isDarkMode(WaitingWatchActivity.this)) {
+                    if (UIUtils.isDarkMode(LaterSeeActivity.this)) {
                         keywordItemDetailsText.setTextColor(getResources().getColor(R.color.grey_600)); // 设置文字颜色
                     } else {
                         keywordItemDetailsText.setTextColor(0xff555555); // 设置文字颜色
@@ -99,60 +97,56 @@ public class WaitingWatchActivity extends Activity {
                         public void onClick(View v) {
                             switch (WaitingWatchUtils.getWWCFormatResult(keywordItemData, "si")) {
                                 case "嘶哩嘶哩":
-                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "silisili").putExtra("type", SearchTaskerInterpreter.MODULE_TYPE_ASSETS)); // 打开剧集页面
+                                    startActivity(new Intent(LaterSeeActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "silisili")); // 打开剧集页面
                                     break;
                                 case "樱花动漫":
-                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "imomoe").putExtra("type", SearchTaskerInterpreter.MODULE_TYPE_ASSETS)); // 打开剧集页面
+                                    startActivity(new Intent(LaterSeeActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "imomoe")); // 打开剧集页面
                                     break;
                                 case "AGE 动漫":
-                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "agefans").putExtra("type", SearchTaskerInterpreter.MODULE_TYPE_ASSETS)); // 打开剧集页面
+                                    startActivity(new Intent(LaterSeeActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "agefans")); // 打开剧集页面
                                     break;
                                 case "奇米奇米":
-                                    startActivity(new Intent(WaitingWatchActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("module_name", "qimiqimi").putExtra("module_type", "{PARAM_JS_CODE}" + "setInterval(function(){\n" +
-                                            "    if (typeof MacPlayer.PlayUrl === 'undefined') {} else {" +
-                                            "window.location.href = '/qimiqimidz/index.php?url=' + MacPlayer.PlayUrl;" +
-                                            "}" +
-                                            "}, 500);")); // 打开剧集页面
+                                    startActivity(new Intent(LaterSeeActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "qimiqimi")); // 打开剧集页面
                                     break;
                                 case "漫岛TV":
-                                    startActivity(new Intent(WaitingWatchActivity.this, MandaoTViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    startActivity(new Intent(LaterSeeActivity.this, MandaoTViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "风车动漫":
-                                    Toast.makeText(WaitingWatchActivity.this, "该搜索源已被废弃，无法查看", Toast.LENGTH_SHORT).show();
+                                    Toast.makeText(LaterSeeActivity.this, "该搜索源已被废弃，无法查看", Toast.LENGTH_SHORT).show();
                                     // startActivity(new Intent(WaitingWatchActivity.this, FengchedmViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "动漫岛":
-                                    startActivity(new Intent(WaitingWatchActivity.this, Dmd55ViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    startActivity(new Intent(LaterSeeActivity.this, Dmd55ViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "EnliEnli":
-                                    Toast.makeText(WaitingWatchActivity.this, "该搜索源已被废弃，无法查看", Toast.LENGTH_SHORT).show();
+                                    Toast.makeText(LaterSeeActivity.this, "该搜索源已被废弃，无法查看", Toast.LENGTH_SHORT).show();
                                     // startActivity(new Intent(WaitingWatchActivity.this, EnliEnliDetailsActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "哈哩哈哩":
-                                    startActivity(new Intent(WaitingWatchActivity.this, HaliHaliViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    startActivity(new Intent(LaterSeeActivity.this, HaliHaliViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "Dfys6":
-                                    startActivity(new Intent(WaitingWatchActivity.this, Dfys6ViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    startActivity(new Intent(LaterSeeActivity.this, Dfys6ViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "233动漫网":
                                     // 该搜索源已经废弃
-                                    Toast.makeText(WaitingWatchActivity.this, "该搜索源已被废弃，无法查看", Toast.LENGTH_SHORT).show();
+                                    Toast.makeText(LaterSeeActivity.this, "该搜索源已被废弃，无法查看", Toast.LENGTH_SHORT).show();
                                     // startActivity(new Intent(WaitingWatchActivity.this, Dm233ViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "Myself 动漫":
-                                    startActivity(new Intent(WaitingWatchActivity.this, MyselfViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    startActivity(new Intent(LaterSeeActivity.this, MyselfViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "Gimy 剧迷":
-                                    startActivity(new Intent(WaitingWatchActivity.this, GimyJuMiViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    startActivity(new Intent(LaterSeeActivity.this, GimyJuMiViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "Yhdmp":
-                                    startActivity(new Intent(WaitingWatchActivity.this, YhdmpViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    startActivity(new Intent(LaterSeeActivity.this, YhdmpViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "OCOC":
-                                    startActivity(new Intent(WaitingWatchActivity.this, OCOCViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    startActivity(new Intent(LaterSeeActivity.this, OCOCViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "鸭奈飞影视":
-                                    startActivity(new Intent(WaitingWatchActivity.this, YanetflixViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    startActivity(new Intent(LaterSeeActivity.this, YanetflixViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                             }
                         }
@@ -161,11 +155,11 @@ public class WaitingWatchActivity extends Activity {
                         @Override
                         public boolean onLongClick(View v) {
                             try {
-                                new WaitingWatchUtils().removeKeyword(keywordItemData, WaitingWatchActivity.this); // 执行删除数据
-                                Toast.makeText(WaitingWatchActivity.this, "删除稍后再看成功", Toast.LENGTH_SHORT).show(); // 显示成功提示
-                                WaitingWatchActivity.this.recreate(); // 更新界面
+                                new WaitingWatchUtils().removeKeyword(keywordItemData, LaterSeeActivity.this); // 执行删除数据
+                                Toast.makeText(LaterSeeActivity.this, "删除稍后再看成功", Toast.LENGTH_SHORT).show(); // 显示成功提示
+                                LaterSeeActivity.this.recreate(); // 更新界面
                             } catch (Exception e) {
-                                Toast.makeText(WaitingWatchActivity.this, "删除稍后再看失败，请联系开发者报告问题：" + e.toString(), Toast.LENGTH_SHORT).show(); // 提示失败
+                                Toast.makeText(LaterSeeActivity.this, "删除稍后再看失败，请联系开发者报告问题：" + e.toString(), Toast.LENGTH_SHORT).show(); // 提示失败
                                 Log.e("waiting_watch_remove", e.toString()); // 打印 Log
                             }
                             return true;
@@ -176,7 +170,7 @@ public class WaitingWatchActivity extends Activity {
                     ((LinearLayout) findViewById(R.id.waiting_watch_list_container)).addView(itemHrLinear); // 添加分割线
 
                 } catch (Exception e) {
-                    Toast.makeText(WaitingWatchActivity.this, "解析数据时发生错误，请联系开发者报告问题", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(LaterSeeActivity.this, "解析数据时发生错误，请联系开发者报告问题", Toast.LENGTH_SHORT).show();
                     Log.e("waiting_watch_parse", e.toString());
                 }
             }

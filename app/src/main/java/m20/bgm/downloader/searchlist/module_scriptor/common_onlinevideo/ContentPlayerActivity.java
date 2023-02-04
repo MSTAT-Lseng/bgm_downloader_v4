@@ -48,7 +48,7 @@ import okhttp3.Response;
 public class ContentPlayerActivity extends AppCompatActivity {
 
     private static String $path, $videoRecord, $playUrl, $taskedHTML;
-    private static int $moduleType, $onlyTwoPages;
+    private static int $onlyTwoPages;
     public static boolean $trackerHint = false, $isFirstJsLoad;
 
     @Override
@@ -69,7 +69,6 @@ public class ContentPlayerActivity extends AppCompatActivity {
         $isFirstJsLoad = false;
         $playUrl = getIntent().getStringExtra("play_url"); // 获取 URL
         $path = getIntent().getStringExtra("path"); // 获取模块名称
-        $moduleType = getIntent().getIntExtra("type", SearchTaskerInterpreter.MODULE_TYPE_ASSETS); // 获取模块类型
         $onlyTwoPages = getIntent().getIntExtra("two_page", 0); // 是否只有两个页面
 
         AgentWeb agentWeb = AgentWeb.with(ContentPlayerActivity.this)
@@ -134,11 +133,7 @@ public class ContentPlayerActivity extends AppCompatActivity {
 
     private static void loadResponse(Activity activity, String data, AgentWeb agentWeb) {
         // 获取匹配脚本
-        String searchTasker = "";
-        if ($moduleType == SearchTaskerInterpreter.MODULE_TYPE_ASSETS) {
-            // assets 插件形式
-            searchTasker = ModuleOpener.getAssetsStringData(activity, $path, "player_scriptor.js");
-        }
+        String searchTasker = ModuleOpener.getAssetsStringData(activity, $path, "player_scriptor.js");
         // 获取环境脚本
         String moduleScriptor = ModuleOpener.getAssetsStringData_freePath(activity, "module_scriptor/player_scriptor_api.js");
         $taskedHTML = data + "<script>" + moduleScriptor + searchTasker + "</script>";
@@ -159,7 +154,7 @@ public class ContentPlayerActivity extends AppCompatActivity {
 
             // 如果只有两个页面，则需要拓宽一下可以注入代码的页面，匹配的是去掉了get参数和锚点的页面后缀名，如.html，.php等。
             boolean twoPagesExtend = false;
-            if ($onlyTwoPages == 1 && $moduleType == SearchTaskerInterpreter.MODULE_TYPE_ASSETS) {
+            if ($onlyTwoPages == 1) {
                 String extended = ModuleOpener.getAssetsStringData(ContentPlayerActivity.this, $path, "script_extra_extended.txt");
                 if (!extended.equals("disable")) {
                     String[] format = extended.split(",");

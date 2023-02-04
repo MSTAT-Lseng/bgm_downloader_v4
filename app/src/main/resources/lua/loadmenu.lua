@@ -1,1 +1,43 @@
-=IAJxw8VXEVFKkmZdwTospUhKIql44GfAziNm95STxHDyDUK8srLFeBOH5iAqAdm/4BiwwyQpDhSye1Ty7dazZcTnCJ0mUK11kZGYydp8tygP0slScSeXRxsnpc5LW4iRGbu+SGQtVmVoyHKXcaaGoxTfTTmGNSSnBLULBsviWP+7sdDQh4dQYuDa/ZGkHFZTxP9Zqx7MeR/OzsnPaNbPFc09r91XxFfS5RYDf7wxN5+cQFBz9UZ/0+g+j7GUNo4fV9yRAFNzF/4CulWsmhx+C5tejQEFCQ/C55JeACf72+KVUlYCrfBOW5uW0Unt7nJdKCdsbBaJ+EogwYa47TD7CBULqEmrBAcghFOU8bcpHC7QAxTKX4xMJi237cWFXG2I4ZlQLW3tZEJ9XUbg8NqfCLZ+XxNR5v63ueFwxzfM8Es0+BbBEXON6lXNKcAtfF557KHBitxYhgDej1tbAPW4gTudG0/jd5vCvNEaBnsltfZClE+8wayOBL51f55GoGUj2t0+LxyqyLo09nZXVarLwaDgCfknv0lBbrpQcTymmreUUzZRp4wCvkPxjuThnfTpeXX4fp6d9cbTu5wW5Eshl5DtGQcXQay7e4h97865RBjTWCvu5bcDNF+nTosUp8NankB6RcAeC1gffH/2OtcPdztMN25E6UdVR3EVVMefFRKTA9/Vqm5JeNLVVNm1R8O2uLIMIsWIZYL01454FGUWTOmGdy7uc6dfe2VFMa3r4CIr2UM9gF98gi01gAxVEsAv3i6c1ObROMagDlzW7KRFF0jROI15+7LMY4p0V+7thkHIaqPM2f+ziR4CrvQZFz0mUGbDgXhPB3QLLanZNndOUGbWRIAIY3bTjVYmyohURTI2yfhh1xtCiytbFANWgrd2snn7+cqLARTZghvM5ZGkurV1NSWIeiNZN3pIZWbGg0dwiUfUyhQvcLPpzJZ//TcyXFpfw==
+local require=require
+local table=require "table"
+luajava.ids=luajava.ids or {id=0x7f000000}
+local ids = luajava.ids
+local _G=_G
+local insert = table.insert
+local new = luajava.new
+local bindClass = luajava.bindClass
+local LuaDrawable=luajava.bindClass "com.androlua.LuaDrawable"
+local loadbitmap=require "loadbitmap"
+
+local function loadmenu(menu,t,root,n)
+    root=root or _G
+    n=n or 0
+    for k,v in ipairs(t) do
+      local id=ids.id
+      ids.id=ids.id+1
+      if v[1]== MenuItem then
+        local item=menu.add(v.group or 0,id,v.order or 0,v.title)
+        if v.id then
+          rawset(root,v.id,item)
+          ids[v.id]=id
+        end
+        if k<=n then
+        item.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
+        end
+        if v.icon then
+          item.setIcon(BitmapDrawable(loadbitmap(v.icon)))
+        end
+        if v.enabled==false then
+          item.setEnabled(v.enabled)
+        end
+        if v.visible==false then
+          item.setVisible(v.visible)
+        end
+      elseif v[1]== SubMenu then
+        local item=menu.addSubMenu(v.group or 0,id,v.order or 0,v.title)
+        loadmenu(item,v,root)
+      end
+    end
+  end
+  return loadmenu
+

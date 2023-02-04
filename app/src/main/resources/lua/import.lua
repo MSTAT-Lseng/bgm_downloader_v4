@@ -1,1 +1,505 @@
-=IAp7FKfgMFMZxFC9g6oZVmgZx54PlwvrrHKcBYTCwLQoclmRHCycCPnChrctRViJxaDsbBsZC6b8IFgMA0NwcmaymEmVS1CWhG9NDcY1yaTqhWLNIBASZEb2II8U0lJdsKeAKkDmmykyRfkhs67I0PVkD1rQgxIZGLo7NGVL205r97gkCEgApSRQZ2KFhHl3qXFhtgtFFlNU8jqCIQs4kkuGLSYnN/aiaykrekagwViF7t6eB3tUlfiWr6U65c95mD+RP3zMDZpWPEnOGR9dbUMebJmhHBm3xHCLkL3gP9aMy7QmD/ULv/7pbh1MMwdf8O+fABCAKWxFy6fR+A1rMVq6/UdGAwY5vADNUCovkG4hugA9mD0vyjM7e3hRCmLEmBW36/GAsDT7w7Y2Tl3xQ07e97SnZZy5G+9t+evKEy2lhlCdZNYHTMnWremCYQBH1CIlpsZ7TKBZHtmJ31vORd31kVlYc2QbkD/QP29YhaSohrnFxGJ1zzvyuUSOsGq51q+jWqVMIUTpONYVqxXeSTW8mZwbhcNJp3s43NMt+7pskBNhPI6+VcQ4xLzHLTgwsTB+rC6C0vnxaTPpblaEJkGynFKNFjnd0TnohGGZQcrs7xqXALv6Skvz9qxTckN7kZOqySdRqCWe/+2rZNUMpPziMK2NqUDH0I2sF7DVIikw3fPhMVV2J2zXU1mW7ZyGuahiuFDvuSCex6oC4VFykDsdqHi2dIBSqVQWwyj8MY91poR1QNvCUci8XuUWqjoe8FVO68GLI3guqYc9cY4kI1UdyTPROIBoqGyzDyw0r9WuTRlb5iUptYXrdaoFC6QulB1Luo9+Qi3rCpZKqCknc7/nXDpJgmpC7gNcjurMr+Rwuu4cac7qqP+8qAHj75w+PsaXQZ1YSCpy0c5kIWDoHOGVwTsQAvLraV2h7MovaPtWg+md55drnTwmAZq2iqRdKZ5dA9+Y1GeZlMuqnasOZnvkmypdSTAVA52waS42/H8QzcXZJV0AYd4C3eO7I33DqSLvwwiITqTIQnIKoqxUo8rFXBMCG3F5D/BPssBRxB3MRlBayFLHvIiYaQuKCQB9Zqqp14ifBLTG5fkpd6wE4VVgSzUmW5sGotyc0D15TIjds6n4mJXXp0aBGostOFtTwlQ1uPPACyt2v5se6KL8FmVnQYE5z1Bhu877mGwMjCmtMSAq/gJ2DZJLeVJfok0zsPxu+2lb5nujnfzd0G+iS66lcc2TxQusZ3i0QfxkUuVbdCHujWANMOgPIGY//U7PIdd7NnAWlAvSy23NhJTGaM6qUbUuESdi7Ayczsjs3Td60prKwRL94TR98oBLlNKq7fkcEGt/wO8WrLKj4BPDgVByhTHIoaeSfR9kDL2u+rzS/BtulSYK3Wu4eHX6bRZYGPSIQd+YobTQA4e7CJPUXde4PWzWgnJPcnM3iM7RavCEaIbNns6KNuFCJqcUWZ8n9NV+WmmZTEIZMWEC4exGzI5zO7PW0Fl/K5Q5m0OSBOdVWT0mje0Go2uzqbWuCZMn188JW2FEL3di/WbX0z6iur2v2XZBSUkMFvmn8pCOAZMAI0cZL/6AheZpcmNV69CYnNRNfp8qF7GgpW7930GMuVaGXOBWyIDKlD8KOHJJmcZdiF04QqG6Hdh9TUJZjcKd28DGO+LXwt+VjpKxiY3NQFU3+6A6EzXAf3K+UjcuOymTpkfWx/yXDVXWvE5ZBKpNk4LDWOHA03VG3OvY54gaQ2S07dijEIAf4s6L28adypxEzpAotEsT58XsHmTZeBlv66pamQo1odEf81vocJpDMr2XGVPChiGRFya9cquKnic3IeNgWMpf6WfRvt/L8GWA2+3Rppe4g6zHGI/jUuNQLnWFQUps6c6x0OmXf4Ho+0bVzn1soSJ8u31uU4NLaVn4EdvTO0S+1bchBdzIqWRiaT82VyU6Av7UNhJigXkzPquylPa0HOiHUmbmzxs+3v/JzkxpRDBLv36HfhJn2Xrf0hy0TuD57faGxXideBfq3aprdy2iE+iAsYDb2t16b2PaP/A3uv1rIFUiaT3/z+n5qBER+22oIlRSxRz7FIz02vMsJbJeixZ4V16Lzjq3opndTq14GJ/Xr9dJwJd5sfK4ixV7PrYab/1w7OCIy3+WdqfQxbzolP89r5Tfgiz74APVB+wQ+I61/8uQ0VHaq7qA3i/9n9UDPIGmdyP64SXfpEfORWAe1e+R5WTuWUXXEzrxaSpoWppLasbAOa5UL/+ASLy/t2efinlK1h43B6XA7uoMXCdzn5Vu/xa/Uv8Wsq6yr8DCcUe3Et+M4HY5+gdutCo+yLWS68YQRKVx1AStrHzdqb01D6KVdCybdp3P4ysGBsy2Alr2FlG6+Cd2EcERbKcL4JwAVBkIyqcUIpUtCPqRPgaiag8rmuQaRRcuTJHrC+Wmk70EgW5v6dnGaTtMkinegWs88thEk52i85GNdKWmERX0NSkZVhpq+lq7V5yMHY11T+kmNCh58sKJdlDh5c0hk0iqybgZtO47OXvsYtpKjonQmuGfFPDWez8JZ7k8fdVqcxHeSICZZfR3aIyHEYNx7Qo7pUCI/sj9fV8el5vdtfdqHDmc25UXnvfmkppNenVQLA3JgDxx0JIB0SNtYd7hr7glD2gEUzSpY+NmuCF0Ng58sQQWKuhuKOQFpkmmyOExgdi8zvxHVjy+tWRRSHxiIPHI+d47LO7KF6I+JFo+d7lgSPgeyyH2iLfTdwjIT0yToKL3YtQ55aWt5OfMCbxalsUcXjyHTiPBxlb1FrOxsDXa/pikmJ2mkkMb7l0s5jMDEehH8FgP4Hh4rNOChH8cU+4JZJKu4ECwyVCSkczLM/BMg9nU4QwDF8phNpQbnUS05TYYWTN3Bd3P9qgDylmFq6ZOvOqssFfB9Slmpz0ljQxcjdA+5elWzkVP7VNzbBWb8rEjCMbjAeWqb2K33cI3a2V36ZvZpFTY7WN6oFpN/sX1XUFeaC6Ug6mIWd8MvWYmh06eOyF/BBr0k45G7zX0vRY+MRn8Me9ScKrqSdrCNJImHujmUy9SVSclng4pojp2vnRI36nxdGjPxgSs+GYNHj4wqGRoRN2htiSaU/O6Fx80KaqDT23kFb5RoENeHPGwtyUUs0efdNe1fyN3zZod9wwa6iYHcHdnMmnUjRc6+XZCzWHYYEbbB0eKy1qKOoMjUN9wGiB5NMwkHSISoW3HLoZ0MqRorY3+4JAAUVA2v6ebq/JKl/qvydbKy780//+cF2MsxpM5MnAPOuEY0s9ZizO110xMz69sDIaKPUt3NpWP61DYXzomrnyEnD37v5Ea5kVuVojsfkwVDamc5VfRRf4lJkfanNq95Mi3rmqG1EBX2l2uASJT0e+BfXSZ+MfeO+GRCooA9K7NDU7DlDXmy4qh8I4Gr67r2ZCsvyXQT8yRaJUIoiuUXxEsygTvlHjvlgzdozcwAOzTd1Jw31p4H4G7OP1S9RQBVvUknfPHFAu2ezZ0RYah7p+2W1k7Z1/DekivrriUfYebX62V7Dp3LBsbKQyJx+241jQ5fAXj2HFOu+0sqafuSg1ojCeqRjW4CpXhjMrPmnvAoM2uOXkxal1uObRTQLzovRIVBfu2ptDQ1Pv0J9OeSbr2pF7ey78UhB2+7IN6qtYb9KA2tROhaimE5L43J+ioTg7mPZr+u4hOgsNm+JVpLxHqs+z1UKgMtW5B4K5OGkPsiJSfhUpRFyvI6NL3GLPnSH3LnZ36sMo78vG1yLYyWd6pG/4VjC79lK85HjeYLJU5/QtyrUfP+f4bH+C5GDzUILUC7hRRNI4KzGwf+q6NY0+6pWDqvQbYuQ3wTb/TV8+aErp2B/c/iSpWMkfBgjuX3lKjqVy4LxU+JpwfmUG4TSpRVSYooguDmSjvlOes088zRbUgbj4c3KvcMIouY4IkFax3y7Dwn0vgtmj3zAjNpvzmZ8Z4i/CDG0OQju7FHDZDgjb7mKrehn+X34yQOz9m1yL3JRBDFxAVT4IHmd0OHRHZonDZbrVWEi/1W4M0fL7Arjb9QM3YgDfpmX1pB7hYGR9oynIpN8XmfbPBFk9xQlFqE99rB3EBktp0J9MoN8NZRUptWjWGlsDhGNHw+lQBvJFxyAqdXn3q8CSwm1fb4iBAKyyoL8+KaIZ0J1Wgx/iQBfYOvlsZa4gJBLkMLu4KUgGhdxl/sLcoH8gPzPvfzFh5i3npU/2Fx/nTCzUjdjeDdRKcSyTxrrLUY+8hlQfncdrvHhrqsbeM3cjSHdnWSa4SzDNfheTeWJn3ydNDb+W8hrGOb2NUzFd6fwJU9Kp2C0F3AKLPqHlDDm+aZCzY2uzuhYF5uV7g7+QBzHH9GdbflofymdS/L74OHKIBrc9pvNCDTKmStHoMQDz9+/7SYW42KHiQTkLLJmm+e4ELSz+HE6IvHfXvUKoH1PWN9eZFY6bDgwNYefaYwEScX67lxBLlY7vqeAMKfmL0CJHWlvU6n/qW5NuSB4xIcqD+jGlX/vyKqiKSNC4/nz8wqedLtXM/ibt5D/Cv+IZw5z8M/VzahWssEtFUwJClL/LAOUWSUDlRKlptSIQ1B3VG1uPae4cn/woYsrZY8H27JwxXQqRKLWa3SBJATy4sw+M1+EvZ16CrzjSoYGSk0RSAJ9rWTD3tG5RGWkK2LGyM9kfMLSDYWY0EMuRbOycpY2+QWU0yNv6qVG/WwX54yH5dwbfCgbwCvNczc0dESFyEoMRqRMD2dJB+JE5OBVlUokjTBW+6u8/ZbbFjgv56yDol2i32tf98yKhbYKuvWTm6IqNUGS1UrBTShs7hbBdGVmk5c1o7/nF78v8qIuyYJebMCxqAvVgFiseESZyVa+oKZSqAuKKbHpx9WhLT23oI7FxTEnG9+dmrhmQgh4EIZ/0LpMANewAsCOmNihA00FnGddg4Vn4+Ipd90xvyMr0J8C0XNpbZDKt6QdvwZwdNwIJ5uxNN8DTQlGC6WtwONQYDr9JTyYkC0xP/329o2NhkkvS8Hq3cnFSqgWsJKFr6scxLOil7wOgqoE9zejpe3teXpnQ0X380Ufi+RLraBrCVch6o9ytFbqo8M3BJ415Gis4rTEy/wv4KwkLfe5S7gLeUaAx6Ezae6VzLV+t7ySQ+BU/6K+utUK+FmpG3xUcVUc78B1rwpjglQPy3Vao1sN4z7xsLwWYun5sN+GK9ccyg3jIRkYDP7iqgS5jRHZc+p1dzW6i7Nw3bRnunkNmKvb7CXflSt9nc9FIj5d0WFoMESyvGR7YOY2zY3N2sSTww6ObeJ0xuZ4pYY9eEBv+TLqWwhjckGNVRDG99WoWEcTySY24E862wTMoiFjTqM4A1rG5lwmJ6ZBChQP9Z3i4QYSOdrO6JUV/Kr6qrkKhj/aulzIHHB+qMotsqVwQT+OWfR7+/Jh3OOlOsInwSxQYIlKL2rMNUoY15qvSp0hgfTsSWY5h9MN6WA4mOM5UKeigUDIIjU6iDB49V6d9yPd2m5sb0QkFHVOjxvSLiYzr9komt/fuz340zMO70gUTdjX/ZtjX/Hpn5BQHcMkPo84nn2DsyZEiU8v3xZqLjEvn0e8X0Oo9+/WaRgdgFK203vugxwMsUk0RdyVQwp2ZOtAcvU8KyUGqghwFeRTQQp8VJ+QMMpHIAmG1tTmiyUZWSzAuyCoGETQhf0iyDD74nRiDEe9QvKKQuD8AUIYZA8DhbtIr14/d8y+GjH1ZuFHj1LokJ1mdsl/2xzYsFnD3czr+td3yLr+Uq7VObR/X0aJmtbLJ2HO9vumAwekoHRZXBvpEYi8QL+RWqpdZFj7p7/HYWJNoa71Jc4RtRSb4bjSPHFkD8YIjJpYsb3wr1kjWQTLAheqn2bPb3JOtrEFAmBx5MrsL8a2rImQezlfonXFOKeDU22+SD/rQdgJChAzt3xL1Z1P0ApGEBb/T/PNcxBi8e81bMW5c9SSxFljcFpVmmgxv
+local require = require
+local luajava = luajava
+local type=type
+local table = require "table"
+local loaded = {}
+local imported = {}
+luajava.loaded = loaded
+luajava.imported = imported
+local _G = _G
+local insert = table.insert
+local new = luajava.new
+local bindClass = luajava.bindClass
+local dexes = {}
+local _M = {}
+local luacontext = activity or service
+dexes = luajava.astable(luacontext.getClassLoaders())
+local libs = luacontext.getLibrarys()
+
+local function libsloader(path)
+    local p = libs[path:match("^%a+")]
+    if p then
+        return assert(package.loadlib(p, "luaopen_" .. (path:gsub("%.", "_")))), p
+    else
+        return "\n\tno file ./libs/lib" .. path .. ".so"
+    end
+end
+
+table.insert(package.searchers, libsloader)
+
+local function massage_classname(classname)
+    if classname:find('_') then
+        classname = classname:gsub('_', '$')
+    end
+    return classname
+end
+
+local function bind_class(packagename)
+    local res, class = pcall(bindClass, packagename)
+    if res then
+        loaded[packagename] = class
+        return class
+    end
+end
+
+local function import_class(packagename)
+    packagename = massage_classname(packagename)
+    local class = loaded[packagename] or bind_class(packagename)
+    return class
+end
+
+local function bind_dex_class(packagename)
+    packagename = massage_classname(packagename)
+    for _, dex in ipairs(dexes) do
+        local res, class = pcall(dex.loadClass, packagename)
+        if res then
+            loaded[packagename] = class
+            return class
+        end
+    end
+end
+
+local function import_dex_class(packagename)
+    packagename = massage_classname(packagename)
+    local class = loaded[packagename] or bind_dex_class(packagename)
+    return class
+end
+
+local pkgMT = {
+    __index = function(T, classname)
+        local ret, class = pcall(luajava.bindClass, rawget(T, "__name") .. classname)
+        if ret then
+            rawset(T, classname, class)
+            return class
+        else
+            error(classname .. " is not in " .. rawget(T, "__name"), 2)
+        end
+    end
+}
+
+local function import_pacckage(packagename)
+    local pkg = { __name = packagename }
+    setmetatable(pkg, pkgMT)
+    return pkg
+end
+
+
+--setmetatable(_G, globalMT)
+
+local function import_require(name)
+    local s, r = pcall(require, name)
+    if not s and not r:find("no file") then
+        error(r, 0)
+    end
+    return s and r
+end
+
+local function append(t, v)
+    for _, _v in ipairs(t) do
+        if _v == v then
+            return
+        end
+    end
+    insert(t, v)
+end
+
+local function local_import(_env, packages, package)
+    local j = package:find(':')
+    if j then
+        local dexname = package:sub(1, j - 1)
+        local classname = package:sub(j + 1, -1)
+        local class = luacontext.loadDex(dexname).loadClass(classname)
+        local classname = package:match('([^%.$]+)$')
+        _env[classname] = class
+        append(imported, package)
+        return class
+    end
+    local i = package:find('%*$')
+    if i then -- a wildcard; put into the package list, including the final '.'
+        append(packages, package:sub(1, -2))
+        append(imported, package)
+        return import_pacckage(package:sub(1, -2))
+    else
+        local classname = package:match('([^%.$]+)$')
+        local class = import_require(package) or import_class(package) or import_dex_class(package)
+        if class then
+            if class ~= true then
+                --findtable(package)=class
+                if type(class) ~= "table" then
+                    append(imported, package)
+                end
+                _env[classname] = class
+            end
+            return class
+        else
+            error("cannot find " .. package, 2)
+        end
+    end
+end
+
+
+local function env_import(env)
+    local _env = env or {}
+    local packages = {}
+    local loaders = {}
+    append(packages, '')
+    append(packages, 'java.lang.')
+    append(packages, 'java.util.')
+    append(packages, 'com.androlua.')
+
+    local function import_1(classname)
+        for i, p in ipairs(packages) do
+            local class = import_class(p .. classname)
+            if class then
+                return class
+            end
+        end
+    end
+
+    local function import_2(classname)
+        for _, p in ipairs(packages) do
+            local class = import_dex_class(p .. classname)
+            if class then
+                return class
+            end
+        end
+    end
+
+    append(loaders, import_1)
+    append(loaders, import_2)
+
+    local globalMT = {
+        __index = function(T, classname)
+            for i, p in ipairs(loaders) do
+                local class = loaded[classname] or p(classname)
+                if class then
+                    T[classname] = class
+                    return class
+                end
+            end
+            return nil
+        end
+    }
+
+    if type(_env)=="string" then
+        return globalMT.__index({},_env)
+    end
+
+    setmetatable(_env, globalMT)
+    for k, v in pairs(_M) do
+        _env[k] = v
+    end
+    local import = function(package, env)
+        env = env or _env
+        if type(package) == "string" then
+            return local_import(env, packages, package)
+        elseif type(package) == "table" then
+            local ret = {}
+            for k, v in ipairs(package) do
+                ret[k] = local_import(env, packages, v)
+            end
+            return ret
+        end
+    end
+    _env.import = import
+
+    import("loadlayout", _env)
+    import("loadbitmap", _env)
+    import("loadmenu", _env)
+    return _env
+end
+
+
+function _M.compile(name)
+    append(dexes, luacontext.loadDex(name))
+end
+
+
+function _M.enum(e)
+    return function()
+        if e.hasMoreElements() then
+            return e.nextElement()
+        end
+    end
+end
+
+function _M.each(o)
+    local iter = o.iterator()
+    return function()
+        if iter.hasNext() then
+            return iter.next()
+        end
+    end
+end
+
+local NIL = {}
+setmetatable(NIL, { __tostring = function() return "nil" end })
+
+function _M.dump(o)
+    local t = {}
+    local _t = {}
+    local _n = {}
+    local space, deep = string.rep(' ', 2), 0
+    local function _ToString(o, _k)
+        if type(o) == ('number') then
+            table.insert(t, o)
+        elseif type(o) == ('string') then
+            table.insert(t, string.format('%q', o))
+        elseif type(o) == ('table') then
+            local mt = getmetatable(o)
+            if mt and mt.__tostring then
+                table.insert(t, tostring(o))
+            else
+                deep = deep + 2
+                table.insert(t, '{')
+
+                for k, v in pairs(o) do
+                    if v == _G then
+                        table.insert(t, string.format('\r\n%s%s\t=%s ;', string.rep(space, deep - 1), k, "_G"))
+                    elseif v ~= package.loaded then
+                        if tonumber(k) then
+                            k = string.format('[%s]', k)
+                        else
+                            k = string.format('[\"%s\"]', k)
+                        end
+                        table.insert(t, string.format('\r\n%s%s\t= ', string.rep(space, deep - 1), k))
+                        if v == NIL then
+                            table.insert(t, string.format('%s ;',"nil"))
+                        elseif type(v) == ('table') then
+                            if _t[tostring(v)] == nil then
+                                _t[tostring(v)] = v
+                                local _k = _k .. k
+                                _t[tostring(v)] = _k
+                                _ToString(v, _k)
+                            else
+                                table.insert(t, tostring(_t[tostring(v)]))
+                                table.insert(t, ';')
+                            end
+                        else
+                            _ToString(v, _k)
+                        end
+                    end
+                end
+                table.insert(t, string.format('\r\n%s}', string.rep(space, deep - 1)))
+                deep = deep - 2
+            end
+        else
+            table.insert(t, tostring(o))
+        end
+        table.insert(t, " ;")
+        return t
+    end
+
+    t = _ToString(o, '')
+    return table.concat(t)
+end
+
+
+function _M.printstack()
+    local stacks = {}
+    for m = 2, 16 do
+        local dbs = {}
+        local info = debug.getinfo(m)
+        if info == nil then
+            break
+        end
+        table.insert(stacks, dbs)
+        dbs.info = info
+        local func = info.func
+        local nups = info.nups
+        local ups = {}
+        dbs.upvalues = ups
+        for n = 1, nups do
+            local n, v = debug.getupvalue(func, n)
+            if v == nil then
+                v = NIL
+            end
+            if string.byte(n) == 40 then
+                if ups[n] == nil then
+                    ups[n] = {}
+                end
+                table.insert(ups[n], v)
+            else
+                ups[n] = v
+            end
+        end
+
+        local lps = {}
+        dbs.localvalues = lps
+        lps.vararg = {}
+        --lps.temporary={}
+        for n = -1, -255, -1 do
+            local k, v = debug.getlocal(m, n)
+            if k == nil then
+                break
+            end
+            if v == nil then
+                v = NIL
+            end
+            table.insert(lps.vararg, v)
+        end
+        for n = 1, 255 do
+            local n, v = debug.getlocal(m, n)
+            if n == nil then
+                break
+            end
+            if v == nil then
+                v = NIL
+            end
+            if string.byte(n) == 40 then
+                if lps[n] == nil then
+                    lps[n] = {}
+                end
+                table.insert(lps[n], v)
+            else
+                lps[n] = v
+            end
+            --table.insert(lps,string.format("%s=%s",n,v))
+        end
+    end
+    print(dump(stacks))
+    -- print("info="..dump(dbs))
+    -- print("_ENV="..dump(ups._ENV or lps._ENV))
+end
+
+
+if activity then
+
+    function _M.print(...)
+        local buf = {}
+        for n = 1, select("#", ...) do
+            table.insert(buf, tostring(select(n, ...)))
+        end
+        local msg = table.concat(buf, "\t\t")
+        activity.sendMsg(msg)
+    end
+end
+
+
+function _M.getids()
+    return luajava.ids
+end
+
+local LuaAsyncTask = luajava.bindClass("com.androlua.LuaAsyncTask")
+local LuaThread = luajava.bindClass("com.androlua.LuaThread")
+local LuaTimer = luajava.bindClass("com.androlua.LuaTimer")
+local Object = luajava.bindClass("java.lang.Object")
+
+
+local function setmetamethod(t, k, v)
+    getmetatable(t)[k] = v
+end
+
+local function getmetamethod(t, k, v)
+    return getmetatable(t)[k]
+end
+
+
+local getjavamethod = getmetamethod(LuaThread, "__index")
+local function __call(t, k)
+    return function(...)
+        if ... then
+            t.call(k, Object { ... })
+        else
+            t.call(k)
+        end
+    end
+end
+
+local function __index(t, k)
+    local s, r = pcall(getjavamethod, t, k)
+    if s then
+        return r
+    end
+    local r = __call(t, k)
+    setmetamethod(t, k, r)
+    return r
+end
+
+local function __newindex(t, k, v)
+    t.set(k, v)
+end
+
+local function checkPath(path)
+    if path:find("^[^/][%w%./_%-]+$") then
+        if not path:find("%.lua$") then
+            path = string.format("%s/%s.lua", activity.luaDir, path)
+        else
+            path = string.format("%s/%s", activity.luaDir, path)
+        end
+    end
+    return path
+end
+
+function _M.thread(src, ...)
+    if type(src) == "string" then
+        src = checkPath(src)
+    end
+    local luaThread
+    if ... then
+        luaThread = LuaThread(activity or service, src, true, Object { ... })
+    else
+        luaThread = LuaThread(activity or service, src, true)
+    end
+    luaThread.start()
+    --setmetamethod(luaThread,"__index",__index)\
+    --setmetamethod(luaThread,"__newindex",__newindex)
+    return luaThread
+end
+
+function _M.task(src, ...)
+    local args = { ... }
+    local callback = args[select("#", ...)]
+    args[select("#", ...)] = nil
+    local luaAsyncTask = LuaAsyncTask(activity or service, src, callback)
+    luaAsyncTask.executeOnExecutor(LuaAsyncTask.THREAD_POOL_EXECUTOR, args)
+    return luaAsyncTask
+end
+
+function _M.timer(f, d, p, ...)
+    local luaTimer = LuaTimer(activity or service, f, Object { ... })
+    if p == 0 then
+        luaTimer.start(d)
+    else
+        luaTimer.start(d, p)
+    end
+    return luaTimer
+end
+
+--[[local os_mt = {}
+os_mt.__index = function(t, k)
+    local _t = {}
+    _t.__cmd = (rawget(t, "__cmd") or "") .. k .. " "
+    setmetatable(_t, os_mt)
+    return _t
+end
+os_mt.__call = function(t, ...)
+    local cmd = t.__cmd .. table.concat({ ... }, " ")
+    local p = io.popen(cmd)
+    local s = p:read("a")
+    p:close()
+    return s
+end
+setmetatable(os, os_mt)
+]]
+env_import(_G)
+
+local luajava_mt = {}
+luajava_mt.__index = function(t, k)
+    local b, ret = xpcall(function()
+        return luajava.bindClass((rawget(t, "__name") or "") .. k)
+    end,
+        function()
+            local p = {}
+            p.__name = (rawget(t, "__name") or "") .. k .. "."
+            setmetatable(p, luajava_mt)
+            return p
+        end)
+    rawset(t, k, ret)
+    return ret
+end
+setmetatable(luajava, luajava_mt)
+
+return env_import
+
+

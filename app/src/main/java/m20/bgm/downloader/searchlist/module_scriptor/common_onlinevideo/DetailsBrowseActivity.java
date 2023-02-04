@@ -52,7 +52,6 @@ import okhttp3.Response;
 public class DetailsBrowseActivity extends Activity {
 
     private static String $modulePath, $configProtocol, $configDomain, $itemIntroduce, $itemName;
-    private static int $moduleType;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -68,7 +67,6 @@ public class DetailsBrowseActivity extends Activity {
 
         // 传参获取
         $modulePath = getIntent().getStringExtra("path");
-        $moduleType = getIntent().getIntExtra("type", SearchTaskerInterpreter.MODULE_TYPE_ASSETS);
         $configProtocol = getIntent().getStringExtra("protocol");
         $configDomain = getIntent().getStringExtra("domain");
         $itemName = getIntent().getStringExtra("item_name");
@@ -157,10 +155,7 @@ public class DetailsBrowseActivity extends Activity {
 
         // 写入缓存配置
         // 获取匹配脚本
-        String searchTasker = "";
-        if ($moduleType == SearchTaskerInterpreter.MODULE_TYPE_ASSETS) {
-            searchTasker = ModuleOpener.getAssetsStringData(activity, $modulePath, "browse_parser.js");
-        }
+        String searchTasker = ModuleOpener.getAssetsStringData(activity, $modulePath, "browse_parser.js");
         // 获取环境脚本
         String moduleScriptor = ModuleOpener.getAssetsStringData_freePath(activity, "module_scriptor/search_tasker.js");
         // 制作HTML字段
@@ -301,8 +296,7 @@ public class DetailsBrowseActivity extends Activity {
                         public void onClick(View v) {
                             activity.startActivity(new Intent(activity, ContentPlayerActivity.class)
                                     .putExtra("play_url", itemLink)
-                                    .putExtra("path", $modulePath)
-                                    .putExtra("type", $moduleType)); // 打开剧集页面
+                                    .putExtra("path", $modulePath)); // 打开剧集页面
                         }
                     });
 

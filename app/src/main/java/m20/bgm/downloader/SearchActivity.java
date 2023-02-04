@@ -39,7 +39,6 @@ import m20.bgm.downloader.searchlist.MikanActivity;
 import m20.bgm.downloader.searchlist.MioBTActivity;
 import m20.bgm.downloader.searchlist.MyselfActivity;
 import m20.bgm.downloader.searchlist.OCOCActivity;
-import m20.bgm.downloader.searchlist.QimiqimiActivity;
 import m20.bgm.downloader.searchlist.YanetflixActivity;
 import m20.bgm.downloader.searchlist.YhdmpActivity;
 import m20.bgm.downloader.searchlist.ZzzFunActivity;
@@ -48,7 +47,6 @@ import m20.bgm.downloader.settings.MainSettingsActivity;
 import m20.bgm.downloader.utils.CollectionUtils;
 import m20.bgm.downloader.utils.CustomSIParser;
 import m20.bgm.downloader.utils.CustomSIUtils;
-import m20.bgm.downloader.utils.FileUtils;
 import m20.bgm.downloader.utils.JavaLuaModuleExchangeUtils;
 import m20.bgm.downloader.utils.MainUserGuidelineShower;
 import m20.bgm.downloader.utils.SearchHistoryUtils;
@@ -208,8 +206,8 @@ public class SearchActivity extends Activity {
         ((ImageButton) findViewById(R.id.add_custom_searchindex)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                //startActivity(new Intent(SearchActivity.this, AddCustomSearchIndexActivity.class));
-                JavaLuaModuleExchangeUtils.runLuaModule(SearchActivity.this, "custom_sl");
+                startActivity(new Intent(SearchActivity.this, AddCustomSearchIndexActivity.class));
+                //JavaLuaModuleExchangeUtils.runLuaModule(SearchActivity.this, "custom_sl");
             }
         });
 
@@ -331,7 +329,7 @@ public class SearchActivity extends Activity {
                         break;
                     case 7:
                         // 奇米奇米
-                        activity.startActivity(new Intent(activity, QimiqimiActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
+                        showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "qimiqimi", keyword));
                         addSearchHistory(keyword, "奇米奇米", activity); // 添加历史记录
                         break;
                     case 8:

@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:id="@+id/main_content_frame"
     android:orientation="vertical"
-    tools:context=".activities.WaitingWatchActivity">
+    tools:context=".activities.LaterSeeActivity">
 
     <!--标题栏样式-->
     <androidx.appcompat.widget.Toolbar
