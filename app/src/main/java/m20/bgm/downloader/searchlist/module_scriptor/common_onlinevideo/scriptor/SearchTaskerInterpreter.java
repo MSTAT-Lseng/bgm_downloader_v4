@@ -1,10 +1,13 @@
 package m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.scriptor;
 
 import android.app.Activity;
+import android.util.Log;
 
 import com.google.gson.Gson;
 
+import java.io.File;
 import java.net.URLEncoder;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import m20.bgm.downloader.Config;
@@ -12,6 +15,9 @@ import m20.bgm.downloader.searchlist.module_scriptor.ModuleOpener;
 import m20.bgm.downloader.searchlist.module_scriptor.module_opener.ManifestJSONParser;
 import m20.bgm.downloader.utils.FileUtils;
 import okhttp3.Call;
+import okhttp3.Cookie;
+import okhttp3.CookieJar;
+import okhttp3.HttpUrl;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 
@@ -26,6 +32,8 @@ public class SearchTaskerInterpreter {
     public static String TASKER_CHECK_PAGES = "javascript:getPagesParam();";
 
     public static String TASK_NULL = "ul";
+
+    public static String SEARCH_TASKER_COOKIE_VAR = "search_tasker_cookie";
 
     // define global variables.
     private String $modulePath, $keyword;
@@ -53,10 +61,23 @@ public class SearchTaskerInterpreter {
     }
 
     /**
+     * get urlstr
+     * */
+    public String getUrlStr() {
+        return $taskerConfig.getSearch_link() + $taskerConfig.getData_params()
+                .replace("{bgd_search_keyword}", URLEncoder.encode($keyword))
+                .replace("{bgd_pages}", $indexPage + "");
+    }
+
+    /**
      * get request Call object.
      */
     public Call getRequestCallObject() {
         String searchMethod = $taskerConfig.getSearch_method();
+        String searchCookie = getCookieData(SEARCH_TASKER_COOKIE_VAR).replace("\n", "");
+
+        Log.e("cookie", searchCookie);
+
         if (searchMethod.equals("GET")) {
             OkHttpClient okHttpClient = new OkHttpClient.Builder()
                     .connectTimeout($taskerConfig.getTimeout_seconds(), TimeUnit.SECONDS)
@@ -64,10 +85,9 @@ public class SearchTaskerInterpreter {
                     .readTimeout($taskerConfig.getTimeout_seconds() + 10, TimeUnit.SECONDS) // set timeout
                     .build();
             final Request request = new Request.Builder()
-                    .url($taskerConfig.getSearch_link() + $taskerConfig.getData_params()
-                            .replace("{bgd_search_keyword}", URLEncoder.encode($keyword))
-                            .replace("{bgd_pages}", $indexPage + ""))
+                    .url(getUrlStr())
                     .removeHeader("User-Agent").addHeader("User-Agent", Config.commonUA)
+                    .header("Cookie", searchCookie)
                     .build();
 
             Call call = okHttpClient.newCall(request);
@@ -97,6 +117,29 @@ public class SearchTaskerInterpreter {
         FileUtils.writeDataToFile(moduleCacheStr, FileUtils.getCacheDirectory($activity, ""), "module_scriptor_cache/runner.htm");
 
         return "file://" + FileUtils.getCacheDirectory($activity, "") + "module_scriptor_cache/runner.htm";
+    }
+
+    /**
+     * storage cookie data.
+     * */
+    public static void makeCookieData(Activity activity, String moduleName, String cookieVar, String data) {
+        // storage cookie.
+        // delete exist cookie files.
+        FileUtils.clearCacheFile(activity, "module_cookie_cache/" + moduleName + "/" + cookieVar + ".txt", FileUtils.getCacheDirectory(activity, ""));
+        // write cache html.
+        FileUtils.writeDataToFile(data, FileUtils.getCacheDirectory(activity, ""), "module_cookie_cache/" + moduleName + "/" + cookieVar + ".txt");
+
+        //return "file://" + FileUtils.getCacheDirectory($activity, "") + "module_scriptor_cache/runner.htm";
+    }
+    /**
+     * get cookie data.
+     * */
+    public String getCookieData(String cookieVar) {
+        if (FileUtils.FileExists(FileUtils.getCacheDirectory($activity, "") + "module_cookie_cache/" + $modulePath + "/" + cookieVar + ".txt")) {
+            return FileUtils.getFileContent(new File(FileUtils.getCacheDirectory($activity, "") + "module_cookie_cache/" + $modulePath + "/" + cookieVar + ".txt"));
+        } else {
+            return "";
+        }
     }
 
     public static String[] interpreterItemData(String value) {

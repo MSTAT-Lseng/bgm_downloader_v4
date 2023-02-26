@@ -38,6 +38,7 @@ public class SearchTaskerActivity extends Activity {
     private static int $modulePage, $indexPage;
     private static String $modulePath, $keyword, $manifestDomain, $manifestProtocol;
     private static boolean $moduleEnabledPagesMode;
+    private SearchTaskerInterpreter $searchTaskerInterpreter;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -47,7 +48,9 @@ public class SearchTaskerActivity extends Activity {
         $modulePath = getIntent().getStringExtra("path");
         $keyword = getIntent().getStringExtra("keyword");
 
-        SearchTaskerInterpreter searchTaskerInterpreter = new SearchTaskerInterpreter(this, $modulePath, $keyword, $indexPage);
+        $searchTaskerInterpreter = new SearchTaskerInterpreter(this, $modulePath, $keyword, $indexPage);
+
+        SearchTaskerInterpreter searchTaskerInterpreter = $searchTaskerInterpreter;
         $modulePage = searchTaskerInterpreter.getModuleManifest().getConfig().getPages();
         $moduleEnabledPagesMode = searchTaskerInterpreter.getTaskerConfig().getEnabled_pages_mode();
         $manifestDomain = searchTaskerInterpreter.getModuleManifest().getConfig().getDomain();
@@ -122,7 +125,7 @@ public class SearchTaskerActivity extends Activity {
         }
     };
 
-    private static void runInterpreter(Activity activity, String value, WebView view) {
+    private void runInterpreter(Activity activity, String value, WebView view) {
         String taskValue = value.substring(1, value.length() - 1);
         if (taskValue.equals(SearchTaskerInterpreter.TASKER_CHECK_DATA_RESULTS_OK)) {
             runInterpreterStep2(activity, view);
@@ -130,6 +133,11 @@ public class SearchTaskerActivity extends Activity {
             // display error information.
             if (taskValue.equals(SearchTaskerInterpreter.TASK_NULL)) {
                 ((TextView) activity.findViewById(R.id.search_loading)).setText("在处理数据时发生错误：检查数据失败");
+            } else if (taskValue.equals("require-identify")) {
+                // require cookie identify
+                Toast.makeText(activity, "需要进行安全验证后重新搜索", Toast.LENGTH_SHORT).show();
+                activity.startActivity(new Intent(activity, CookieIdentityActivity.class).putExtra("module-path", $modulePath).putExtra("cookie-varstorage", SearchTaskerInterpreter.SEARCH_TASKER_COOKIE_VAR).putExtra("url", $searchTaskerInterpreter.getUrlStr()));
+                finish();
             } else {
                 ((TextView) activity.findViewById(R.id.search_loading)).setText(taskValue);
             }

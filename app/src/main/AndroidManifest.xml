@@ -85,6 +85,7 @@
             android:hardwareAccelerated="true"
             android:configChanges="orientation|screenSize"/>
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.ResourceTrackerActivity"/>
+        <activity android:name=".searchlist.module_scriptor.common_onlinevideo.CookieIdentityActivity"/>
 
         <!-- AndroLua+ 5.0.22 framework import -->
         <uses-library

@@ -129,6 +129,8 @@ public class SearchActivity extends Activity {
         runSearchlistCode(this, findViewById(R.id.search_yanetflix), 24);
         // 恐怖鸭影视
         runSearchlistCode(this, findViewById(R.id.search_kongbuya), 25);
+        // cokemv
+        runSearchlistCode(this, findViewById(R.id.search_cokemv), 26);
 
         // 添加关键词收藏
         ((LinearLayout) findViewById(R.id.search_addcollection)).setOnClickListener(new View.OnClickListener() {
@@ -260,6 +262,7 @@ public class SearchActivity extends Activity {
             ((TextView) findViewById(R.id.search_ococ_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_yanetflix_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_kongbuya_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.search_cokemv_text)).setTextColor(getResources().getColor(R.color.grey_400));
 
             ((TextView) findViewById(R.id.search_gimyjumi_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_gimyjumi_sub)).setTextColor(getResources().getColor(R.color.grey_600));
@@ -427,6 +430,10 @@ public class SearchActivity extends Activity {
                         // 恐怖鸭影视
                         showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "kongbuya", keyword));
                         addSearchHistory(keyword, "恐怖鸭影视", activity);
+                        break;
+                    case 26:
+                        // cokemv
+                        showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "cokemv", keyword));
                         break;
                 }
             }

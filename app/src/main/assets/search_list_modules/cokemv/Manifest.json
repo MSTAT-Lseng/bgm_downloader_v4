@@ -1,0 +1,14 @@
+{
+    "info": {
+        "id": "cokemv",
+        "name": "cokemv"
+    },
+    "config": {
+        "domain": "cokemv.me",
+        "protocol": "http",
+        "type": "common-onlinevideo",
+        "pages": 2,
+        "default_page_tag": 1
+    },
+    "min_version": 1
+}

@@ -212,4 +212,19 @@ public class FileUtils {
         }
     }
 
+    // 文件夹是否存在
+    public static boolean FileExists(String filepath) {
+        File file = null;
+        try {
+            file = new File(filepath);
+            if (file.exists()) {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
 }
