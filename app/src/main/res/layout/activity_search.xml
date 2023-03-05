@@ -666,7 +666,8 @@
                     android:textSize="15sp" />
             </LinearLayout>
 
-            <!-- 恐怖鸭影视 -->
+            <!-- 恐怖鸭影视
+            该搜索源已被废弃
             <LinearLayout
                 android:id="@+id/search_kongbuya"
                 android:layout_width="match_parent"
@@ -685,6 +686,7 @@
                     android:textColor="@color/black"
                     android:textSize="15sp" />
             </LinearLayout>
+            -->
 
             <!-- cokemv -->
             <LinearLayout
@@ -714,7 +716,7 @@
                 android:layout_marginRight="15dp"
                 android:id="@+id/moresi_hint"
                 android:layout_marginBottom="15dp"
-                android:text="⏰ 支持稍后再看；\n\n更多搜索源仍在适配，在主页面右滑可查看所有搜索源。" />
+                android:text="⏰ 支持稍后再看。\n\n更多搜索源仍在适配，在主页面右滑可查看所有搜索源。" />
 
             <LinearLayout
                 android:layout_width="match_parent"

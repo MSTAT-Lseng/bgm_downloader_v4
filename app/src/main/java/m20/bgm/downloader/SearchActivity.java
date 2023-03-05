@@ -128,7 +128,8 @@ public class SearchActivity extends Activity {
         // 鸭奈飞影视
         runSearchlistCode(this, findViewById(R.id.search_yanetflix), 24);
         // 恐怖鸭影视
-        runSearchlistCode(this, findViewById(R.id.search_kongbuya), 25);
+        // 该搜索源已被废弃
+        // runSearchlistCode(this, findViewById(R.id.search_kongbuya), 25);
         // cokemv
         runSearchlistCode(this, findViewById(R.id.search_cokemv), 26);
 
@@ -261,7 +262,7 @@ public class SearchActivity extends Activity {
             ((TextView) findViewById(R.id.search_yhdmp_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_ococ_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_yanetflix_text)).setTextColor(getResources().getColor(R.color.grey_400));
-            ((TextView) findViewById(R.id.search_kongbuya_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            // ((TextView) findViewById(R.id.search_kongbuya_text)).setTextColor(getResources().getColor(R.color.grey_400)); 恐怖鸭影视 搜索源已被废弃
             ((TextView) findViewById(R.id.search_cokemv_text)).setTextColor(getResources().getColor(R.color.grey_400));
 
             ((TextView) findViewById(R.id.search_gimyjumi_text)).setTextColor(getResources().getColor(R.color.grey_400));
@@ -428,8 +429,9 @@ public class SearchActivity extends Activity {
                         break;
                     case 25:
                         // 恐怖鸭影视
-                        showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "kongbuya", keyword));
-                        addSearchHistory(keyword, "恐怖鸭影视", activity);
+                        // 搜索源已被废弃
+                        // showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "kongbuya", keyword));
+                        // addSearchHistory(keyword, "恐怖鸭影视", activity);
                         break;
                     case 26:
                         // cokemv
