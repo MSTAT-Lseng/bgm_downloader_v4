@@ -38,12 +38,12 @@ function parserResultItem() {
 }
 
 function getPagesParam() {
- if (data.indexOf('title="尾页">尾页</a>') > -1) {
-  var pg = data.split('<a href="/vodsearch/');
-  var page = pg[pg.length - 1].substring(pg[pg.length - 1].indexOf('----------') + '----------'.length);
-  page = page.substring(0, page.indexOf('-'));
-  return page;
+ var itemnum = data.substring(data.indexOf('$(\'.mac_total\').html(\'') + '$(\'.mac_total\').html(\''.length);
+ itemnum = itemnum.substring(0, itemnum.indexOf('\''));
+ var numint = parseInt(itemnum);
+ if (numint < 17) {
+  return "1";
  } else {
-  return '1';
+  return Math.ceil(numint / 16) + "";
  }
 }

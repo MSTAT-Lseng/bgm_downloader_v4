@@ -2,6 +2,6 @@
   "search_method": "GET",
   "search_link": "http://cokemv.me/vodsearch/",
   "data_params": "{bgd_search_keyword}----------{bgd_pages}---.html",
-  "enabled_pages_mode": false,
+  "enabled_pages_mode": true,
   "timeout_seconds": 10
 }

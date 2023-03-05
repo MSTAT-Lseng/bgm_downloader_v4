@@ -128,8 +128,6 @@ public class SearchTaskerInterpreter {
         FileUtils.clearCacheFile(activity, "module_cookie_cache/" + moduleName + "/" + cookieVar + ".txt", FileUtils.getCacheDirectory(activity, ""));
         // write cache html.
         FileUtils.writeDataToFile(data, FileUtils.getCacheDirectory(activity, ""), "module_cookie_cache/" + moduleName + "/" + cookieVar + ".txt");
-
-        //return "file://" + FileUtils.getCacheDirectory($activity, "") + "module_scriptor_cache/runner.htm";
     }
     /**
      * get cookie data.

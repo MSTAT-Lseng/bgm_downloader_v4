@@ -70,12 +70,12 @@ public class CookieIdentityActivity extends Activity {
                     // get and task cookie str.
                     String taskedValue = value.substring(1, value.length() - 1);
 
-                    if ($loadpage == 2) {
-                        // if $loadpage == 2, storage cookie str and finish activity.
+                    if ($loadpage > 1) {
+                        // if $loadpage > 1, storage cookie str and finish activity.
                         // next module request data use storage cookie data.
                         SearchTaskerInterpreter.makeCookieData(CookieIdentityActivity.this, $module_path, $cookie_varstorage, taskedValue);
 
-                        finish(); // close activity.
+                        Toast.makeText(CookieIdentityActivity.this, "如果已完成安全验证，点击返回键重新搜索即可获得结果。", Toast.LENGTH_SHORT).show();
                     }
                 }
             });

@@ -696,7 +696,6 @@
                 android:paddingTop="15dp"
                 android:paddingRight="20dp"
                 android:orientation="vertical"
-                android:visibility="gone"
                 android:paddingBottom="15dp">
                 <TextView
                     android:layout_width="wrap_content"
