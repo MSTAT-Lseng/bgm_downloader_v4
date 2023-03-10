@@ -34,7 +34,6 @@ import m20.bgm.downloader.searchlist.Dmd55Activity;
 import m20.bgm.downloader.searchlist.DmlaActivity;
 import m20.bgm.downloader.searchlist.GimyJuMiActivity;
 import m20.bgm.downloader.searchlist.HaliHaliActivity;
-import m20.bgm.downloader.searchlist.MandaoTVActivity;
 import m20.bgm.downloader.searchlist.MikanActivity;
 import m20.bgm.downloader.searchlist.MioBTActivity;
 import m20.bgm.downloader.searchlist.MyselfActivity;
@@ -47,7 +46,6 @@ import m20.bgm.downloader.settings.MainSettingsActivity;
 import m20.bgm.downloader.utils.CollectionUtils;
 import m20.bgm.downloader.utils.CustomSIParser;
 import m20.bgm.downloader.utils.CustomSIUtils;
-import m20.bgm.downloader.utils.JavaLuaModuleExchangeUtils;
 import m20.bgm.downloader.utils.MainUserGuidelineShower;
 import m20.bgm.downloader.utils.SearchHistoryUtils;
 import m20.bgm.downloader.utils.UIUtils;
@@ -344,7 +342,7 @@ public class SearchActivity extends Activity {
                         break;
                     case 9:
                         // 漫岛TV
-                        activity.startActivity(new Intent(activity, MandaoTVActivity.class).putExtra("keyword", keyword).putExtra("page", "1").putExtra("tpage", "0")); // 跳转页面
+                        showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "mandaotv", keyword));
                         addSearchHistory(keyword, "漫岛TV", activity); // 添加历史记录
                         break;
                     case 10:

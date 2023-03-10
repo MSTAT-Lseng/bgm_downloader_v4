@@ -28,9 +28,6 @@
         <activity android:name=".searchlist.FengchedmActivity"/>
         <activity android:name=".searchlist.FengchedmDetailsActivity"/>
         <activity android:name=".searchlist.FengchedmViewActivity"/>-->
-        <activity android:name=".searchlist.MandaoTVActivity"/>
-        <activity android:name=".searchlist.MandaoTVDetailsActivity"/>
-        <activity android:name=".searchlist.MandaoTViewActivity"/>
         <activity android:name=".searchlist.Dmd55Activity"/>
         <activity android:name=".searchlist.Dmd55DetailsActivity"/>
         <activity android:name=".searchlist.Dmd55ViewActivity"/>

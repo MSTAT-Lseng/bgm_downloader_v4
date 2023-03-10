@@ -20,7 +20,6 @@ import m20.bgm.downloader.searchlist.Dfys6ViewActivity;
 import m20.bgm.downloader.searchlist.Dmd55ViewActivity;
 import m20.bgm.downloader.searchlist.GimyJuMiViewActivity;
 import m20.bgm.downloader.searchlist.HaliHaliViewActivity;
-import m20.bgm.downloader.searchlist.MandaoTViewActivity;
 import m20.bgm.downloader.searchlist.MyselfViewActivity;
 import m20.bgm.downloader.searchlist.OCOCViewActivity;
 import m20.bgm.downloader.searchlist.YanetflixViewActivity;
@@ -109,7 +108,7 @@ public class LaterSeeActivity extends Activity {
                                     startActivity(new Intent(LaterSeeActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "qimiqimi")); // 打开剧集页面
                                     break;
                                 case "漫岛TV":
-                                    startActivity(new Intent(LaterSeeActivity.this, MandaoTViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    startActivity(new Intent(LaterSeeActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "mandaotv")); // 打开剧集页面
                                     break;
                                 case "风车动漫":
                                     Toast.makeText(LaterSeeActivity.this, "该搜索源已被废弃，无法查看", Toast.LENGTH_SHORT).show();
