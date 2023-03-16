@@ -3,9 +3,12 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/drawable-anydpi/airplay_icon_light.xml" value="0.201" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/drawable-anydpi/delete_icon_light.xml" value="0.332" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/drawable-anydpi/error_outline_dark.xml" value="0.332" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/drawable-anydpi/open_in_new_icon.xml" value="0.28" />
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/drawable-anydpi/search_icon_light.xml" value="0.201" />
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/drawable/ic_baseline_card_giftcard_24.xml" value="0.201" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/drawable/ic_baseline_close_24.xml" value="0.332" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/drawable/mainpage_top_hint_black.xml" value="0.338" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/drawable/mainpage_top_hint_white.xml" value="0.332" />

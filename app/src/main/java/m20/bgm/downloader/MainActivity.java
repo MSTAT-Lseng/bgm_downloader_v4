@@ -17,6 +17,7 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.google.android.material.navigation.NavigationView;
 
@@ -28,7 +29,10 @@ import m20.bgm.downloader.settings.MainSettingsActivity;
 import m20.bgm.downloader.utils.ApplicationCheck;
 import m20.bgm.downloader.utils.MainSearchlistUtils;
 import m20.bgm.downloader.utils.MainUserGuidelineShower;
+import m20.bgm.downloader.utils.StaticUUIDUtils;
 import m20.bgm.downloader.utils.UIUtils;
+import m20.bgm.downloader.utils.advertise.DonateDialog;
+import m20.bgm.downloader.utils.advertise.MainAdvertiseShower;
 import m20.bgm.downloader.utils.banner.MainBannerShower;
 import m20.bgm.downloader.utils.calendar.BgmCalendarShower;
 import m20.bgm.downloader.utils.mainpage_top_hint.MainpageTopHintInfoGet;
@@ -60,6 +64,8 @@ public class MainActivity extends AppCompatActivity {
                 } else if (item.getItemId() == R.id.main_toolbar_tv) {
                     // 连接电视页面
                     startActivity(new Intent(MainActivity.this, TVConnectActivity.class).putExtra("shell", "[bgmTV_tryConnectAction][bgmTV_IPINFO]"));
+                } else if (item.getItemId() == R.id.main_toolbar_donate) {
+                    DonateDialog.showDonateDialog(MainActivity.this);
                 }
                 return true;
             }
@@ -83,6 +89,9 @@ public class MainActivity extends AppCompatActivity {
 
         // 新手指引
         MainUserGuidelineShower.showUserGuideline(MainActivity.this);
+
+        // 广告
+        MainAdvertiseShower.showAdvertisement(this);
 
         // mainpage_top_hint
         // 主页顶部提示栏内容加载

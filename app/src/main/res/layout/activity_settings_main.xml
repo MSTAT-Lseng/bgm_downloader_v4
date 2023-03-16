@@ -148,6 +148,31 @@
                 android:id="@+id/main_hr_4"
                 android:background="@color/grey_300"/>
 
+            <!-- 开启/关闭加入测试版 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:padding="15dp"
+                android:id="@+id/settings_beta_version_frame"
+                android:visibility="gone"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="16dp"
+                    android:id="@+id/settings_beta_version_text"
+                    android:textColor="@color/black"
+                    android:layout_weight="9999"
+                    android:text="获取内测版安装包"/>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="1px"
+                android:orientation="vertical"
+                android:id="@+id/main_hr_7"
+                android:background="@color/grey_300"/>
+
             <!-- 番剧日历回退 -->
             <LinearLayout
                 android:layout_width="match_parent"

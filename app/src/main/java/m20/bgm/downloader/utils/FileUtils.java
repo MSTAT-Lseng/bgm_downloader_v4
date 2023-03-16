@@ -111,6 +111,22 @@ public class FileUtils {
         return appCacheDir;
     }
 
+    /**
+     * 获取内存文件目录
+     *
+     * @return 缓存目录文件夹 或 null（创建目录文件失败）
+     * 注：该方法获取的目录是能供当前应用自己使用，外部应用没有读写权限，如 系统相机应用
+     */
+    public static String getInternalFilesDirectory(Context context) {
+        File appCacheDir = null;
+        appCacheDir = context.getFilesDir();// /data/data/app_package_name/files
+
+        if (!appCacheDir.exists() && !appCacheDir.mkdirs()) {
+            Log.e("FileUtils", "getInternalDirectory fail ,the reason is make directory fail !");
+        }
+        return appCacheDir.getPath() + File.separator;
+    }
+
 
     /**
      * 删除视频文件

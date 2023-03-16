@@ -3,6 +3,7 @@ package m20.bgm.downloader.settings;
 import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
@@ -16,6 +17,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.Toolbar;
 
+import m20.bgm.downloader.BrowserActivity;
 import m20.bgm.downloader.Config;
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.ApplicationCheck;
@@ -73,6 +75,7 @@ public class MainSettingsActivity extends Activity {
             // 测试版默认开启加入测试版计划
             switchJoinTestVersionProgram(MainSettingsActivity.this, true);
             findViewById(R.id.settings_join_test).setEnabled(false); // 锁定切换按钮
+            findViewById(R.id.settings_beta_version_frame).setVisibility(View.VISIBLE);
         }
 
         // 配置界面开关
@@ -84,6 +87,7 @@ public class MainSettingsActivity extends Activity {
         }
         if (joinTestVerionProgram[0]) {
             ((Switch) findViewById(R.id.settings_join_test)).setChecked(true); // 加载播放器时显示原网页
+            findViewById(R.id.settings_beta_version_frame).setVisibility(View.VISIBLE);
         }
         if (calendarBackConfig[0]) {
             ((Switch) findViewById(R.id.settings_calendar_back)).setChecked(true); // 番剧日历回退
@@ -159,6 +163,7 @@ public class MainSettingsActivity extends Activity {
                     Toast.makeText(MainSettingsActivity.this, "取消加入测试版体验计划", Toast.LENGTH_SHORT).show();
                     joinTestVerionProgram[0] = false;
                     ((Switch) findViewById(R.id.settings_join_test)).setChecked(false);
+                    findViewById(R.id.settings_beta_version_frame).setVisibility(View.GONE);
                 } else {
                     Toast.makeText(MainSettingsActivity.this, "加入测试版体验计划", Toast.LENGTH_SHORT).show();
                     switchJoinTestVersionProgram(MainSettingsActivity.this, true);
@@ -166,6 +171,7 @@ public class MainSettingsActivity extends Activity {
                     ((Switch) findViewById(R.id.settings_join_test)).setChecked(true);
                     // 检查测试版更新
                     ApplicationCheck.checkUpd(MainSettingsActivity.this);
+                    findViewById(R.id.settings_beta_version_frame).setVisibility(View.VISIBLE);
                 }
             }
         });
@@ -181,6 +187,14 @@ public class MainSettingsActivity extends Activity {
                         ((Switch) findViewById(R.id.settings_join_test)).setChecked(true);
                     }
                 }
+            }
+        });
+
+        // 获取内测版安装包
+        ((LinearLayout) findViewById(R.id.settings_beta_version_frame)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(MainSettingsActivity.this, BrowserActivity.class).putExtra("title", "获取内测版安装包").putExtra("url", "http://b.mstat.top/index.php/archives/729/"));
             }
         });
 
@@ -292,6 +306,7 @@ public class MainSettingsActivity extends Activity {
             ((TextView) findViewById(R.id.settings_darkmode_text)).setTextColor(getResources().getColor(R.color.grey_300)); // 深色模式
             ((TextView) findViewById(R.id.settings_show_webpage_player_text)).setTextColor(getResources().getColor(R.color.grey_300)); // 加载播放器时显示原网页
             ((TextView) findViewById(R.id.settings_join_test_text)).setTextColor(getResources().getColor(R.color.grey_300)); // 加入测试版
+            ((TextView) findViewById(R.id.settings_beta_version_text)).setTextColor(getResources().getColor(R.color.grey_300)); // 获取测试版安装包
             ((TextView) findViewById(R.id.settings_calendar_back_text)).setTextColor(getResources().getColor(R.color.grey_300)); // 番剧日历回退
             ((TextView) findViewById(R.id.settings_calendar_channel_text)).setTextColor(getResources().getColor(R.color.grey_300)); // 番剧日历回退
 
