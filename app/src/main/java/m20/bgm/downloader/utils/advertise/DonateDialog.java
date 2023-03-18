@@ -24,7 +24,7 @@ public class DonateDialog {
                 "由于服务器、资源维护等的需要，萌新准备加入一些广告，并且开通捐赠渠道。\n" +
                 "\n" +
                 "如果您觉得本软件好用或者有帮助到你，您可以选择捐赠一杯咖啡来支持萌新！萌新也将一如既往的维护和加入新功能！\n");
-        builder.setCancelable(true);
+        builder.setCancelable(false);
         builder.setPositiveButton("捐赠萌新", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {

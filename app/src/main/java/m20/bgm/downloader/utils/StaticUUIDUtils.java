@@ -25,7 +25,7 @@ public class StaticUUIDUtils {
         UUID randomUUID = UUID.randomUUID();
 
         // delete exist UUID String files.
-        FileUtils.clearCacheFile(context, "static_files/uuid.txt", FileUtils.getCacheDirectory(context, ""));
+        FileUtils.clearCacheFile(context, "static_files/uuid.txt", FileUtils.getInternalFilesDirectory(context));
         // write UUID String files.
         FileUtils.writeDataToFile(randomUUID.toString(), FileUtils.getInternalFilesDirectory(context), "static_files/uuid.txt");
 

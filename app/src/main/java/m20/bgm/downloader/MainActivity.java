@@ -33,6 +33,7 @@ import m20.bgm.downloader.utils.StaticUUIDUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.advertise.DonateDialog;
 import m20.bgm.downloader.utils.advertise.MainAdvertiseShower;
+import m20.bgm.downloader.utils.advertise.StartTimesCounter;
 import m20.bgm.downloader.utils.banner.MainBannerShower;
 import m20.bgm.downloader.utils.calendar.BgmCalendarShower;
 import m20.bgm.downloader.utils.mainpage_top_hint.MainpageTopHintInfoGet;
@@ -40,10 +41,14 @@ import m20.bgm.downloader.utils.notice.WebNoticeUtils;
 
 public class MainActivity extends AppCompatActivity {
 
+    public static int startTimes = 0;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        startTimes = StartTimesCounter.getStartTimes(this);
 
         Toolbar toolbar = findViewById(R.id.main_toolbar); // Toolbar
         setSupportActionBar(toolbar); // 设置 ActionBar 与 Toolbar 绑定
@@ -92,6 +97,12 @@ public class MainActivity extends AppCompatActivity {
 
         // 广告
         MainAdvertiseShower.showAdvertisement(this);
+
+        // 捐赠提示
+        // 在第 25、100 次启动时提示捐赠
+        if (startTimes == 25 || startTimes == 100) {
+            DonateDialog.showDonateDialog(this);
+        }
 
         // mainpage_top_hint
         // 主页顶部提示栏内容加载
