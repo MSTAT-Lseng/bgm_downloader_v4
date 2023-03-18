@@ -10,7 +10,7 @@ android {
         applicationId "m20.bgm.downloader"
         minSdkVersion 21
         targetSdkVersion 30
-        versionCode 3021
+        versionCode 3030
         versionName "3.0.3"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
