@@ -20,6 +20,7 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
@@ -30,7 +31,6 @@ import m20.bgm.downloader.customsi.CustomSearchIndexViewActivity;
 import m20.bgm.downloader.searchlist.AcgRipActivity;
 import m20.bgm.downloader.searchlist.AcgnxActivity;
 import m20.bgm.downloader.searchlist.Dfys6Activity;
-import m20.bgm.downloader.searchlist.Dmd55Activity;
 import m20.bgm.downloader.searchlist.DmlaActivity;
 import m20.bgm.downloader.searchlist.GimyJuMiActivity;
 import m20.bgm.downloader.searchlist.HaliHaliActivity;
@@ -52,11 +52,18 @@ import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
 import m20.bgm.downloader.utils.advertise.SearchCountManager;
 import m20.bgm.downloader.utils.db.CustomSIDatabaseHelper;
+import okhttp3.Call;
+import okhttp3.Callback;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
 
 public class SearchActivity extends Activity {
 
     public static EditText searchEditText;
     private static int searchAvailableCount;
+    private static int[] searchlistStatus;
+    private static boolean isInitSearchlistStatus = false;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -85,9 +92,22 @@ public class SearchActivity extends Activity {
             }
         });
 
+        // 初始化搜索源状态显示
+        if (!isInitSearchlistStatus) {
+            isInitSearchlistStatus = true;
+            searchlistStatus = new int[]{
+                    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            };
+        }
+
+        String[] searchlistStatusUrl = new String[]{
+                "https://mikanani.me/"
+        };
+
         // 搜索源绑定
         // 蜜柑计划
         runSearchlistCode(this, findViewById(R.id.search_mikan), 1);
+        configSearchlistStatus(0, searchlistStatusUrl[0], findViewById(R.id.search_mikan_text), this);
         // 嘶哩嘶哩
         runSearchlistCode(this, findViewById(R.id.search_silisili), 2);
         // 樱花动漫
@@ -237,7 +257,9 @@ public class SearchActivity extends Activity {
             ((TextView) findViewById(R.id.ysssy)).setTextColor(getResources().getColor(R.color.grey_600)); // 预设搜索源
 
             // 预设搜索源文本
-            ((TextView) findViewById(R.id.search_mikan_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            if (searchlistStatus[0] == 0) {
+                ((TextView) findViewById(R.id.search_mikan_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
             ((TextView) findViewById(R.id.search_mikan_sub)).setTextColor(getResources().getColor(R.color.grey_600));
             ((TextView) findViewById(R.id.search_silisili_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_imomoe_text)).setTextColor(getResources().getColor(R.color.grey_400));
@@ -306,6 +328,72 @@ public class SearchActivity extends Activity {
         });
     }
 
+    private static void configSearchlistStatus(int code, String url, TextView textView, Activity activity) {
+        switch (searchlistStatus[code]) {
+            case 0:
+                // no request
+                requestSearchlistStatus(url, textView, activity, code);
+                break;
+            case 1:
+                // failed
+                setSearchlistStatusFailed(textView, activity);
+                break;
+            case 2:
+                // available
+                setSearchlistStatusSuccess(textView, activity);
+                break;
+        }
+    }
+
+    private static void requestSearchlistStatus(String url, TextView view, Activity activity, int code) {
+        OkHttpClient okHttpClient = new OkHttpClient();
+        final Request request = new Request.Builder()
+                .url(url).removeHeader("User-Agent").addHeader("User-Agent", Config.commonUA)
+                .build();
+        Call call = okHttpClient.newCall(request);
+        call.enqueue(new Callback() {
+            @Override
+            public void onFailure(Call call, IOException e) {
+                activity.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (!e.toString().contains("UnknownHostException")) {
+                            setSearchlistStatusFailed(view, activity);
+                            searchlistStatus[code] = 1;
+                        }
+                    }
+                });
+            }
+
+            @Override
+            public void onResponse(Call call, Response response) throws IOException {
+                activity.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        setSearchlistStatusSuccess(view, activity);
+                        searchlistStatus[code] = 2;
+                    }
+                });
+            }
+        });
+    }
+
+    private static void setSearchlistStatusSuccess(TextView view, Activity activity) {
+        if (UIUtils.isDarkMode(activity)) {
+            view.setTextColor(activity.getResources().getColor(R.color.green_700));
+        } else {
+            view.setTextColor(activity.getResources().getColor(R.color.green_A700));
+        }
+    }
+
+    private static void setSearchlistStatusFailed(TextView view, Activity activity) {
+        if (UIUtils.isDarkMode(activity)) {
+            view.setTextColor(activity.getResources().getColor(R.color.red_A700));
+        } else {
+            view.setTextColor(activity.getResources().getColor(R.color.red_A400));
+        }
+    }
+
     // 启动搜索源，传参搜索源代号、关键词、Activity
     public static void startListActivity(int searchCode, String keyword, Activity activity) {
         if (TextUtils.isEmpty(keyword)) {
@@ -370,7 +458,6 @@ public class SearchActivity extends Activity {
                             break;
                         case 10:
                             // 动漫岛
-                            activity.startActivity(new Intent(activity, Dmd55Activity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
                             addSearchHistory(keyword, "动漫岛", activity); // 添加历史记录
                             break;
                         case 11:
@@ -495,6 +582,10 @@ public class SearchActivity extends Activity {
             // 重构Activity
             recreate();
         }
+
+        // 读取剩余搜索次数
+        searchAvailableCount = SearchCountManager.getAvailableCount(this);
+        ((TextView) findViewById(R.id.available_text_count)).setText(searchAvailableCount + "");
 
     }
 

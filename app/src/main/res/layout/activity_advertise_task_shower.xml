@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".searchlist.Dmd55ViewActivity">
+    tools:context=".activities.AdvertiseTaskShowerActivity">
 
     <!--标题栏样式-->
     <androidx.appcompat.widget.Toolbar
@@ -14,14 +14,14 @@
         android:layout_height="?actionBarSize"
         android:background="@color/blue_500"
         android:elevation="5dp"
+        app:title="广告任务"
         app:navigationIcon="@drawable/back_icon_light"
-        app:title="在线观看"
         app:titleTextColor="@android:color/white" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:id="@+id/view_agentweb"/>
+        android:id="@+id/agentweb"/>
 
 </LinearLayout>

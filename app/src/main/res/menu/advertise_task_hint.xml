@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/toolbar_more_info"
+        android:icon="@drawable/ic_outline_info_24_white"
+        android:title="更多信息"
+        app:showAsAction="ifRoom" />
+</menu>

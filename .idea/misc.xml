@@ -18,6 +18,7 @@
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/drawable/mainpage_top_hint_black.xml" value="0.338" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/drawable/mainpage_top_hint_white.xml" value="0.332" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/acgrip_item_widget.xml" value="0.23278985507246377" />
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_advertise_task_shower.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_browser.xml" value="0.22735507246376813" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_buding520_details.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_buding520_view.xml" value="0.3619791666666667" />
@@ -53,6 +54,7 @@
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_searchlist_buding520.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_searchlist_dfys6.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_searchlist_dm233.xml" value="0.3619791666666667" />
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_searchlist_dmd55.xml" value="0.18489583333333334" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_searchlist_dmla.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_searchlist_fengchedm.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/activity_searchlist_gimyjumi.xml" value="0.3619791666666667" />
@@ -76,6 +78,7 @@
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/common_image_title_subtitle_list_widget.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/dialog_package_use.xml" value="0.23097826086956522" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/layout/myself_item_widget.xml" value="0.3619791666666667" />
+        <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/menu/advertise_task_hint.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/menu/agefans_dump_video.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/menu/buding520_dump_video.xml" value="0.3619791666666667" />
         <entry key="..\:/ASProject/bgmdown_android/app/src/main/res/menu/common_onlinevideo_player_dump_video.xml" value="0.3619791666666667" />

@@ -17,7 +17,6 @@ import androidx.appcompat.widget.Toolbar;
 
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.searchlist.Dfys6ViewActivity;
-import m20.bgm.downloader.searchlist.Dmd55ViewActivity;
 import m20.bgm.downloader.searchlist.GimyJuMiViewActivity;
 import m20.bgm.downloader.searchlist.HaliHaliViewActivity;
 import m20.bgm.downloader.searchlist.MyselfViewActivity;
@@ -115,7 +114,7 @@ public class LaterSeeActivity extends Activity {
                                     // startActivity(new Intent(WaitingWatchActivity.this, FengchedmViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "动漫岛":
-                                    startActivity(new Intent(LaterSeeActivity.this, Dmd55ViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    //startActivity(new Intent(LaterSeeActivity.this, Dmd55ViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "EnliEnli":
                                     Toast.makeText(LaterSeeActivity.this, "该搜索源已被废弃，无法查看", Toast.LENGTH_SHORT).show();

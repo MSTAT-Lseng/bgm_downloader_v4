@@ -28,9 +28,6 @@
         <activity android:name=".searchlist.FengchedmActivity"/>
         <activity android:name=".searchlist.FengchedmDetailsActivity"/>
         <activity android:name=".searchlist.FengchedmViewActivity"/>-->
-        <activity android:name=".searchlist.Dmd55Activity"/>
-        <activity android:name=".searchlist.Dmd55DetailsActivity"/>
-        <activity android:name=".searchlist.Dmd55ViewActivity"/>
         <activity android:name=".searchlist.ZzzFunActivity"/>
         <activity android:name=".activities.HistorySearchActivity"/>
         <activity android:name=".settings.MainSettingsActivity"/>
@@ -83,6 +80,9 @@
             android:configChanges="orientation|screenSize"/>
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.ResourceTrackerActivity"/>
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.CookieIdentityActivity"/>
+
+        <!-- Advertise -->
+        <activity android:name=".activities.AdvertiseTaskShowerActivity"/>
 
         <!-- AndroLua+ 5.0.22 framework import -->
         <uses-library
