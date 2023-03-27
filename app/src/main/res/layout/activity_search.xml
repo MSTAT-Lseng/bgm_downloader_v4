@@ -647,6 +647,7 @@
             </LinearLayout>
 
             <!-- 鸭奈飞 -->
+            <!-- 搜索源已经废弃
             <LinearLayout
                 android:id="@+id/search_yanetflix"
                 android:layout_width="match_parent"
@@ -664,7 +665,7 @@
                     android:text="⏰ 鸭奈飞影视"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
-            </LinearLayout>
+            </LinearLayout> -->
 
             <!-- 恐怖鸭影视
             该搜索源已被废弃
@@ -716,7 +717,7 @@
                 android:layout_marginRight="15dp"
                 android:id="@+id/moresi_hint"
                 android:layout_marginBottom="15dp"
-                android:text="⏰ 支持稍后再看。\n\n更多搜索源仍在适配，在主页面右滑可查看所有搜索源。" />
+                android:text="⏰ 支持稍后再看。\n\n1. 绿色字体的搜索源：表示当前网络环境可以联通该搜索源，正常进行搜索。\n2. 红色字体的搜索源：表示当前网络环境不能联通该搜索源，建议更换网络环境或不要使用该搜索源。\n3. 黑色/白色字体搜索源：表示 App 正在尝试联通搜索源中。\n\n更多搜索源仍在适配，在主页面右滑可查看所有搜索源。" />
 
             <!-- 搜索次数 -->
             <LinearLayout

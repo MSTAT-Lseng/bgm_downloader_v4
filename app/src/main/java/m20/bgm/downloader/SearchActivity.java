@@ -96,12 +96,32 @@ public class SearchActivity extends Activity {
         if (!isInitSearchlistStatus) {
             isInitSearchlistStatus = true;
             searchlistStatus = new int[]{
-                    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+                    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
             };
         }
 
         String[] searchlistStatusUrl = new String[]{
-                "https://mikanani.me/"
+                "https://mikanani.me/",
+                "https://www.silisili.tv/",
+                "http://www.dm88.me/",
+                "https://www.agemys.net/",
+                "http://buding3.com/",
+                "https://acg.rip/",
+                "http://www.qimiqimi.net/",
+                "https://www.mandao.tv/",
+                "http://www.dmd85.com/",
+                "http://www.zzzfun.com/",
+                "https://www.acfun.cn/",
+                "https://miobt.com/",
+                "http://halihali1.com/",
+                "https://share.acgnx.se/",
+                "http://dfys6.com/",
+                "https://myself-bbs.com/portal.php",
+                "http://www.dmlaa.com/",
+                "https://gimys.tv/",
+                "https://www.yhdmp.net/",
+                "https://ococ.me/",
+                "http://cokemv.me/"
         };
 
         // 搜索源绑定
@@ -110,58 +130,78 @@ public class SearchActivity extends Activity {
         configSearchlistStatus(0, searchlistStatusUrl[0], findViewById(R.id.search_mikan_text), this);
         // 嘶哩嘶哩
         runSearchlistCode(this, findViewById(R.id.search_silisili), 2);
+        configSearchlistStatus(1, searchlistStatusUrl[1], findViewById(R.id.search_silisili_text), this);
         // 樱花动漫
         runSearchlistCode(this, findViewById(R.id.search_imomoe), 3);
+        configSearchlistStatus(2, searchlistStatusUrl[2], findViewById(R.id.search_imomoe_text), this);
         // AGE 动漫
         runSearchlistCode(this, findViewById(R.id.search_agefans), 4);
+        configSearchlistStatus(3, searchlistStatusUrl[3], findViewById(R.id.search_agefans_text), this);
         // 布丁 520
         runSearchlistCode(this, findViewById(R.id.search_buding520), 5);
+        configSearchlistStatus(4, searchlistStatusUrl[4], findViewById(R.id.search_buding520_text), this);
         // ACG.RIP
         runSearchlistCode(this, findViewById(R.id.search_acgrip), 6);
+        configSearchlistStatus(5, searchlistStatusUrl[5], findViewById(R.id.search_acgrip_text), this);
         // 奇米奇米
         runSearchlistCode(this, findViewById(R.id.search_qimiqimi), 7);
+        configSearchlistStatus(6, searchlistStatusUrl[6], findViewById(R.id.search_qimiqimi_text), this);
         // 风车动漫
         // 该搜索源已经废弃。
         // runSearchlistCode(this, findViewById(R.id.search_fengchedm), 8);
         // 漫岛TV
         runSearchlistCode(this, findViewById(R.id.search_mandaotv), 9);
+        configSearchlistStatus(7, searchlistStatusUrl[7], findViewById(R.id.search_mandaotv_text), this);
         // 动漫岛
         runSearchlistCode(this, findViewById(R.id.search_dmd55), 10);
+        configSearchlistStatus(8, searchlistStatusUrl[8], findViewById(R.id.search_dmd55_text), this);
         // ZzzFun
         runSearchlistCode(this, findViewById(R.id.search_zzzfun), 11);
+        configSearchlistStatus(9, searchlistStatusUrl[9], findViewById(R.id.search_zzzfun_text), this);
         // EnliEnli
         /* 该搜索源已被废弃
         runSearchlistCode(this, findViewById(R.id.search_enlienli), 12);*/
         // AcFun
         runSearchlistCode(this, findViewById(R.id.search_acfun), 13);
+        configSearchlistStatus(10, searchlistStatusUrl[10], findViewById(R.id.search_acfun_text), this);
         // MioBT
         runSearchlistCode(this, findViewById(R.id.search_miobt), 14);
+        configSearchlistStatus(11, searchlistStatusUrl[11], findViewById(R.id.search_miobt_text), this);
         // 哈哩哈哩
         runSearchlistCode(this, findViewById(R.id.search_halihali), 15);
+        configSearchlistStatus(12, searchlistStatusUrl[12], findViewById(R.id.search_halihali_text), this);
         // Acgnx
         runSearchlistCode(this, findViewById(R.id.search_acgnx), 16);
+        configSearchlistStatus(13, searchlistStatusUrl[13], findViewById(R.id.search_acgnx_text), this);
         // Dfys6
         runSearchlistCode(this, findViewById(R.id.search_dfys6), 17);
+        configSearchlistStatus(14, searchlistStatusUrl[14], findViewById(R.id.search_dfys6_text), this);
         // 233 动漫网
         // 该搜索源已经废弃
         // runSearchlistCode(this, findViewById(R.id.search_dm233), 18);
         // Myself 动漫
         runSearchlistCode(this, findViewById(R.id.search_myself), 19);
+        configSearchlistStatus(15, searchlistStatusUrl[15], findViewById(R.id.search_myself_text), this);
         // 动漫啦
         runSearchlistCode(this, findViewById(R.id.search_dmla), 20);
+        configSearchlistStatus(16, searchlistStatusUrl[16], findViewById(R.id.search_dmla_text), this);
         // Gimy 剧迷
         runSearchlistCode(this, findViewById(R.id.search_gimyjumi), 21);
+        configSearchlistStatus(17, searchlistStatusUrl[17], findViewById(R.id.search_gimyjumi_text), this);
         // Yhdmp
         runSearchlistCode(this, findViewById(R.id.search_yhdmp), 22);
+        configSearchlistStatus(18, searchlistStatusUrl[18], findViewById(R.id.search_yhdmp_text), this);
         // OCOC
         runSearchlistCode(this, findViewById(R.id.search_ococ), 23);
+        configSearchlistStatus(19, searchlistStatusUrl[19], findViewById(R.id.search_ococ_text), this);
         // 鸭奈飞影视
-        runSearchlistCode(this, findViewById(R.id.search_yanetflix), 24);
+        // 搜索源已经废弃 runSearchlistCode(this, findViewById(R.id.search_yanetflix), 24);
         // 恐怖鸭影视
         // 该搜索源已被废弃
         // runSearchlistCode(this, findViewById(R.id.search_kongbuya), 25);
         // cokemv
         runSearchlistCode(this, findViewById(R.id.search_cokemv), 26);
+        configSearchlistStatus(20, searchlistStatusUrl[20], findViewById(R.id.search_cokemv_text), this);
 
         // 添加关键词收藏
         ((LinearLayout) findViewById(R.id.search_addcollection)).setOnClickListener(new View.OnClickListener() {
@@ -257,47 +297,45 @@ public class SearchActivity extends Activity {
             ((TextView) findViewById(R.id.ysssy)).setTextColor(getResources().getColor(R.color.grey_600)); // 预设搜索源
 
             // 预设搜索源文本
-            if (searchlistStatus[0] == 0) {
-                ((TextView) findViewById(R.id.search_mikan_text)).setTextColor(getResources().getColor(R.color.grey_400));
-            }
+            if (searchlistStatus[0] == 0) {((TextView) findViewById(R.id.search_mikan_text)).setTextColor(getResources().getColor(R.color.grey_400));}
             ((TextView) findViewById(R.id.search_mikan_sub)).setTextColor(getResources().getColor(R.color.grey_600));
-            ((TextView) findViewById(R.id.search_silisili_text)).setTextColor(getResources().getColor(R.color.grey_400));
-            ((TextView) findViewById(R.id.search_imomoe_text)).setTextColor(getResources().getColor(R.color.grey_400));
-            ((TextView) findViewById(R.id.search_agefans_text)).setTextColor(getResources().getColor(R.color.grey_400));
-            ((TextView) findViewById(R.id.search_buding520_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            if (searchlistStatus[1] == 0) {((TextView) findViewById(R.id.search_silisili_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[2] == 0) {((TextView) findViewById(R.id.search_imomoe_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[3] == 0) {((TextView) findViewById(R.id.search_agefans_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[4] == 0) {((TextView) findViewById(R.id.search_buding520_text)).setTextColor(getResources().getColor(R.color.grey_400));}
             ((TextView) findViewById(R.id.search_buding520_sub)).setTextColor(getResources().getColor(R.color.grey_600));
-            ((TextView) findViewById(R.id.search_acgrip_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            if (searchlistStatus[5] == 0) {((TextView) findViewById(R.id.search_acgrip_text)).setTextColor(getResources().getColor(R.color.grey_400));}
             ((TextView) findViewById(R.id.search_acgrip_sub)).setTextColor(getResources().getColor(R.color.grey_600));
-            ((TextView) findViewById(R.id.search_qimiqimi_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            if (searchlistStatus[6] == 0) {((TextView) findViewById(R.id.search_qimiqimi_text)).setTextColor(getResources().getColor(R.color.grey_400));}
             /* 风车动漫 该搜索源已经废弃
             ((TextView) findViewById(R.id.search_fengchedm_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_fengchedm_sub)).setTextColor(getResources().getColor(R.color.grey_600));*/
-            ((TextView) findViewById(R.id.search_mandaotv_text)).setTextColor(getResources().getColor(R.color.grey_400));
-            ((TextView) findViewById(R.id.search_dmd55_text)).setTextColor(getResources().getColor(R.color.grey_400));
-            ((TextView) findViewById(R.id.search_zzzfun_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            if (searchlistStatus[7] == 0) {((TextView) findViewById(R.id.search_mandaotv_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[8] == 0) {((TextView) findViewById(R.id.search_dmd55_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[9] == 0) {((TextView) findViewById(R.id.search_zzzfun_text)).setTextColor(getResources().getColor(R.color.grey_400));}
             ((TextView) findViewById(R.id.search_zzzfun_sub)).setTextColor(getResources().getColor(R.color.grey_600));
             /* EnliEnli 该搜索源已被废弃
             ((TextView) findViewById(R.id.search_enlienli_text)).setTextColor(getResources().getColor(R.color.grey_400));*/
             ((TextView) findViewById(R.id.search_miobt_sub)).setTextColor(getResources().getColor(R.color.grey_600));
-            ((TextView) findViewById(R.id.search_miobt_text)).setTextColor(getResources().getColor(R.color.grey_400));
-            ((TextView) findViewById(R.id.search_halihali_text)).setTextColor(getResources().getColor(R.color.grey_400));
-            ((TextView) findViewById(R.id.search_acgnx_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            if (searchlistStatus[11] == 0) {((TextView) findViewById(R.id.search_miobt_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[12] == 0) {((TextView) findViewById(R.id.search_halihali_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[13] == 0) {((TextView) findViewById(R.id.search_acgnx_text)).setTextColor(getResources().getColor(R.color.grey_400));}
             ((TextView) findViewById(R.id.search_acgnx_sub)).setTextColor(getResources().getColor(R.color.grey_600));
 
-            ((TextView) findViewById(R.id.search_acfun_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            if (searchlistStatus[10] == 0) {((TextView) findViewById(R.id.search_acfun_text)).setTextColor(getResources().getColor(R.color.grey_400));}
             ((TextView) findViewById(R.id.search_acfun_sub)).setTextColor(getResources().getColor(R.color.grey_600));
 
-            ((TextView) findViewById(R.id.search_dfys6_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            if (searchlistStatus[14] == 0) {((TextView) findViewById(R.id.search_dfys6_text)).setTextColor(getResources().getColor(R.color.grey_400));}
             // ((TextView) findViewById(R.id.search_dm233_text)).setTextColor(getResources().getColor(R.color.grey_400)); 233动漫网 搜索源已经废弃
-            ((TextView) findViewById(R.id.search_myself_text)).setTextColor(getResources().getColor(R.color.grey_400));
-            ((TextView) findViewById(R.id.search_dmla_text)).setTextColor(getResources().getColor(R.color.grey_400));
-            ((TextView) findViewById(R.id.search_yhdmp_text)).setTextColor(getResources().getColor(R.color.grey_400));
-            ((TextView) findViewById(R.id.search_ococ_text)).setTextColor(getResources().getColor(R.color.grey_400));
-            ((TextView) findViewById(R.id.search_yanetflix_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            if (searchlistStatus[15] == 0) {((TextView) findViewById(R.id.search_myself_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[16] == 0) {((TextView) findViewById(R.id.search_dmla_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[18] == 0) {((TextView) findViewById(R.id.search_yhdmp_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[19] == 0) {((TextView) findViewById(R.id.search_ococ_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            // ((TextView) findViewById(R.id.search_yanetflix_text)).setTextColor(getResources().getColor(R.color.grey_400)); 鸭奈飞影视 搜索源已经废弃
             // ((TextView) findViewById(R.id.search_kongbuya_text)).setTextColor(getResources().getColor(R.color.grey_400)); 恐怖鸭影视 搜索源已被废弃
-            ((TextView) findViewById(R.id.search_cokemv_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            if (searchlistStatus[20] == 0) {((TextView) findViewById(R.id.search_cokemv_text)).setTextColor(getResources().getColor(R.color.grey_400));}
 
-            ((TextView) findViewById(R.id.search_gimyjumi_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            if (searchlistStatus[17] == 0) {((TextView) findViewById(R.id.search_gimyjumi_text)).setTextColor(getResources().getColor(R.color.grey_400));}
             ((TextView) findViewById(R.id.search_gimyjumi_sub)).setTextColor(getResources().getColor(R.color.grey_600));
 
             ((TextView) findViewById(R.id.moresi_hint)).setTextColor(getResources().getColor(R.color.grey_600)); // 更多搜索源
@@ -458,6 +496,7 @@ public class SearchActivity extends Activity {
                             break;
                         case 10:
                             // 动漫岛
+                            showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "dmd55", keyword));
                             addSearchHistory(keyword, "动漫岛", activity); // 添加历史记录
                             break;
                         case 11:

@@ -15,7 +15,7 @@ public class MainSearchlistUtils {
 
     public static String[] getSearchList() {
         // 搜索源列表信息
-        String[] searchlist = new String[28];
+        String[] searchlist = new String[26];
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
         searchlist[1] = "嘶哩嘶哩,http://www.silisili.tv/";
         searchlist[2] = "樱花动漫,http://www.dm88.me/";
@@ -31,19 +31,17 @@ public class MainSearchlistUtils {
         searchlist[12] = "哈哩哈哩,http://halihali1.com/";
         searchlist[13] = "末日动漫库,https://share.acgnx.se/";
         searchlist[14] = "Dfys6,http://dfys6.com/";
-        searchlist[15] = "233动漫网,https://www.dm233.cc/";
-        searchlist[16] = "Myself动漫,https://myself-bbs.com/";
-        searchlist[17] = "动漫啦,http://www.dmla.cc/";
-        searchlist[18] = "Gimy剧迷,https://gimytv.tv/";
-        searchlist[19] = "Yhdmp,https://www.yhdmp.net/";
-        searchlist[20] = "Omofun,https://omofun.tv/";
-        searchlist[21] = "OCOC,https://ococ.me/";
-        searchlist[22] = "异世界动漫,https://www.ysjdm.net/";
-        searchlist[23] = "鸭奈飞影视,https://yanetflix.com/";
-        searchlist[24] = "cokemv,http://cokemv.me/";
-        searchlist[25] = "大米星球,https://www.dmxq.cc/";
-        searchlist[26] = "gzb007,https://www.gzb007.com/";
-        searchlist[27] = "提交搜索源,https://wj.qq.com/s2/10995725/92ad/";
+        searchlist[15] = "Myself动漫,https://myself-bbs.com/";
+        searchlist[16] = "动漫啦,http://www.dmla.cc/";
+        searchlist[17] = "Gimy剧迷,https://gimytv.tv/";
+        searchlist[18] = "Yhdmp,https://www.yhdmp.net/";
+        searchlist[19] = "Omofun,https://omofun.tv/";
+        searchlist[20] = "OCOC,https://ococ.me/";
+        searchlist[21] = "异世界动漫,https://www.ysjdm.net/";
+        searchlist[22] = "cokemv,http://cokemv.me/";
+        searchlist[23] = "大米星球,https://www.dmxq.cc/";
+        searchlist[24] = "gzb007,https://www.gzb007.com/";
+        searchlist[25] = "提交搜索源,https://wj.qq.com/s2/10995725/92ad/";
         return searchlist;
     }
 
