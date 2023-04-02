@@ -42,6 +42,8 @@ import m20.bgm.downloader.utils.advertise.SearchCountManager;
 
 public class AdvertiseTaskShowerActivity extends AppCompatActivity {
 
+    private static AgentWeb agentWeb;
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -55,7 +57,7 @@ public class AdvertiseTaskShowerActivity extends AppCompatActivity {
             }
         });
 
-        AgentWeb agentWeb = AgentWeb.with(this)
+         agentWeb = AgentWeb.with(this)
                 .setAgentWebParent((LinearLayout) findViewById(R.id.agentweb), new LinearLayout.LayoutParams(-1, -1))
                 .useDefaultIndicator()
                 .setWebViewClient(mWebViewClient)
@@ -91,7 +93,7 @@ public class AdvertiseTaskShowerActivity extends AppCompatActivity {
                 builder.setNegativeButton("输入奖励码", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialogInterface, int i) {
-
+                        agentWeb.getUrlLoader().loadUrl("file:///android_asset/advertise_code_cert.html?uuid=" + StaticUUIDUtils.getStaticUUID(AdvertiseTaskShowerActivity.this));
                     }
                 });
                 builder.setNeutralButton("复制UUID", new DialogInterface.OnClickListener() {

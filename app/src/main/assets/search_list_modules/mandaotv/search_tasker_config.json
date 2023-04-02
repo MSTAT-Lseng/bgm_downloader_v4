@@ -1,6 +1,6 @@
 {
   "search_method": "GET",
-  "search_link": "https://www.mandao.tv/search.php",
+  "search_link": "https://www.mandaoo.com/search.php",
   "data_params": "?page={bgd_pages}&searchword={bgd_search_keyword}&searchtype=",
   "enabled_pages_mode": true,
   "timeout_seconds": 10

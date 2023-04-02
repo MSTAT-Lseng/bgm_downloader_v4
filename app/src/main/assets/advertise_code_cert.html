@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <title>广告任务</title>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <!-- 引入 Bootstrap -->
+      <!-- 新 Bootstrap 核心 CSS 文件 -->
+      <link href="https://cdn.staticfile.org/twitter-bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+
+      <!-- jQuery文件。务必在bootstrap.min.js 之前引入 -->
+      <script src="https://cdn.staticfile.org/jquery/2.1.1/jquery.min.js"></script>
+ 
+      <!-- 最新的 Bootstrap 核心 JavaScript 文件 -->
+      <script src="https://cdn.staticfile.org/twitter-bootstrap/3.3.7/js/bootstrap.min.js"></script>
+ 
+      <!-- HTML5 Shiv 和 Respond.js 用于让 IE8 支持 HTML5元素和媒体查询 -->
+      <!-- 注意： 如果通过 file://  引入 Respond.js 文件，则该文件无法起效果 -->
+      <!--[if lt IE 9]>
+         <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+         <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
+      <![endif]-->
+   </head>
+   <body>
+
+      <div class="container" style="padding-top: 15px;">
+         <h4>输入奖励码</h4>
+         <p style="color: grey;">奖励码用于完成任务后增加搜索次数。</p>
+         <input type="text" id="code" class="form-control">
+         <div style="text-align: right;margin-top: 15px;">
+            <button class="btn btn-default" onclick="useCode();">确定使用</button>
+         </div>
+
+         <div id="hint_container" style="margin-top: 15px;"></div>
+      </div>
+
+      <script>
+         function useCode() {
+            var codeStr = $("#code").val();
+            var decodeStr = window.atob(codeStr);
+
+            if (decodeStr.indexOf(";") > -1 && decodeStr.indexOf(":") > -1 && decodeStr.indexOf("?") > -1) {
+               var uuid = decodeStr.substring(decodeStr.indexOf('?') + '?'.length);
+               var date = parseInt(decodeStr.substring(decodeStr.indexOf(':') + ':'.length, decodeStr.indexOf('?')));
+               var month = parseInt(decodeStr.substring(decodeStr.indexOf(';') + ';'.length, decodeStr.indexOf(':')));
+               var count = parseInt(decodeStr.substring(0, decodeStr.indexOf(';')));
+
+               console.log(uuid);
+               console.log(date);
+               console.log(month);
+               console.log(count);
+
+               // check date
+               if ((date - 16) % 74 == 0) {
+                  var date_decode = (date - 16) / 74;
+                  console.log(date_decode);
+                  if ((month - date) % 12 == 0) {
+                     var month_decode = (month - date) / 12;
+                     console.log(month_decode);
+                     if ((count - month) % 164 == 0) {
+                        var count_decode =  (count - month) / 164;
+                        console.log(count_decode);
+
+                        var href = window.location.href;
+
+                        if (uuid == href.substring(href.indexOf('?uuid=') + '?uuid='.length)) {
+
+                           var current_date = new Date();
+                           if ((current_date.getMonth() + 1) > month_decode) {
+                              $("#hint_container").html('<div class="alert alert-danger">奖励码已经过期。</div>');
+                           } else {
+                              if (current_date.getDate() > date_decode) {
+                                 $("#hint_container").html('<div class="alert alert-danger">奖励码已经过期。</div>');
+                              } else {
+                                 window.location.href="http://example.com/get_task_count?count_num=" + count_decode;
+                              }
+                           }
+
+                        } else {
+                           $("#hint_container").html('<div class="alert alert-danger">奖励码与App UUID不匹配。</div>');
+                        }
+
+                     } else {
+                        $("#hint_container").html('<div class="alert alert-danger">奖励码解码错误。</div>');
+                     }
+                  } else {
+                     $("#hint_container").html('<div class="alert alert-danger">奖励码解码错误。</div>');
+                  }
+               } else {
+                  $("#hint_container").html('<div class="alert alert-danger">奖励码解码错误。</div>');
+               }
+            } else {
+               $("#hint_container").html('<div class="alert alert-danger">奖励码解码错误。</div>');
+            }
+         }
+      </script>
+ 
+   </body>
+</html>

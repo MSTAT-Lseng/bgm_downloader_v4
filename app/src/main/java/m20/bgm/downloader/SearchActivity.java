@@ -108,7 +108,7 @@ public class SearchActivity extends Activity {
                 "http://buding3.com/",
                 "https://acg.rip/",
                 "http://www.qimiqimi.net/",
-                "https://www.mandao.tv/",
+                "https://www.mandaoo.com/",
                 "http://www.dmd85.com/",
                 "http://www.zzzfun.com/",
                 "https://www.acfun.cn/",
