@@ -3,33 +3,15 @@ package m20.bgm.downloader.utils.advertise;
 import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
-import android.content.Intent;
 import android.util.Log;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 
-import org.xutils.x;
-
 import java.io.File;
-import java.io.IOException;
-import java.util.UUID;
 
-import m20.bgm.downloader.Config;
 import m20.bgm.downloader.R;
-import m20.bgm.downloader.activities.AdvertiseTaskShowerActivity;
 import m20.bgm.downloader.utils.FileUtils;
-import m20.bgm.downloader.utils.IntentUtils;
-import m20.bgm.downloader.utils.StaticUUIDUtils;
 import m20.bgm.downloader.utils.UIUtils;
-import okhttp3.Call;
-import okhttp3.Callback;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.Response;
 
 public class SearchCountManager {
 
@@ -40,8 +22,8 @@ public class SearchCountManager {
             count = Integer.parseInt(FileUtils.getFileContent(new File(FileUtils.getInternalFilesDirectory(context) + "static_files/search_count_available.txt")).replace("\n", ""));
         } else {
             // 首次免费的搜索次数
-            writeAvailableCountFile(context, 15);
-            count = 15;
+            writeAvailableCountFile(context, 10);
+            count = 10;
         }
 
         return count;
@@ -86,7 +68,7 @@ public class SearchCountManager {
             @Override
             public void onClick(DialogInterface dialog, int which) {
 
-                activity.startActivity(new Intent(activity, AdvertiseTaskShowerActivity.class));
+                AdvertiseShower.showRewardVideoAD(activity);
 
             }
         });

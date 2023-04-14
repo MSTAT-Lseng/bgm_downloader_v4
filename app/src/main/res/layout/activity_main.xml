@@ -189,12 +189,10 @@
                             android:layout_height="wrap_content"
                             android:layout_marginLeft="15dp"
                             android:layout_marginRight="15dp">
-                            <ImageView
+                            <FrameLayout
                                 android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:adjustViewBounds="true"
-                                android:visibility="gone"
-                                android:id="@+id/main_advertisement_image"/>
+                                android:id="@+id/main_ad"
+                                android:layout_height="wrap_content"/>
                         </LinearLayout>
 
                         <!-- 番剧列表区域 -->

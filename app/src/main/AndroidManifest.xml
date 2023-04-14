@@ -83,9 +83,6 @@
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.ResourceTrackerActivity"/>
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.CookieIdentityActivity"/>
 
-        <!-- Advertise -->
-        <activity android:name=".activities.AdvertiseTaskShowerActivity"/>
-
         <!-- AndroLua+ 5.0.22 framework import -->
         <uses-library
             android:name="org.apache.http.legacy"

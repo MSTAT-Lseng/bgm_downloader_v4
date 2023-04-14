@@ -50,6 +50,7 @@ import m20.bgm.downloader.utils.MainUserGuidelineShower;
 import m20.bgm.downloader.utils.SearchHistoryUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
+import m20.bgm.downloader.utils.advertise.AdvertiseShower;
 import m20.bgm.downloader.utils.advertise.SearchCountManager;
 import m20.bgm.downloader.utils.db.CustomSIDatabaseHelper;
 import okhttp3.Call;
@@ -91,6 +92,9 @@ public class SearchActivity extends Activity {
                 SearchCountManager.showHintDialog(SearchActivity.this);
             }
         });
+
+        // 广告显示
+        AdvertiseShower.showBannerAdvertisement(this, findViewById(R.id.search_bannerad));
 
         // 初始化搜索源状态显示
         if (!isInitSearchlistStatus) {

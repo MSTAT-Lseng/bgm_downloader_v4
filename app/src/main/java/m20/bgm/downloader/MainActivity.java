@@ -14,10 +14,10 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.google.android.material.navigation.NavigationView;
 
@@ -29,10 +29,9 @@ import m20.bgm.downloader.settings.MainSettingsActivity;
 import m20.bgm.downloader.utils.ApplicationCheck;
 import m20.bgm.downloader.utils.MainSearchlistUtils;
 import m20.bgm.downloader.utils.MainUserGuidelineShower;
-import m20.bgm.downloader.utils.StaticUUIDUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.advertise.DonateDialog;
-import m20.bgm.downloader.utils.advertise.MainAdvertiseShower;
+import m20.bgm.downloader.utils.advertise.AdvertiseShower;
 import m20.bgm.downloader.utils.advertise.StartTimesCounter;
 import m20.bgm.downloader.utils.banner.MainBannerShower;
 import m20.bgm.downloader.utils.calendar.BgmCalendarShower;
@@ -96,7 +95,7 @@ public class MainActivity extends AppCompatActivity {
         MainUserGuidelineShower.showUserGuideline(MainActivity.this);
 
         // 广告
-        MainAdvertiseShower.showAdvertisement(this);
+        AdvertiseShower.showBannerAdvertisement(this, findViewById(R.id.main_ad));
 
         // 捐赠提示
         // 在第 25、100 次启动时提示捐赠
