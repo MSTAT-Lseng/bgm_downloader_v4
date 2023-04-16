@@ -10,10 +10,10 @@
 
 类保护配置规则帮助可在NP管理器找到，事例：
 
-``m20.bgm.downloader.SplashScreenActivity onCreate
+```m20.bgm.downloader.SplashScreenActivity onCreate
 
 m20.bgm.downloader.MainActivity onCreate
 
-m20.bgm.downloader.MainApplication onCreateConfig``
+m20.bgm.downloader.MainApplication onCreateConfig```
 
 NP管理器：https://github.com/githubXiaowangzi/NP-Manager
