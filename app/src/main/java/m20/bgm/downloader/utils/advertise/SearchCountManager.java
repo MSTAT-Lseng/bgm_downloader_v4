@@ -41,10 +41,18 @@ public class SearchCountManager {
         } else {
             builder = new AlertDialog.Builder(activity);
         }
-        builder.setTitle("剩余搜索次数");
-        builder.setMessage("当前可用的剩余搜索次数，如果剩余搜索次数为0，那么您需要完成一个广告任务来免费增加搜索次数。");
+        builder.setTitle("免广告搜索次数");
+        builder.setMessage("每次搜索不用观看弹窗广告的搜索次数，如果剩余搜索次数为0，您可以完成一个广告任务来免费增加免广告搜索次数。");
         builder.setCancelable(true);
-        builder.setPositiveButton("知道了", new DialogInterface.OnClickListener() {
+        if (getAvailableCount(activity) == 0) {
+            builder.setPositiveButton("完成任务", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialogInterface, int i) {
+                    AdvertiseShower.showRewardVideoADCountReward(activity, 10, 10); // 调用广告任务
+                }
+            });
+        }
+        builder.setNegativeButton("知道了", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
 
@@ -61,20 +69,22 @@ public class SearchCountManager {
         } else {
             builder = new AlertDialog.Builder(activity);
         }
-        builder.setTitle("增加搜索次数");
-        builder.setMessage("当前的搜索次数已用光，完成一个广告任务即可免费增加搜索次数。");
-        builder.setCancelable(true);
+        builder.setTitle("免广告搜索");
+        builder.setMessage("您可以完成一个广告任务获得一定的免每次弹窗广告搜索次数。");
+        builder.setCancelable(false);
         builder.setPositiveButton("完成任务", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
 
-                AdvertiseShower.showRewardVideoAD(activity);
+                AdvertiseShower.showRewardVideoADCountReward(activity, 10, 10); // 调用广告任务
 
             }
         });
-        builder.setNegativeButton("取消", new DialogInterface.OnClickListener() {
+        builder.setNegativeButton("暂时不了", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
+                dialog.dismiss();
+                AdvertiseShower.showSuperHalfUnifiedInterstitialAD(activity);
             }
         });
         AlertDialog dialog = builder.create();

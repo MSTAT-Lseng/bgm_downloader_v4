@@ -12,12 +12,14 @@
         android:name="com.androlua.LuaApplication"
         android:supportsRtl="true"
         android:theme="@style/Theme.番剧下载">
-        <activity android:name=".MainActivity">
+        <activity android:name=".SplashScreenActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity>
+        <activity android:name=".MainActivity">
         </activity>
         <activity android:name=".SearchActivity"/>
         <activity android:name=".AboutActivity"/>

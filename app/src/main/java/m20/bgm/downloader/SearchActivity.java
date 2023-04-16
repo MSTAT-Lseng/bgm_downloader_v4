@@ -301,45 +301,87 @@ public class SearchActivity extends Activity {
             ((TextView) findViewById(R.id.ysssy)).setTextColor(getResources().getColor(R.color.grey_600)); // 预设搜索源
 
             // 预设搜索源文本
-            if (searchlistStatus[0] == 0) {((TextView) findViewById(R.id.search_mikan_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[0] == 0) {
+                ((TextView) findViewById(R.id.search_mikan_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
             ((TextView) findViewById(R.id.search_mikan_sub)).setTextColor(getResources().getColor(R.color.grey_600));
-            if (searchlistStatus[1] == 0) {((TextView) findViewById(R.id.search_silisili_text)).setTextColor(getResources().getColor(R.color.grey_400));}
-            if (searchlistStatus[2] == 0) {((TextView) findViewById(R.id.search_imomoe_text)).setTextColor(getResources().getColor(R.color.grey_400));}
-            if (searchlistStatus[3] == 0) {((TextView) findViewById(R.id.search_agefans_text)).setTextColor(getResources().getColor(R.color.grey_400));}
-            if (searchlistStatus[4] == 0) {((TextView) findViewById(R.id.search_buding520_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[1] == 0) {
+                ((TextView) findViewById(R.id.search_silisili_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
+            if (searchlistStatus[2] == 0) {
+                ((TextView) findViewById(R.id.search_imomoe_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
+            if (searchlistStatus[3] == 0) {
+                ((TextView) findViewById(R.id.search_agefans_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
+            if (searchlistStatus[4] == 0) {
+                ((TextView) findViewById(R.id.search_buding520_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
             ((TextView) findViewById(R.id.search_buding520_sub)).setTextColor(getResources().getColor(R.color.grey_600));
-            if (searchlistStatus[5] == 0) {((TextView) findViewById(R.id.search_acgrip_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[5] == 0) {
+                ((TextView) findViewById(R.id.search_acgrip_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
             ((TextView) findViewById(R.id.search_acgrip_sub)).setTextColor(getResources().getColor(R.color.grey_600));
-            if (searchlistStatus[6] == 0) {((TextView) findViewById(R.id.search_qimiqimi_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[6] == 0) {
+                ((TextView) findViewById(R.id.search_qimiqimi_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
             /* 风车动漫 该搜索源已经废弃
             ((TextView) findViewById(R.id.search_fengchedm_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_fengchedm_sub)).setTextColor(getResources().getColor(R.color.grey_600));*/
-            if (searchlistStatus[7] == 0) {((TextView) findViewById(R.id.search_mandaotv_text)).setTextColor(getResources().getColor(R.color.grey_400));}
-            if (searchlistStatus[8] == 0) {((TextView) findViewById(R.id.search_dmd55_text)).setTextColor(getResources().getColor(R.color.grey_400));}
-            if (searchlistStatus[9] == 0) {((TextView) findViewById(R.id.search_zzzfun_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[7] == 0) {
+                ((TextView) findViewById(R.id.search_mandaotv_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
+            if (searchlistStatus[8] == 0) {
+                ((TextView) findViewById(R.id.search_dmd55_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
+            if (searchlistStatus[9] == 0) {
+                ((TextView) findViewById(R.id.search_zzzfun_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
             ((TextView) findViewById(R.id.search_zzzfun_sub)).setTextColor(getResources().getColor(R.color.grey_600));
             /* EnliEnli 该搜索源已被废弃
             ((TextView) findViewById(R.id.search_enlienli_text)).setTextColor(getResources().getColor(R.color.grey_400));*/
             ((TextView) findViewById(R.id.search_miobt_sub)).setTextColor(getResources().getColor(R.color.grey_600));
-            if (searchlistStatus[11] == 0) {((TextView) findViewById(R.id.search_miobt_text)).setTextColor(getResources().getColor(R.color.grey_400));}
-            if (searchlistStatus[12] == 0) {((TextView) findViewById(R.id.search_halihali_text)).setTextColor(getResources().getColor(R.color.grey_400));}
-            if (searchlistStatus[13] == 0) {((TextView) findViewById(R.id.search_acgnx_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[11] == 0) {
+                ((TextView) findViewById(R.id.search_miobt_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
+            if (searchlistStatus[12] == 0) {
+                ((TextView) findViewById(R.id.search_halihali_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
+            if (searchlistStatus[13] == 0) {
+                ((TextView) findViewById(R.id.search_acgnx_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
             ((TextView) findViewById(R.id.search_acgnx_sub)).setTextColor(getResources().getColor(R.color.grey_600));
 
-            if (searchlistStatus[10] == 0) {((TextView) findViewById(R.id.search_acfun_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[10] == 0) {
+                ((TextView) findViewById(R.id.search_acfun_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
             ((TextView) findViewById(R.id.search_acfun_sub)).setTextColor(getResources().getColor(R.color.grey_600));
 
-            if (searchlistStatus[14] == 0) {((TextView) findViewById(R.id.search_dfys6_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[14] == 0) {
+                ((TextView) findViewById(R.id.search_dfys6_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
             // ((TextView) findViewById(R.id.search_dm233_text)).setTextColor(getResources().getColor(R.color.grey_400)); 233动漫网 搜索源已经废弃
-            if (searchlistStatus[15] == 0) {((TextView) findViewById(R.id.search_myself_text)).setTextColor(getResources().getColor(R.color.grey_400));}
-            if (searchlistStatus[16] == 0) {((TextView) findViewById(R.id.search_dmla_text)).setTextColor(getResources().getColor(R.color.grey_400));}
-            if (searchlistStatus[18] == 0) {((TextView) findViewById(R.id.search_yhdmp_text)).setTextColor(getResources().getColor(R.color.grey_400));}
-            if (searchlistStatus[19] == 0) {((TextView) findViewById(R.id.search_ococ_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[15] == 0) {
+                ((TextView) findViewById(R.id.search_myself_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
+            if (searchlistStatus[16] == 0) {
+                ((TextView) findViewById(R.id.search_dmla_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
+            if (searchlistStatus[18] == 0) {
+                ((TextView) findViewById(R.id.search_yhdmp_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
+            if (searchlistStatus[19] == 0) {
+                ((TextView) findViewById(R.id.search_ococ_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
             // ((TextView) findViewById(R.id.search_yanetflix_text)).setTextColor(getResources().getColor(R.color.grey_400)); 鸭奈飞影视 搜索源已经废弃
             // ((TextView) findViewById(R.id.search_kongbuya_text)).setTextColor(getResources().getColor(R.color.grey_400)); 恐怖鸭影视 搜索源已被废弃
-            if (searchlistStatus[20] == 0) {((TextView) findViewById(R.id.search_cokemv_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[20] == 0) {
+                ((TextView) findViewById(R.id.search_cokemv_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
 
-            if (searchlistStatus[17] == 0) {((TextView) findViewById(R.id.search_gimyjumi_text)).setTextColor(getResources().getColor(R.color.grey_400));}
+            if (searchlistStatus[17] == 0) {
+                ((TextView) findViewById(R.id.search_gimyjumi_text)).setTextColor(getResources().getColor(R.color.grey_400));
+            }
             ((TextView) findViewById(R.id.search_gimyjumi_sub)).setTextColor(getResources().getColor(R.color.grey_600));
 
             ((TextView) findViewById(R.id.moresi_hint)).setTextColor(getResources().getColor(R.color.grey_600)); // 更多搜索源
@@ -450,147 +492,144 @@ public class SearchActivity extends Activity {
                     SearchCountManager.writeAvailableCount(activity, searchAvailableCount - 1);
                     searchAvailableCount = searchAvailableCount - 1;
                     ((TextView) activity.findViewById(R.id.available_text_count)).setText(searchAvailableCount + "");
-
-                    switch (searchCode) {
-                        case 1:
-                            // Mikan Project
-                            activity.startActivity(new Intent(activity, MikanActivity.class).putExtra("keyword", keyword)); // 跳转页面
-                            addSearchHistory(keyword, "蜜柑计划", activity); // 添加历史记录
-                            break;
-                        case 2:
-                            // Silisili
-                            showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "silisili", keyword));
-                            addSearchHistory(keyword, "嘶哩嘶哩", activity); // 添加历史记录
-                            break;
-                        case 3:
-                            // 樱花动漫
-                            showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "imomoe", keyword));
-                            addSearchHistory(keyword, "樱花动漫", activity); // 添加历史记录
-                            break;
-                        case 4:
-                            // AGE 动漫
-                            showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "agefans", keyword));
-                            addSearchHistory(keyword, "AGE 动漫", activity); // 添加历史记录
-                            break;
-                        case 5:
-                            // 布丁 520
-                            showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "buding520", keyword));
-                            addSearchHistory(keyword, "布丁520", activity); // 添加历史记录
-                            break;
-                        case 6:
-                            // ACG.RIP
-                            activity.startActivity(new Intent(activity, AcgRipActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
-                            addSearchHistory(keyword, "ACG.RIP", activity); // 添加历史记录
-                            break;
-                        case 7:
-                            // 奇米奇米
-                            showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "qimiqimi", keyword));
-                            addSearchHistory(keyword, "奇米奇米", activity); // 添加历史记录
-                            break;
-                        case 8:
-                            // 风车动漫
-                            // 该搜索源已经废弃
+                }
+                switch (searchCode) {
+                    case 1:
+                        // Mikan Project
+                        activity.startActivity(new Intent(activity, MikanActivity.class).putExtra("keyword", keyword)); // 跳转页面
+                        addSearchHistory(keyword, "蜜柑计划", activity); // 添加历史记录
+                        break;
+                    case 2:
+                        // Silisili
+                        showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "silisili", keyword));
+                        addSearchHistory(keyword, "嘶哩嘶哩", activity); // 添加历史记录
+                        break;
+                    case 3:
+                        // 樱花动漫
+                        showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "imomoe", keyword));
+                        addSearchHistory(keyword, "樱花动漫", activity); // 添加历史记录
+                        break;
+                    case 4:
+                        // AGE 动漫
+                        showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "agefans", keyword));
+                        addSearchHistory(keyword, "AGE 动漫", activity); // 添加历史记录
+                        break;
+                    case 5:
+                        // 布丁 520
+                        showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "buding520", keyword));
+                        addSearchHistory(keyword, "布丁520", activity); // 添加历史记录
+                        break;
+                    case 6:
+                        // ACG.RIP
+                        activity.startActivity(new Intent(activity, AcgRipActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
+                        addSearchHistory(keyword, "ACG.RIP", activity); // 添加历史记录
+                        break;
+                    case 7:
+                        // 奇米奇米
+                        showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "qimiqimi", keyword));
+                        addSearchHistory(keyword, "奇米奇米", activity); // 添加历史记录
+                        break;
+                    case 8:
+                        // 风车动漫
+                        // 该搜索源已经废弃
                         /*startActivity(new Intent(activity, FengchedmActivity.class).putExtra("keyword", keyword).putExtra("page", "1")); // 跳转页面
                         addSearchHistory(keyword, "风车动漫", activity); // 添加历史记录*/
-                            break;
-                        case 9:
-                            // 漫岛TV
-                            showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "mandaotv", keyword));
-                            addSearchHistory(keyword, "漫岛TV", activity); // 添加历史记录
-                            break;
-                        case 10:
-                            // 动漫岛
-                            showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "dmd55", keyword));
-                            addSearchHistory(keyword, "动漫岛", activity); // 添加历史记录
-                            break;
-                        case 11:
-                            // ZzzFun
-                            activity.startActivity(new Intent(activity, ZzzFunActivity.class).putExtra("keyword", keyword));
-                            addSearchHistory(keyword, "ZzzFun", activity); // 添加历史记录
-                            break;
-                        case 12:
-                            // EnliEnli 该搜索源已被废弃
-                            // startActivity(new Intent(activity, EnliEnliActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
-                            // addSearchHistory(keyword, "EnliEnli", activity);
-                            break;
-                        case 13:
-                            // AcFun
-                            Map<String, Object> keyMap = new HashMap<>(); // 初始化 URL 参数
-                            keyMap.put("type", "bgm");
-                            keyMap.put("keyword", keyword);
+                        break;
+                    case 9:
+                        // 漫岛TV
+                        showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "mandaotv", keyword));
+                        addSearchHistory(keyword, "漫岛TV", activity); // 添加历史记录
+                        break;
+                    case 10:
+                        // 动漫岛
+                        showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "dmd55", keyword));
+                        addSearchHistory(keyword, "动漫岛", activity); // 添加历史记录
+                        break;
+                    case 11:
+                        // ZzzFun
+                        activity.startActivity(new Intent(activity, ZzzFunActivity.class).putExtra("keyword", keyword));
+                        addSearchHistory(keyword, "ZzzFun", activity); // 添加历史记录
+                        break;
+                    case 12:
+                        // EnliEnli 该搜索源已被废弃
+                        // startActivity(new Intent(activity, EnliEnliActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
+                        // addSearchHistory(keyword, "EnliEnli", activity);
+                        break;
+                    case 13:
+                        // AcFun
+                        Map<String, Object> keyMap = new HashMap<>(); // 初始化 URL 参数
+                        keyMap.put("type", "bgm");
+                        keyMap.put("keyword", keyword);
 
-                            activity.startActivity(new Intent(activity, BrowserActivity.class).putExtra("title", "AcFun").putExtra("url", UrlUtils.getParamUrl("https://www.acfun.cn/search", keyMap)));
-                            addSearchHistory(keyword, "AcFun", activity);
-                            break;
-                        case 14:
-                            // MioBT
-                            activity.startActivity(new Intent(activity, MioBTActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
-                            addSearchHistory(keyword, "MioBT", activity); // 添加搜索记录
-                            break;
-                        case 15:
-                            // 哈哩哈哩
-                            activity.startActivity(new Intent(activity, HaliHaliActivity.class).putExtra("keyword", keyword));
-                            addSearchHistory(keyword, "哈哩哈哩", activity); // 添加搜索记录
-                            break;
-                        case 16:
-                            // Acgnx
-                            activity.startActivity(new Intent(activity, AcgnxActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
-                            addSearchHistory(keyword, "末日动漫库", activity); // 添加搜索记录
-                            break;
-                        case 17:
-                            // Dfys6
-                            activity.startActivity(new Intent(activity, Dfys6Activity.class).putExtra("keyword", keyword));
-                            addSearchHistory(keyword, "Dfys6", activity); // 添加搜索记录
-                            break;
-                        case 18:
-                            // Dm233
-                            // 该搜索源已经废弃
-                            // activity.startActivity(new Intent(activity, Dm233Activity.class).putExtra("keyword", keyword).putExtra("page", "1"));
-                            // addSearchHistory(keyword, "233动漫网", activity); // 添加搜索记录
-                            break;
-                        case 19:
-                            // Myself 动漫
-                            activity.startActivity(new Intent(activity, MyselfActivity.class).putExtra("keyword", keyword).putExtra("page", "1").putExtra("requrl", "https://myself-bbs.com/search.php?searchsubmit=yes"));
-                            addSearchHistory(keyword, "Myself动漫", activity); // 添加搜索记录
-                            break;
-                        case 20:
-                            // 动漫啦
-                            activity.startActivity(new Intent(activity, DmlaActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
-                            addSearchHistory(keyword, "动漫啦", activity); // 添加搜索记录
-                            break;
-                        case 21:
-                            // Gimy 剧迷
-                            activity.startActivity(new Intent(activity, GimyJuMiActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
-                            addSearchHistory(keyword, "Gimy 剧迷", activity);
-                            break;
-                        case 22:
-                            // Yhdmp
-                            activity.startActivity(new Intent(activity, YhdmpActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
-                            addSearchHistory(keyword, "Yhdmp", activity);
-                            break;
-                        case 23:
-                            // OCOC
-                            activity.startActivity(new Intent(activity, OCOCActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
-                            addSearchHistory(keyword, "OCOC", activity);
-                            break;
-                        case 24:
-                            // 鸭奈飞影视
-                            activity.startActivity(new Intent(activity, YanetflixActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
-                            addSearchHistory(keyword, "鸭奈飞影视", activity);
-                            break;
-                        case 25:
-                            // 恐怖鸭影视
-                            // 搜索源已被废弃
-                            // showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "kongbuya", keyword));
-                            // addSearchHistory(keyword, "恐怖鸭影视", activity);
-                            break;
-                        case 26:
-                            // cokemv
-                            showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "cokemv", keyword));
-                            break;
-                    }
-                } else {
-                    SearchCountManager.advertiseTask(activity);
+                        activity.startActivity(new Intent(activity, BrowserActivity.class).putExtra("title", "AcFun").putExtra("url", UrlUtils.getParamUrl("https://www.acfun.cn/search", keyMap)));
+                        addSearchHistory(keyword, "AcFun", activity);
+                        break;
+                    case 14:
+                        // MioBT
+                        activity.startActivity(new Intent(activity, MioBTActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
+                        addSearchHistory(keyword, "MioBT", activity); // 添加搜索记录
+                        break;
+                    case 15:
+                        // 哈哩哈哩
+                        activity.startActivity(new Intent(activity, HaliHaliActivity.class).putExtra("keyword", keyword));
+                        addSearchHistory(keyword, "哈哩哈哩", activity); // 添加搜索记录
+                        break;
+                    case 16:
+                        // Acgnx
+                        activity.startActivity(new Intent(activity, AcgnxActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
+                        addSearchHistory(keyword, "末日动漫库", activity); // 添加搜索记录
+                        break;
+                    case 17:
+                        // Dfys6
+                        activity.startActivity(new Intent(activity, Dfys6Activity.class).putExtra("keyword", keyword));
+                        addSearchHistory(keyword, "Dfys6", activity); // 添加搜索记录
+                        break;
+                    case 18:
+                        // Dm233
+                        // 该搜索源已经废弃
+                        // activity.startActivity(new Intent(activity, Dm233Activity.class).putExtra("keyword", keyword).putExtra("page", "1"));
+                        // addSearchHistory(keyword, "233动漫网", activity); // 添加搜索记录
+                        break;
+                    case 19:
+                        // Myself 动漫
+                        activity.startActivity(new Intent(activity, MyselfActivity.class).putExtra("keyword", keyword).putExtra("page", "1").putExtra("requrl", "https://myself-bbs.com/search.php?searchsubmit=yes"));
+                        addSearchHistory(keyword, "Myself动漫", activity); // 添加搜索记录
+                        break;
+                    case 20:
+                        // 动漫啦
+                        activity.startActivity(new Intent(activity, DmlaActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
+                        addSearchHistory(keyword, "动漫啦", activity); // 添加搜索记录
+                        break;
+                    case 21:
+                        // Gimy 剧迷
+                        activity.startActivity(new Intent(activity, GimyJuMiActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
+                        addSearchHistory(keyword, "Gimy 剧迷", activity);
+                        break;
+                    case 22:
+                        // Yhdmp
+                        activity.startActivity(new Intent(activity, YhdmpActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
+                        addSearchHistory(keyword, "Yhdmp", activity);
+                        break;
+                    case 23:
+                        // OCOC
+                        activity.startActivity(new Intent(activity, OCOCActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
+                        addSearchHistory(keyword, "OCOC", activity);
+                        break;
+                    case 24:
+                        // 鸭奈飞影视
+                        activity.startActivity(new Intent(activity, YanetflixActivity.class).putExtra("keyword", keyword).putExtra("page", "1"));
+                        addSearchHistory(keyword, "鸭奈飞影视", activity);
+                        break;
+                    case 25:
+                        // 恐怖鸭影视
+                        // 搜索源已被废弃
+                        // showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "kongbuya", keyword));
+                        // addSearchHistory(keyword, "恐怖鸭影视", activity);
+                        break;
+                    case 26:
+                        // cokemv
+                        showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "cokemv", keyword));
+                        break;
                 }
             }
         }

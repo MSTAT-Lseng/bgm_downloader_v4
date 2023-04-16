@@ -24,11 +24,14 @@ import com.just.agentweb.WebViewClient;
 import org.xutils.x;
 
 import java.io.IOException;
+import java.util.Random;
 
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.scriptor.SearchTaskerInterpreter;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
+import m20.bgm.downloader.utils.advertise.AdvertiseShower;
+import m20.bgm.downloader.utils.advertise.SearchCountManager;
 import okhttp3.Call;
 import okhttp3.Callback;
 import okhttp3.Response;
@@ -65,6 +68,14 @@ public class SearchTaskerActivity extends Activity {
             }
         }); // Toolbar back button settings.
         ((Toolbar) findViewById(R.id.main_toolbar)).setTitle(searchTaskerInterpreter.getModuleManifest().getInfo().getName()); // UI interface set module name.
+
+        int hintRewardADRandom = new Random().nextInt(10 + 1) + 1;
+        if (hintRewardADRandom > 6) {
+            // 概率弹出提示
+            SearchCountManager.advertiseTask(this);
+        } else {
+            AdvertiseShower.showSuperHalfUnifiedInterstitialAD(this);
+        }
 
         Call call = searchTaskerInterpreter.getRequestCallObject();
         call.enqueue(new Callback() {
