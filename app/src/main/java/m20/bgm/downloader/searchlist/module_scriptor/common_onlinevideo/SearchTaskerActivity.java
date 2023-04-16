@@ -69,12 +69,14 @@ public class SearchTaskerActivity extends Activity {
         }); // Toolbar back button settings.
         ((Toolbar) findViewById(R.id.main_toolbar)).setTitle(searchTaskerInterpreter.getModuleManifest().getInfo().getName()); // UI interface set module name.
 
-        int hintRewardADRandom = new Random().nextInt(10 + 1) + 1;
-        if (hintRewardADRandom > 6) {
-            // 概率弹出提示
-            SearchCountManager.advertiseTask(this);
-        } else {
-            AdvertiseShower.showSuperHalfUnifiedInterstitialAD(this);
+        if (SearchCountManager.getAvailableCount(this) == 0) {
+            int hintRewardADRandom = new Random().nextInt(10 + 1) + 1;
+            if (hintRewardADRandom > 6) {
+                // 概率弹出提示
+                SearchCountManager.advertiseTask(this);
+            } else {
+                AdvertiseShower.showSuperHalfUnifiedInterstitialAD(this);
+            }
         }
 
         Call call = searchTaskerInterpreter.getRequestCallObject();
