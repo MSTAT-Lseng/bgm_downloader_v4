@@ -27,9 +27,9 @@ public class SplashScreenActivity extends Activity {
 
         FrameLayout splash_container = findViewById(R.id.splash_container);
 
-        int random = new Random().nextInt(10 + 1) + 1;
-        if (random > 5) {
-            // 有一半几率显示开屏广告
+        int random = new Random().nextInt(9) + 1; // 生成最低1，最高9
+        if (random > 6) {
+            // 有三分之一几率显示开屏广告
             new ADManage().initSDK(this, Config.adid, new ADInitListener() {
                 @Override
                 public void onSuccess() {
@@ -37,7 +37,8 @@ public class SplashScreenActivity extends Activity {
                     new SuperSplashAD(SplashScreenActivity.this, splash_container, new SuperSplashADListener() {
                         @Override
                         public void onError(Object error) {
-
+                            startActivity(new Intent(SplashScreenActivity.this, MainActivity.class));
+                            finish();
                         }
 
                         @Override
@@ -65,7 +66,8 @@ public class SplashScreenActivity extends Activity {
 
                         @Override
                         public void onAdTypeNotSupport() {
-
+                            startActivity(new Intent(SplashScreenActivity.this, MainActivity.class));
+                            finish();
                         }
                     });
 

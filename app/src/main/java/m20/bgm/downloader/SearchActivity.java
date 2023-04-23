@@ -40,7 +40,6 @@ import m20.bgm.downloader.searchlist.MyselfActivity;
 import m20.bgm.downloader.searchlist.OCOCActivity;
 import m20.bgm.downloader.searchlist.YanetflixActivity;
 import m20.bgm.downloader.searchlist.YhdmpActivity;
-import m20.bgm.downloader.searchlist.ZzzFunActivity;
 import m20.bgm.downloader.searchlist.module_scriptor.ModuleOpener;
 import m20.bgm.downloader.settings.MainSettingsActivity;
 import m20.bgm.downloader.utils.CollectionUtils;
@@ -547,7 +546,7 @@ public class SearchActivity extends Activity {
                         break;
                     case 11:
                         // ZzzFun
-                        activity.startActivity(new Intent(activity, ZzzFunActivity.class).putExtra("keyword", keyword));
+                        showTaskSearchlistModuleResult(activity, ModuleOpener.openAssetsModule(activity, "zzzfun", keyword));
                         addSearchHistory(keyword, "ZzzFun", activity); // 添加历史记录
                         break;
                     case 12:

@@ -69,6 +69,7 @@ public class SearchTaskerActivity extends Activity {
         }); // Toolbar back button settings.
         ((Toolbar) findViewById(R.id.main_toolbar)).setTitle(searchTaskerInterpreter.getModuleManifest().getInfo().getName()); // UI interface set module name.
 
+        // 广告适配
         if (SearchCountManager.getAvailableCount(this) == 0) {
             int hintRewardADRandom = new Random().nextInt(10 + 1) + 1;
             if (hintRewardADRandom > 6) {

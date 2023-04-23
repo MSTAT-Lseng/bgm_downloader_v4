@@ -116,6 +116,9 @@ public class LaterSeeActivity extends Activity {
                                 case "动漫岛":
                                     startActivity(new Intent(LaterSeeActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "dmd55")); // 打开剧集页面
                                     break;
+                                case "ZzzFun":
+                                    startActivity(new Intent(LaterSeeActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "zzzfun")); // 打开剧集页面
+                                    break;
                                 case "EnliEnli":
                                     Toast.makeText(LaterSeeActivity.this, "该搜索源已被废弃，无法查看", Toast.LENGTH_SHORT).show();
                                     // startActivity(new Intent(WaitingWatchActivity.this, EnliEnliDetailsActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面

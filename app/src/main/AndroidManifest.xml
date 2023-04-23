@@ -32,7 +32,6 @@
         <activity android:name=".searchlist.FengchedmActivity"/>
         <activity android:name=".searchlist.FengchedmDetailsActivity"/>
         <activity android:name=".searchlist.FengchedmViewActivity"/>-->
-        <activity android:name=".searchlist.ZzzFunActivity"/>
         <activity android:name=".activities.HistorySearchActivity"/>
         <activity android:name=".settings.MainSettingsActivity"/>
         <activity android:name=".customsi.AddCustomSearchIndexActivity"/>
