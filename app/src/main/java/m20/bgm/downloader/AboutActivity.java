@@ -14,6 +14,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.Toolbar;
 
+import m20.bgm.downloader.activities.UpdateLogActivity;
 import m20.bgm.downloader.settings.SettingsInfo;
 import m20.bgm.downloader.utils.ApplicationCheck;
 import m20.bgm.downloader.utils.IntentUtils;
@@ -78,11 +79,7 @@ public class AboutActivity extends Activity {
         ((LinearLayout) findViewById(R.id.update_log)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String darkFlag = "";
-                if (UIUtils.isDarkMode(AboutActivity.this)) {
-                    darkFlag = "?style=dark";
-                }
-                startActivity(new Intent(AboutActivity.this, BrowserActivity.class).putExtra("title", "当前版本更新日志").putExtra("url", "file:///android_asset/update_log.htm" + darkFlag)); // 打开当前版本更新日志
+                startActivity(new Intent(AboutActivity.this, UpdateLogActivity.class)); // 打开当前版本更新日志
             }
         });
 

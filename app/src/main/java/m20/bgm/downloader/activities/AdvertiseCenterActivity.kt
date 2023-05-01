@@ -16,8 +16,15 @@ import m20.bgm.downloader.Config
 import m20.bgm.downloader.R
 import m20.bgm.downloader.utils.UIUtils
 import m20.bgm.downloader.utils.advertise.AdvertiseShowerManager
+import okhttp3.Call
+import okhttp3.Callback
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.Response
+import org.jsoup.Jsoup
+import java.io.IOException
 import java.text.SimpleDateFormat
-import java.util.Random
+import java.util.Date
 
 class AdvertiseCenterActivity : Activity() {
 
@@ -62,7 +69,112 @@ class AdvertiseCenterActivity : Activity() {
                 }
 
                 findViewById<TextView>(R.id.task_b_title).text = "免广告权益生效中";
-                findViewById<TextView>(R.id.task_b_subtitle).text = "截止至 " + simpleDateFormat.format(AdvertiseShowerManager.getDisabledADDate(this));
+                findViewById<TextView>(R.id.task_b_subtitle).text =
+                    "截止至 " + simpleDateFormat.format(
+                        AdvertiseShowerManager.getDisabledADDate(this)
+                    );
+            }
+        }
+
+        fun runTaskShow() {
+            ADManage().initSDK(
+                this@AdvertiseCenterActivity,
+                Config.adid,
+                object : ADInitListener {
+                    override fun onSuccess() {
+                        SuperRewardVideoAD(
+                            this@AdvertiseCenterActivity,
+                            object : SuperRewardVideoADListener {
+                                override fun onADLoad() {
+                                    Log.e("~~~~~", "onADLoad")
+                                }
+
+                                override fun onADShow() {
+                                    Log.e("~~~~~", "onADShow")
+                                }
+
+                                override fun onReward(var1: Map<String, Any>) {
+                                    Log.e("~~~~~", "onReward")
+                                }
+
+                                override fun onADClick() {
+                                    Log.e("~~~~~", "onADClick")
+                                }
+
+                                override fun onVideoComplete() {
+                                    Log.e("~~~~~", "onVideoComplete")
+                                }
+
+                                override fun onADClose() {
+                                    Log.e("~~~~~", "onADClose")
+                                    rewardCount += 1;
+                                    Toast.makeText(
+                                        this@AdvertiseCenterActivity,
+                                        "您完成了一次广告任务",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                    if (rewardCount == 2) {
+                                        rewardCount = 0;
+                                        // 添加日期
+                                        AdvertiseShowerManager.addDisabledADDate(
+                                            this@AdvertiseCenterActivity,
+                                            1
+                                        );
+                                        findViewById<TextView>(R.id.task_finishcount).visibility =
+                                            View.GONE;
+                                    } else if (rewardCount == 1) {
+                                        findViewById<TextView>(R.id.task_finishcount).visibility =
+                                            View.VISIBLE;
+                                    } else {
+                                        findViewById<TextView>(R.id.task_finishcount).visibility =
+                                            View.GONE;
+                                    }
+                                    refreshState();
+                                }
+
+                                override fun onError(var1: Any) {
+                                    Log.e("~~~~~", "onError")
+                                    Toast.makeText(
+                                        this@AdvertiseCenterActivity,
+                                        "广告加载失败",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }
+
+                                override fun onAdTypeNotSupport() {
+                                    Log.e("~~~~~", "onAdTypeNotSupport")
+                                }
+                            })
+                    }
+
+                    override fun onError(code: Int, message: String) {
+                        Toast.makeText(
+                            this@AdvertiseCenterActivity,
+                            "广告获取失败",
+                            Toast.LENGTH_SHORT
+                        )
+                            .show()
+                        Log.e("ad_init", "失败")
+                    }
+                })
+        }
+
+        fun checkDate(responseStr: String) {
+            val responseDate = responseStr.substring(
+                responseStr.indexOf("\"t\":\"") + "\"t\":\"".length,
+                responseStr.indexOf("\"}}")
+            ).toLong()
+            val formatResponseDate = Date(responseDate)
+            val currentDate = Date()
+
+            if (formatResponseDate.year == currentDate.year && formatResponseDate.month == currentDate.month && formatResponseDate.day == currentDate.day) {
+                runTaskShow()
+            } else {
+                Toast.makeText(
+                    this@AdvertiseCenterActivity,
+                    "网络日期与当前日期不匹配，请检查您的系统时间后重试。",
+                    Toast.LENGTH_LONG
+                ).show()
             }
         }
 
@@ -70,62 +182,35 @@ class AdvertiseCenterActivity : Activity() {
 
         // 关闭提示内容
         findViewById<LinearLayout>(R.id.task_cardbutton).setOnClickListener {
-            ADManage().initSDK(this, Config.adid, object : ADInitListener {
-                override fun onSuccess() {
-                    SuperRewardVideoAD(this@AdvertiseCenterActivity, object : SuperRewardVideoADListener {
-                        override fun onADLoad() {
-                            Log.e("~~~~~", "onADLoad")
-                        }
 
-                        override fun onADShow() {
-                            Log.e("~~~~~", "onADShow")
-                        }
-
-                        override fun onReward(var1: Map<String, Any>) {
-                            Log.e("~~~~~", "onReward")
-                        }
-
-                        override fun onADClick() {
-                            Log.e("~~~~~", "onADClick")
-                        }
-
-                        override fun onVideoComplete() {
-                            Log.e("~~~~~", "onVideoComplete")
-                        }
-
-                        override fun onADClose() {
-                            Log.e("~~~~~", "onADClose")
-                            rewardCount += 1;
-                            Toast.makeText(this@AdvertiseCenterActivity, "您完成了一次广告任务", Toast.LENGTH_SHORT).show()
-                            if (rewardCount == 2) {
-                                rewardCount = 0;
-                                // 添加日期
-                                AdvertiseShowerManager.addDisabledADDate(this@AdvertiseCenterActivity, 1);
-                                findViewById<TextView>(R.id.task_finishcount).visibility = View.GONE;
-                            } else if (rewardCount == 1) {
-                                findViewById<TextView>(R.id.task_finishcount).visibility = View.VISIBLE;
-                            } else {
-                                findViewById<TextView>(R.id.task_finishcount).visibility = View.GONE;
-                            }
-                            refreshState();
-                        }
-
-                        override fun onError(var1: Any) {
-                            Log.e("~~~~~", "onError")
-                            Toast.makeText(this@AdvertiseCenterActivity, "广告加载失败", Toast.LENGTH_SHORT).show()
-                        }
-
-                        override fun onAdTypeNotSupport() {
-                            Log.e("~~~~~", "onAdTypeNotSupport")
-                        }
+            val bakNoticeokHttpClient = OkHttpClient()
+            val bakNoticerequest = Request.Builder()
+                .url("http://api.m.taobao.com/rest/api3.do?api=mtop.common.getTimestamp")
+                .removeHeader("User-Agent")
+                .addHeader("User-Agent", Config.commonUA)
+                .build()
+            val bakNoticecall = bakNoticeokHttpClient.newCall(bakNoticerequest)
+            bakNoticecall.enqueue(object : Callback {
+                override fun onFailure(call: Call, e: IOException) {
+                    this@AdvertiseCenterActivity.runOnUiThread(Runnable {
+                        Toast.makeText(
+                            this@AdvertiseCenterActivity,
+                            "请连接网络",
+                            Toast.LENGTH_SHORT
+                        ).show();
                     })
                 }
 
-                override fun onError(code: Int, message: String) {
-                    Toast.makeText(this@AdvertiseCenterActivity, "广告获取失败", Toast.LENGTH_SHORT).show()
-                    Log.e("ad_init", "失败")
+                @Throws(IOException::class)
+                override fun onResponse(call: Call, response: Response) {
+                    this@AdvertiseCenterActivity.runOnUiThread(Runnable {
+
+                        response.body()?.let { it1 -> checkDate(it1.string()) }
+
+                    })
                 }
             })
+
         }
 
 
@@ -142,7 +227,6 @@ class AdvertiseCenterActivity : Activity() {
             findViewById<ImageView>(R.id.nobanner_example).setImageResource(R.drawable.adcenter_nobanner_dark)
             findViewById<ImageView>(R.id.example_nosplash_adcenter).setImageResource(R.drawable.adcenter_nosplash_dark)
             findViewById<ImageView>(R.id.example_noalert_adcenter).setImageResource(R.drawable.adcenter_noalert_dark)
-
         }
 
     }

@@ -1,0 +1,65 @@
+package m20.bgm.downloader.activities
+
+import android.app.Activity
+import android.content.Intent
+import android.os.Bundle
+import android.widget.LinearLayout
+import android.widget.TextView
+import m20.bgm.downloader.BrowserActivity
+import m20.bgm.downloader.Config
+import m20.bgm.downloader.R
+import m20.bgm.downloader.utils.UIUtils
+
+class UpdateLogActivity : Activity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_update_log)
+
+        val mainFrame = findViewById<LinearLayout>(R.id.activity_frame)
+        val appVer = findViewById<TextView>(R.id.app_ver)
+        val updateLog = findViewById<TextView>(R.id.update_log)
+        val updateTitle = findViewById<TextView>(R.id.updlog_title)
+        val updHr = findViewById<LinearLayout>(R.id.updhr)
+
+        findViewById<TextView>(R.id.update_history).setOnClickListener {
+            startActivity(
+                Intent(this@UpdateLogActivity, BrowserActivity::class.java).putExtra(
+                    "title",
+                    "版本发布记录"
+                ).putExtra(
+                    "url",
+                    "http://b.mstat.top/index.php/archives/354/"
+                )
+            ) // 打开隐私声明
+
+        }
+
+        // 设置版本
+        if (Config.isTestVersionType) {
+            // 测试版
+            appVer.text =
+                "版本：" + Config.appVersion + "（" + Config.testAppVersion + " 测试版）" + "；平台：Android";
+        } else {
+            appVer.text = "版本：" + Config.appVersion + "；平台：Android";
+        }
+
+        updateLog.text = "1. 本次重新适配了ZzzFun搜索源；\n" +
+                "2. 优化了开屏广告的显示次数和显示方式；\n" +
+                "3. 优化了免广告的策略和范围；\n" +
+                "4. 优化了深色模式下App显示的部分细节";
+
+        if (UIUtils.isDarkMode(this)) {
+            mainFrame.setBackgroundColor(resources.getColor(R.color.grey_900))
+
+            updateTitle.setTextColor(resources.getColor(R.color.grey_400))
+            updateLog.setTextColor(resources.getColor(R.color.grey_500))
+            appVer.setTextColor(resources.getColor(R.color.grey_500))
+
+            updHr.setBackgroundColor(resources.getColor(R.color.grey_600))
+
+        }
+
+    }
+
+}

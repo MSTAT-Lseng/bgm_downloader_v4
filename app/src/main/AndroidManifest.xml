@@ -87,6 +87,8 @@
         <!-- advertise -->
         <activity android:name=".activities.AdvertiseCenterActivity"/>
 
+        <activity android:name=".activities.UpdateLogActivity"/>
+
         <!-- AndroLua+ 5.0.22 framework import -->
         <uses-library
             android:name="org.apache.http.legacy"
