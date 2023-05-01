@@ -31,7 +31,7 @@ import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.scriptor
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.advertise.AdvertiseShower;
-import m20.bgm.downloader.utils.advertise.SearchCountManager;
+import m20.bgm.downloader.utils.advertise.AdvertiseShowerManager;
 import okhttp3.Call;
 import okhttp3.Callback;
 import okhttp3.Response;
@@ -70,14 +70,8 @@ public class SearchTaskerActivity extends Activity {
         ((Toolbar) findViewById(R.id.main_toolbar)).setTitle(searchTaskerInterpreter.getModuleManifest().getInfo().getName()); // UI interface set module name.
 
         // 广告适配
-        if (SearchCountManager.getAvailableCount(this) == 0) {
-            int hintRewardADRandom = new Random().nextInt(10 + 1) + 1;
-            if (hintRewardADRandom > 6) {
-                // 概率弹出提示
-                SearchCountManager.advertiseTask(this);
-            } else {
-                AdvertiseShower.showSuperHalfUnifiedInterstitialAD(this);
-            }
+        if (AdvertiseShowerManager.INSTANCE.getADShowerStatus(this)) {
+            AdvertiseShower.showSuperHalfUnifiedInterstitialAD(this);
         }
 
         Call call = searchTaskerInterpreter.getRequestCallObject();

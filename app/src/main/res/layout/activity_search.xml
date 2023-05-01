@@ -97,6 +97,7 @@
                 android:layout_height="wrap_content"
                 android:paddingLeft="10dp"
                 android:paddingRight="10dp"
+                android:id="@+id/search_bannerad_frame"
                 android:paddingBottom="10dp"
                 android:orientation="vertical"
                 android:paddingTop="10dp">
@@ -365,17 +366,10 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="ZzzFun"
+                    android:text="⏰ ZzzFun"
                     android:id="@+id/search_zzzfun_text"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="仅预览"
-                    android:id="@+id/search_zzzfun_sub"
-                    android:textSize="13sp" />
             </LinearLayout>
 
             <!-- EnliEnli -->
@@ -732,43 +726,6 @@
                 android:id="@+id/moresi_hint"
                 android:layout_marginBottom="15dp"
                 android:text="⏰ 支持稍后再看。\n\n1. 绿色字体的搜索源：表示当前网络环境可以联通该搜索源，正常进行搜索。\n2. 红色字体的搜索源：表示当前网络环境不能联通该搜索源，建议更换网络环境或不要使用该搜索源。\n3. 黑色/白色字体搜索源：表示 App 正在尝试联通搜索源中。\n\n更多搜索源仍在适配，在主页面右滑可查看所有搜索源。" />
-
-            <!-- 搜索次数 -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="right"
-                android:orientation="horizontal"
-                android:paddingLeft="15dp"
-                android:paddingRight="15dp"
-                android:paddingBottom="10dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/available_text_first"
-                    android:text="免广告搜索："/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/available_text_count"
-                    android:textColor="@color/red_A400"
-                    android:text="XX" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/available_text_times"
-                    android:text=" 次" />
-
-                <ImageView
-                    android:layout_width="19dp"
-                    android:layout_height="19dp"
-                    android:layout_marginLeft="8dp"
-                    android:id="@+id/available_text_hint_btn"
-                    android:src="@drawable/ic_outline_info_24"/>
-
-            </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"

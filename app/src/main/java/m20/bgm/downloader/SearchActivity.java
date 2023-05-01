@@ -1,5 +1,6 @@
 package m20.bgm.downloader;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -50,7 +51,7 @@ import m20.bgm.downloader.utils.SearchHistoryUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
 import m20.bgm.downloader.utils.advertise.AdvertiseShower;
-import m20.bgm.downloader.utils.advertise.SearchCountManager;
+import m20.bgm.downloader.utils.advertise.AdvertiseShowerManager;
 import m20.bgm.downloader.utils.db.CustomSIDatabaseHelper;
 import okhttp3.Call;
 import okhttp3.Callback;
@@ -82,18 +83,12 @@ public class SearchActivity extends Activity {
         String keyword = getIntent().getStringExtra("keyword");
         ((EditText) findViewById(R.id.search_keyword)).setText(keyword); // 设置传值到搜索框
 
-        // 获取搜索次数
-        searchAvailableCount = SearchCountManager.getAvailableCount(this);
-        ((TextView) findViewById(R.id.available_text_count)).setText(searchAvailableCount + "");
-        ((ImageView) findViewById(R.id.available_text_hint_btn)).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SearchCountManager.showHintDialog(SearchActivity.this);
-            }
-        });
-
         // 广告显示
-        AdvertiseShower.showBannerAdvertisement(this, findViewById(R.id.search_bannerad));
+        if (AdvertiseShowerManager.INSTANCE.getADShowerStatus(this)) {
+            AdvertiseShower.showBannerAdvertisement(this, findViewById(R.id.search_bannerad));
+        } else {
+            ((LinearLayout) findViewById(R.id.search_bannerad_frame)).setVisibility(View.GONE);
+        }
 
         // 初始化搜索源状态显示
         if (!isInitSearchlistStatus) {
@@ -225,7 +220,7 @@ public class SearchActivity extends Activity {
             ((TextView) findViewById(R.id.current_no_si)).setVisibility(View.GONE);
             // 添加条目
             while (customsiCursor.moveToNext()) {
-                String keywordItemData = customsiCursor.getString(customsiCursor.getColumnIndex(CustomSIDatabaseHelper.KeywordTableBgmName)); // 获取条目数据
+                @SuppressLint("Range") String keywordItemData = customsiCursor.getString(customsiCursor.getColumnIndex(CustomSIDatabaseHelper.KeywordTableBgmName)); // 获取条目数据
 
                 LinearLayout keywordItem = new LinearLayout(this);
                 keywordItem.setPadding(45, 35, 45, 35); // 设置边距
@@ -336,7 +331,6 @@ public class SearchActivity extends Activity {
             if (searchlistStatus[9] == 0) {
                 ((TextView) findViewById(R.id.search_zzzfun_text)).setTextColor(getResources().getColor(R.color.grey_400));
             }
-            ((TextView) findViewById(R.id.search_zzzfun_sub)).setTextColor(getResources().getColor(R.color.grey_600));
             /* EnliEnli 该搜索源已被废弃
             ((TextView) findViewById(R.id.search_enlienli_text)).setTextColor(getResources().getColor(R.color.grey_400));*/
             ((TextView) findViewById(R.id.search_miobt_sub)).setTextColor(getResources().getColor(R.color.grey_600));
@@ -386,11 +380,6 @@ public class SearchActivity extends Activity {
             ((TextView) findViewById(R.id.moresi_hint)).setTextColor(getResources().getColor(R.color.grey_600)); // 更多搜索源
             ((TextView) findViewById(R.id.customsi_titletext)).setTextColor(getResources().getColor(R.color.grey_600)); // 自定义搜索源
             ((TextView) findViewById(R.id.current_no_si)).setTextColor(getResources().getColor(R.color.grey_700)); // 无已自定义的搜索源
-
-            ((TextView) findViewById(R.id.available_text_first)).setTextColor(getResources().getColor(R.color.grey_600)); // 搜索次数提示
-            ((TextView) findViewById(R.id.available_text_times)).setTextColor(getResources().getColor(R.color.grey_600)); // 搜索次数提示
-            ((TextView) findViewById(R.id.available_text_count)).setTextColor(getResources().getColor(R.color.red_A200)); // 搜索次数提示
-            ((ImageView) findViewById(R.id.available_text_hint_btn)).setImageDrawable(getResources().getDrawable(R.drawable.ic_outline_info_24_white));
 
             ((LinearLayout) findViewById(R.id.main_hr_1)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线1
             ((LinearLayout) findViewById(R.id.main_hr_2)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线2
@@ -486,12 +475,6 @@ public class SearchActivity extends Activity {
             if (MainUserGuidelineShower.isFirstActionSearch(activity)) {
                 MainUserGuidelineShower.showSearchNetworkHint(activity);
             } else {
-                if (searchAvailableCount > 0) {
-                    // 搜索次数记录
-                    SearchCountManager.writeAvailableCount(activity, searchAvailableCount - 1);
-                    searchAvailableCount = searchAvailableCount - 1;
-                    ((TextView) activity.findViewById(R.id.available_text_count)).setText(searchAvailableCount + "");
-                }
                 switch (searchCode) {
                     case 1:
                         // Mikan Project
@@ -663,10 +646,6 @@ public class SearchActivity extends Activity {
             // 重构Activity
             recreate();
         }
-
-        // 读取剩余搜索次数
-        searchAvailableCount = SearchCountManager.getAvailableCount(this);
-        ((TextView) findViewById(R.id.available_text_count)).setText(searchAvailableCount + "");
 
     }
 

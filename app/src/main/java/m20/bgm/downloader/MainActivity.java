@@ -21,6 +21,7 @@ import android.widget.TextView;
 
 import com.google.android.material.navigation.NavigationView;
 
+import m20.bgm.downloader.activities.AdvertiseCenterActivity;
 import m20.bgm.downloader.activities.PicBgmFinderActivity;
 import m20.bgm.downloader.activities.HistorySearchActivity;
 import m20.bgm.downloader.activities.TVConnectActivity;
@@ -30,6 +31,7 @@ import m20.bgm.downloader.utils.ApplicationCheck;
 import m20.bgm.downloader.utils.MainSearchlistUtils;
 import m20.bgm.downloader.utils.MainUserGuidelineShower;
 import m20.bgm.downloader.utils.UIUtils;
+import m20.bgm.downloader.utils.advertise.AdvertiseShowerManager;
 import m20.bgm.downloader.utils.advertise.DonateDialog;
 import m20.bgm.downloader.utils.advertise.AdvertiseShower;
 import m20.bgm.downloader.utils.advertise.StartTimesCounter;
@@ -94,8 +96,38 @@ public class MainActivity extends AppCompatActivity {
         // 新手指引
         MainUserGuidelineShower.showUserGuideline(MainActivity.this);
 
+        // 广告中心
+        if (AdvertiseShowerManager.INSTANCE.getADShowerStatus(this)) {
+            if (UIUtils.isDarkMode(this)) {
+                ((LinearLayout) findViewById(R.id.main_drawer_adcenter_background)).setBackgroundColor(0xff2a1313);
+            }
+        } else {
+            if (UIUtils.isDarkMode(this)) {
+                ((LinearLayout) findViewById(R.id.main_drawer_adcenter_background)).setBackgroundColor(0xff172418);
+            } else {
+                ((LinearLayout) findViewById(R.id.main_drawer_adcenter_background)).setBackgroundColor(0xffe8f5e9);
+            }
+            ((TextView) findViewById(R.id.main_nav_adhint)).setText("免广告权益生效中");
+        }
+
+        if (UIUtils.isDarkMode(this)) {
+            ((TextView) findViewById(R.id.main_nav_adhint)).setTextColor(getResources().getColor(R.color.grey_400));
+            ((TextView) findViewById(R.id.main_nav_adhint_sub)).setTextColor(getResources().getColor(R.color.grey_500));
+        }
+
+        (findViewById(R.id.main_drawer_adcenter)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(MainActivity.this, AdvertiseCenterActivity.class));
+            }
+        });
+
         // 广告
-        AdvertiseShower.showBannerAdvertisement(this, findViewById(R.id.main_ad));
+        if (AdvertiseShowerManager.INSTANCE.getADShowerStatus(this)) {
+            AdvertiseShower.showBannerAdvertisement(this, findViewById(R.id.main_ad));
+        } else {
+            ((LinearLayout) findViewById(R.id.main_ad_frame)).setVisibility(View.GONE);
+        }
 
         // 捐赠提示
         // 在第 25、100 次启动时提示捐赠
@@ -147,6 +179,8 @@ public class MainActivity extends AppCompatActivity {
             ((LinearLayout) findViewById(R.id.main_content_frame)).setBackgroundColor(getResources().getColor(R.color.black)); // 主页背景
             ((TextView) findViewById(R.id.main_calendar_loading)).setTextColor(getResources().getColor(R.color.grey_400)); // 番剧日历加载提示
             ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(Color.parseColor("#607d8b")); // 标题栏
+
+            ((LinearLayout) findViewById(R.id.main_nav_hr_0)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 侧边栏分割线0
 
             ((NavigationView) findViewById(R.id.main_navigation)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 侧边栏背景
             ((TextView) findViewById(R.id.main_nav_sihint)).setTextColor(getResources().getColor(R.color.grey_600)); // 侧边栏搜索源提示

@@ -316,6 +316,7 @@ public class MainSettingsActivity extends Activity {
             ((LinearLayout) findViewById(R.id.main_hr_4)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线4
             ((LinearLayout) findViewById(R.id.main_hr_5)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线5
             ((LinearLayout) findViewById(R.id.main_hr_6)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线6
+            ((LinearLayout) findViewById(R.id.main_hr_7)).setBackgroundColor(getResources().getColor(R.color.grey_800)); // 分割线7
         }
     }
 

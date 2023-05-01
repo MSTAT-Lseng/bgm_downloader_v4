@@ -6,7 +6,6 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -29,11 +28,10 @@ import java.util.Random;
 
 import m20.bgm.downloader.BrowserActivity;
 import m20.bgm.downloader.R;
-import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
 import m20.bgm.downloader.utils.advertise.AdvertiseShower;
-import m20.bgm.downloader.utils.advertise.SearchCountManager;
+import m20.bgm.downloader.utils.advertise.AdvertiseShowerManager;
 import okhttp3.Call;
 import okhttp3.Callback;
 import okhttp3.OkHttpClient;
@@ -59,15 +57,9 @@ public class AcgRipActivity extends Activity {
         Map<String, Object> keyMap = new HashMap<>(); // 初始化 URL 参数
         keyMap.put("term", keyword);
 
-        // 广告适配
-        if (SearchCountManager.getAvailableCount(this) == 0) {
-            int hintRewardADRandom = new Random().nextInt(10 + 1) + 1;
-            if (hintRewardADRandom > 6) {
-                // 概率弹出提示
-                SearchCountManager.advertiseTask(this);
-            } else {
-                AdvertiseShower.showSuperHalfUnifiedInterstitialAD(this);
-            }
+        // 广告适配\
+        if (AdvertiseShowerManager.INSTANCE.getADShowerStatus(this)) {
+            AdvertiseShower.showSuperHalfUnifiedInterstitialAD(this);
         }
 
         // 请求数据
