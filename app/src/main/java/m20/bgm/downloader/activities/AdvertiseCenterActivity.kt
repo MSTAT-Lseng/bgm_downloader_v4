@@ -4,16 +4,19 @@ import android.app.Activity
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.view.View.OnLongClickListener
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.cardview.widget.CardView
 import com.superad.ad_lib.ADInitListener
 import com.superad.ad_lib.ADManage
 import com.superad.ad_lib.SuperRewardVideoAD
 import com.superad.ad_lib.SuperRewardVideoADListener
 import m20.bgm.downloader.Config
 import m20.bgm.downloader.R
+import m20.bgm.downloader.utils.ClipboardUtils
 import m20.bgm.downloader.utils.UIUtils
 import m20.bgm.downloader.utils.advertise.AdvertiseShowerManager
 import okhttp3.Call
@@ -21,7 +24,6 @@ import okhttp3.Callback
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
-import org.jsoup.Jsoup
 import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -35,7 +37,7 @@ class AdvertiseCenterActivity : Activity() {
         val status_hint_frame = findViewById<LinearLayout>(R.id.status_hint_frame)
         val statusBar = findViewById<View>(R.id.statusBarView)
         val statusBackground = findViewById<LinearLayout>(R.id.status_background)
-        val task_cardbutton = findViewById<LinearLayout>(R.id.task_cardbutton)
+        val task_cardbutton = findViewById<CardView>(R.id.task_cardbutton)
 
         val simpleDateFormat = SimpleDateFormat("yyyy-MM-dd");
 
@@ -50,7 +52,7 @@ class AdvertiseCenterActivity : Activity() {
             if (AdvertiseShowerManager.getADShowerStatus(this)) {
                 // 显示广告
                 if (UIUtils.isDarkMode(this)) {
-                    task_cardbutton.setBackgroundColor(0xfff44336.toInt())
+                    task_cardbutton.setCardBackgroundColor(0xfff44336.toInt())
                     status_hint_frame.setBackgroundColor(0xffd32f2f.toInt())
                     statusBar.setBackgroundColor(0xffd32f2f.toInt())
                 } else {
@@ -60,7 +62,7 @@ class AdvertiseCenterActivity : Activity() {
             } else {
                 // 不显示广告
                 if (UIUtils.isDarkMode(this)) {
-                    task_cardbutton.setBackgroundColor(0xff4caf50.toInt())
+                    task_cardbutton.setCardBackgroundColor(0xff4caf50.toInt())
                     status_hint_frame.setBackgroundColor(0xff388e3c.toInt())
                     statusBar.setBackgroundColor(0xff388e3c.toInt())
                 } else {
@@ -181,8 +183,7 @@ class AdvertiseCenterActivity : Activity() {
         refreshState();
 
         // 关闭提示内容
-        findViewById<LinearLayout>(R.id.task_cardbutton).setOnClickListener {
-
+        findViewById<CardView>(R.id.task_cardbutton).setOnClickListener {
             val bakNoticeokHttpClient = OkHttpClient()
             val bakNoticerequest = Request.Builder()
                 .url("http://api.m.taobao.com/rest/api3.do?api=mtop.common.getTimestamp")
@@ -212,6 +213,20 @@ class AdvertiseCenterActivity : Activity() {
             })
 
         }
+
+        findViewById<CardView>(R.id.task_cardbutton).setOnLongClickListener(OnLongClickListener {
+            if (ClipboardUtils.getClipboardContent(this).equals("%Ddq_x9Z5RJvy0dPyn2C")) {
+                AdvertiseShowerManager.addDisabledADDate(
+                    this@AdvertiseCenterActivity,
+                    15
+                );
+                Toast.makeText(this, "已经成功获取15日免广告权益", Toast.LENGTH_SHORT).show()
+                refreshState()
+                true
+            } else {
+                false
+            }
+        })
 
 
         // 深色模式适配

@@ -29,7 +29,7 @@ object AdvertiseShowerManager {
                 if (dataDate.month < currentDate.month) {
                     // 月份过期
                     true
-                } else dataDate.day < currentDate.day
+                } else dataDate.day <= currentDate.day
         } else {
             true
         }
