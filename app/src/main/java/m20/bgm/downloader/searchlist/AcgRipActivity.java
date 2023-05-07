@@ -57,7 +57,7 @@ public class AcgRipActivity extends Activity {
         Map<String, Object> keyMap = new HashMap<>(); // 初始化 URL 参数
         keyMap.put("term", keyword);
 
-        // 广告适配\
+        // 广告适配
         if (AdvertiseShowerManager.INSTANCE.getADShowerStatus(this)) {
             AdvertiseShower.showSuperHalfUnifiedInterstitialAD(this);
         }

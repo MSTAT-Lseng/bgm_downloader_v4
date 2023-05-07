@@ -1,6 +1,7 @@
 package m20.bgm.downloader.utils.advertise
 
 import android.content.Context
+import android.util.Log
 import m20.bgm.downloader.utils.FileUtils
 import java.io.File
 import java.text.SimpleDateFormat
@@ -17,19 +18,12 @@ object AdvertiseShowerManager {
             )
         ) {
 
-            //SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
             val dataDate = getDisabledADDate(context)
             val currentDate = Date()
 
             // 检查免广告时间是否是当前时间之后
-            if (dataDate.year < currentDate.year) {
-                // 年份过期
-                true
-            } else  // 日期过期
-                if (dataDate.month < currentDate.month) {
-                    // 月份过期
-                    true
-                } else dataDate.day <= currentDate.day
+            !currentDate.before(dataDate)
+
         } else {
             true
         }
@@ -65,21 +59,15 @@ object AdvertiseShowerManager {
             val currentDate = Date()
 
             // 检查免广告时间是否是当前时间之后
-            if (dataDate.year < currentDate.year) {
-                // 年份过期
-                writeCurrentAvailableDate(context, addDays)
-            } else if (dataDate.month < currentDate.month) {
-                // 月份过期
-                writeCurrentAvailableDate(context, addDays)
-            } else if (dataDate.day < currentDate.day) {
-                // 日期过期
-                writeCurrentAvailableDate(context, addDays)
-            } else {
+            if (currentDate.before(dataDate)) {
                 writeAvailableADStatusDate(
                     context,
                     (dateMillis + addDays * 86400000L).toString() + ""
                 )
+            } else {
+                writeCurrentAvailableDate(context, addDays)
             }
+
         } else {
             // 以当前时间为基准
             writeCurrentAvailableDate(context, addDays)

@@ -56,7 +56,7 @@ class UpdateLogActivity : Activity() {
             updateLog.setTextColor(resources.getColor(R.color.grey_500))
             appVer.setTextColor(resources.getColor(R.color.grey_500))
 
-            updHr.setBackgroundColor(resources.getColor(R.color.grey_600))
+            updHr.setBackgroundColor(resources.getColor(R.color.grey_700))
 
         }
 
