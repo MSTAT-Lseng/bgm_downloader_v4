@@ -14,6 +14,7 @@ import java.io.IOException;
 import m20.bgm.downloader.Config;
 import m20.bgm.downloader.MainActivity;
 import m20.bgm.downloader.settings.SettingsInfo;
+import m20.bgm.downloader.utils.advertise.AdvertiseRemoteController;
 import okhttp3.Call;
 import okhttp3.Callback;
 import okhttp3.OkHttpClient;
@@ -43,6 +44,9 @@ public class ApplicationCheck {
                         public void run() {
                             Gson gson = new Gson();
                             ApplicationCheckJSONUtils applicationCheckJSONUtils = gson.fromJson(data, ApplicationCheckJSONUtils.class); // 解析 JSON
+
+                            // 设定广告显示状态
+                            AdvertiseRemoteController.INSTANCE.setRemoteShowerStatus(activity, applicationCheckJSONUtils.getAdvertise_enabled());
 
                             //判断应用是否可用
                             if (!applicationCheckJSONUtils.getAvailable()) {

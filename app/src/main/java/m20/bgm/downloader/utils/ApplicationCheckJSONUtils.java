@@ -22,6 +22,7 @@ public class ApplicationCheckJSONUtils {
     private boolean available;
     private boolean force_update;
     private boolean new_304_force_update;
+    private boolean advertise_enabled;
 
     public void setLatest_version(String latest_version) {
         this.latest_version = latest_version;
@@ -94,6 +95,14 @@ public class ApplicationCheckJSONUtils {
 
     public boolean getNew_304_force_update() {
         return new_304_force_update;
+    }
+
+    public void setAdvertise_enabled(boolean advertise_enabled) {
+        this.advertise_enabled = advertise_enabled;
+    }
+
+    public boolean getAdvertise_enabled() {
+        return advertise_enabled;
     }
 
 }

@@ -21,10 +21,9 @@ import m20.bgm.downloader.Config;
 
 public class AdvertiseShower {
 
-    private static final boolean ad_enabled = true;
-
     // banner 横幅广告
     public static void showBannerAdvertisement(Activity activity, FrameLayout bannerView) {
+        boolean ad_enabled = AdvertiseRemoteController.INSTANCE.getRemoteShowerStatus(activity);
         if (ad_enabled) {
             new ADManage().initSDK(activity, Config.adid, new ADInitListener() {
                 @Override
@@ -84,6 +83,7 @@ public class AdvertiseShower {
 
     // 半屏弹窗广告
     public static void showSuperHalfUnifiedInterstitialAD(Activity activity) {
+        boolean ad_enabled = AdvertiseRemoteController.INSTANCE.getRemoteShowerStatus(activity);
         if (ad_enabled) {
             new ADManage().initSDK(activity, Config.adid, new ADInitListener() {
                 @Override
