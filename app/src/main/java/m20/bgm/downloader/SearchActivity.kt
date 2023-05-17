@@ -41,6 +41,7 @@ import m20.bgm.downloader.utils.MainUserGuidelineShower
 import m20.bgm.downloader.utils.SearchHistoryUtils
 import m20.bgm.downloader.utils.UIUtils
 import m20.bgm.downloader.utils.UrlUtils
+import m20.bgm.downloader.utils.advertise.AdvertiseRemoteController
 import m20.bgm.downloader.utils.advertise.AdvertiseShower
 import m20.bgm.downloader.utils.advertise.AdvertiseShowerManager
 import m20.bgm.downloader.utils.advertise.AdvertiseShowerManager.getADShowerStatus
@@ -68,7 +69,7 @@ class SearchActivity : Activity() {
         (findViewById<View>(R.id.search_keyword) as EditText).setText(keyword) // 设置传值到搜索框
 
         // 广告显示
-        if (getADShowerStatus(this)) {
+        if (getADShowerStatus(this) && AdvertiseRemoteController.getRemoteShowerStatus(this)) {
             AdvertiseShower.showBannerAdvertisement(this, findViewById(R.id.search_bannerad))
         } else {
             (findViewById<View>(R.id.search_bannerad_frame) as LinearLayout).visibility = View.GONE
@@ -83,7 +84,7 @@ class SearchActivity : Activity() {
         if (!isInitSearchlistStatus) {
             isInitSearchlistStatus = true
             searchlistStatus = intArrayOf(
-                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
             )
         }
         val searchlistStatusUrl = arrayOf(
@@ -107,7 +108,8 @@ class SearchActivity : Activity() {
             "https://gimys.tv/",
             "https://www.yhdmp.net/",
             "https://ococ.me/",
-            "http://cokemv.me/"
+            "http://cokemv.me/",
+            "https://www.dmxq.cc/"
         )
 
         // 搜索源绑定
@@ -291,6 +293,15 @@ class SearchActivity : Activity() {
             20,
             searchlistStatusUrl[20],
             findViewById(R.id.search_cokemv_text),
+            this
+        )
+
+        // 大米星球
+        runSearchlistCode(this, findViewById(R.id.search_dmxq), 27)
+        configSearchlistStatus(
+            21,
+            searchlistStatusUrl[21],
+            findViewById(R.id.search_dmxq_text),
             this
         )
 
@@ -548,6 +559,11 @@ class SearchActivity : Activity() {
             }
             if (searchlistStatus[17] == 0) {
                 (findViewById<View>(R.id.search_gimyjumi_text) as TextView).setTextColor(
+                    resources.getColor(R.color.grey_400)
+                )
+            }
+            if (searchlistStatus[21] == 0) {
+                (findViewById<View>(R.id.search_dmxq_text) as TextView).setTextColor(
                     resources.getColor(R.color.grey_400)
                 )
             }
@@ -919,11 +935,23 @@ class SearchActivity : Activity() {
                         }
 
                         25 -> {}
-                        26 ->                         // cokemv
+                        26 -> {
+                            // cokemv
                             showTaskSearchlistModuleResult(
                                 activity,
                                 ModuleOpener.openAssetsModule(activity, "cokemv", keyword)
                             )
+                            addSearchHistory(keyword, "cokemv", activity) // 添加历史记录
+                        }
+
+                        27 -> {
+                            // 大米星球
+                            showTaskSearchlistModuleResult(
+                                activity,
+                                ModuleOpener.openAssetsModule(activity, "dmxq", keyword)
+                            )
+                            addSearchHistory(keyword, "大米星球", activity) // 添加历史记录
+                        }
                     }
                 }
             }

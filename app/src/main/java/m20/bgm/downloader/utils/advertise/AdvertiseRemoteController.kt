@@ -29,7 +29,7 @@ object AdvertiseRemoteController {
 
             return file_status == "true"
         } else {
-            return true
+            return false
         }
     }
 

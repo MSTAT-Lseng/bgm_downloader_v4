@@ -43,6 +43,7 @@ import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.WaitingWatchUtils;
 import m20.bgm.downloader.utils.WidgetUtils;
+import m20.bgm.downloader.utils.advertise.AdvertiseRemoteController;
 import m20.bgm.downloader.utils.advertise.AdvertiseShower;
 import m20.bgm.downloader.utils.advertise.AdvertiseShowerManager;
 import okhttp3.Call;
@@ -190,7 +191,7 @@ public class DetailsBrowseActivity extends Activity {
                 }
             });
 
-            if (AdvertiseShowerManager.INSTANCE.getADShowerStatus(DetailsBrowseActivity.this)) {
+            if (AdvertiseShowerManager.INSTANCE.getADShowerStatus(DetailsBrowseActivity.this) && AdvertiseRemoteController.INSTANCE.getRemoteShowerStatus(DetailsBrowseActivity.this)) {
                 // 显示广告
                 AdvertiseShower.showBannerAdvertisement(DetailsBrowseActivity.this, findViewById(R.id.details_ad));
             } else {

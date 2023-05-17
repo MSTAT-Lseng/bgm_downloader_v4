@@ -3,8 +3,10 @@ package m20.bgm.downloader.activities
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.appcompat.widget.Toolbar
 import m20.bgm.downloader.BrowserActivity
 import m20.bgm.downloader.Config
 import m20.bgm.downloader.R
@@ -15,6 +17,10 @@ class UpdateLogActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_update_log)
+
+        (findViewById<View>(R.id.main_toolbar) as Toolbar).setNavigationOnClickListener {
+            finish() // 返回搜索页
+        }
 
         val mainFrame = findViewById<LinearLayout>(R.id.activity_frame)
         val appVer = findViewById<TextView>(R.id.app_ver)
@@ -45,9 +51,10 @@ class UpdateLogActivity : Activity() {
         }
 
         updateLog.text = "1. 本次重新适配了ZzzFun搜索源；\n" +
-                "2. 优化了开屏广告的显示次数和显示方式；\n" +
-                "3. 优化了免广告的策略和范围；\n" +
-                "4. 优化了深色模式下App显示的部分细节";
+                "2. 本次适配了大米星球搜索源；\n" +
+                "3. 优化了开屏广告的显示次数和显示方式；\n" +
+                "4. 优化了免广告的策略和范围；优化了广告显示控制；\n" +
+                "5. 优化了深色模式下App显示的部分细节";
 
         if (UIUtils.isDarkMode(this)) {
             mainFrame.setBackgroundColor(resources.getColor(R.color.grey_900))

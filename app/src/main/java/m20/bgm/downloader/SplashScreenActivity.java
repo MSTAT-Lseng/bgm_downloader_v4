@@ -17,6 +17,7 @@ import com.superad.ad_lib.SuperSplashADListener;
 
 import java.util.Random;
 
+import m20.bgm.downloader.utils.advertise.AdvertiseRemoteController;
 import m20.bgm.downloader.utils.advertise.AdvertiseShowerManager;
 
 public class SplashScreenActivity extends Activity {
@@ -28,7 +29,7 @@ public class SplashScreenActivity extends Activity {
         setContentView(R.layout.activity_splash_screen);
 
         FrameLayout splash_container = findViewById(R.id.splash_container);
-        if (AdvertiseShowerManager.INSTANCE.getADShowerStatus(this)) {
+        if (AdvertiseShowerManager.INSTANCE.getADShowerStatus(this) && AdvertiseRemoteController.INSTANCE.getRemoteShowerStatus(this)) {
             int random = new Random().nextInt(9) + 1; // 生成最低1，最高9
             if (random > 6) {
                 // 有三分之一几率显示开屏广告

@@ -24,6 +24,7 @@ import m20.bgm.downloader.utils.ApplicationCheck
 import m20.bgm.downloader.utils.MainSearchlistUtils
 import m20.bgm.downloader.utils.MainUserGuidelineShower
 import m20.bgm.downloader.utils.UIUtils
+import m20.bgm.downloader.utils.advertise.AdvertiseRemoteController
 import m20.bgm.downloader.utils.advertise.AdvertiseShower
 import m20.bgm.downloader.utils.advertise.AdvertiseShowerManager.getADShowerStatus
 import m20.bgm.downloader.utils.advertise.DonateDialog
@@ -100,10 +101,15 @@ class MainActivity : AppCompatActivity() {
         }
 
         // 广告
-        if (getADShowerStatus(this)) {
+        if (getADShowerStatus(this) && AdvertiseRemoteController.getRemoteShowerStatus(this)) {
             AdvertiseShower.showBannerAdvertisement(this, findViewById(R.id.main_ad))
         } else {
             (findViewById<View>(R.id.main_ad_frame) as LinearLayout).visibility = View.GONE
+        }
+
+        if (!AdvertiseRemoteController.getRemoteShowerStatus(this)) {
+            findViewById<LinearLayout>(R.id.main_drawer_adcenter_background).visibility = View.GONE
+            findViewById<LinearLayout>(R.id.main_nav_hr_0).visibility = View.GONE
         }
 
         // 捐赠提示
