@@ -84,7 +84,7 @@ class SearchActivity : Activity() {
         if (!isInitSearchlistStatus) {
             isInitSearchlistStatus = true
             searchlistStatus = intArrayOf(
-                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
             )
         }
         val searchlistStatusUrl = arrayOf(
@@ -109,7 +109,8 @@ class SearchActivity : Activity() {
             "https://www.yhdmp.net/",
             "https://ococ.me/",
             "http://cokemv.me/",
-            "https://www.dmxq.cc/"
+            "https://www.dmxq.cc/",
+            "https://www.kdxk.cc/"
         )
 
         // 搜索源绑定
@@ -302,6 +303,15 @@ class SearchActivity : Activity() {
             21,
             searchlistStatusUrl[21],
             findViewById(R.id.search_dmxq_text),
+            this
+        )
+
+        // 大米星球
+        runSearchlistCode(this, findViewById(R.id.search_gzb007), 28)
+        configSearchlistStatus(
+            22,
+            searchlistStatusUrl[22],
+            findViewById(R.id.search_gzb007_text),
             this
         )
 
@@ -564,6 +574,11 @@ class SearchActivity : Activity() {
             }
             if (searchlistStatus[21] == 0) {
                 (findViewById<View>(R.id.search_dmxq_text) as TextView).setTextColor(
+                    resources.getColor(R.color.grey_400)
+                )
+            }
+            if (searchlistStatus[22] == 0) {
+                (findViewById<View>(R.id.search_gzb007_text) as TextView).setTextColor(
                     resources.getColor(R.color.grey_400)
                 )
             }
@@ -951,6 +966,15 @@ class SearchActivity : Activity() {
                                 ModuleOpener.openAssetsModule(activity, "dmxq", keyword)
                             )
                             addSearchHistory(keyword, "大米星球", activity) // 添加历史记录
+                        }
+
+                        28 -> {
+                            // gzb007
+                            showTaskSearchlistModuleResult(
+                                activity,
+                                ModuleOpener.openAssetsModule(activity, "gzb007", keyword)
+                            )
+                            addSearchHistory(keyword, "gzb007", activity) // 添加历史记录
                         }
                     }
                 }

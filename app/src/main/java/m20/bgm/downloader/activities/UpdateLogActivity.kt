@@ -52,9 +52,10 @@ class UpdateLogActivity : Activity() {
 
         updateLog.text = "1. 本次重新适配了ZzzFun搜索源；\n" +
                 "2. 本次适配了大米星球搜索源；\n" +
-                "3. 优化了开屏广告的显示次数和显示方式；\n" +
-                "4. 优化了免广告的策略和范围；优化了广告显示控制；\n" +
-                "5. 优化了深色模式下App显示的部分细节";
+                "3. 本次适配了gzb007搜索源；\n" +
+                "4. 优化了开屏广告的显示次数和显示方式；\n" +
+                "5. 优化了免广告的策略和范围；优化了广告显示控制；\n" +
+                "6. 优化了深色模式下App显示的部分细节";
 
         if (UIUtils.isDarkMode(this)) {
             mainFrame.setBackgroundColor(resources.getColor(R.color.grey_900))
