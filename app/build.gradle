@@ -11,8 +11,8 @@ android {
         applicationId "cn.apppk.apps.chessroad.fjxz"
         minSdkVersion 23
         targetSdkVersion 30
-        versionCode 3050
-        versionName "3.0.5"
+        versionCode 3051
+        versionName "3.0.6"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
