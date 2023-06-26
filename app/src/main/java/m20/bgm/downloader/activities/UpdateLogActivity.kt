@@ -50,13 +50,7 @@ class UpdateLogActivity : Activity() {
             appVer.text = "版本：" + Config.appVersion + "；平台：Android";
         }
 
-        updateLog.text = "1. 本次重新适配了ZzzFun搜索源；\n" +
-                "2. 本次适配了大米星球搜索源；\n" +
-                "3. 本次适配了gzb007搜索源；\n" +
-                "4. 优化了开屏广告的显示次数和显示方式；\n" +
-                "5. 优化了免广告的策略和范围；优化了广告显示控制；\n" +
-                "6. 优化了深色模式下App显示的部分细节；\n" +
-                "7. 本次添加了樱花cd，EDD动漫，布米米影视，cykz，freeok，MX动漫搜索源列表";
+        updateLog.text = "1. 本次重新适配了 OCOC 搜索源";
 
         if (UIUtils.isDarkMode(this)) {
             mainFrame.setBackgroundColor(resources.getColor(R.color.grey_900))

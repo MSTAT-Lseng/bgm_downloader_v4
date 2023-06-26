@@ -30,7 +30,6 @@ import m20.bgm.downloader.searchlist.MikanActivity
 import m20.bgm.downloader.searchlist.MioBTActivity
 import m20.bgm.downloader.searchlist.MyselfActivity
 import m20.bgm.downloader.searchlist.OCOCActivity
-import m20.bgm.downloader.searchlist.YanetflixActivity
 import m20.bgm.downloader.searchlist.YhdmpActivity
 import m20.bgm.downloader.searchlist.module_scriptor.ModuleOpener
 import m20.bgm.downloader.settings.MainSettingsActivity
@@ -43,7 +42,6 @@ import m20.bgm.downloader.utils.UIUtils
 import m20.bgm.downloader.utils.UrlUtils
 import m20.bgm.downloader.utils.advertise.AdvertiseRemoteController
 import m20.bgm.downloader.utils.advertise.AdvertiseShower
-import m20.bgm.downloader.utils.advertise.AdvertiseShowerManager
 import m20.bgm.downloader.utils.advertise.AdvertiseShowerManager.getADShowerStatus
 import m20.bgm.downloader.utils.db.CustomSIDatabaseHelper
 import okhttp3.Call
@@ -929,24 +927,22 @@ class SearchActivity : Activity() {
 
                         23 -> {
                             // OCOC
-                            activity.startActivity(
-                                Intent(
-                                    activity,
-                                    OCOCActivity::class.java
-                                ).putExtra("keyword", keyword).putExtra("page", "1")
+                            showTaskSearchlistModuleResult(
+                                activity,
+                                ModuleOpener.openAssetsModule(activity, "ococ", keyword)
                             )
-                            addSearchHistory(keyword, "OCOC", activity)
+                            addSearchHistory(keyword, "OCOC", activity) // 添加历史记录
                         }
 
                         24 -> {
                             // 鸭奈飞影视
-                            activity.startActivity(
+                            /*activity.startActivity(
                                 Intent(
                                     activity,
                                     YanetflixActivity::class.java
                                 ).putExtra("keyword", keyword).putExtra("page", "1")
                             )
-                            addSearchHistory(keyword, "鸭奈飞影视", activity)
+                            addSearchHistory(keyword, "鸭奈飞影视", activity)*/
                         }
 
                         25 -> {}

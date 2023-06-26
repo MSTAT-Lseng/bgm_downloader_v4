@@ -72,9 +72,6 @@
         <activity android:name=".searchlist.OCOCActivity"/>
         <activity android:name=".searchlist.OCOCDetailsActivity"/>
         <activity android:name=".searchlist.OCOCViewActivity"/>
-        <activity android:name=".searchlist.YanetflixActivity"/>
-        <activity android:name=".searchlist.YanetflixDetailsActivity"/>
-        <activity android:name=".searchlist.YanetflixViewActivity"/>
 
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.SearchTaskerActivity"/>
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.DetailsBrowseActivity"/>

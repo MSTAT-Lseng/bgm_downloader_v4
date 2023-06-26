@@ -21,7 +21,6 @@ import m20.bgm.downloader.searchlist.GimyJuMiViewActivity;
 import m20.bgm.downloader.searchlist.HaliHaliViewActivity;
 import m20.bgm.downloader.searchlist.MyselfViewActivity;
 import m20.bgm.downloader.searchlist.OCOCViewActivity;
-import m20.bgm.downloader.searchlist.YanetflixViewActivity;
 import m20.bgm.downloader.searchlist.YhdmpViewActivity;
 import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.ContentPlayerActivity;
 import m20.bgm.downloader.utils.UIUtils;
@@ -147,7 +146,9 @@ public class LaterSeeActivity extends Activity {
                                     startActivity(new Intent(LaterSeeActivity.this, OCOCViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "鸭奈飞影视":
-                                    startActivity(new Intent(LaterSeeActivity.this, YanetflixViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    // 该搜索源已经废弃
+                                    Toast.makeText(LaterSeeActivity.this, "该搜索源已被废弃，无法查看", Toast.LENGTH_SHORT).show();
+                                    // startActivity(new Intent(LaterSeeActivity.this, YanetflixViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                             }
                         }
