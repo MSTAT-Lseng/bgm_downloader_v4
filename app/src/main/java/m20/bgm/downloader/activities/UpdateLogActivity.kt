@@ -50,7 +50,7 @@ class UpdateLogActivity : Activity() {
             appVer.text = "版本：" + Config.appVersion + "；平台：Android";
         }
 
-        updateLog.text = "1. 本次重新适配了 OCOC 搜索源";
+        updateLog.text = "1. 本次重新适配了 OCOC 搜索源；";
 
         if (UIUtils.isDarkMode(this)) {
             mainFrame.setBackgroundColor(resources.getColor(R.color.grey_900))

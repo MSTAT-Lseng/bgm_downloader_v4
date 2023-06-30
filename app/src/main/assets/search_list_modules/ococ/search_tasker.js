@@ -12,43 +12,39 @@ function checkErrorResult() {
 }
 
 function parserResultItem() {
-  var items = data.split('<li class="clearfix">');
+  var items = data.split('<li class="search list">');
   var result_item = "";
   for (var i = 1; i < items.length; i++) {
     var item = items[i];
 
     // name
     var _name = item.substring(
-      item.indexOf('<h4 class="title">'),
-      item.indexOf("<p>")
+      item.indexOf('target="_blank" class="title">') + 'target="_blank" class="title">'.length,
     );
-    document.write(_name);
-    var name = document.getElementsByClassName("title")[i - 1].innerText;
+    var name = _name.substring(0, _name.indexOf('</a>'));
+    name = name.substring(0, name.length - 11);
 
     // image
-    var image = item.substring(
-      item.indexOf('data-original="') + 'data-original="'.length,
-      item.indexOf('<span class="play hidden-xs"></span>')
-    );
-    image = image.substring(0, image.indexOf('"'));
+    var image = pathConvert_js(item.substring(
+      item.indexOf('"  data-echo="') + '"  data-echo="'.length,
+      item.indexOf('" alt="')
+    ));
 
     // link
     var link = item.substring(
-      item.indexOf('<a class="searchkey" href="') +
-        '<a class="searchkey" href="'.length
+      item.indexOf('<a href="') +
+        '<a href="'.length
     );
     link = pathConvert_js(link.substring(0, link.indexOf('"')));
 
     // introduce
-    var _introduce = item.substring(item.indexOf('<div class="detail">'));
-    _introduce = '<div class="detail">' + 
-      _introduce.substring(_introduce.indexOf('</h4>') + '</h4>'.length, _introduce.indexOf('<p class="margin-0">')) + "</div>";
+    var _introduce = item.substring(item.indexOf('<div class="type hide">'));
+    _introduce = _introduce.substring(0, _introduce.indexOf('</div>'));
+    _introduce = _introduce + '</div>';
     document.write(_introduce);
-    var introduce = document.getElementsByClassName("detail")[i - 1].innerText;
-    introduce = introduce.replace(/详情 >/g, "");
-    introduce = introduce.replace(/\n/g, ' ');
-    introduce = introduce.replace(/简介：/g, '{bgd_br}');
-    introduce = introduce.substring(8);
+
+    var introduce = document.getElementsByClassName('type hide')[i-1].innerText;
+    introduce = introduce.substring(16, introduce.length - 8);
 
     result_item =
       result_item +
@@ -59,21 +55,21 @@ function parserResultItem() {
       "{bgd_items_link}" +
       link +
       "{bgd_items_info}" +
-      introduce +
+      introduce + 
       "{bgd_items_split}";
   }
   return result_item;
 }
 
 function getPagesParam() {
-  if (data.indexOf('<ul class="myui-page text-center clearfix">') > -1) {
-    var pages = data.split(
-      '<a class="btn btn-default" href="/search.asp?page='
-    );
-    var _page = pages[pages.length - 1];
-    var page = _page.substring(0, _page.indexOf("&"));
-    return page;
-  } else {
+
+  var pagestr = data.substring(data.indexOf("$('.total').html('") + "$('.total').html('".length);
+  pagestr = pagestr.substring(0, pagestr.indexOf("'"));
+  var numint = parseInt(pagestr);
+  if (numint < 9) {
     return "1";
+  } else {
+    return Math.ceil(numint / 8) + "";
   }
+  
 }

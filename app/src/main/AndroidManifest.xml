@@ -69,9 +69,6 @@
         <activity android:name=".searchlist.YhdmpActivity"/>
         <activity android:name=".searchlist.YhdmpDetailsActivity"/>
         <activity android:name=".searchlist.YhdmpViewActivity"/>
-        <activity android:name=".searchlist.OCOCActivity"/>
-        <activity android:name=".searchlist.OCOCDetailsActivity"/>
-        <activity android:name=".searchlist.OCOCViewActivity"/>
 
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.SearchTaskerActivity"/>
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.DetailsBrowseActivity"/>

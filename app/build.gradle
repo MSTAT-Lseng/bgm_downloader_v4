@@ -4,14 +4,14 @@ plugins {
 apply plugin: 'kotlin-android'
 
 android {
-    compileSdk 33
+    compileSdk 34
     buildToolsVersion "30.0.3"
 
     defaultConfig {
         applicationId "cn.apppk.apps.chessroad.fjxz"
         minSdkVersion 23
         targetSdkVersion 30
-        versionCode 3051
+        versionCode 3060
         versionName "3.0.6"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"

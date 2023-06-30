@@ -20,7 +20,6 @@ import m20.bgm.downloader.searchlist.Dfys6ViewActivity;
 import m20.bgm.downloader.searchlist.GimyJuMiViewActivity;
 import m20.bgm.downloader.searchlist.HaliHaliViewActivity;
 import m20.bgm.downloader.searchlist.MyselfViewActivity;
-import m20.bgm.downloader.searchlist.OCOCViewActivity;
 import m20.bgm.downloader.searchlist.YhdmpViewActivity;
 import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.ContentPlayerActivity;
 import m20.bgm.downloader.utils.UIUtils;
@@ -143,7 +142,7 @@ public class LaterSeeActivity extends Activity {
                                     startActivity(new Intent(LaterSeeActivity.this, YhdmpViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "OCOC":
-                                    startActivity(new Intent(LaterSeeActivity.this, OCOCViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    startActivity(new Intent(LaterSeeActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "ococ")); // 打开剧集页面
                                     break;
                                 case "鸭奈飞影视":
                                     // 该搜索源已经废弃

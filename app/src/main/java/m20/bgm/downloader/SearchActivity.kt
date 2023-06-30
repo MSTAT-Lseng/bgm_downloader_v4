@@ -29,7 +29,6 @@ import m20.bgm.downloader.searchlist.HaliHaliActivity
 import m20.bgm.downloader.searchlist.MikanActivity
 import m20.bgm.downloader.searchlist.MioBTActivity
 import m20.bgm.downloader.searchlist.MyselfActivity
-import m20.bgm.downloader.searchlist.OCOCActivity
 import m20.bgm.downloader.searchlist.YhdmpActivity
 import m20.bgm.downloader.searchlist.module_scriptor.ModuleOpener
 import m20.bgm.downloader.settings.MainSettingsActivity
