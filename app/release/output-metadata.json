@@ -4,15 +4,15 @@
     "type": "APK",
     "kind": "Directory"
   },
-  "applicationId": "cn.apppk.apps.chessroad.fjxz",
+  "applicationId": "m20.bgm.downloader",
   "variantName": "release",
   "elements": [
     {
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 3060,
-      "versionName": "3.0.6",
+      "versionCode": 3061,
+      "versionName": "3.0.7",
       "outputFile": "app-release.apk"
     }
   ],
