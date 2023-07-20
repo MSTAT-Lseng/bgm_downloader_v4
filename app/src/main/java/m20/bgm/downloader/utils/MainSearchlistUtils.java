@@ -17,7 +17,7 @@ public class MainSearchlistUtils {
         // 搜索源列表信息
         String[] searchlist = new String[32];
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
-        searchlist[1] = "嘶哩嘶哩,http://www.silisili.tv/";
+        searchlist[1] = "嘶哩嘶哩,https://www.silisilifun.com/";
         searchlist[2] = "樱花动漫,http://www.dm88.me/";
         searchlist[3] = "AGE动漫,https://www.agemys.net/";
         searchlist[4] = "布丁520,https://buding3.com/";
@@ -25,7 +25,7 @@ public class MainSearchlistUtils {
         searchlist[6] = "奇米奇米,http://www.qimiqimi.net/";
         searchlist[7] = "漫岛TV,https://www.mandaoo.com/";
         searchlist[8] = "动漫岛,http://www.dmd85.com/";
-        searchlist[9] = "ZzzFun,http://www.zzzfun.com/";
+        searchlist[9] = "ZzzFun,http://www.zzzfun.one/";
         searchlist[10] = "AcFun 弹幕视频网,https://www.acfun.cn/";
         searchlist[11] = "MioBT,http://miobt.com/";
         searchlist[12] = "哈哩哈哩,http://halihali1.com/";

@@ -1,6 +1,6 @@
 {
   "search_method": "GET",
-  "search_link": "http://www.zzzfun.com/vod_search",
+  "search_link": "http://www.zzzfun.one/vod_search",
   "data_params": "_page_{bgd_pages}_wd_{bgd_search_keyword}.html",
   "enabled_pages_mode": true,
   "timeout_seconds": 10

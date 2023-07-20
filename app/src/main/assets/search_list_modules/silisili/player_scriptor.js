@@ -7,4 +7,6 @@ _bgd_function(function(){
     document.getElementsByClassName('conch-ctwrap hl-pa0')[0].style.display = 'none';
     document.getElementById('conch-footer').style.display = 'none';
     document.getElementById('conch-header').style.display = 'none';
+
+    document.getElementsByClassName('ads ads-all')[0].style.display = 'none';
 });

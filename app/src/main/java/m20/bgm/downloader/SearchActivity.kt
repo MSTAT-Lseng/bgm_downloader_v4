@@ -16,13 +16,10 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.widget.Toolbar
-import androidx.cardview.widget.CardView
-import m20.bgm.downloader.activities.AdvertiseCenterActivity
 import m20.bgm.downloader.customsi.AddCustomSearchIndexActivity
 import m20.bgm.downloader.customsi.CustomSearchIndexViewActivity
 import m20.bgm.downloader.searchlist.AcgRipActivity
 import m20.bgm.downloader.searchlist.AcgnxActivity
-import m20.bgm.downloader.searchlist.Dfys6Activity
 import m20.bgm.downloader.searchlist.DmlaActivity
 import m20.bgm.downloader.searchlist.GimyJuMiActivity
 import m20.bgm.downloader.searchlist.HaliHaliActivity
@@ -39,9 +36,6 @@ import m20.bgm.downloader.utils.MainUserGuidelineShower
 import m20.bgm.downloader.utils.SearchHistoryUtils
 import m20.bgm.downloader.utils.UIUtils
 import m20.bgm.downloader.utils.UrlUtils
-import m20.bgm.downloader.utils.advertise.AdvertiseRemoteController
-import m20.bgm.downloader.utils.advertise.AdvertiseShower
-import m20.bgm.downloader.utils.advertise.AdvertiseShowerManager.getADShowerStatus
 import m20.bgm.downloader.utils.db.CustomSIDatabaseHelper
 import okhttp3.Call
 import okhttp3.Callback
@@ -64,18 +58,6 @@ class SearchActivity : Activity() {
         // 获取传值关键词
         val keyword = intent.getStringExtra("keyword")
         (findViewById<View>(R.id.search_keyword) as EditText).setText(keyword) // 设置传值到搜索框
-
-        // 广告显示
-        if (getADShowerStatus(this) && AdvertiseRemoteController.getRemoteShowerStatus(this)) {
-            AdvertiseShower.showBannerAdvertisement(this, findViewById(R.id.search_bannerad))
-        } else {
-            (findViewById<View>(R.id.search_bannerad_frame) as LinearLayout).visibility = View.GONE
-        }
-
-        // 进入广告中心
-        findViewById<CardView>(R.id.advertise_center_btn).setOnClickListener {
-            startActivity(Intent(this, AdvertiseCenterActivity::class.java))
-        }
 
         // 初始化搜索源状态显示
         if (!isInitSearchlistStatus) {
@@ -624,11 +606,6 @@ class SearchActivity : Activity() {
             // 重构Activity
             recreate()
         }
-
-        // 免广告响应
-        if (!getADShowerStatus(this)) {
-            findViewById<LinearLayout>(R.id.search_bannerad_frame).visibility = View.GONE
-        }
     }
 
     companion object {
@@ -867,13 +844,11 @@ class SearchActivity : Activity() {
 
                         17 -> {
                             // Dfys6
-                            activity.startActivity(
-                                Intent(
-                                    activity,
-                                    Dfys6Activity::class.java
-                                ).putExtra("keyword", keyword)
+                            showTaskSearchlistModuleResult(
+                                activity,
+                                ModuleOpener.openAssetsModule(activity, "dfys6", keyword)
                             )
-                            addSearchHistory(keyword, "Dfys6", activity) // 添加搜索记录
+                            addSearchHistory(keyword, "Dfys6", activity) // 添加历史记录
                         }
 
                         18 -> {}

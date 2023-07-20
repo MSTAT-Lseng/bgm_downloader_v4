@@ -12,14 +12,12 @@
         android:name="com.androlua.LuaApplication"
         android:supportsRtl="true"
         android:theme="@style/Theme.番剧下载">
-        <activity android:name=".SplashScreenActivity">
+        <activity android:name=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
-        <activity android:name=".MainActivity">
         </activity>
         <activity android:name=".SearchActivity"/>
         <activity android:name=".AboutActivity"/>
@@ -48,9 +46,6 @@
         <activity android:name=".activities.PicBgmFinderActivity"/>
         <activity android:name=".activities.LaterSeeActivity"/>
         <activity android:name=".searchlist.AcgnxActivity"/>
-        <activity android:name=".searchlist.Dfys6Activity"/>
-        <activity android:name=".searchlist.Dfys6DetailsActivity"/>
-        <activity android:name=".searchlist.Dfys6ViewActivity"/>
         <!-- 233 动漫网
         搜索源已经废弃
         <activity android:name=".searchlist.Dm233Activity"/>
@@ -77,9 +72,6 @@
             android:configChanges="orientation|screenSize"/>
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.ResourceTrackerActivity"/>
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.CookieIdentityActivity"/>
-
-        <!-- advertise -->
-        <activity android:name=".activities.AdvertiseCenterActivity"/>
 
         <activity android:name=".activities.UpdateLogActivity"/>
 
@@ -139,7 +131,7 @@
                 <category
                     android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="androlua" />
-                <data android:host="cn.apppk.apps.chessroad.fjxz" />
+                <data android:host="m20.bgm.downloader" />
             </intent-filter>
             <intent-filter>
                 <action
@@ -219,7 +211,7 @@
         <provider
             android:name="android.content.FileProvider"
             android:exported="false"
-            android:authorities="cn.apppk.apps.chessroad.fjxz"
+            android:authorities="m20.bgm.downloader"
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"

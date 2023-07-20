@@ -4,8 +4,6 @@ import android.app.Application;
 import android.util.Log;
 import android.widget.Toast;
 
-import com.superad.ad_lib.ADInitListener;
-import com.superad.ad_lib.ADManage;
 import com.umeng.analytics.MobclickAgent;
 import com.umeng.commonsdk.UMConfigure;
 

@@ -14,7 +14,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
-import m20.bgm.downloader.activities.AdvertiseCenterActivity
 import m20.bgm.downloader.activities.HistorySearchActivity
 import m20.bgm.downloader.activities.LaterSeeActivity
 import m20.bgm.downloader.activities.PicBgmFinderActivity
@@ -24,9 +23,6 @@ import m20.bgm.downloader.utils.ApplicationCheck
 import m20.bgm.downloader.utils.MainSearchlistUtils
 import m20.bgm.downloader.utils.MainUserGuidelineShower
 import m20.bgm.downloader.utils.UIUtils
-import m20.bgm.downloader.utils.advertise.AdvertiseRemoteController
-import m20.bgm.downloader.utils.advertise.AdvertiseShower
-import m20.bgm.downloader.utils.advertise.AdvertiseShowerManager.getADShowerStatus
 import m20.bgm.downloader.utils.advertise.DonateDialog
 import m20.bgm.downloader.utils.advertise.StartTimesCounter
 import m20.bgm.downloader.utils.banner.MainBannerShower
@@ -88,29 +84,6 @@ class MainActivity : AppCompatActivity() {
 
         // 新手指引
         MainUserGuidelineShower.showUserGuideline(this@MainActivity)
-
-        // 广告中心
-        refreshAdvertiseStatus()
-        findViewById<View>(R.id.main_drawer_adcenter).setOnClickListener {
-            startActivity(
-                Intent(
-                    this@MainActivity,
-                    AdvertiseCenterActivity::class.java
-                )
-            )
-        }
-
-        // 广告
-        if (getADShowerStatus(this) && AdvertiseRemoteController.getRemoteShowerStatus(this)) {
-            AdvertiseShower.showBannerAdvertisement(this, findViewById(R.id.main_ad))
-        } else {
-            (findViewById<View>(R.id.main_ad_frame) as LinearLayout).visibility = View.GONE
-        }
-
-        if (!AdvertiseRemoteController.getRemoteShowerStatus(this)) {
-            findViewById<LinearLayout>(R.id.main_drawer_adcenter_background).visibility = View.GONE
-            findViewById<LinearLayout>(R.id.main_nav_hr_0).visibility = View.GONE
-        }
 
         // 捐赠提示
         // 在第 25、100 次启动时提示捐赠
@@ -243,37 +216,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun refreshAdvertiseStatus() {
-        if (getADShowerStatus(this)) {
-            if (UIUtils.isDarkMode(this)) {
-                (findViewById<View>(R.id.main_drawer_adcenter_background) as LinearLayout).setBackgroundColor(
-                    -0xd5eced
-                )
-            }
-        } else {
-            (findViewById<View>(R.id.main_ad_frame) as LinearLayout).visibility = View.GONE
-
-            if (UIUtils.isDarkMode(this)) {
-                (findViewById<View>(R.id.main_drawer_adcenter_background) as LinearLayout).setBackgroundColor(
-                    -0xe8dbe8
-                )
-            } else {
-                (findViewById<View>(R.id.main_drawer_adcenter_background) as LinearLayout).setBackgroundColor(
-                    -0x170a17
-                )
-            }
-            (findViewById<View>(R.id.main_nav_adhint) as TextView).text = "免广告权益生效中"
-        }
-        if (UIUtils.isDarkMode(this)) {
-            (findViewById<View>(R.id.main_nav_adhint) as TextView).setTextColor(
-                resources.getColor(R.color.grey_400)
-            )
-            (findViewById<View>(R.id.main_nav_adhint_sub) as TextView).setTextColor(
-                resources.getColor(R.color.grey_500)
-            )
-        }
-    }
-
     override fun onRestart() {
         super.onRestart()
 
@@ -293,8 +235,6 @@ class MainActivity : AppCompatActivity() {
             // 重构Activity
             recreate()
         }
-
-        refreshAdvertiseStatus()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

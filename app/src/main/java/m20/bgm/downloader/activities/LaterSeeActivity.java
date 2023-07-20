@@ -16,7 +16,6 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 
 import m20.bgm.downloader.R;
-import m20.bgm.downloader.searchlist.Dfys6ViewActivity;
 import m20.bgm.downloader.searchlist.GimyJuMiViewActivity;
 import m20.bgm.downloader.searchlist.HaliHaliViewActivity;
 import m20.bgm.downloader.searchlist.MyselfViewActivity;
@@ -125,7 +124,7 @@ public class LaterSeeActivity extends Activity {
                                     startActivity(new Intent(LaterSeeActivity.this, HaliHaliViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "Dfys6":
-                                    startActivity(new Intent(LaterSeeActivity.this, Dfys6ViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    startActivity(new Intent(LaterSeeActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "dfys6")); // 打开剧集页面
                                     break;
                                 case "233动漫网":
                                     // 该搜索源已经废弃

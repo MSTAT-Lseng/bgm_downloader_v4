@@ -182,19 +182,6 @@
                             </LinearLayout>
 
                         </LinearLayout>
-                        
-                        <!-- 广告区1 -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="15dp"
-                            android:id="@+id/main_ad_frame"
-                            android:layout_marginRight="15dp">
-                            <FrameLayout
-                                android:layout_width="match_parent"
-                                android:id="@+id/main_ad"
-                                android:layout_height="wrap_content"/>
-                        </LinearLayout>
 
                         <!-- 番剧列表区域 -->
                         <LinearLayout
@@ -213,6 +200,143 @@
                                 android:layout_marginTop="10dp"
                                 android:layout_height="wrap_content"
                                 android:text="正在加载番剧日历..." />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:id="@+id/main_calendar_week_container"
+                                android:layout_marginBottom="15dp"
+                                android:layout_marginTop="15dp"
+                                android:visibility="gone"
+                                android:gravity="center">
+
+                                <androidx.appcompat.widget.AppCompatButton
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:background="@drawable/calendar_radius_noselected_bg"
+                                    android:text="一"
+                                    style="@style/Widget.AppCompat.Button.Borderless"
+                                    android:textColor="@color/black"
+                                    android:layout_marginRight="10dp"
+                                    android:id="@+id/calendar_week_1"
+                                    android:textSize="14sp"/>
+
+                                <androidx.appcompat.widget.AppCompatButton
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:background="@drawable/calendar_radius_bg"
+                                    android:text="二"
+                                    style="@style/Widget.AppCompat.Button.Borderless"
+                                    android:textColor="@color/white"
+                                    android:id="@+id/calendar_week_2"
+                                    android:layout_marginRight="10dp"
+                                    android:textSize="14sp"/>
+
+                                <androidx.appcompat.widget.AppCompatButton
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:background="@drawable/calendar_radius_bg"
+                                    android:text="三"
+                                    style="@style/Widget.AppCompat.Button.Borderless"
+                                    android:textColor="@color/white"
+                                    android:id="@+id/calendar_week_3"
+                                    android:layout_marginRight="10dp"
+                                    android:textSize="14sp"/>
+
+                                <androidx.appcompat.widget.AppCompatButton
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:background="@drawable/calendar_radius_bg"
+                                    android:text="四"
+                                    style="@style/Widget.AppCompat.Button.Borderless"
+                                    android:textColor="@color/white"
+                                    android:layout_marginRight="10dp"
+                                    android:id="@+id/calendar_week_4"
+                                    android:textSize="14sp"/>
+
+                                <androidx.appcompat.widget.AppCompatButton
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:background="@drawable/calendar_radius_bg"
+                                    android:text="五"
+                                    style="@style/Widget.AppCompat.Button.Borderless"
+                                    android:textColor="@color/white"
+                                    android:id="@+id/calendar_week_5"
+                                    android:layout_marginRight="10dp"
+                                    android:textSize="14sp"/>
+
+                                <androidx.appcompat.widget.AppCompatButton
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:background="@drawable/calendar_radius_bg"
+                                    android:text="六"
+                                    android:id="@+id/calendar_week_6"
+                                    style="@style/Widget.AppCompat.Button.Borderless"
+                                    android:textColor="@color/white"
+                                    android:layout_marginRight="10dp"
+                                    android:textSize="14sp"/>
+
+                                <androidx.appcompat.widget.AppCompatButton
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:background="@drawable/calendar_radius_bg"
+                                    android:text="日"
+                                    style="@style/Widget.AppCompat.Button.Borderless"
+                                    android:textColor="@color/white"
+                                    android:id="@+id/calendar_week_7"
+                                    android:textSize="14sp"/>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:visibility="gone"
+                                android:id="@+id/main_calendar_week1"/>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:visibility="gone"
+                                android:id="@+id/main_calendar_week2"/>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:visibility="gone"
+                                android:id="@+id/main_calendar_week3"/>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:visibility="gone"
+                                android:id="@+id/main_calendar_week4"/>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:visibility="gone"
+                                android:id="@+id/main_calendar_week5"/>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:visibility="gone"
+                                android:id="@+id/main_calendar_week6"/>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:visibility="gone"
+                                android:id="@+id/main_calendar_week7"/>
 
                         </LinearLayout>
 
@@ -258,51 +382,12 @@
                             android:textSize="26sp" />
                     </LinearLayout>
 
-                    <!-- 免广告中心 -->
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:id="@+id/main_drawer_adcenter_background"
-                        android:layout_height="wrap_content"
-                        android:background="#fcf0f0">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:id="@+id/main_drawer_adcenter"
-                            android:background="?attr/selectableItemBackground"
-                            android:orientation="vertical">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="未获得免广告权益"
-                                android:paddingLeft="18dp"
-                                android:id="@+id/main_nav_adhint"
-                                android:paddingRight="10dp"
-                                android:paddingTop="18dp"
-                                android:textColor="@color/black"
-                                android:textSize="16sp"
-                                android:paddingBottom="3dp"/>
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:paddingLeft="18dp"
-                                android:id="@+id/main_nav_adhint_sub"
-                                android:paddingRight="10dp"
-                                android:paddingBottom="18dp"
-                                android:text="点击查看详情"
-                                android:textColor="@color/grey_600"/>
-                        </LinearLayout>
-
-                    </LinearLayout>
-
                     <!-- 分割线 -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="2px"
                         android:orientation="vertical"
                         android:id="@+id/main_nav_hr_0"
-                        android:layout_marginBottom="5dp"
                         android:background="@color/grey_300" />
 
                     <!-- 搜索源列表框架 -->

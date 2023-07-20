@@ -86,20 +86,6 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- 广告区 -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="10dp"
-                android:paddingBottom="10dp"
-                android:id="@+id/details_ad_frame"
-                android:orientation="vertical">
-                <FrameLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/details_ad"/>
-            </LinearLayout>
-
             <!-- 番剧介绍 -->
             <LinearLayout
                 android:layout_width="match_parent"

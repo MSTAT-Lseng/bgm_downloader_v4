@@ -24,14 +24,11 @@ import org.jsoup.Jsoup;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Random;
 
 import m20.bgm.downloader.BrowserActivity;
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
-import m20.bgm.downloader.utils.advertise.AdvertiseShower;
-import m20.bgm.downloader.utils.advertise.AdvertiseShowerManager;
 import okhttp3.Call;
 import okhttp3.Callback;
 import okhttp3.OkHttpClient;
@@ -56,11 +53,6 @@ public class AcgRipActivity extends Activity {
 
         Map<String, Object> keyMap = new HashMap<>(); // 初始化 URL 参数
         keyMap.put("term", keyword);
-
-        // 广告适配
-        if (AdvertiseShowerManager.INSTANCE.getADShowerStatus(this)) {
-            AdvertiseShower.showSuperHalfUnifiedInterstitialAD(this);
-        }
 
         // 请求数据
         OkHttpClient okHttpClient = new OkHttpClient();

@@ -50,7 +50,10 @@ class UpdateLogActivity : Activity() {
             appVer.text = "版本：" + Config.appVersion + "；平台：Android";
         }
 
-        updateLog.text = "1. 本次重新适配了 OCOC 搜索源；";
+        updateLog.text = "1. 本次更改了番剧日历的样式；\n" +
+                "2. 本次更新了 silisili 的搜索源链接；\n" +
+                "3. 取消广告显示；\n" +
+                "4. 本次更新了 zzzfun 的搜索源网址；";
 
         if (UIUtils.isDarkMode(this)) {
             mainFrame.setBackgroundColor(resources.getColor(R.color.grey_900))

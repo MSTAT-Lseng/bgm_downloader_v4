@@ -6,6 +6,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -38,6 +39,15 @@ import okhttp3.Response;
 public class BgmCalendarShower {
 
     public static void showCalendar(Activity activity) {
+
+        // 绑定按钮
+        BindCalendarWeekButton(activity.findViewById(R.id.calendar_week_1), 1, activity);
+        BindCalendarWeekButton(activity.findViewById(R.id.calendar_week_2), 2, activity);
+        BindCalendarWeekButton(activity.findViewById(R.id.calendar_week_3), 3, activity);
+        BindCalendarWeekButton(activity.findViewById(R.id.calendar_week_4), 4, activity);
+        BindCalendarWeekButton(activity.findViewById(R.id.calendar_week_5), 5, activity);
+        BindCalendarWeekButton(activity.findViewById(R.id.calendar_week_6), 6, activity);
+        BindCalendarWeekButton(activity.findViewById(R.id.calendar_week_7), 7, activity);
 
         String calendarLoadChannel = "";
         if (SettingsInfo.getCalendarChannel(activity) == 0) {
@@ -78,6 +88,9 @@ public class BgmCalendarShower {
                     activity.runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
+
+                            ((LinearLayout) activity.findViewById(R.id.main_calendar_week_container)).setVisibility(View.VISIBLE);
+
                             Gson gson = new Gson();
                             BgmCalendarJSONUtils[] bgmCalendarJSONUtils = gson.fromJson(data, BgmCalendarJSONUtils[].class); // 解析 JSON
 
@@ -88,69 +101,8 @@ public class BgmCalendarShower {
                             // 获取系统星期
                             Calendar calendar = Calendar.getInstance();
                             String sysweek = String.valueOf(calendar.get(Calendar.DAY_OF_WEEK));
-                            int weekstart = 0;
 
-                            // 星期对应起始符映射表
-                            // 是否开启番剧日历回退功能
-                            if (SettingsInfo.getCalendarBack(activity)) {
-                                // 回退定位
-                                if ("2".equals(sysweek)) {
-                                    weekstart = 6;
-                                } else if ("3".equals(sysweek)) {
-                                } else if ("4".equals(sysweek)) {
-                                    weekstart = 1;
-                                } else if ("5".equals(sysweek)) {
-                                    weekstart = 2;
-                                } else if ("6".equals(sysweek)) {
-                                    weekstart = 3;
-                                } else if ("7".equals(sysweek)) {
-                                    weekstart = 4;
-                                } else if ("1".equals(sysweek)) {
-                                    weekstart = 5;
-                                }
-                            } else {
-                                // 正常定位
-                                if ("1".equals(sysweek)) {
-                                    weekstart = 6;
-                                } else if ("2".equals(sysweek)) {
-                                } else if ("3".equals(sysweek)) {
-                                    weekstart = 1;
-                                } else if ("4".equals(sysweek)) {
-                                    weekstart = 2;
-                                } else if ("5".equals(sysweek)) {
-                                    weekstart = 3;
-                                } else if ("6".equals(sysweek)) {
-                                    weekstart = 4;
-                                } else if ("7".equals(sysweek)) {
-                                    weekstart = 5;
-                                }
-                            }
-
-                            for (int i114514 = weekstart; i114514 < bgmCalendarJSONUtils.length + weekstart; i114514++) {
-                                // 起始符对应星期符映射表
-                                int i = 0;
-                                if (weekstart > 0) {
-                                    if (i114514 > bgmCalendarJSONUtils.length - 1) {
-                                        i = i114514 - bgmCalendarJSONUtils.length;
-                                    } else {
-                                        i = i114514;
-                                    }
-                                } else {
-                                    i = i114514;
-                                }
-
-                                // 初始化星期文本
-                                TextView week = new TextView(activity); // 文本控件
-                                week.setText(bgmCalendarJSONUtils[i].getWeekday().getCn()); // 设置星期
-                                week.setPadding(0, 40, 0, 20); // 设置边距
-                                week.setTextSize(18);
-                                if (UIUtils.isDarkMode(activity)) {
-                                    week.setTextColor(activity.getResources().getColor(R.color.grey_400));
-                                } else {
-                                    week.setTextColor(0xff404040);
-                                }
-
-                                ((LinearLayout) activity.findViewById(R.id.main_calendar)).addView(week);
+                            for (int i = 0; i < bgmCalendarJSONUtils.length; i++) {
 
                                 // 初始化堆叠容器
                                 FlexboxLayout flexboxLayout = new FlexboxLayout(activity);
@@ -248,7 +200,64 @@ public class BgmCalendarShower {
 
                                     flexboxLayout.addView(linearLayout);
                                 }
-                                ((LinearLayout) activity.findViewById(R.id.main_calendar)).addView(flexboxLayout); // 设置番剧条目
+                                if (i == 0) { ((LinearLayout) activity.findViewById(R.id.main_calendar_week1)).addView(flexboxLayout); }
+                                if (i == 1) { ((LinearLayout) activity.findViewById(R.id.main_calendar_week2)).addView(flexboxLayout); }
+                                if (i == 2) { ((LinearLayout) activity.findViewById(R.id.main_calendar_week3)).addView(flexboxLayout); }
+                                if (i == 3) { ((LinearLayout) activity.findViewById(R.id.main_calendar_week4)).addView(flexboxLayout); }
+                                if (i == 4) { ((LinearLayout) activity.findViewById(R.id.main_calendar_week5)).addView(flexboxLayout); }
+                                if (i == 5) { ((LinearLayout) activity.findViewById(R.id.main_calendar_week6)).addView(flexboxLayout); }
+                                if (i == 6) { ((LinearLayout) activity.findViewById(R.id.main_calendar_week7)).addView(flexboxLayout); }// 设置番剧条目
+                            }
+
+                            // 是否开启番剧日历回退功能
+                            if (SettingsInfo.getCalendarBack(activity)) {
+                                // 回退定位
+                                if ("2".equals(sysweek)) {
+                                    showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week7), activity);
+                                    BindCalendarWeekButtonAction(activity.findViewById(R.id.calendar_week_7), 7, activity);
+                                } else if ("3".equals(sysweek)) {
+                                    showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week1), activity);
+                                    BindCalendarWeekButtonAction(activity.findViewById(R.id.calendar_week_1), 1, activity);
+                                } else if ("4".equals(sysweek)) {
+                                    showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week2), activity);
+                                    BindCalendarWeekButtonAction(activity.findViewById(R.id.calendar_week_2), 2, activity);
+                                } else if ("5".equals(sysweek)) {
+                                    showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week3), activity);
+                                    BindCalendarWeekButtonAction(activity.findViewById(R.id.calendar_week_3), 3, activity);
+                                } else if ("6".equals(sysweek)) {
+                                    showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week4), activity);
+                                    BindCalendarWeekButtonAction(activity.findViewById(R.id.calendar_week_4), 4, activity);
+                                } else if ("7".equals(sysweek)) {
+                                    showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week5), activity);
+                                    BindCalendarWeekButtonAction(activity.findViewById(R.id.calendar_week_5), 5, activity);
+                                } else if ("1".equals(sysweek)) {
+                                    showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week6), activity);
+                                    BindCalendarWeekButtonAction(activity.findViewById(R.id.calendar_week_6), 6, activity);
+                                }
+                            } else {
+                                // 正常定位
+                                if ("1".equals(sysweek)) {
+                                    showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week7), activity);
+                                    BindCalendarWeekButtonAction(activity.findViewById(R.id.calendar_week_7), 7, activity);
+                                } else if ("2".equals(sysweek)) {
+                                    showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week1), activity);
+                                    BindCalendarWeekButtonAction(activity.findViewById(R.id.calendar_week_1), 1, activity);
+                                } else if ("3".equals(sysweek)) {
+                                    showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week2), activity);
+                                    BindCalendarWeekButtonAction(activity.findViewById(R.id.calendar_week_2), 2, activity);
+                                } else if ("4".equals(sysweek)) {
+                                    showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week3), activity);
+                                    BindCalendarWeekButtonAction(activity.findViewById(R.id.calendar_week_3), 3, activity);
+                                } else if ("5".equals(sysweek)) {
+                                    showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week4), activity);
+                                    BindCalendarWeekButtonAction(activity.findViewById(R.id.calendar_week_4), 4, activity);
+                                } else if ("6".equals(sysweek)) {
+                                    showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week5), activity);
+                                    BindCalendarWeekButtonAction(activity.findViewById(R.id.calendar_week_5), 5, activity);
+                                } else if ("7".equals(sysweek)) {
+                                    showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week6), activity);
+                                    BindCalendarWeekButtonAction(activity.findViewById(R.id.calendar_week_6), 6, activity);
+                                }
                             }
                         }
                     });
@@ -257,6 +266,74 @@ public class BgmCalendarShower {
                 }
             }
         });
+    }
+
+    public static void showCalendarBodyContent(LinearLayout linearLayout, Activity activity) {
+        ((LinearLayout) activity.findViewById(R.id.main_calendar_week1)).setVisibility(View.GONE);
+        ((LinearLayout) activity.findViewById(R.id.main_calendar_week2)).setVisibility(View.GONE);
+        ((LinearLayout) activity.findViewById(R.id.main_calendar_week3)).setVisibility(View.GONE);
+        ((LinearLayout) activity.findViewById(R.id.main_calendar_week4)).setVisibility(View.GONE);
+        ((LinearLayout) activity.findViewById(R.id.main_calendar_week5)).setVisibility(View.GONE);
+        ((LinearLayout) activity.findViewById(R.id.main_calendar_week6)).setVisibility(View.GONE);
+        ((LinearLayout) activity.findViewById(R.id.main_calendar_week7)).setVisibility(View.GONE);
+
+        linearLayout.setVisibility(View.VISIBLE);
+    }
+
+
+    public static void BindCalendarWeekButton(Button button, int id, Activity activity) {
+        button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                BindCalendarWeekButtonAction(button, id, activity);
+            }
+        });
+    }
+
+    public static void BindCalendarWeekButtonAction(Button button, int id, Activity activity) {
+        ((Button) activity.findViewById(R.id.calendar_week_1)).setBackgroundDrawable(activity.getResources().getDrawable(R.drawable.calendar_radius_noselected_bg));
+        ((Button) activity.findViewById(R.id.calendar_week_2)).setBackgroundDrawable(activity.getResources().getDrawable(R.drawable.calendar_radius_noselected_bg));
+        ((Button) activity.findViewById(R.id.calendar_week_3)).setBackgroundDrawable(activity.getResources().getDrawable(R.drawable.calendar_radius_noselected_bg));
+        ((Button) activity.findViewById(R.id.calendar_week_4)).setBackgroundDrawable(activity.getResources().getDrawable(R.drawable.calendar_radius_noselected_bg));
+        ((Button) activity.findViewById(R.id.calendar_week_5)).setBackgroundDrawable(activity.getResources().getDrawable(R.drawable.calendar_radius_noselected_bg));
+        ((Button) activity.findViewById(R.id.calendar_week_6)).setBackgroundDrawable(activity.getResources().getDrawable(R.drawable.calendar_radius_noselected_bg));
+        ((Button) activity.findViewById(R.id.calendar_week_7)).setBackgroundDrawable(activity.getResources().getDrawable(R.drawable.calendar_radius_noselected_bg));
+
+        ((Button) activity.findViewById(R.id.calendar_week_1)).setTextColor(activity.getResources().getColor(R.color.black));
+        ((Button) activity.findViewById(R.id.calendar_week_2)).setTextColor(activity.getResources().getColor(R.color.black));
+        ((Button) activity.findViewById(R.id.calendar_week_3)).setTextColor(activity.getResources().getColor(R.color.black));
+        ((Button) activity.findViewById(R.id.calendar_week_4)).setTextColor(activity.getResources().getColor(R.color.black));
+        ((Button) activity.findViewById(R.id.calendar_week_5)).setTextColor(activity.getResources().getColor(R.color.black));
+        ((Button) activity.findViewById(R.id.calendar_week_6)).setTextColor(activity.getResources().getColor(R.color.black));
+        ((Button) activity.findViewById(R.id.calendar_week_7)).setTextColor(activity.getResources().getColor(R.color.black));
+
+        // recovery style selected.
+        button.setBackgroundDrawable(activity.getResources().getDrawable(R.drawable.calendar_radius_bg));
+        button.setTextColor(activity.getResources().getColor(R.color.white));
+
+        switch (id) {
+            case 1:
+                showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week1), activity);
+                break;
+            case 2:
+                showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week2), activity);
+                break;
+            case 3:
+                showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week3), activity);
+                break;
+            case 4:
+                showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week4), activity);
+                break;
+            case 5:
+                showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week5), activity);
+                break;
+            case 6:
+                showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week6), activity);
+                break;
+            case 7:
+                showCalendarBodyContent(activity.findViewById(R.id.main_calendar_week7), activity);
+                break;
+        }
     }
 
 }

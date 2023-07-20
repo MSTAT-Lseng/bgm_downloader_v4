@@ -1,12 +1,8 @@
 package m20.bgm.downloader.searchlist;
 
 import android.app.Activity;
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -24,8 +20,6 @@ import org.jsoup.Jsoup;
 
 import java.io.IOException;
 import java.net.URLEncoder;
-import java.util.HashMap;
-import java.util.Map;
 
 import m20.bgm.downloader.BrowserActivity;
 import m20.bgm.downloader.Config;
@@ -33,8 +27,6 @@ import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
-import m20.bgm.downloader.utils.advertise.AdvertiseShower;
-import m20.bgm.downloader.utils.advertise.AdvertiseShowerManager;
 import okhttp3.Call;
 import okhttp3.Callback;
 import okhttp3.OkHttpClient;
@@ -56,11 +48,6 @@ public class MioBTActivity extends Activity {
                 finish(); // 关闭页面
             }
         });
-
-        // 广告适配
-        if (AdvertiseShowerManager.INSTANCE.getADShowerStatus(this)) {
-            AdvertiseShower.showSuperHalfUnifiedInterstitialAD(this);
-        }
 
         // 请求数据
         OkHttpClient okHttpClient = new OkHttpClient();

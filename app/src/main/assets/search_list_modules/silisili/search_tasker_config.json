@@ -1,6 +1,6 @@
 {
   "search_method": "GET",
-  "search_link": "https://www.silisili.tv/vodsearch",
+  "search_link": "https://www.silisilifun.com/vodsearch",
   "data_params": "{bgd_search_keyword}/page/{bgd_pages}/",
   "enabled_pages_mode": true,
   "timeout_seconds": 10

@@ -27,14 +27,11 @@ import org.xutils.x;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Random;
 
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.UrlUtils;
-import m20.bgm.downloader.utils.advertise.AdvertiseShower;
-import m20.bgm.downloader.utils.advertise.AdvertiseShowerManager;
 import okhttp3.Call;
 import okhttp3.Callback;
 import okhttp3.OkHttpClient;
@@ -55,11 +52,6 @@ public class MikanActivity extends Activity {
                 finish(); // 返回搜索页
             }
         });
-
-        // 广告适配
-        if (AdvertiseShowerManager.INSTANCE.getADShowerStatus(this)) {
-            AdvertiseShower.showSuperHalfUnifiedInterstitialAD(this);
-        }
 
         String keyword = getIntent().getStringExtra("keyword"); // 获取传参关键词
         Map<String, Object> keyMap = new HashMap<>();

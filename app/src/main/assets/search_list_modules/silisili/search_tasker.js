@@ -42,8 +42,12 @@ function parserResultItem() {
     if (summary_text.length > 50) {
       summary_text = summary_text.substring(0, 50);
     }
+
+    var info_text_introduce = document.getElementsByClassName("entry-meta")[i - 1].innerText;
+    info_text_introduce = info_text_introduce.replace(/{bgd_br}/g, '');
+    info_text_introduce = info_text_introduce.replace(/\n/g, '');
     var introduce_text =
-      document.getElementsByClassName("entry-meta")[i - 1].innerText +
+      info_text_introduce +
       "{bgd_br}" +
       summary_text +
       "...";
