@@ -16,10 +16,8 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 
 import m20.bgm.downloader.R;
-import m20.bgm.downloader.searchlist.GimyJuMiViewActivity;
 import m20.bgm.downloader.searchlist.HaliHaliViewActivity;
 import m20.bgm.downloader.searchlist.MyselfViewActivity;
-import m20.bgm.downloader.searchlist.YhdmpViewActivity;
 import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.ContentPlayerActivity;
 import m20.bgm.downloader.utils.UIUtils;
 import m20.bgm.downloader.utils.WaitingWatchUtils;
@@ -135,10 +133,10 @@ public class LaterSeeActivity extends Activity {
                                     startActivity(new Intent(LaterSeeActivity.this, MyselfViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "Gimy 剧迷":
-                                    startActivity(new Intent(LaterSeeActivity.this, GimyJuMiViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    startActivity(new Intent(LaterSeeActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "gimytv")); // 打开剧集页面
                                     break;
                                 case "Yhdmp":
-                                    startActivity(new Intent(LaterSeeActivity.this, YhdmpViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    Toast.makeText(LaterSeeActivity.this, "该搜索源已被废弃，无法查看", Toast.LENGTH_SHORT).show();
                                     break;
                                 case "OCOC":
                                     startActivity(new Intent(LaterSeeActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "ococ")); // 打开剧集页面

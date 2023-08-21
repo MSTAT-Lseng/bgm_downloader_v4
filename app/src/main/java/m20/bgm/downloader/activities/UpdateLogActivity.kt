@@ -50,10 +50,10 @@ class UpdateLogActivity : Activity() {
             appVer.text = "版本：" + Config.appVersion + "；平台：Android";
         }
 
-        updateLog.text = "1. 本次更改了番剧日历的样式；\n" +
-                "2. 本次更新了 silisili 的搜索源链接；\n" +
-                "3. 取消广告显示；\n" +
-                "4. 本次更新了 zzzfun 的搜索源网址；";
+        updateLog.text = "1. 本次修复了番剧日历在深色模式下显示有误的问题；\n" +
+                "2. 移除了 Dmla、Yhdmp 搜索源；\n" +
+                "3. 重写了 Gimy 剧迷搜索源；\n" +
+                "4. 本次新增了 樱花 CD 搜索源。";
 
         if (UIUtils.isDarkMode(this)) {
             mainFrame.setBackgroundColor(resources.getColor(R.color.grey_900))

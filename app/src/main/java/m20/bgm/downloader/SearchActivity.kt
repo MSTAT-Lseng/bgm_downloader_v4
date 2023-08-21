@@ -20,13 +20,10 @@ import m20.bgm.downloader.customsi.AddCustomSearchIndexActivity
 import m20.bgm.downloader.customsi.CustomSearchIndexViewActivity
 import m20.bgm.downloader.searchlist.AcgRipActivity
 import m20.bgm.downloader.searchlist.AcgnxActivity
-import m20.bgm.downloader.searchlist.DmlaActivity
-import m20.bgm.downloader.searchlist.GimyJuMiActivity
 import m20.bgm.downloader.searchlist.HaliHaliActivity
 import m20.bgm.downloader.searchlist.MikanActivity
 import m20.bgm.downloader.searchlist.MioBTActivity
 import m20.bgm.downloader.searchlist.MyselfActivity
-import m20.bgm.downloader.searchlist.YhdmpActivity
 import m20.bgm.downloader.searchlist.module_scriptor.ModuleOpener
 import m20.bgm.downloader.settings.MainSettingsActivity
 import m20.bgm.downloader.utils.CollectionUtils
@@ -63,7 +60,7 @@ class SearchActivity : Activity() {
         if (!isInitSearchlistStatus) {
             isInitSearchlistStatus = true
             searchlistStatus = intArrayOf(
-                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
             )
         }
         val searchlistStatusUrl = arrayOf(
@@ -83,13 +80,14 @@ class SearchActivity : Activity() {
             "https://share.acgnx.se/",
             "http://dfys6.com/",
             "https://myself-bbs.com/portal.php",
-            "http://www.dmlaa.com/",
+            "",
             "https://gimys.tv/",
-            "https://www.yhdmp.net/",
+            "",
             "https://ococ.me/",
             "http://cokemv.me/",
             "https://www.dmxq.cc/",
-            "https://www.kdxk.cc/"
+            "https://www.52gu.com/",
+            "http://www.yinghuavideo.com/"
         )
 
         // 搜索源绑定
@@ -230,14 +228,7 @@ class SearchActivity : Activity() {
             findViewById(R.id.search_myself_text),
             this
         )
-        // 动漫啦
-        runSearchlistCode(this, findViewById(R.id.search_dmla), 20)
-        configSearchlistStatus(
-            16,
-            searchlistStatusUrl[16],
-            findViewById(R.id.search_dmla_text),
-            this
-        )
+
         // Gimy 剧迷
         runSearchlistCode(this, findViewById(R.id.search_gimyjumi), 21)
         configSearchlistStatus(
@@ -246,14 +237,7 @@ class SearchActivity : Activity() {
             findViewById(R.id.search_gimyjumi_text),
             this
         )
-        // Yhdmp
-        runSearchlistCode(this, findViewById(R.id.search_yhdmp), 22)
-        configSearchlistStatus(
-            18,
-            searchlistStatusUrl[18],
-            findViewById(R.id.search_yhdmp_text),
-            this
-        )
+
         // OCOC
         runSearchlistCode(this, findViewById(R.id.search_ococ), 23)
         configSearchlistStatus(
@@ -285,12 +269,21 @@ class SearchActivity : Activity() {
             this
         )
 
-        // 大米星球
+        // gzb007
         runSearchlistCode(this, findViewById(R.id.search_gzb007), 28)
         configSearchlistStatus(
             22,
             searchlistStatusUrl[22],
             findViewById(R.id.search_gzb007_text),
+            this
+        )
+
+        // 樱花 CD
+        runSearchlistCode(this, findViewById(R.id.search_yinghuacd), 29)
+        configSearchlistStatus(
+            23,
+            searchlistStatusUrl[23],
+            findViewById(R.id.search_yinghuacd_text),
             this
         )
 
@@ -524,16 +517,7 @@ class SearchActivity : Activity() {
                     resources.getColor(R.color.grey_400)
                 )
             }
-            if (searchlistStatus[16] == 0) {
-                (findViewById<View>(R.id.search_dmla_text) as TextView).setTextColor(
-                    resources.getColor(R.color.grey_400)
-                )
-            }
-            if (searchlistStatus[18] == 0) {
-                (findViewById<View>(R.id.search_yhdmp_text) as TextView).setTextColor(
-                    resources.getColor(R.color.grey_400)
-                )
-            }
+
             if (searchlistStatus[19] == 0) {
                 (findViewById<View>(R.id.search_ococ_text) as TextView).setTextColor(
                     resources.getColor(R.color.grey_400)
@@ -558,6 +542,11 @@ class SearchActivity : Activity() {
             }
             if (searchlistStatus[22] == 0) {
                 (findViewById<View>(R.id.search_gzb007_text) as TextView).setTextColor(
+                    resources.getColor(R.color.grey_400)
+                )
+            }
+            if (searchlistStatus[23] == 0) {
+                (findViewById<View>(R.id.search_yinghuacd_text) as TextView).setTextColor(
                     resources.getColor(R.color.grey_400)
                 )
             }
@@ -868,35 +857,20 @@ class SearchActivity : Activity() {
 
                         20 -> {
                             // 动漫啦
-                            activity.startActivity(
-                                Intent(
-                                    activity,
-                                    DmlaActivity::class.java
-                                ).putExtra("keyword", keyword).putExtra("page", "1")
-                            )
-                            addSearchHistory(keyword, "动漫啦", activity) // 添加搜索记录
+
                         }
 
                         21 -> {
                             // Gimy 剧迷
-                            activity.startActivity(
-                                Intent(
-                                    activity,
-                                    GimyJuMiActivity::class.java
-                                ).putExtra("keyword", keyword).putExtra("page", "1")
+                            showTaskSearchlistModuleResult(
+                                activity,
+                                ModuleOpener.openAssetsModule(activity, "gimytv", keyword)
                             )
                             addSearchHistory(keyword, "Gimy 剧迷", activity)
                         }
 
                         22 -> {
                             // Yhdmp
-                            activity.startActivity(
-                                Intent(
-                                    activity,
-                                    YhdmpActivity::class.java
-                                ).putExtra("keyword", keyword).putExtra("page", "1")
-                            )
-                            addSearchHistory(keyword, "Yhdmp", activity)
                         }
 
                         23 -> {
@@ -945,6 +919,15 @@ class SearchActivity : Activity() {
                                 ModuleOpener.openAssetsModule(activity, "gzb007", keyword)
                             )
                             addSearchHistory(keyword, "gzb007", activity) // 添加历史记录
+                        }
+
+                        29 -> {
+                            // 樱花 CD
+                            showTaskSearchlistModuleResult(
+                                activity,
+                                ModuleOpener.openAssetsModule(activity, "yinghuacd", keyword)
+                            )
+                            addSearchHistory(keyword, "樱花 CD", activity)
                         }
                     }
                 }

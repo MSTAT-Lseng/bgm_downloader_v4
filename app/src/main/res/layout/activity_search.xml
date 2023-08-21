@@ -548,27 +548,6 @@
                     android:textSize="15sp" />
             </LinearLayout>
 
-            <!-- 动漫啦 -->
-            <LinearLayout
-                android:id="@+id/search_dmla"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackground"
-                android:paddingLeft="20dp"
-                android:paddingTop="15dp"
-                android:paddingRight="20dp"
-                android:orientation="vertical"
-                android:paddingBottom="15dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/search_dmla_text"
-                    android:text="动漫啦"
-                    android:textColor="@color/black"
-                    android:textSize="15sp" />
-            </LinearLayout>
-
             <!-- Gimy 剧迷 -->
             <LinearLayout
                 android:id="@+id/search_gimyjumi"
@@ -595,27 +574,6 @@
                     android:id="@+id/search_gimyjumi_sub"
                     android:text="动漫、电视剧、电影搜索"
                     android:textSize="13sp" />
-            </LinearLayout>
-
-            <!-- Yhdmp -->
-            <LinearLayout
-                android:id="@+id/search_yhdmp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackground"
-                android:paddingLeft="20dp"
-                android:paddingTop="15dp"
-                android:paddingRight="20dp"
-                android:orientation="vertical"
-                android:paddingBottom="15dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/search_yhdmp_text"
-                    android:text="⏰ Yhdmp"
-                    android:textColor="@color/black"
-                    android:textSize="15sp" />
             </LinearLayout>
 
             <!-- OCOC -->
@@ -738,6 +696,26 @@
                     android:layout_height="wrap_content"
                     android:id="@+id/search_gzb007_text"
                     android:text="gzb007"
+                    android:textColor="@color/black"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <!-- 樱花 CD -->
+            <LinearLayout
+                android:id="@+id/search_yinghuacd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:paddingLeft="20dp"
+                android:paddingTop="15dp"
+                android:paddingRight="20dp"
+                android:orientation="vertical"
+                android:paddingBottom="15dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/search_yinghuacd_text"
+                    android:text="樱花 CD"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
             </LinearLayout>

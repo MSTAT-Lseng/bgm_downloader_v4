@@ -15,7 +15,7 @@ public class MainSearchlistUtils {
 
     public static String[] getSearchList() {
         // 搜索源列表信息
-        String[] searchlist = new String[32];
+        String[] searchlist = new String[30];
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
         searchlist[1] = "嘶哩嘶哩,https://www.silisilifun.com/";
         searchlist[2] = "樱花动漫,http://www.dm88.me/";
@@ -32,22 +32,20 @@ public class MainSearchlistUtils {
         searchlist[13] = "末日动漫库,https://share.acgnx.se/";
         searchlist[14] = "Dfys6,http://dfys6.com/";
         searchlist[15] = "Myself动漫,https://myself-bbs.com/";
-        searchlist[16] = "动漫啦,http://www.dmla.cc/";
-        searchlist[17] = "Gimy剧迷,https://gimytv.tv/";
-        searchlist[18] = "Yhdmp,https://www.yhdmp.net/";
-        searchlist[19] = "Omofun,https://omofun.tv/";
-        searchlist[20] = "OCOC,https://ococ.me/";
-        searchlist[21] = "异世界动漫,https://www.ysjdm.net/";
-        searchlist[22] = "cokemv,http://cokemv.me/";
-        searchlist[23] = "大米星球,https://www.dmxq.cc/";
-        searchlist[24] = "gzb007,https://www.gzb007.com/";
-        searchlist[25] = "樱花cd,http://www.yinghuacd.com/";
-        searchlist[26] = "EDD动漫,http://www.edddh3.com/";
-        searchlist[27] = "布米米影视,http://www.bumimi3.com/";
-        searchlist[28] = "cykz,https://www.cykz.net/";
-        searchlist[29] = "freeok,https://www.freeok.vip/";
-        searchlist[30] = "MX动漫,http://www.mxdm8.com/";
-        searchlist[31] = "提交搜索源,https://wj.qq.com/s2/10995725/92ad/";
+        searchlist[16] = "Gimy剧迷,https://gimytv.tv/";
+        searchlist[17] = "Omofun,https://omofun.tv/";
+        searchlist[18] = "OCOC,https://ococ.me/";
+        searchlist[19] = "异世界动漫,https://www.ysjdm.net/";
+        searchlist[20] = "cokemv,http://cokemv.me/";
+        searchlist[21] = "大米星球,https://www.dmxq.cc/";
+        searchlist[22] = "gzb007,https://www.gzb007.com/";
+        searchlist[23] = "樱花cd,http://www.yinghuacd.com/";
+        searchlist[24] = "EDD动漫,http://www.edddh3.com/";
+        searchlist[25] = "布米米影视,http://www.bumimi3.com/";
+        searchlist[26] = "cykz,https://www.cykz.net/";
+        searchlist[27] = "freeok,https://www.freeok.vip/";
+        searchlist[28] = "MX动漫,http://www.mxdm8.com/";
+        searchlist[29] = "提交搜索源,https://wj.qq.com/s2/10995725/92ad/";
         return searchlist;
     }
 

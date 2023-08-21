@@ -55,15 +55,6 @@
         <activity android:name=".activities.TVConnectSuccessActivity"/>
         <activity android:name=".searchlist.MyselfActivity"/>
         <activity android:name=".searchlist.MyselfViewActivity"/>
-        <activity android:name=".searchlist.DmlaActivity"/>
-        <activity android:name=".searchlist.DmlaDetailsActivity"/>
-        <activity android:name=".searchlist.DmlaViewActivity"/>
-        <activity android:name=".searchlist.GimyJuMiActivity"/>
-        <activity android:name=".searchlist.GimyJuMiDetailsActivity"/>
-        <activity android:name=".searchlist.GimyJuMiViewActivity"/>
-        <activity android:name=".searchlist.YhdmpActivity"/>
-        <activity android:name=".searchlist.YhdmpDetailsActivity"/>
-        <activity android:name=".searchlist.YhdmpViewActivity"/>
 
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.SearchTaskerActivity"/>
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.DetailsBrowseActivity"/>

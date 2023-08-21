@@ -299,13 +299,24 @@ public class BgmCalendarShower {
         ((Button) activity.findViewById(R.id.calendar_week_6)).setBackgroundDrawable(activity.getResources().getDrawable(R.drawable.calendar_radius_noselected_bg));
         ((Button) activity.findViewById(R.id.calendar_week_7)).setBackgroundDrawable(activity.getResources().getDrawable(R.drawable.calendar_radius_noselected_bg));
 
-        ((Button) activity.findViewById(R.id.calendar_week_1)).setTextColor(activity.getResources().getColor(R.color.black));
-        ((Button) activity.findViewById(R.id.calendar_week_2)).setTextColor(activity.getResources().getColor(R.color.black));
-        ((Button) activity.findViewById(R.id.calendar_week_3)).setTextColor(activity.getResources().getColor(R.color.black));
-        ((Button) activity.findViewById(R.id.calendar_week_4)).setTextColor(activity.getResources().getColor(R.color.black));
-        ((Button) activity.findViewById(R.id.calendar_week_5)).setTextColor(activity.getResources().getColor(R.color.black));
-        ((Button) activity.findViewById(R.id.calendar_week_6)).setTextColor(activity.getResources().getColor(R.color.black));
-        ((Button) activity.findViewById(R.id.calendar_week_7)).setTextColor(activity.getResources().getColor(R.color.black));
+        if (UIUtils.isDarkMode(activity)) {
+            // 深色模式适配
+            ((Button) activity.findViewById(R.id.calendar_week_1)).setTextColor(activity.getResources().getColor(R.color.white));
+            ((Button) activity.findViewById(R.id.calendar_week_2)).setTextColor(activity.getResources().getColor(R.color.white));
+            ((Button) activity.findViewById(R.id.calendar_week_3)).setTextColor(activity.getResources().getColor(R.color.white));
+            ((Button) activity.findViewById(R.id.calendar_week_4)).setTextColor(activity.getResources().getColor(R.color.white));
+            ((Button) activity.findViewById(R.id.calendar_week_5)).setTextColor(activity.getResources().getColor(R.color.white));
+            ((Button) activity.findViewById(R.id.calendar_week_6)).setTextColor(activity.getResources().getColor(R.color.white));
+            ((Button) activity.findViewById(R.id.calendar_week_7)).setTextColor(activity.getResources().getColor(R.color.white));
+        } else {
+            ((Button) activity.findViewById(R.id.calendar_week_1)).setTextColor(activity.getResources().getColor(R.color.black));
+            ((Button) activity.findViewById(R.id.calendar_week_2)).setTextColor(activity.getResources().getColor(R.color.black));
+            ((Button) activity.findViewById(R.id.calendar_week_3)).setTextColor(activity.getResources().getColor(R.color.black));
+            ((Button) activity.findViewById(R.id.calendar_week_4)).setTextColor(activity.getResources().getColor(R.color.black));
+            ((Button) activity.findViewById(R.id.calendar_week_5)).setTextColor(activity.getResources().getColor(R.color.black));
+            ((Button) activity.findViewById(R.id.calendar_week_6)).setTextColor(activity.getResources().getColor(R.color.black));
+            ((Button) activity.findViewById(R.id.calendar_week_7)).setTextColor(activity.getResources().getColor(R.color.black));
+        }
 
         // recovery style selected.
         button.setBackgroundDrawable(activity.getResources().getDrawable(R.drawable.calendar_radius_bg));
