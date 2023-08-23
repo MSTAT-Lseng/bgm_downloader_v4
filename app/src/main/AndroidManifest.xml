@@ -26,19 +26,11 @@
         <activity android:name=".searchlist.MikanDetailsActivity"/>
         <activity android:name=".BrowserActivity"/>
         <activity android:name=".searchlist.AcgRipActivity"/>
-        <!-- 风车动漫 搜索源已被废弃
-        <activity android:name=".searchlist.FengchedmActivity"/>
-        <activity android:name=".searchlist.FengchedmDetailsActivity"/>
-        <activity android:name=".searchlist.FengchedmViewActivity"/>-->
         <activity android:name=".activities.HistorySearchActivity"/>
         <activity android:name=".settings.MainSettingsActivity"/>
         <activity android:name=".customsi.AddCustomSearchIndexActivity"/>
         <activity android:name=".customsi.CustomSearchIndexViewActivity"/>
         <activity android:name=".customsi.EditCustomSearchIndexActivity"/>
-        <!-- EnliEnli 搜索源已被废弃
-        <activity android:name=".searchlist.EnliEnliActivity"/>
-        <activity android:name=".searchlist.EnliEnliDetailsActivity"/>
-        -->
         <activity android:name=".searchlist.MioBTActivity"/>
         <activity android:name=".searchlist.HaliHaliActivity"/>
         <activity android:name=".searchlist.HaliHaliDetailsActivity"/>
@@ -46,15 +38,13 @@
         <activity android:name=".activities.PicBgmFinderActivity"/>
         <activity android:name=".activities.LaterSeeActivity"/>
         <activity android:name=".searchlist.AcgnxActivity"/>
-        <!-- 233 动漫网
-        搜索源已经废弃
-        <activity android:name=".searchlist.Dm233Activity"/>
-        <activity android:name=".searchlist.Dm233DetailsActivity"/>
-        <activity android:name=".searchlist.Dm233ViewActivity"/> -->
         <activity android:name=".activities.TVConnectActivity"/>
         <activity android:name=".activities.TVConnectSuccessActivity"/>
         <activity android:name=".searchlist.MyselfActivity"/>
         <activity android:name=".searchlist.MyselfViewActivity"/>
+        <activity android:name=".searchlist.YinghuacdViewActivity"
+            android:hardwareAccelerated="true"
+            android:configChanges="orientation|screenSize"/>
 
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.SearchTaskerActivity"/>
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.DetailsBrowseActivity"/>

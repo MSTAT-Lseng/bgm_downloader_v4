@@ -31,6 +31,7 @@ import java.io.IOException;
 
 import m20.bgm.downloader.Config;
 import m20.bgm.downloader.R;
+import m20.bgm.downloader.searchlist.YinghuacdViewActivity;
 import m20.bgm.downloader.searchlist.module_scriptor.ModuleOpener;
 import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.scriptor.SearchTaskerInterpreter;
 import m20.bgm.downloader.utils.FileUtils;
@@ -289,9 +290,13 @@ public class DetailsBrowseActivity extends Activity {
                     button.setOnClickListener(new View.OnClickListener() {
                         @Override
                         public void onClick(View v) {
-                            activity.startActivity(new Intent(activity, ContentPlayerActivity.class)
-                                    .putExtra("play_url", itemLink)
-                                    .putExtra("path", $modulePath)); // 打开剧集页面
+                            if ($modulePath.equals("yinghuacd")) {
+                                activity.startActivity(new Intent(activity, YinghuacdViewActivity.class).putExtra("url", itemLink));
+                            } else {
+                                activity.startActivity(new Intent(activity, ContentPlayerActivity.class)
+                                        .putExtra("play_url", itemLink)
+                                        .putExtra("path", $modulePath)); // 打开剧集页面
+                            }
                         }
                     });
 

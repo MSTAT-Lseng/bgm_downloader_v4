@@ -1,6 +1,6 @@
 {
   "search_method": "GET",
-  "search_link": "http://www.dm88.me/search.asp",
+  "search_link": "http://www.yhdm9.net/search.asp",
   "data_params": "?page={bgd_pages}&searchword={bgd_search_keyword}",
   "enabled_pages_mode": true,
   "timeout_seconds": 10

@@ -1,5 +1,5 @@
 function checkErrorResult() {
-    if (data.indexOf('<span id="result_count">0纪录</span>') > -1) {
+    if (data.indexOf('共 <span class="text-danger">0</span> 条记录') > -1) {
         return '没有搜索到匹配的条目';
     } else {
         return 'SUCCESS';
@@ -10,30 +10,30 @@ function checkErrorResult() {
 function parserResultItem() {
     var result_item = '';
     
-    var __result = data.substring(data.indexOf('<div class="blockcontent1">'), data.lastIndexOf('<div class="blockcontent">'));
-    var _result = __result.split('<div class="cell blockdiff');
+    var _result = data.split('<div class="video_cover_wrapper">');
 
     for (var i = 1; i < _result.length; i++) {
         var result = _result[i];
 
         // name
-        var _name = result.substring(result.indexOf('class="cell_imform_name">') + 'class="cell_imform_name">'.length, result.indexOf('<div class="cell_imform_kvs">'));
-        _name = '<a href="#" class="nameinfo">' + _name;
-        _name = _name.replace(/<\/div>/g, '');
-        document.write(_name);
-        var name = document.getElementsByClassName('nameinfo')[i-1].innerText;
+        var _name = result.substring(result.indexOf('<h5 class="card-title">'));
+        _name = _name.substring(0, _name.indexOf('</h5>'));
+
+        document.write(_name + '</h5>');
+        var name = document.getElementsByClassName('card-title')[i-1].innerText;
 
         // image
-        var _image = result.substring(result.indexOf('<img referrerpolicy="no-referrer"'), result.indexOf('<span class="newname">'));
-        var image = _image.substring(_image.indexOf('src="') + 'src="'.length, _image.indexOf('" alt="'));
+        var _image = result.substring(result.indexOf('" data-original="') + '" data-original="'.length);
+        var image = _image.substring(0, _image.indexOf('"'));
         
         // link
-        var link = pathConvert_js(result.substring(result.indexOf('<a href="') + '<a href="'.length, result.indexOf('" class="cell_poster">')));
+        var link = result.substring(result.indexOf('<a href="') + '<a href="'.length);
+        link = pathConvert_js(link.substring(0, link.indexOf('"')));
         
         // info
-        var _info = result.substring(result.indexOf('<div class="cell_imform_kvs">'), result.indexOf('<div class="cell_imform_kv cell_imform_kv_desc">')) + '</div>';
+        var _info = result.substring(result.indexOf('<div class="video_detail_info">'), result.indexOf('<div class="video_btns">')) + '</div>';
         document.write(_info);
-        var info = document.getElementsByClassName('cell_imform_kvs')[i-1].innerText;
+        var info = document.getElementsByClassName('video_detail_info')[i-1].innerText;
         info = info.replace(/\n/g, '{bgd_br}');
         info = info.replace(/{bgd_br}{bgd_br}/g, '');
 
@@ -55,7 +55,10 @@ function parserResultItem() {
 }
 
 function getPagesParam() {
-    var result_count = parseInt(data.substring(data.indexOf('<span id="result_count">') + '<span id="result_count">'.length, data.indexOf('纪录</span>')));
+    var result_count = data.substring(data.indexOf('共 <strong>') + '共 <strong>'.length);
+    result_count = result_count.substring(0, result_count.indexOf('</strong>'));
+
+    var int_count = parseInt(result_count);
     if (result_count < 25) {
         return '1';
     } else {

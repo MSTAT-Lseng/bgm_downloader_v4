@@ -4,7 +4,7 @@
         "name": "AGE 动漫"
     },
     "config": {
-        "domain": "www.agemys.net",
+        "domain": "www.agemys.org",
         "protocol": "https",
         "type": "common-onlinevideo",
         "pages": 3,

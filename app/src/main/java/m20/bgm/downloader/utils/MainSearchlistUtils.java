@@ -18,8 +18,8 @@ public class MainSearchlistUtils {
         String[] searchlist = new String[30];
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
         searchlist[1] = "嘶哩嘶哩,https://www.silisilifun.com/";
-        searchlist[2] = "樱花动漫,http://www.dm88.me/";
-        searchlist[3] = "AGE动漫,https://www.agemys.net/";
+        searchlist[2] = "樱花动漫,http://www.yhdm9.net/";
+        searchlist[3] = "AGE动漫,https://www.agemys.org/";
         searchlist[4] = "布丁520,https://buding3.com/";
         searchlist[5] = "ACG.RIP,https://acg.rip/";
         searchlist[6] = "奇米奇米,http://www.qimiqimi.net/";

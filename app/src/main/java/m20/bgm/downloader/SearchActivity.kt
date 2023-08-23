@@ -66,8 +66,8 @@ class SearchActivity : Activity() {
         val searchlistStatusUrl = arrayOf(
             "https://mikanani.me/",
             "https://www.silisili.tv/",
-            "http://www.dm88.me/",
-            "https://www.agemys.net/",
+            "http://www.yhdm9.net/",
+            "https://www.agemys.org/",
             "http://buding3.com/",
             "https://acg.rip/",
             "http://www.qimiqimi.net/",
