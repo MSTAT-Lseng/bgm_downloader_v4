@@ -20,6 +20,7 @@ import m20.bgm.downloader.activities.PicBgmFinderActivity
 import m20.bgm.downloader.activities.TVConnectActivity
 import m20.bgm.downloader.settings.MainSettingsActivity
 import m20.bgm.downloader.utils.ApplicationCheck
+import m20.bgm.downloader.utils.IntentUtils
 import m20.bgm.downloader.utils.MainSearchlistUtils
 import m20.bgm.downloader.utils.MainUserGuidelineShower
 import m20.bgm.downloader.utils.UIUtils
@@ -77,6 +78,14 @@ class MainActivity : AppCompatActivity() {
 
         // Banner 相关
         MainBannerShower.showBanner(this@MainActivity, this@MainActivity)
+
+        // 番剧屋广告
+        (findViewById<ImageView>(R.id.main_animebox_ad_image)).setOnClickListener {
+            IntentUtils.openUrl("http://b.mstat.top/index.php/anime_box.html", this@MainActivity);
+        }
+        if (UIUtils.isDarkMode(this@MainActivity)) {
+            (findViewById<ImageView>(R.id.main_animebox_ad_image)).setImageResource(R.drawable.animebox_cover_dark)
+        }
 
         // 进行启动时检查
         ApplicationCheck.check(this)

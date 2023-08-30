@@ -193,6 +193,18 @@
                             android:paddingRight="10dp"
                             android:paddingBottom="20dp">
 
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/main_animebox_ad">
+                                <ImageView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:adjustViewBounds="true"
+                                    android:src="@drawable/animebox_cover"
+                                    android:id="@+id/main_animebox_ad_image"/>
+                            </LinearLayout>
+
                             <!-- 加载日历提示 -->
                             <TextView
                                 android:id="@+id/main_calendar_loading"

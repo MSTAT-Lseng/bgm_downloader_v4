@@ -55,7 +55,9 @@ class UpdateLogActivity : Activity() {
                 "3. 重写了 Gimy 剧迷、AGE 动漫 搜索源；\n" +
                 "4. 本次新增了 樱花 CD 搜索源；\n" +
                 "5. 本次适配了 樱花 CD 的稍后再看；\n" +
-                "6. 更新了 樱花动漫、AGE 动漫 的搜索源链接。";
+                "6. 更新了 樱花动漫、AGE 动漫 的搜索源链接；\n" +
+                "7. 修复了奇米奇米搜索源的在线观看问题；\n" +
+                "8. 修复了 漫岛 TV 搜索源显示搜索结果错误的问题、更新了 漫岛 TV 的搜索源链接。";
 
         if (UIUtils.isDarkMode(this)) {
             mainFrame.setBackgroundColor(resources.getColor(R.color.grey_900))

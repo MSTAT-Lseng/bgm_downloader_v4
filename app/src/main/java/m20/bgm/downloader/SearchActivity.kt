@@ -71,7 +71,7 @@ class SearchActivity : Activity() {
             "http://buding3.com/",
             "https://acg.rip/",
             "http://www.qimiqimi.net/",
-            "https://www.mandaoo.com/",
+            "https://www.mandaowang.com/",
             "http://www.dmd85.com/",
             "http://www.zzzfun.com/",
             "https://www.acfun.cn/",

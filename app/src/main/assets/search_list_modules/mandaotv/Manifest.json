@@ -4,7 +4,7 @@
         "name": "漫岛TV"
     },
     "config": {
-        "domain": "www.mandaoo.com",
+        "domain": "www.mandaowang.com",
         "protocol": "https",
         "type": "common-onlinevideo",
         "pages": 3,

@@ -23,7 +23,7 @@ public class MainSearchlistUtils {
         searchlist[4] = "布丁520,https://buding3.com/";
         searchlist[5] = "ACG.RIP,https://acg.rip/";
         searchlist[6] = "奇米奇米,http://www.qimiqimi.net/";
-        searchlist[7] = "漫岛TV,https://www.mandaoo.com/";
+        searchlist[7] = "漫岛TV,https://www.mandaowang.com/";
         searchlist[8] = "动漫岛,http://www.dmd85.com/";
         searchlist[9] = "ZzzFun,http://www.zzzfun.one/";
         searchlist[10] = "AcFun 弹幕视频网,https://www.acfun.cn/";
