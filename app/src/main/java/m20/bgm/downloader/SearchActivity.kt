@@ -29,6 +29,7 @@ import m20.bgm.downloader.settings.MainSettingsActivity
 import m20.bgm.downloader.utils.CollectionUtils
 import m20.bgm.downloader.utils.CustomSIParser
 import m20.bgm.downloader.utils.CustomSIUtils
+import m20.bgm.downloader.utils.JavaLuaModuleExchangeUtils
 import m20.bgm.downloader.utils.MainUserGuidelineShower
 import m20.bgm.downloader.utils.SearchHistoryUtils
 import m20.bgm.downloader.utils.UIUtils
@@ -60,7 +61,7 @@ class SearchActivity : Activity() {
         if (!isInitSearchlistStatus) {
             isInitSearchlistStatus = true
             searchlistStatus = intArrayOf(
-                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
             )
         }
         val searchlistStatusUrl = arrayOf(
@@ -87,7 +88,8 @@ class SearchActivity : Activity() {
             "http://cokemv.me/",
             "https://www.dmxq.cc/",
             "https://www.52gu.com/",
-            "http://www.yinghuavideo.com/"
+            "http://www.yinghuavideo.com/",
+            "http://b.mstat.top/"
         )
 
         // 搜索源绑定
@@ -284,6 +286,15 @@ class SearchActivity : Activity() {
             23,
             searchlistStatusUrl[23],
             findViewById(R.id.search_yinghuacd_text),
+            this
+        )
+
+        // 番剧屋
+        runSearchlistCode(this, findViewById(R.id.search_animebox), 30)
+        configSearchlistStatus(
+            24,
+            searchlistStatusUrl[24],
+            findViewById(R.id.search_animebox_text),
             this
         )
 
@@ -550,6 +561,14 @@ class SearchActivity : Activity() {
                     resources.getColor(R.color.grey_400)
                 )
             }
+            if (searchlistStatus[24] == 0) {
+                (findViewById<View>(R.id.search_animebox_text) as TextView).setTextColor(
+                    resources.getColor(R.color.grey_400)
+                )
+            }
+            (findViewById<View>(R.id.search_animebox_sub) as TextView).setTextColor(
+                resources.getColor(R.color.grey_600)
+            )
             (findViewById<View>(R.id.search_gimyjumi_sub) as TextView).setTextColor(
                 resources.getColor(R.color.grey_600)
             )
@@ -928,6 +947,17 @@ class SearchActivity : Activity() {
                                 ModuleOpener.openAssetsModule(activity, "yinghuacd", keyword)
                             )
                             addSearchHistory(keyword, "樱花 CD", activity)
+                        }
+
+
+                        30 -> {
+                            // 番剧屋
+                            if (UIUtils.isDarkMode(activity)) {
+                                JavaLuaModuleExchangeUtils.runLuaModule(activity, "<id>anime_box_search</id>" + keyword + "<dark>true</dark>")
+                            } else {
+                                JavaLuaModuleExchangeUtils.runLuaModule(activity, "<id>anime_box_search</id>" + keyword + "<dark>false</dark>")
+                            }
+                            addSearchHistory(keyword, "番剧屋", activity);
                         }
                     }
                 }

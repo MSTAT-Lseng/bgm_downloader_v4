@@ -100,6 +100,53 @@
                 android:paddingTop="15dp"
                 android:paddingLeft="15dp"/>
 
+            <!-- 番剧屋 -->
+            <LinearLayout
+                android:id="@+id/search_animebox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:orientation="vertical"
+                android:paddingLeft="20dp"
+                android:paddingTop="15dp"
+                android:paddingRight="20dp"
+                android:paddingBottom="15dp">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="番剧屋"
+                        android:id="@+id/search_animebox_text"
+                        android:textColor="@color/black"
+                        android:textSize="15sp"
+                        android:layout_marginRight="5dp"/>
+                    
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:layout_width="60dp"
+                        android:layout_height="25dp"
+                        android:background="@drawable/animebox_recommend_bg"
+                        android:text="推荐"
+                        style="@style/Widget.AppCompat.Button.Borderless"
+                        android:textColor="@color/white"
+                        android:layout_marginRight="10dp"
+                        android:textSize="14sp"/>
+                    
+                </LinearLayout>
+                
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/search_animebox_sub"
+                    android:text="番剧下载网页版"
+                    android:layout_marginTop="5dp"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
             <!-- Mikan Project -->
             <LinearLayout
                 android:id="@+id/search_mikan"
