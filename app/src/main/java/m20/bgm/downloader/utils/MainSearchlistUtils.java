@@ -15,7 +15,7 @@ public class MainSearchlistUtils {
 
     public static String[] getSearchList() {
         // 搜索源列表信息
-        String[] searchlist = new String[30];
+        String[] searchlist = new String[29];
         searchlist[0] = "蜜柑计划,https://mikanani.me/";
         searchlist[1] = "嘶哩嘶哩,https://www.silisilifun.com/";
         searchlist[2] = "樱花动漫,http://www.yhdm9.net/";
@@ -34,18 +34,17 @@ public class MainSearchlistUtils {
         searchlist[15] = "Myself动漫,https://myself-bbs.com/";
         searchlist[16] = "Gimy剧迷,https://gimytv.tv/";
         searchlist[17] = "Omofun,https://omofun.tv/";
-        searchlist[18] = "OCOC,https://ococ.me/";
-        searchlist[19] = "异世界动漫,https://www.ysjdm.net/";
-        searchlist[20] = "cokemv,http://cokemv.me/";
-        searchlist[21] = "大米星球,https://www.dmxq.cc/";
-        searchlist[22] = "gzb007,https://www.gzb007.com/";
-        searchlist[23] = "樱花cd,http://www.yinghuacd.com/";
-        searchlist[24] = "EDD动漫,http://www.edddh3.com/";
-        searchlist[25] = "布米米影视,http://www.bumimi3.com/";
-        searchlist[26] = "cykz,https://www.cykz.net/";
-        searchlist[27] = "freeok,https://www.freeok.vip/";
-        searchlist[28] = "MX动漫,http://www.mxdm8.com/";
-        searchlist[29] = "提交搜索源,https://wj.qq.com/s2/10995725/92ad/";
+        searchlist[18] = "异世界动漫,https://www.ysjdm.net/";
+        searchlist[19] = "cokemv,http://cokemv.me/";
+        searchlist[20] = "大米星球,https://www.dmxq.cc/";
+        searchlist[21] = "gzb007,https://www.gzb007.com/";
+        searchlist[22] = "樱花cd,http://www.yinghuacd.com/";
+        searchlist[23] = "EDD动漫,http://www.edddh3.com/";
+        searchlist[24] = "布米米影视,http://www.bumimi3.com/";
+        searchlist[25] = "cykz,https://www.cykz.net/";
+        searchlist[26] = "freeok,https://www.freeok.vip/";
+        searchlist[27] = "MX动漫,http://www.mxdm8.com/";
+        searchlist[28] = "提交搜索源,https://wj.qq.com/s2/10995725/92ad/";
         return searchlist;
     }
 

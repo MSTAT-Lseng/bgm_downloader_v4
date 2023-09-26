@@ -631,6 +631,7 @@
                 android:background="?attr/selectableItemBackground"
                 android:paddingLeft="20dp"
                 android:paddingTop="15dp"
+                android:visibility="gone"
                 android:paddingRight="20dp"
                 android:orientation="vertical"
                 android:paddingBottom="15dp">

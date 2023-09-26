@@ -193,18 +193,6 @@
                             android:paddingRight="10dp"
                             android:paddingBottom="20dp">
 
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:id="@+id/main_animebox_ad">
-                                <ImageView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:adjustViewBounds="true"
-                                    android:src="@drawable/animebox_cover"
-                                    android:id="@+id/main_animebox_ad_image"/>
-                            </LinearLayout>
-
                             <!-- 加载日历提示 -->
                             <TextView
                                 android:id="@+id/main_calendar_loading"
@@ -350,6 +338,55 @@
                                 android:visibility="gone"
                                 android:id="@+id/main_calendar_week7"/>
 
+                        </LinearLayout>
+
+                        <!-- 关注社交平台 -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingLeft="5dp"
+                            android:paddingTop="5dp"
+                            android:paddingRight="5dp"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="关注 "
+                                android:id="@+id/main_bili_follow_1"
+                                android:layout_gravity="center_vertical"/>
+
+                            <ImageView
+                                android:layout_width="40dp"
+                                android:layout_height="wrap_content"
+                                android:adjustViewBounds="true"
+                                android:id="@+id/main_bili_follow_2"
+                                android:src="@drawable/bilibili_logo"
+                                android:layout_gravity="center_vertical"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text=" \@酷安小秘书"
+                                android:id="@+id/main_bili_follow_3"
+                                android:layout_gravity="center_vertical"/>
+
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingBottom="10dp"
+                            android:paddingLeft="5dp"
+                            android:gravity="center"
+                            android:paddingTop="2dp"
+                            android:paddingRight="5dp"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/main_bili_follow_4"
+                                android:text="获取动漫资讯"/>
                         </LinearLayout>
 
                     </LinearLayout>

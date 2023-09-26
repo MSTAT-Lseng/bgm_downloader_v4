@@ -24,6 +24,7 @@ import m20.bgm.downloader.utils.IntentUtils
 import m20.bgm.downloader.utils.MainSearchlistUtils
 import m20.bgm.downloader.utils.MainUserGuidelineShower
 import m20.bgm.downloader.utils.UIUtils
+import m20.bgm.downloader.utils.UrlUtils
 import m20.bgm.downloader.utils.advertise.DonateDialog
 import m20.bgm.downloader.utils.advertise.StartTimesCounter
 import m20.bgm.downloader.utils.banner.MainBannerShower
@@ -76,16 +77,27 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
-        // Banner 相关
-        MainBannerShower.showBanner(this@MainActivity, this@MainActivity)
-
-        // 番剧屋广告
-        (findViewById<ImageView>(R.id.main_animebox_ad_image)).setOnClickListener {
-            IntentUtils.openUrl("http://b.mstat.top/index.php/anime_box.html", this@MainActivity);
+        // 关注 bilibili 账号
+        findViewById<TextView>(R.id.main_bili_follow_1).setOnClickListener {
+            openBilibiliAccount(this@MainActivity)
+        }
+        findViewById<ImageView>(R.id.main_bili_follow_2).setOnClickListener {
+            openBilibiliAccount(this@MainActivity)
+        }
+        findViewById<TextView>(R.id.main_bili_follow_3).setOnClickListener {
+            openBilibiliAccount(this@MainActivity)
+        }
+        findViewById<TextView>(R.id.main_bili_follow_4).setOnClickListener {
+            openBilibiliAccount(this@MainActivity)
         }
         if (UIUtils.isDarkMode(this@MainActivity)) {
-            (findViewById<ImageView>(R.id.main_animebox_ad_image)).setImageResource(R.drawable.animebox_cover_dark)
+            findViewById<TextView>(R.id.main_bili_follow_1).setTextColor(resources.getColor(R.color.grey_600))
+            findViewById<TextView>(R.id.main_bili_follow_3).setTextColor(resources.getColor(R.color.grey_600))
+            findViewById<TextView>(R.id.main_bili_follow_4).setTextColor(resources.getColor(R.color.grey_600))
         }
+
+        // Banner 相关
+        MainBannerShower.showBanner(this@MainActivity, this@MainActivity)
 
         // 进行启动时检查
         ApplicationCheck.check(this)
@@ -255,6 +267,10 @@ class MainActivity : AppCompatActivity() {
         var startTimes = 0
         fun setViewClickStartActivity(view: View, intent: Intent?, activity: Activity) {
             view.setOnClickListener { activity.startActivity(intent) }
+        }
+
+        fun openBilibiliAccount(activity: Activity) {
+            IntentUtils.openUrl(Config.bilibiliUserURL, activity)
         }
     }
 }

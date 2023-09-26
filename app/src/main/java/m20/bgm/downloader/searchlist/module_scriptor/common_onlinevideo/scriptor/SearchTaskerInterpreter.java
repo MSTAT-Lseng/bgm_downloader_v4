@@ -109,7 +109,7 @@ public class SearchTaskerInterpreter {
         // get task script.
         String taskScript = ModuleOpener.getAssetsStringData($activity, $modulePath, "search_tasker.js");
         // make cache html.
-        String taskData = data.replace("\r\n", "{bgd_br}").replace("\n", "{bgd_br}").replace("\"", "\\\"").replace("script", "{bgd_script}");
+        String taskData = data.replace("\r\n", "{bgd_br}").replace("\n", "{bgd_br}").replace("\\\"", "\\\\\"").replace("\"", "\\\"").replace("script", "{bgd_script}");
         String moduleCacheStr = "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"UTF-8\">\n</head>\n<body>\n<script>\nvar moduleProtocol = \"" + $moduleManifest.getConfig().getProtocol() + "\";\nvar moduleDomain = \"" + $moduleManifest.getConfig().getDomain() + "\";\n\n" + ideScript + "\n\nvar data = \"" + taskData + "\";\n\n" + taskScript + "\n</script>\n</body>\n</html>";
         // delete exist cache files.
         FileUtils.clearCacheFile($activity, "module_scriptor_cache/runner.htm", FileUtils.getCacheDirectory($activity, ""));

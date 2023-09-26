@@ -155,7 +155,7 @@ public class DetailsBrowseActivity extends Activity {
         // 获取环境脚本
         String moduleScriptor = ModuleOpener.getAssetsStringData_freePath(activity, "module_scriptor/search_tasker.js");
         // 制作HTML字段
-        String tasked_data = data.replace("\r\n", "{bgd_br}").replace("\n", "{bgd_br}").replace("\"", "\\\"").replace("script", "{bgd_script}");
+        String tasked_data = data.replace("\r\n", "{bgd_br}").replace("\n", "{bgd_br}").replace("\\\"", "\\\\\"").replace("\"", "\\\"").replace("script", "{bgd_script}");
         String moduleCacheStr = "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"UTF-8\">\n</head>\n<body>\n<script>\nvar moduleProtocol = \"" + $configProtocol + "\";\nvar moduleDomain = \"" + $configDomain + "\";\n\n" + moduleScriptor + "\n\nvar data = \"" + tasked_data + "\";\n\n" + searchTasker + "\n</script>\n</body>\n</html>";
         // 先删除以前的缓存文件
         FileUtils.clearCacheFile(activity, "module_scriptor_cache/browse_runner.htm", FileUtils.getCacheDirectory(activity, ""));
