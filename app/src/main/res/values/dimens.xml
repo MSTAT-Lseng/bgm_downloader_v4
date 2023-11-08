@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="dp10">10dp</dimen>
+    <dimen name="dp8">8dp</dimen>
+    <dimen name="dp55">55dp</dimen>
+    <dimen name="dp125">125dp</dimen>
+    <dimen name="dp80">80dp</dimen>
+    <dimen name="dp16">16dp</dimen>
+</resources>

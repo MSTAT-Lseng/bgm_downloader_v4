@@ -16,7 +16,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 
 import m20.bgm.downloader.R;
-import m20.bgm.downloader.searchlist.HaliHaliViewActivity;
+import m20.bgm.downloader.searchlist.halihali.HaliHaliViewActivity;
 import m20.bgm.downloader.searchlist.MyselfViewActivity;
 import m20.bgm.downloader.searchlist.YinghuacdViewActivity;
 import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.ContentPlayerActivity;

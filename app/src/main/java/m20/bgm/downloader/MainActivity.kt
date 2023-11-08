@@ -5,26 +5,29 @@ import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.view.Gravity
-import android.view.Menu
 import android.view.View
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.RelativeLayout
+import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.drawerlayout.widget.DrawerLayout
+import com.github.mmin18.widget.RealtimeBlurView
 import com.google.android.material.navigation.NavigationView
 import m20.bgm.downloader.activities.HistorySearchActivity
 import m20.bgm.downloader.activities.LaterSeeActivity
 import m20.bgm.downloader.activities.PicBgmFinderActivity
-import m20.bgm.downloader.activities.TVConnectActivity
 import m20.bgm.downloader.settings.MainSettingsActivity
+import m20.bgm.downloader.utils.AnimeInfoUtils
 import m20.bgm.downloader.utils.ApplicationCheck
 import m20.bgm.downloader.utils.IntentUtils
 import m20.bgm.downloader.utils.MainSearchlistUtils
 import m20.bgm.downloader.utils.MainUserGuidelineShower
 import m20.bgm.downloader.utils.UIUtils
-import m20.bgm.downloader.utils.UrlUtils
 import m20.bgm.downloader.utils.advertise.DonateDialog
 import m20.bgm.downloader.utils.advertise.StartTimesCounter
 import m20.bgm.downloader.utils.banner.MainBannerShower
@@ -37,26 +40,72 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         startTimes = StartTimesCounter.getStartTimes(this)
-        val toolbar = findViewById<Toolbar>(R.id.main_toolbar) // Toolbar
-        setSupportActionBar(toolbar) // 设置 ActionBar 与 Toolbar 绑定
 
         // 状态栏相关
         UIUtils.setTranslucentStatus(this)
-        val statusBar = findViewById<View>(R.id.statusBarView)
-        val layoutParams = statusBar.layoutParams
-        layoutParams.height = UIUtils.getStatusBarHeight()
+        val statusBar = findViewById<RelativeLayout>(R.id.main_headerbar)
+        statusBar.setPadding(resources.getDimensionPixelSize(R.dimen.dp10), UIUtils.getStatusBarHeight() + resources.getDimensionPixelSize(R.dimen.dp10), resources.getDimensionPixelSize(R.dimen.dp10), resources.getDimensionPixelSize(R.dimen.dp8));
+        statusBar.setOnClickListener {  } // 屏蔽底层点击。
+
+        val layoutParams = findViewById<RealtimeBlurView>(R.id.main_headerbar_blur).layoutParams
+        layoutParams.height = UIUtils.getStatusBarHeight() + resources.getDimensionPixelSize(R.dimen.dp55);
+
+        if (UIUtils.isDarkMode(this@MainActivity)) {
+            findViewById<RealtimeBlurView>(R.id.main_headerbar_blur).setOverlayColor(0xcc000000.toInt());
+
+            // 浅色文字
+            findViewById<TextView>(R.id.main_headerbar_title).setTextColor(resources.getColor(R.color.white));
+            findViewById<ImageView>(R.id.main_toolbar_menu).setImageResource(R.drawable.menu_icon_light);
+            findViewById<ImageView>(R.id.main_toolbar_donate).setImageResource(R.drawable.ic_baseline_card_giftcard_24);
+            findViewById<ImageView>(R.id.main_toolbar_search).setImageResource(R.drawable.search_icon_light);
+        }
+
+        findViewById<LinearLayout>(R.id.main_scrollview_topfull).setPadding(0, UIUtils.getStatusBarHeight() + resources.getDimensionPixelSize(R.dimen.dp55) + + resources.getDimensionPixelSize(R.dimen.dp8),0,0)
+
+        // 深色标题栏设置
+        if (!UIUtils.isDarkMode(this)) {
+            UIUtils.setStatusBarFontIconDark(this);
+        }
 
         // 标题栏设置
-        toolbar.setOnMenuItemClickListener { item ->
-            if (item.itemId == R.id.main_toolbar_search) {
-                // 打开搜索页面
-                startActivity(
-                    Intent(
-                        this@MainActivity,
-                        SearchActivity::class.java
-                    ).putExtra("keyword", "")
-                )
-            } else if (item.itemId == R.id.main_toolbar_tv) {
+        findViewById<ImageView>(R.id.main_toolbar_search).setOnClickListener {
+            // 打开搜索页面
+            startActivity(
+                Intent(
+                    this@MainActivity,
+                    SearchActivity::class.java
+                ).putExtra("keyword", "")
+            )
+        };
+
+        findViewById<ImageView>(R.id.main_toolbar_donate).setOnClickListener {
+            DonateDialog.showDonateDialog(this@MainActivity)
+        };
+
+        findViewById<ImageView>(R.id.main_toolbar_menu).setOnClickListener {
+            // 打开侧边栏
+            (findViewById<View>(R.id.main_drawer) as DrawerLayout).openDrawer(
+                Gravity.LEFT
+            )
+            UIUtils.setStatusBarFontIconLight(this@MainActivity)
+        }
+
+        (findViewById<View>(R.id.main_drawer) as DrawerLayout).setDrawerListener(object :
+            DrawerLayout.DrawerListener {
+            override fun onDrawerSlide(drawerView: View, slideOffset: Float) {}
+            override fun onDrawerOpened(drawerView: View) {
+                UIUtils.setStatusBarFontIconLight(this@MainActivity)
+            }
+            override fun onDrawerClosed(drawerView: View) {
+                if (!UIUtils.isDarkMode(this@MainActivity)) {
+                    UIUtils.setStatusBarFontIconDark(this@MainActivity)
+                }
+            }
+            override fun onDrawerStateChanged(newState: Int) {}
+        })
+
+        /*
+        if (item.itemId == R.id.main_toolbar_tv) {
                 // 连接电视页面
                 startActivity(
                     Intent(
@@ -64,18 +113,9 @@ class MainActivity : AppCompatActivity() {
                         TVConnectActivity::class.java
                     ).putExtra("shell", "[bgmTV_tryConnectAction][bgmTV_IPINFO]")
                 )
-            } else if (item.itemId == R.id.main_toolbar_donate) {
-                DonateDialog.showDonateDialog(this@MainActivity)
             }
-            true
         }
-
-        // 点击菜单展开侧边栏
-        toolbar.setNavigationOnClickListener {
-            (findViewById<View>(R.id.main_drawer) as DrawerLayout).openDrawer(
-                Gravity.LEFT
-            )
-        }
+        */
 
         // 关注 bilibili 账号
         findViewById<TextView>(R.id.main_bili_follow_1).setOnClickListener {
@@ -168,6 +208,9 @@ class MainActivity : AppCompatActivity() {
             this
         )
 
+        // 加载番剧资讯
+        AnimeInfoUtils.showAnimeInfo(this);
+
         // 备用通知渠道加载
         WebNoticeUtils.showBackupNotice(this)
 
@@ -179,13 +222,12 @@ class MainActivity : AppCompatActivity() {
 
         // 深色模式适配
         if (UIUtils.isDarkMode(this)) {
-            (findViewById<View>(R.id.main_content_frame) as LinearLayout).setBackgroundColor(
+            (findViewById<View>(R.id.main_content_frame) as FrameLayout).setBackgroundColor(
                 resources.getColor(R.color.black)
             ) // 主页背景
             (findViewById<View>(R.id.main_calendar_loading) as TextView).setTextColor(
                 resources.getColor(R.color.grey_400)
             ) // 番剧日历加载提示
-            (findViewById<View>(R.id.main_toolbar) as Toolbar).setBackgroundColor(Color.parseColor("#607d8b")) // 标题栏
             (findViewById<View>(R.id.main_nav_hr_0) as LinearLayout).setBackgroundColor(
                 resources.getColor(R.color.grey_800)
             ) // 侧边栏分割线0
@@ -234,6 +276,8 @@ class MainActivity : AppCompatActivity() {
             (findViewById<View>(R.id.close_mainpage_top_hint_msg) as ImageView).setImageDrawable(
                 resources.getDrawable(R.drawable.ic_baseline_close_white)
             )
+
+            findViewById<TextView>(R.id.main_anime_info_title).setTextColor(resources.getColor(R.color.grey_400))
         }
     }
 
@@ -256,11 +300,6 @@ class MainActivity : AppCompatActivity() {
             // 重构Activity
             recreate()
         }
-    }
-
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.main_toolbar_menu, menu)
-        return true
     }
 
     companion object {

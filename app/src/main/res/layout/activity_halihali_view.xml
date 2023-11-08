@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".searchlist.HaliHaliViewActivity">
+    tools:context=".searchlist.halihali.HaliHaliViewActivity">
 
     <!--标题栏样式-->
     <androidx.appcompat.widget.Toolbar

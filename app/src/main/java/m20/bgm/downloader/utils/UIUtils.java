@@ -15,6 +15,10 @@ import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 
+import androidx.annotation.NonNull;
+import androidx.drawerlayout.widget.DrawerLayout;
+
+import m20.bgm.downloader.R;
 import m20.bgm.downloader.settings.MainSettingsActivity;
 import m20.bgm.downloader.utils.packages.SystemBarTintManager;
 
@@ -72,6 +76,18 @@ public class UIUtils {
             result =Resources.getSystem().getDimensionPixelSize(resourceId);
         }
         return result;
+    }
+
+    // 设置状态栏文字深色
+    public static void setStatusBarFontIconDark(Activity activity) {
+        activity.getWindow().getDecorView().setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+        );
+    }
+
+    // 设置状态栏文字浅色
+    public static void setStatusBarFontIconLight(Activity activity) {
+        activity.getWindow().getDecorView().setSystemUiVisibility(View.VISIBLE);
     }
 
     // 获取系统是否是深色模式

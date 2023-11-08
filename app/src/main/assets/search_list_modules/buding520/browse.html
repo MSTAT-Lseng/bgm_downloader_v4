@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>BROWSE FRAME</title>
+	<script src="jquery.min.js"></script>
+</head>
+<body>
+
+	<div id="loading">
+		加载中...
+	</div>
+
+	<div id="content" style="display: none;">
+
+		<div id="animeInfo">
+			<div id="animeHeader">
+				<div id="animeImage">
+					<img id="picture" referrerpolicy="no-referrer">
+				</div>
+				<div id="animeText">
+					<div style="padding-left: 15px;">
+						<p id="name">NAME</p>
+						<p id="info">info</p>
+					</div>
+				</div>
+				<div class="clear"></div>
+			</div>
+
+			<div id="introduce_frag">
+				<div id="introduce_frame">
+					<p id="introduce_title">番剧介绍</p>
+					<p id="introduce_content">introduce</p>
+				</div>
+
+				<div id="animeList"></div>
+			</div>
+
+		</div>
+
+	</div>
+
+	<style>
+		body {
+			margin: 0;
+			padding: 0;
+		}
+		#loading {
+			padding: 15px;
+		}
+		#animeHeader {
+			padding: 15px;
+			background: #eee;
+		}
+		#picture {
+			max-width: 100%;
+			border-radius: 5px;
+			min-height: 100px;
+		}
+		#introduce_frag {
+			padding: 15px;
+		}
+		#name {
+			margin: 0;
+			padding: 10px 0px 10px 0px;
+			font-size: 17px;
+		}
+		#info {
+			margin: 0;
+			padding: 0;
+			font-size: 13px;
+			color: grey;
+		}
+		#animeImage {
+			width: 30%;
+			float: left;
+		}
+
+		#animeText {
+			width: 70%;
+			float: left;
+		}
+		#introduce_title {
+			color: #222;
+			font-size: 16px;
+			margin: 0;
+			padding: 0;
+		}
+		#introduce_content {
+			color: #888;
+			margin: 0;
+			padding: 0;
+			font-size: 14px;
+			margin-top: 5px;
+		}
+
+		.clear { clear: both; }
+	</style>
+
+	<script type="text/javascript">
+
+		var globalId = '';
+
+		function unmountLoading() {
+			document.getElementById('loading').style.display = 'none';
+			document.getElementById('content').style.display = 'block';
+		}
+
+		function configErrorInfo(argument) {
+			argument = argumentRecovery(argument);
+			document.getElementById('loading').innerText = argument;
+		}
+		
+		function configImageUrl(argument) {
+			argument = argumentRecovery(argument);
+			document.getElementById('picture').src = argument;
+		}
+
+		function configAnimeName(argument) {
+			argument = argumentRecovery(argument);
+			document.getElementById('name').innerText = argument;
+		}
+
+		function configAnimeInfo(argument) {
+			argument = argumentRecovery(argument);
+			document.getElementById('info').innerText = argument;
+		}
+
+		function configAnimeIntroduce(argument) {
+			argument = argumentRecovery(argument);
+			document.getElementById('introduce_content').innerText = argument;
+		}
+
+		function pushTitle(argument) {
+			argument = argumentRecovery(argument);
+			$('#animeList').append('<p>' + argument + '</p>');
+		}
+
+		function argumentRecovery(argument) {
+			argument = argument.replace(/<bgm_br>/g, '\n');
+			argument = argument.replace(/<bgm_quote>/g, '\n');
+			return argument;
+		}
+
+		var getInformationInterval = setInterval(function() {
+			if (typeof pl_dy === "undefined") {
+			} else {
+				clearInterval(getInformationInterval);
+				configAnimeList();
+			}
+		}, 1000);
+
+		function pushId(id) {
+			globalId = id;
+			$('body').append('<script src="https://d.gqyy8.com:4438/ne2/s' + id + '.js">< /script>');
+		}
+
+		function configAnimeList() {
+			// body...
+
+			if(typeof(playarr) == 'undefined') {} else {
+				addAnimeItem(playarr, "主线", '');
+			}
+
+			if(typeof(playarr_1) == 'undefined') {} else {
+				addAnimeItem(playarr_1, "最大线", '1');
+			}
+
+			if(typeof(playarr_2) == 'undefined') {} else {
+				addAnimeItem(playarr_2, "永久线", '2');
+			}
+
+			if(typeof(playarr_sn) == 'undefined') {} else {
+				addAnimeItem(playarr_sn, "新朗线", 'sn');
+			}
+
+			if(typeof(playarr_gs) == 'undefined') {} else {
+				addAnimeItem(playarr_gs, "光波线", 'gs');
+			}
+
+			if(typeof(playarr_hn) == 'undefined') {} else {
+				addAnimeItem(playarr_hn, "牛牛线", 'hn');
+			}
+
+			if(typeof(playarr_wl) == 'undefined') {} else {
+				addAnimeItem(playarr_wl, "涡轮线", 'wl');
+			}
+
+			if(typeof(playarr_lz) == 'undefined') {} else {
+				addAnimeItem(playarr_lz, "良子线", 'lz');
+			}
+
+			if(typeof(playarr_fs) == 'undefined') {} else {
+				addAnimeItem(playarr_fs, "F速线", 'fs');
+			}
+
+			if(typeof(playarr_ff) == 'undefined') {} else {
+				addAnimeItem(playarr_ff, "飞飞线", 'ff');
+			}
+
+			if(typeof(playarr_uk) == 'undefined') {} else {
+				addAnimeItem(playarr_uk, "酷U线", 'uk');
+			}
+
+			if(typeof(playarr_bd) == 'undefined') {} else {
+				addAnimeItem(playarr_bd, "百度线", 'bd');
+			}
+
+			if(typeof(playarr_wj) == 'undefined') {} else {
+				addAnimeItem(playarr_wj, "无天线", 'wj');
+			}
+
+			if(typeof(playarr_bj) == 'undefined') {} else {
+				addAnimeItem(playarr_bj, "八戒线", 'bj');
+			}
+
+			if(typeof(playarr_xk) == 'undefined') {} else {
+				addAnimeItem(playarr_xk, "看看线", 'xk');
+			}
+
+			if(typeof(playarr_kb) == 'undefined') {} else {
+				addAnimeItem(playarr_kb, "酷播线", 'kb');
+			}
+
+			if(typeof(playarr_sd) == 'undefined') {} else {
+				addAnimeItem(playarr_sd, "闪电线", 'sd');
+			}
+
+			if(typeof(playarr_tk) == 'undefined') {} else {
+				addAnimeItem(playarr_tk, "天空线", 'tk');
+			}
+
+			if(typeof(playarr_ss) == 'undefined') {} else {
+				addAnimeItem(playarr_ss, "速速线", 'ss');
+			}
+
+			if(typeof(playarr_tp) == 'undefined') {} else {
+				addAnimeItem(playarr_tp, "淘淘线", 'tp');
+			}
+
+			if(typeof(playarr_jy) == 'undefined') {} else {
+				addAnimeItem(playarr_jy, "精英线", 'jy');
+			}
+
+		}
+
+		function addAnimeItem(argument, title, code) {
+
+			pushTitle(title);
+
+			for (var i = 1; i < argument.length; i++) {
+				var arg_info = argument[i];
+
+				var item_name = unescape(arg_info.split(',')[arg_info.split(',').length - 1]);
+
+				$('#animeList').append('<button onclick="window.location.href = \'bgm_jump://buding4.com/acg/' + globalId + '/' + i + '.html?qp=' + code + '\';" class="style_btn">' + item_name + '</button>');
+			}
+		}
+
+	</script>
+
+	<style type="text/css">
+		.style_btn {
+			margin-bottom: 5px;
+			margin-right: 5px;
+			background: #81d4fa;
+			color: #fff;
+			border: 1px solid #2196f3;
+			border-radius: 5px;
+			padding: 5px 15px 5px 15px;
+			font-size: 14px;
+		}
+	</style>
+
+</body>
+</html>

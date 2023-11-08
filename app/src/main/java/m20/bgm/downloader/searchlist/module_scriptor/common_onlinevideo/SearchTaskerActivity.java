@@ -24,8 +24,10 @@ import com.just.agentweb.WebViewClient;
 import org.xutils.x;
 
 import java.io.IOException;
+import java.util.Objects;
 
 import m20.bgm.downloader.R;
+import m20.bgm.downloader.searchlist.buding520.BrowseActivity;
 import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.scriptor.SearchTaskerInterpreter;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
@@ -199,7 +201,16 @@ public class SearchTaskerActivity extends Activity {
             @Override
             public void onClick(View v) {
                 // 获取模块页数
-                if ($modulePage == 3) {
+                if (Objects.equals($modulePath, "buding520")) {
+                    activity.startActivity(new Intent(activity, BrowseActivity.class)
+                            .putExtra("info_link", result[2])
+                            .putExtra("item_name", result[0])
+                            .putExtra("item_image", result[1])
+                            .putExtra("item_introduce", result[3])
+                            .putExtra("path", $modulePath)
+                            .putExtra("domain", $manifestDomain)
+                            .putExtra("protocol", $manifestProtocol));
+                } else if ($modulePage == 3) {
                     activity.startActivity(new Intent(activity, DetailsBrowseActivity.class)
                             .putExtra("info_link", result[2])
                             .putExtra("item_name", result[0])

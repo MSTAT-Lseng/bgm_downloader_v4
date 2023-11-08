@@ -1,4 +1,4 @@
-package m20.bgm.downloader.searchlist;
+package m20.bgm.downloader.searchlist.halihali;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -78,10 +78,10 @@ public class HaliHaliActivity extends Activity {
                             ((TextView) findViewById(R.id.search_loading)).setVisibility(View.GONE); // 隐藏加载提示
                             try {
                                 Gson gson = new Gson();
-                                Buding520JSONUtils[] buding520JSONUtils = gson.fromJson(data, Buding520JSONUtils[].class); // 解析 JSON
+                                HaliHaliJSONUtils[] buding520JSONUtils = gson.fromJson(data, HaliHaliJSONUtils[].class); // 解析 JSON
 
                                 for (int i = 0; i < buding520JSONUtils.length; i++) {
-                                    Buding520JSONUtils item_data = buding520JSONUtils[i];
+                                    HaliHaliJSONUtils item_data = buding520JSONUtils[i];
 
                                     String url = UrlUtils.pathConvert(item_data.getUrl(), "halihali1.com", "http"); // 番剧网址
                                     String thumb = UrlUtils.pathConvert(item_data.getThumb(), "buding3.com", "https"); // 番剧图像

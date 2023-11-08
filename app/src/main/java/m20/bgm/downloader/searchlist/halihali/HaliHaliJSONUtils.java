@@ -1,8 +1,7 @@
 /**
  * Copyright 2021 bejson.com
  */
-package m20.bgm.downloader.searchlist;
-import java.util.Date;
+package m20.bgm.downloader.searchlist.halihali;
 
 /**
  * Auto-generated: 2021-06-11 12:5:25
@@ -10,7 +9,7 @@ import java.util.Date;
  * @author bejson.com (i@bejson.com)
  * @website http://www.bejson.com/java2pojo/
  */
-public class Buding520JSONUtils {
+public class HaliHaliJSONUtils {
 
     private String url;
     private String thumb;

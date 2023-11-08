@@ -1,4 +1,4 @@
-package m20.bgm.downloader.searchlist;
+package m20.bgm.downloader.searchlist.halihali;
 
 import android.app.Activity;
 import android.app.AlertDialog;

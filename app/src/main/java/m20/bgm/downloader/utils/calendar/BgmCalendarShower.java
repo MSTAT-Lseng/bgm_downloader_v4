@@ -18,6 +18,8 @@ import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayout;
 import com.google.gson.Gson;
 
+import org.xutils.common.util.DensityUtil;
+import org.xutils.image.ImageOptions;
 import org.xutils.x;
 
 import java.io.IOException;
@@ -126,15 +128,15 @@ public class BgmCalendarShower {
                                     LinearLayout linearLayout = new LinearLayout(activity); // 容器
                                     linearLayout.setBackground(UIUtils.getSelectableItemBackground(activity)); // 设置水波纹
                                     linearLayout.setOrientation(LinearLayout.VERTICAL); // 设置水平布局
-                                    linearLayout.setPadding(15, 15, 15, 15); // 设置内边距
+                                    linearLayout.setPadding(8, 10, 8, 10); // 设置内边距
                                     LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                                    layoutParams.width = 245;
+                                    layoutParams.width = 255;
                                     linearLayout.setLayoutParams(layoutParams);
 
                                     CardView cardView = new CardView(activity);
                                     ViewGroup.LayoutParams layoutParams1 = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                                    layoutParams1.width = 220;
-                                    layoutParams1.height = 220;
+                                    layoutParams1.width = 230;
+                                    layoutParams1.height = 320;
                                     cardView.setLayoutParams(layoutParams1);
                                     cardView.setUseCompatPadding(true); // 解决阴影问题
                                     cardView.setCardElevation(5); // 设置阴影

@@ -50,7 +50,10 @@ class UpdateLogActivity : Activity() {
             appVer.text = "版本：" + Config.appVersion + "；平台：Android";
         }
 
-        updateLog.text = "1. 本次适配了番剧屋搜索源；\n2. 本次优化了主页布局；\n3. 完善了搜索源解析框架；\n4. 优化了奇米奇米搜索源；\n5. 本次修复了动漫岛搜索源出错的问题；\n6. 本次修复了gzb007搜索源出错的问题；\n7. 移除了 OCOC 搜索源";
+        updateLog.text = "1. 新主页、新设计。主页更换白色主题，支持动态模糊效果；\n" +
+                "2. 新增了 EDD动漫 搜索源；\n" +
+                "3. 优化了 布丁520、奇米奇米 搜索源；\n" +
+                "4. 修复了番剧屋搜索源文案错误的问题。";
 
         if (UIUtils.isDarkMode(this)) {
             mainFrame.setBackgroundColor(resources.getColor(R.color.grey_900))

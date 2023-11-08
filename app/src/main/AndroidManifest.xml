@@ -32,9 +32,9 @@
         <activity android:name=".customsi.CustomSearchIndexViewActivity"/>
         <activity android:name=".customsi.EditCustomSearchIndexActivity"/>
         <activity android:name=".searchlist.MioBTActivity"/>
-        <activity android:name=".searchlist.HaliHaliActivity"/>
-        <activity android:name=".searchlist.HaliHaliDetailsActivity"/>
-        <activity android:name=".searchlist.HaliHaliViewActivity"/>
+        <activity android:name=".searchlist.halihali.HaliHaliActivity"/>
+        <activity android:name=".searchlist.halihali.HaliHaliDetailsActivity"/>
+        <activity android:name=".searchlist.halihali.HaliHaliViewActivity"/>
         <activity android:name=".activities.PicBgmFinderActivity"/>
         <activity android:name=".activities.LaterSeeActivity"/>
         <activity android:name=".searchlist.AcgnxActivity"/>
@@ -53,6 +53,10 @@
             android:configChanges="orientation|screenSize"/>
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.ResourceTrackerActivity"/>
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.CookieIdentityActivity"/>
+
+        <activity android:name=".searchlist.edd_anime.EddSearchActivity"/>
+
+        <activity android:name=".searchlist.buding520.BrowseActivity"/>
 
         <activity android:name=".activities.UpdateLogActivity"/>
 

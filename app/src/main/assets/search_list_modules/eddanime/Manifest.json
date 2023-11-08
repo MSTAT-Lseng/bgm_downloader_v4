@@ -1,0 +1,14 @@
+{
+    "info": {
+        "id": "eddanime",
+        "name": "EDD 动漫"
+    },
+    "config": {
+        "domain": "edddh3.com",
+        "protocol": "http",
+        "type": "common-onlinevideo",
+        "pages": 3,
+        "default_page_tag": 1
+    },
+    "min_version": 1
+}

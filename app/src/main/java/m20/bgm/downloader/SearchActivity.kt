@@ -13,6 +13,7 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.RelativeLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.widget.Toolbar
@@ -20,10 +21,11 @@ import m20.bgm.downloader.customsi.AddCustomSearchIndexActivity
 import m20.bgm.downloader.customsi.CustomSearchIndexViewActivity
 import m20.bgm.downloader.searchlist.AcgRipActivity
 import m20.bgm.downloader.searchlist.AcgnxActivity
-import m20.bgm.downloader.searchlist.HaliHaliActivity
+import m20.bgm.downloader.searchlist.halihali.HaliHaliActivity
 import m20.bgm.downloader.searchlist.MikanActivity
 import m20.bgm.downloader.searchlist.MioBTActivity
 import m20.bgm.downloader.searchlist.MyselfActivity
+import m20.bgm.downloader.searchlist.edd_anime.EddSearchActivity
 import m20.bgm.downloader.searchlist.module_scriptor.ModuleOpener
 import m20.bgm.downloader.settings.MainSettingsActivity
 import m20.bgm.downloader.utils.CollectionUtils
@@ -48,20 +50,29 @@ class SearchActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_search)
-        (findViewById<View>(R.id.main_toolbar) as Toolbar).setNavigationOnClickListener {
-            finish() // 返回主界面
-        } // 标题栏返回按钮
+
         searchEditText = findViewById<EditText>(R.id.search_keyword) // 搜索框
         val searchEditText2 = searchEditText;
         // 获取传值关键词
         val keyword = intent.getStringExtra("keyword")
         (findViewById<View>(R.id.search_keyword) as EditText).setText(keyword) // 设置传值到搜索框
 
+        findViewById<ImageView>(R.id.main_toolbar_back).setOnClickListener {
+            finish()
+        }
+
+        if (UIUtils.isDarkMode(this)) {
+            UIUtils.setStatusBarColor(this, resources.getColor(R.color.black));
+        } else {
+            UIUtils.setStatusBarColor(this, resources.getColor(R.color.white));
+            UIUtils.setStatusBarFontIconDark(this);
+        }
+
         // 初始化搜索源状态显示
         if (!isInitSearchlistStatus) {
             isInitSearchlistStatus = true
             searchlistStatus = intArrayOf(
-                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
             )
         }
         val searchlistStatusUrl = arrayOf(
@@ -89,7 +100,8 @@ class SearchActivity : Activity() {
             "https://www.dmxq.cc/",
             "https://www.52gu.com/",
             "http://www.yinghuavideo.com/",
-            "http://b.mstat.top/"
+            "http://b.mstat.top/",
+            "http://edddh3.com/"
         )
 
         // 搜索源绑定
@@ -298,6 +310,15 @@ class SearchActivity : Activity() {
             this
         )
 
+        // EDD 动漫
+        runSearchlistCode(this, findViewById(R.id.search_edd_anime), 31)
+        configSearchlistStatus(
+            25,
+            searchlistStatusUrl[25],
+            findViewById(R.id.search_edd_anime_text),
+            this
+        )
+
         // 添加关键词收藏
         (findViewById<View>(R.id.search_addcollection) as LinearLayout).setOnClickListener {
             // 判断输入框是否为空
@@ -399,11 +420,15 @@ class SearchActivity : Activity() {
         // 深色模式适配
         if (UIUtils.isDarkMode(this)) {
             (findViewById<View>(R.id.main_frame) as LinearLayout).setBackgroundColor(
-                resources.getColor(R.color.grey_900)
+                resources.getColor(R.color.black)
             ) // 背景颜色
-            (findViewById<View>(R.id.main_toolbar) as Toolbar).setBackgroundColor(
-                resources.getColor(R.color.blue_600)
-            ) // 标题栏
+
+            findViewById<LinearLayout>(R.id.main_toolbar_hr).setBackgroundColor(resources.getColor(R.color.grey_900))
+
+            findViewById<TextView>(R.id.main_toolbar_title).setTextColor(resources.getColor(R.color.white))
+            findViewById<ImageView>(R.id.main_toolbar_back).setImageResource(R.drawable.baseline_arrow_back_ios_24_light)
+            findViewById<RelativeLayout>(R.id.main_toolbar).setBackgroundColor(resources.getColor(R.color.black))
+
             (findViewById<View>(R.id.searchicon) as ImageView).setImageDrawable(
                 resources.getDrawable(R.drawable.search_icon_light)
             ) // 搜索图标
@@ -563,6 +588,11 @@ class SearchActivity : Activity() {
             }
             if (searchlistStatus[24] == 0) {
                 (findViewById<View>(R.id.search_animebox_text) as TextView).setTextColor(
+                    resources.getColor(R.color.grey_400)
+                )
+            }
+            if (searchlistStatus[25] == 0) {
+                (findViewById<View>(R.id.search_edd_anime_text) as TextView).setTextColor(
                     resources.getColor(R.color.grey_400)
                 )
             }
@@ -958,6 +988,12 @@ class SearchActivity : Activity() {
                                 JavaLuaModuleExchangeUtils.runLuaModule(activity, "<id>anime_box_search</id>" + keyword + "<dark>false</dark>")
                             }
                             addSearchHistory(keyword, "番剧屋", activity);
+                        }
+
+                        31-> {
+                            // EDD 动漫
+                            activity.startActivity(Intent(activity, EddSearchActivity::class.java)
+                                .putExtra("keyword", keyword))
                         }
                     }
                 }

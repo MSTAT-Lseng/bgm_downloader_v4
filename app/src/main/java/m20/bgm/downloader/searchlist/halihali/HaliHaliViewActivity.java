@@ -1,9 +1,8 @@
-package m20.bgm.downloader.searchlist;
+package m20.bgm.downloader.searchlist.halihali;
 
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.Menu;
@@ -16,7 +15,6 @@ import android.webkit.WebView;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
-import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -25,7 +23,6 @@ import com.just.agentweb.AgentWeb;
 import com.just.agentweb.WebViewClient;
 
 import m20.bgm.downloader.R;
-import m20.bgm.downloader.settings.MainSettingsActivity;
 import m20.bgm.downloader.settings.SettingsInfo;
 
 public class HaliHaliViewActivity extends AppCompatActivity {
