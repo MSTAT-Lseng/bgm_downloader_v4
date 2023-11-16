@@ -100,6 +100,29 @@
 
 	<script type="text/javascript">
 
+		var currentUIMode = 'light';
+
+		function configUIMode(argument) {
+			if (argument == 'dark' && currentUIMode == 'light') {
+
+				currentUIMode = 'dark';
+				$('body').css('background', '#333333');
+				$('#loading').css('color', "#dfdfdf");
+				$('#animeHeader').css('background', '#555555');
+				$('#name').css('color', '#eeeeee');
+				$('#info').css('color', '#dddddd');
+
+				$('#introduce_title').css('color', '#dddddd');
+				$('#introduce_content').css('color', '#cccccc');
+
+			} else if (argument == 'light' && currentUIMode == 'dark') {
+
+				currentUIMode = 'light';
+				window.location.reload(); // 刷新页面
+
+			}
+		}
+
 		var globalId = '';
 
 		function unmountLoading() {
@@ -134,7 +157,12 @@
 
 		function pushTitle(argument) {
 			argument = argumentRecovery(argument);
-			$('#animeList').append('<p>' + argument + '</p>');
+			if (currentUIMode == 'dark') {
+				$('#animeList').append('<p style="color: #dddddd;">' + argument + '</p>');
+			} else {
+				$('#animeList').append('<p>' + argument + '</p>');
+			}
+			
 		}
 
 		function argumentRecovery(argument) {

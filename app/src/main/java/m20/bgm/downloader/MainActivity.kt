@@ -147,8 +147,8 @@ class MainActivity : AppCompatActivity() {
         MainUserGuidelineShower.showUserGuideline(this@MainActivity)
 
         // 捐赠提示
-        // 在第 25、100 次启动时提示捐赠
-        if (startTimes == 25 || startTimes == 100) {
+        // 在第 25、50、100、200 次启动时提示捐赠
+        if (startTimes == 25 || startTimes == 50 || startTimes == 100|| startTimes == 200) {
             DonateDialog.showDonateDialog(this)
         }
 

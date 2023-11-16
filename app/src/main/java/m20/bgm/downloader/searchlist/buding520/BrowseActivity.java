@@ -77,6 +77,12 @@ public class BrowseActivity extends Activity {
         public void onPageFinished(WebView view, String url) {
             super.onPageFinished(view, url);
 
+            if (UIUtils.isDarkMode(BrowseActivity.this)) {
+                agentWeb.getJsAccessEntrace().quickCallJs("configUIMode", "dark");
+            } else {
+                agentWeb.getJsAccessEntrace().quickCallJs("configUIMode", "light");
+            }
+
             OkHttpClient client = new OkHttpClient();
             Request request = new Request.Builder()
                     .url(paramUrl)

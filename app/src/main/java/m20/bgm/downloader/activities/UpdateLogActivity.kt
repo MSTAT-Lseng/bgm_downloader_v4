@@ -4,9 +4,10 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.RelativeLayout
 import android.widget.TextView
-import androidx.appcompat.widget.Toolbar
 import m20.bgm.downloader.BrowserActivity
 import m20.bgm.downloader.Config
 import m20.bgm.downloader.R
@@ -18,9 +19,14 @@ class UpdateLogActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_update_log)
 
-        (findViewById<View>(R.id.main_toolbar) as Toolbar).setNavigationOnClickListener {
-            finish() // 返回搜索页
+        if (UIUtils.isDarkMode(this)) {
+            UIUtils.setStatusBarColor(this, resources.getColor(R.color.black))
+        } else {
+            UIUtils.setStatusBarColor(this, resources.getColor(R.color.white))
+            UIUtils.setStatusBarFontIconDark(this)
         }
+
+        (findViewById<View>(R.id.main_toolbar_back) as ImageView).setOnClickListener { finish() }
 
         val mainFrame = findViewById<LinearLayout>(R.id.activity_frame)
         val appVer = findViewById<TextView>(R.id.app_ver)
@@ -50,19 +56,30 @@ class UpdateLogActivity : Activity() {
             appVer.text = "版本：" + Config.appVersion + "；平台：Android";
         }
 
-        updateLog.text = "1. 新主页、新设计。主页更换白色主题，支持动态模糊效果；\n" +
-                "2. 新增了 EDD动漫 搜索源；\n" +
-                "3. 优化了 布丁520、奇米奇米 搜索源；\n" +
-                "4. 修复了番剧屋搜索源文案错误的问题。";
+        updateLog.text = "1. 优化了 布丁520 搜索源的深色模式显示；\n" +
+                "2. 优化了二级界面的页面样式显示";
 
         if (UIUtils.isDarkMode(this)) {
-            mainFrame.setBackgroundColor(resources.getColor(R.color.grey_900))
+            mainFrame.setBackgroundColor(resources.getColor(R.color.black))
 
             updateTitle.setTextColor(resources.getColor(R.color.grey_400))
             updateLog.setTextColor(resources.getColor(R.color.grey_500))
             appVer.setTextColor(resources.getColor(R.color.grey_500))
 
             updHr.setBackgroundColor(resources.getColor(R.color.grey_700))
+
+            (findViewById<View>(R.id.main_toolbar_hr) as LinearLayout).setBackgroundColor(
+                resources.getColor(R.color.grey_900)
+            )
+
+            (findViewById<View>(R.id.main_toolbar_title) as TextView).setTextColor(
+                resources.getColor(R.color.white)
+            )
+            (findViewById<View>(R.id.main_toolbar_back) as ImageView).setImageResource(R.drawable.baseline_arrow_back_ios_24_light)
+            (findViewById<View>(R.id.main_toolbar) as RelativeLayout).setBackgroundColor(
+                resources.getColor(R.color.black)
+            )
+
 
         }
 
