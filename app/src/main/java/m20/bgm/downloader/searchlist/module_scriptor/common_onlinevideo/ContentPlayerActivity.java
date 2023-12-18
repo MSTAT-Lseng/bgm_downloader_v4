@@ -9,11 +9,15 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.webkit.ValueCallback;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
@@ -21,6 +25,7 @@ import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
+import com.github.mmin18.widget.RealtimeBlurView;
 import com.just.agentweb.AgentWeb;
 import com.just.agentweb.WebViewClient;
 
@@ -32,6 +37,7 @@ import java.util.Objects;
 import m20.bgm.downloader.Config;
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.searchlist.module_scriptor.ModuleOpener;
+import m20.bgm.downloader.utils.UIUtils;
 import okhttp3.Call;
 import okhttp3.Callback;
 import okhttp3.OkHttpClient;
@@ -49,13 +55,46 @@ public class ContentPlayerActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_common_onlinevideo_contentplayer);
-        setSupportActionBar(findViewById(R.id.main_toolbar));
-        ((Toolbar) findViewById(R.id.main_toolbar)).setNavigationOnClickListener(new View.OnClickListener() {
+
+        // 状态栏相关
+        UIUtils.setTranslucentStatus(this);
+        RelativeLayout statusBar = findViewById(R.id.main_headerbar);
+        statusBar.setPadding(getResources().getDimensionPixelSize(R.dimen.dp10), UIUtils.getStatusBarHeight() + getResources().getDimensionPixelSize(R.dimen.dp10), getResources().getDimensionPixelSize(R.dimen.dp10), getResources().getDimensionPixelSize(R.dimen.dp8));
+        statusBar.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) {
+            public void onClick(View view) {
+
+            }
+        }); // 屏蔽底层点击。
+
+        ViewGroup.LayoutParams layoutParams = findViewById(R.id.main_headerbar_blur).getLayoutParams();
+        layoutParams.height = UIUtils.getStatusBarHeight() + getResources().getDimensionPixelSize(R.dimen.dp55);
+
+        if (UIUtils.isDarkMode(this)) {
+            ((RealtimeBlurView) findViewById(R.id.main_headerbar_blur)).setOverlayColor(0xcc000000);
+            // 浅色文字
+            ((TextView) findViewById(R.id.main_headerbar_title)).setTextColor(getResources().getColor(R.color.white));
+            ((ImageView) findViewById(R.id.main_toolbar_back)).setImageResource(R.drawable.baseline_arrow_back_ios_24_light);
+        }
+
+        ((LinearLayout) findViewById(R.id.view_agentweb)).setPadding(0, UIUtils.getStatusBarHeight() + getResources().getDimensionPixelSize(R.dimen.dp50) + getResources().getDimensionPixelSize(R.dimen.dp8),0,0);
+
+        // 深色标题栏设置
+        if (!UIUtils.isDarkMode(this)) {
+            UIUtils.setStatusBarFontIconDark(this);
+        }
+
+        if (UIUtils.isDarkMode(this)) {
+            ((RelativeLayout) findViewById(R.id.main_root_frame)).setBackgroundColor(getResources().getColor(R.color.black));
+            ((ImageView) findViewById(R.id.main_toolbar_download)).setImageDrawable(getResources().getDrawable(R.drawable.download_icon_light));
+        }
+
+        ((ImageView) findViewById(R.id.main_toolbar_back)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
                 finish(); // 关闭页面
             }
-        }); // 标题栏返回按钮设置
+        });
 
         $videoRecord = "";
         $taskedHTML = "";
@@ -108,17 +147,15 @@ public class ContentPlayerActivity extends AppCompatActivity {
             }
         });
 
-        ((Toolbar) findViewById(R.id.main_toolbar)).setOnMenuItemClickListener(new Toolbar.OnMenuItemClickListener() {
-            @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+        ((ImageView) findViewById(R.id.main_toolbar_download)).setOnClickListener(new View.OnClickListener() {
             @Override
-            public boolean onMenuItemClick(MenuItem item) {
+            public void onClick(View view) {
                 // 视频抓取跳转
                 if ($videoRecord.equals("")) {
                     Toast.makeText(ContentPlayerActivity.this, "暂未抓取到视频资源", Toast.LENGTH_SHORT).show();
                 } else {
                     startActivity(new Intent(ContentPlayerActivity.this, ResourceTrackerActivity.class).putExtra("tracker_data", $videoRecord));
                 }
-                return true;
             }
         });
 
@@ -217,12 +254,6 @@ public class ContentPlayerActivity extends AppCompatActivity {
             return super.shouldInterceptRequest(view, request);
         }
     };
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.common_onlinevideo_player_dump_video, menu);
-        return true;
-    }
 
     private static String taskURL(String url) {
         String tasked_link = url;

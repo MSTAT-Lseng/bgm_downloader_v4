@@ -1,26 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:id="@+id/main_frame"
+    android:background="@color/grey_200"
     android:orientation="vertical"
     tools:context=".searchlist.MikanActivity">
 
-    <!--标题栏样式-->
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/main_toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="?actionBarSize"
-        android:background="@color/blue_500"
-        android:elevation="5dp"
-        app:navigationIcon="@drawable/back_icon_light"
-        app:title="蜜柑计划"
-        app:titleTextColor="@android:color/white" />
-
     <ScrollView
         android:layout_width="match_parent"
+        android:id="@+id/main_scrollview"
         android:layout_height="wrap_content">
 
         <LinearLayout
@@ -115,5 +106,63 @@
         </LinearLayout>
     </ScrollView>
 
+    <!--标题栏样式-->
+    <!-- header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:orientation="vertical"
+        android:layout_height="wrap_content">
 
-</LinearLayout>
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:orientation="vertical"
+            android:layout_height="wrap_content">
+
+            <com.github.mmin18.widget.RealtimeBlurView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/main_headerbar_blur"
+                app:realtimeBlurRadius="40dp"
+                app:realtimeOverlayColor="#ccffffff"/>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:paddingLeft="10dp"
+                android:paddingTop="35dp"
+                android:id="@+id/main_headerbar"
+                android:paddingRight="10dp"
+                android:paddingBottom="8dp"
+                android:layout_height="89dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_alignParentLeft="true"
+                    android:layout_centerHorizontal="true"
+                    android:clickable="true"
+                    android:layout_margin="5dp"
+                    android:foreground="?android:attr/selectableItemBackgroundBorderless"
+                    android:id="@+id/main_toolbar_back"
+                    android:src="@drawable/baseline_arrow_back_ios_24"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="蜜柑计划"
+                    android:id="@+id/main_headerbar_title"
+                    android:gravity="center"
+                    android:textSize="19sp"
+                    android:textStyle="bold"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginTop="5dp"
+                    android:textColor="@color/grey_900"
+                    android:layout_centerHorizontal="true"/>
+
+            </RelativeLayout>
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+
+</RelativeLayout>

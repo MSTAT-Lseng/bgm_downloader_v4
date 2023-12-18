@@ -10,6 +10,7 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -45,6 +46,19 @@ public class EddSearchActivity  extends Activity {
         int page = getIntent().getIntExtra("page", 1);
 
         setContentView(R.layout.activity_searchlist_eddanime);
+        if (UIUtils.isDarkMode(this)) {
+            UIUtils.setStatusBarColor(this, getResources().getColor(R.color.black));
+        } else {
+            UIUtils.setStatusBarColor(this, getResources().getColor(R.color.white));
+            UIUtils.setStatusBarFontIconDark(this);
+        }
+
+        ((ImageView) findViewById(R.id.main_toolbar_back)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                finish();
+            }
+        });
 
         // create get request.
         OkHttpClient client = new OkHttpClient();
@@ -219,9 +233,15 @@ public class EddSearchActivity  extends Activity {
         // dark mode.
         if (UIUtils.isDarkMode(this)) {
             ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // background color
-            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // Toolbar
 
             ((TextView) findViewById(R.id.search_loading)).setTextColor(getResources().getColor(R.color.grey_400));
+
+            ((LinearLayout) findViewById(R.id.main_toolbar_hr)).setBackgroundColor(getResources().getColor(R.color.grey_900));
+
+            ((TextView) findViewById(R.id.main_toolbar_title)).setTextColor(getResources().getColor(R.color.white));
+            ((ImageView) findViewById(R.id.main_toolbar_back)).setImageResource(R.drawable.baseline_arrow_back_ios_24_light);
+            ((RelativeLayout) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.black));
+
         }
 
     }

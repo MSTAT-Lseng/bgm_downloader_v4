@@ -34,14 +34,12 @@
         <activity android:name=".searchlist.MioBTActivity"/>
         <activity android:name=".searchlist.halihali.HaliHaliActivity"/>
         <activity android:name=".searchlist.halihali.HaliHaliDetailsActivity"/>
-        <activity android:name=".searchlist.halihali.HaliHaliViewActivity"/>
         <activity android:name=".activities.PicBgmFinderActivity"/>
         <activity android:name=".activities.LaterSeeActivity"/>
         <activity android:name=".searchlist.AcgnxActivity"/>
         <activity android:name=".activities.TVConnectActivity"/>
         <activity android:name=".activities.TVConnectSuccessActivity"/>
         <activity android:name=".searchlist.MyselfActivity"/>
-        <activity android:name=".searchlist.MyselfViewActivity"/>
         <activity android:name=".searchlist.YinghuacdViewActivity"
             android:hardwareAccelerated="true"
             android:configChanges="orientation|screenSize"/>

@@ -12,12 +12,14 @@ import android.webkit.WebView;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 
+import com.github.mmin18.widget.RealtimeBlurView;
 import com.just.agentweb.AgentWeb;
 import com.just.agentweb.WebViewClient;
 
@@ -60,13 +62,43 @@ public class SearchTaskerActivity extends Activity {
 
         // initialization page
         setContentView(R.layout.activity_common_onlinevideo_searchresult_shower);
-        ((Toolbar) findViewById(R.id.main_toolbar)).setNavigationOnClickListener(new View.OnClickListener() {
+
+        // 状态栏相关
+        UIUtils.setTranslucentStatus(this);
+        RelativeLayout statusBar = findViewById(R.id.main_headerbar);
+        statusBar.setPadding(getResources().getDimensionPixelSize(R.dimen.dp10), UIUtils.getStatusBarHeight() + getResources().getDimensionPixelSize(R.dimen.dp10), getResources().getDimensionPixelSize(R.dimen.dp10), getResources().getDimensionPixelSize(R.dimen.dp8));
+        statusBar.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) {
-                finish(); // Close activity.
+            public void onClick(View view) {
+
             }
-        }); // Toolbar back button settings.
-        ((Toolbar) findViewById(R.id.main_toolbar)).setTitle(searchTaskerInterpreter.getModuleManifest().getInfo().getName()); // UI interface set module name.
+        }); // 屏蔽底层点击。
+
+        ((TextView) findViewById(R.id.main_headerbar_title)).setText(searchTaskerInterpreter.getModuleManifest().getInfo().getName());
+
+        ViewGroup.LayoutParams layoutParams = findViewById(R.id.main_headerbar_blur).getLayoutParams();
+        layoutParams.height = UIUtils.getStatusBarHeight() + getResources().getDimensionPixelSize(R.dimen.dp55);
+
+        if (UIUtils.isDarkMode(this)) {
+            ((RealtimeBlurView) findViewById(R.id.main_headerbar_blur)).setOverlayColor(0xcc000000);
+            // 浅色文字
+            ((TextView) findViewById(R.id.main_headerbar_title)).setTextColor(getResources().getColor(R.color.white));
+            ((ImageView) findViewById(R.id.main_toolbar_back)).setImageResource(R.drawable.baseline_arrow_back_ios_24_light);
+        }
+
+        ((LinearLayout) findViewById(R.id.search_content)).setPadding(0, UIUtils.getStatusBarHeight() + getResources().getDimensionPixelSize(R.dimen.dp55) + getResources().getDimensionPixelSize(R.dimen.dp8),0,0);
+
+        // 深色标题栏设置
+        if (!UIUtils.isDarkMode(this)) {
+            UIUtils.setStatusBarFontIconDark(this);
+        }
+
+        ((ImageView) findViewById(R.id.main_toolbar_back)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                finish(); // 关闭页面
+            }
+        });
 
         Call call = searchTaskerInterpreter.getRequestCallObject();
         call.enqueue(new Callback() {
@@ -102,8 +134,7 @@ public class SearchTaskerActivity extends Activity {
 
         // dark mode.
         if (UIUtils.isDarkMode(this)) {
-            ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // background color
-            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // Toolbar
+            ((RelativeLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.black)); // 背景颜色
 
             ((TextView) findViewById(R.id.search_loading)).setTextColor(getResources().getColor(R.color.grey_400));
         }

@@ -15,6 +15,7 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -49,10 +50,17 @@ public class MyselfActivity extends Activity {
 
         setContentView(R.layout.activity_searchlist_myself);
 
-        ((Toolbar) findViewById(R.id.main_toolbar)).setNavigationOnClickListener(new View.OnClickListener() {
+        if (UIUtils.isDarkMode(this)) {
+            UIUtils.setStatusBarColor(this, getResources().getColor(R.color.black));
+        } else {
+            UIUtils.setStatusBarColor(this, getResources().getColor(R.color.white));
+            UIUtils.setStatusBarFontIconDark(this);
+        }
+
+        ((ImageView) findViewById(R.id.main_toolbar_back)).setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) {
-                finish(); // 关闭页面
+            public void onClick(View view) {
+                finish();
             }
         });
 
@@ -158,7 +166,7 @@ public class MyselfActivity extends Activity {
                                     @Override
                                     public void onClick(View v) {
                                         // 打开资源详情页面
-                                        startActivity(new Intent(MyselfActivity.this, MyselfViewActivity.class).putExtra("url", link));
+                                        startActivity(new Intent(MyselfActivity.this, BrowserActivity.class).putExtra("url", link).putExtra("title", "在线观看"));
                                     }
                                 });
 
@@ -236,11 +244,16 @@ public class MyselfActivity extends Activity {
         // 深色模式适配
         if (UIUtils.isDarkMode(this)) {
             ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 背景颜色
-            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // 标题栏
 
             ((TextView) findViewById(R.id.search_loading)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_result_text)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.search_result_hint)).setTextColor(getResources().getColor(R.color.grey_600));
+
+            ((LinearLayout) findViewById(R.id.main_toolbar_hr)).setBackgroundColor(getResources().getColor(R.color.grey_900));
+
+            ((TextView) findViewById(R.id.main_toolbar_title)).setTextColor(getResources().getColor(R.color.white));
+            ((ImageView) findViewById(R.id.main_toolbar_back)).setImageResource(R.drawable.baseline_arrow_back_ios_24_light);
+            ((RelativeLayout) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.black));
 
         }
 

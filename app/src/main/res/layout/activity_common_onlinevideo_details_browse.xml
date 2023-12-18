@@ -5,19 +5,46 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:id="@+id/main_frame"
+    android:background="@color/grey_200"
     android:orientation="vertical"
     tools:context=".searchlist.module_scriptor.common_onlinevideo.DetailsBrowseActivity">
 
     <!--标题栏样式-->
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/main_toolbar"
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="?actionBarSize"
-        android:background="@color/blue_500"
-        android:elevation="5dp"
-        app:navigationIcon="@drawable/back_icon_light"
-        app:title="番剧详情"
-        app:titleTextColor="@android:color/white" />
+        android:layout_height="wrap_content"
+        android:id="@+id/main_toolbar"
+        android:padding="15dp"
+        android:background="@color/white"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:id="@+id/main_toolbar_back"
+            android:clickable="true"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/baseline_arrow_back_ios_24"
+            />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="番剧详情"
+            android:textColor="@color/black"
+            android:id="@+id/main_toolbar_title"
+            android:textSize="19sp"
+            android:textStyle="bold"/>
+
+    </RelativeLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:orientation="horizontal"
+        android:layout_height="1px"
+        android:id="@+id/main_toolbar_hr"
+        android:background="@color/grey_300"/>
 
     <ScrollView
         android:layout_width="match_parent"

@@ -7,7 +7,10 @@ import android.os.Bundle;
 import android.view.View;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
@@ -19,6 +22,7 @@ import com.just.agentweb.WebViewClient;
 
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.IntentUtils;
+import m20.bgm.downloader.utils.UIUtils;
 
 public class MikanDetailsActivity extends Activity {
     @Override
@@ -26,10 +30,17 @@ public class MikanDetailsActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mikan_details);
 
-        ((Toolbar) findViewById(R.id.main_toolbar)).setNavigationOnClickListener(new View.OnClickListener() {
+        if (UIUtils.isDarkMode(this)) {
+            UIUtils.setStatusBarColor(this, getResources().getColor(R.color.black));
+        } else {
+            UIUtils.setStatusBarColor(this, getResources().getColor(R.color.white));
+            UIUtils.setStatusBarFontIconDark(this);
+        }
+
+        ((ImageView) findViewById(R.id.main_toolbar_back)).setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) {
-                finish(); // 关闭页面
+            public void onClick(View view) {
+                finish();
             }
         });
 
@@ -42,6 +53,15 @@ public class MikanDetailsActivity extends Activity {
                 .createAgentWeb()
                 .ready()
                 .go(bgm_url);
+
+        if (UIUtils.isDarkMode(this)) {
+            ((LinearLayout) findViewById(R.id.main_toolbar_hr)).setBackgroundColor(getResources().getColor(R.color.grey_900));
+
+            ((TextView) findViewById(R.id.main_toolbar_title)).setTextColor(getResources().getColor(R.color.white));
+            ((ImageView) findViewById(R.id.main_toolbar_back)).setImageResource(R.drawable.baseline_arrow_back_ios_24_light);
+            ((RelativeLayout) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.black));
+
+        }
 
     }
 

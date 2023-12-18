@@ -10,6 +10,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -26,6 +27,7 @@ import org.xutils.x;
 
 import java.io.IOException;
 
+import m20.bgm.downloader.BrowserActivity;
 import m20.bgm.downloader.R;
 import m20.bgm.downloader.utils.IntentUtils;
 import m20.bgm.downloader.utils.UIUtils;
@@ -45,10 +47,17 @@ public class HaliHaliDetailsActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_halihali_details);
 
-        ((Toolbar) findViewById(R.id.main_toolbar)).setNavigationOnClickListener(new View.OnClickListener() {
+        if (UIUtils.isDarkMode(this)) {
+            UIUtils.setStatusBarColor(this, getResources().getColor(R.color.black));
+        } else {
+            UIUtils.setStatusBarColor(this, getResources().getColor(R.color.white));
+            UIUtils.setStatusBarFontIconDark(this);
+        }
+
+        ((ImageView) findViewById(R.id.main_toolbar_back)).setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) {
-                finish(); // 关闭页面
+            public void onClick(View view) {
+                finish();
             }
         });
 
@@ -179,7 +188,7 @@ public class HaliHaliDetailsActivity extends Activity {
                             button.setOnClickListener(new View.OnClickListener() {
                                 @Override
                                 public void onClick(View v) {
-                                    startActivity(new Intent(HaliHaliDetailsActivity.this, HaliHaliViewActivity.class).putExtra("url", link));
+                                    startActivity(new Intent(HaliHaliDetailsActivity.this, BrowserActivity.class).putExtra("url", link).putExtra("title", "在线观看"));
                                 }
                             });
                             flexboxLayout.addView(button);
@@ -195,13 +204,18 @@ public class HaliHaliDetailsActivity extends Activity {
         // 深色模式适配
         if (UIUtils.isDarkMode(this)) {
             ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 背景颜色
-            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // 标题栏
 
             ((TextView) findViewById(R.id.details_loading)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.bgmintro)).setTextColor(getResources().getColor(R.color.grey_400));
             ((TextView) findViewById(R.id.details_introduce_content)).setTextColor(getResources().getColor(R.color.grey_600));
             ((TextView) findViewById(R.id.details_bgmtitle)).setTextColor(getResources().getColor(R.color.grey_200));
             ((TextView) findViewById(R.id.details_bgminfo)).setTextColor(getResources().getColor(R.color.grey_300));
+
+            ((LinearLayout) findViewById(R.id.main_toolbar_hr)).setBackgroundColor(getResources().getColor(R.color.grey_900));
+
+            ((TextView) findViewById(R.id.main_toolbar_title)).setTextColor(getResources().getColor(R.color.white));
+            ((ImageView) findViewById(R.id.main_toolbar_back)).setImageResource(R.drawable.baseline_arrow_back_ios_24_light);
+            ((RelativeLayout) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.black));
 
         }
 

@@ -130,12 +130,6 @@ public class YinghuacdViewActivity extends AppCompatActivity {
         }
     };
 
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.common_onlinevideo_player_dump_video, menu);
-        return true;
-    }
-
     private static String taskURL(String url) {
         String tasked_link = url;
         if (tasked_link.contains("#")) {

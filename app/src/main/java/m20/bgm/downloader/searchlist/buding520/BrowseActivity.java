@@ -8,7 +8,10 @@ import android.view.View;
 import android.webkit.ValueCallback;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
@@ -40,14 +43,20 @@ public class BrowseActivity extends Activity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.browser_container);
-        ((Toolbar) findViewById(R.id.main_toolbar)).setNavigationOnClickListener(new View.OnClickListener() {
+
+        if (UIUtils.isDarkMode(this)) {
+            UIUtils.setStatusBarColor(this, getResources().getColor(R.color.black));
+        } else {
+            UIUtils.setStatusBarColor(this, getResources().getColor(R.color.white));
+            UIUtils.setStatusBarFontIconDark(this);
+        }
+
+        ((ImageView) findViewById(R.id.main_toolbar_back)).setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) {
-                finish(); // 关闭页面
+            public void onClick(View view) {
+                finish();
             }
         });
-
-        ((Toolbar) findViewById(R.id.main_toolbar)).setTitle("番剧详情"); // 设置页面标题
 
         $modulePath = getIntent().getStringExtra("path");
         $configProtocol = getIntent().getStringExtra("protocol");
@@ -67,7 +76,13 @@ public class BrowseActivity extends Activity {
 
         // 深色模式适配
         if (UIUtils.isDarkMode(this)) {
-            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // 标题栏
+            ((LinearLayout) findViewById(R.id.main_toolbar_hr)).setBackgroundColor(getResources().getColor(R.color.grey_900));
+
+            ((TextView) findViewById(R.id.main_toolbar_title)).setTextColor(getResources().getColor(R.color.white));
+            ((ImageView) findViewById(R.id.main_toolbar_back)).setImageResource(R.drawable.baseline_arrow_back_ios_24_light);
+            ((RelativeLayout) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.black));
+
+
             ((LinearLayout) findViewById(R.id.agentweb)).setBackgroundColor(getResources().getColor(R.color.grey_900));
         }
     }

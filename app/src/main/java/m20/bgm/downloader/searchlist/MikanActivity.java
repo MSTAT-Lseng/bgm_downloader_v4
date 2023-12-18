@@ -12,6 +12,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -19,6 +20,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 import androidx.cardview.widget.CardView;
 
+import com.github.mmin18.widget.RealtimeBlurView;
 import com.google.android.flexbox.FlexboxLayout;
 
 import org.jsoup.Jsoup;
@@ -46,10 +48,38 @@ public class MikanActivity extends Activity {
 
         String searchUrl = "https://mikanani.me/Home/Search"; // 搜索 URL
 
-        ((Toolbar) findViewById(R.id.main_toolbar)).setNavigationOnClickListener(new View.OnClickListener() {
+        // 状态栏相关
+        UIUtils.setTranslucentStatus(this);
+        RelativeLayout statusBar = findViewById(R.id.main_headerbar);
+        statusBar.setPadding(getResources().getDimensionPixelSize(R.dimen.dp10), UIUtils.getStatusBarHeight() + getResources().getDimensionPixelSize(R.dimen.dp10), getResources().getDimensionPixelSize(R.dimen.dp10), getResources().getDimensionPixelSize(R.dimen.dp8));
+        statusBar.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) {
-                finish(); // 返回搜索页
+            public void onClick(View view) {
+
+            }
+        }); // 屏蔽底层点击。
+
+        ViewGroup.LayoutParams layoutParams = findViewById(R.id.main_headerbar_blur).getLayoutParams();
+        layoutParams.height = UIUtils.getStatusBarHeight() + getResources().getDimensionPixelSize(R.dimen.dp55);
+
+        if (UIUtils.isDarkMode(this)) {
+            ((RealtimeBlurView) findViewById(R.id.main_headerbar_blur)).setOverlayColor(0xcc000000);
+            // 浅色文字
+            ((TextView) findViewById(R.id.main_headerbar_title)).setTextColor(getResources().getColor(R.color.white));
+            ((ImageView) findViewById(R.id.main_toolbar_back)).setImageResource(R.drawable.baseline_arrow_back_ios_24_light);
+        }
+
+        ((LinearLayout) findViewById(R.id.search_mikan_content)).setPadding(0, UIUtils.getStatusBarHeight() + getResources().getDimensionPixelSize(R.dimen.dp55) + getResources().getDimensionPixelSize(R.dimen.dp8),0,0);
+
+        // 深色标题栏设置
+        if (!UIUtils.isDarkMode(this)) {
+            UIUtils.setStatusBarFontIconDark(this);
+        }
+
+        ((ImageView) findViewById(R.id.main_toolbar_back)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                finish(); // 关闭页面
             }
         });
 
@@ -208,8 +238,7 @@ public class MikanActivity extends Activity {
 
         // 深色模式适配
         if (UIUtils.isDarkMode(this)) {
-            ((LinearLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.grey_900)); // 背景颜色
-            ((Toolbar) findViewById(R.id.main_toolbar)).setBackgroundColor(getResources().getColor(R.color.blue_600)); // 标题栏
+            ((RelativeLayout) findViewById(R.id.main_frame)).setBackgroundColor(getResources().getColor(R.color.black)); // 背景颜色
 
             // 正在加载
             ((TextView) findViewById(R.id.mikan_search_loading)).setTextColor(getResources().getColor(R.color.grey_400));

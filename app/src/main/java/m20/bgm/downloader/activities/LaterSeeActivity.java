@@ -14,11 +14,9 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
-import androidx.appcompat.widget.Toolbar;
 
+import m20.bgm.downloader.BrowserActivity;
 import m20.bgm.downloader.R;
-import m20.bgm.downloader.searchlist.halihali.HaliHaliViewActivity;
-import m20.bgm.downloader.searchlist.MyselfViewActivity;
 import m20.bgm.downloader.searchlist.YinghuacdViewActivity;
 import m20.bgm.downloader.searchlist.module_scriptor.common_onlinevideo.ContentPlayerActivity;
 import m20.bgm.downloader.utils.UIUtils;
@@ -128,7 +126,7 @@ public class LaterSeeActivity extends Activity {
                                     // startActivity(new Intent(WaitingWatchActivity.this, EnliEnliDetailsActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "哈哩哈哩":
-                                    startActivity(new Intent(LaterSeeActivity.this, HaliHaliViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    startActivity(new Intent(LaterSeeActivity.this, BrowserActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("title", "在线观看")); // 打开剧集页面
                                     break;
                                 case "Dfys6":
                                     startActivity(new Intent(LaterSeeActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "dfys6")); // 打开剧集页面
@@ -139,7 +137,7 @@ public class LaterSeeActivity extends Activity {
                                     // startActivity(new Intent(WaitingWatchActivity.this, Dm233ViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
                                     break;
                                 case "Myself 动漫":
-                                    startActivity(new Intent(LaterSeeActivity.this, MyselfViewActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link"))); // 打开剧集页面
+                                    startActivity(new Intent(LaterSeeActivity.this, BrowserActivity.class).putExtra("url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("title", "在线观看")); // 打开剧集页面
                                     break;
                                 case "Gimy 剧迷":
                                     startActivity(new Intent(LaterSeeActivity.this, ContentPlayerActivity.class).putExtra("play_url", WaitingWatchUtils.getWWCFormatResult(keywordItemData, "link")).putExtra("path", "gimytv")); // 打开剧集页面

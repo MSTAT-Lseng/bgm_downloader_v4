@@ -2,6 +2,7 @@
 <resources>
     <dimen name="dp10">10dp</dimen>
     <dimen name="dp8">8dp</dimen>
+    <dimen name="dp50">50dp</dimen>
     <dimen name="dp55">55dp</dimen>
     <dimen name="dp125">125dp</dimen>
     <dimen name="dp80">80dp</dimen>

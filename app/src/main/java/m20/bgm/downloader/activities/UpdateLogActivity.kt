@@ -56,8 +56,7 @@ class UpdateLogActivity : Activity() {
             appVer.text = "版本：" + Config.appVersion + "；平台：Android";
         }
 
-        updateLog.text = "1. 优化了 布丁520 搜索源的深色模式显示；\n" +
-                "2. 优化了二级界面的页面样式显示";
+        updateLog.text = "1. 新版纯白样式适配更多页面；";
 
         if (UIUtils.isDarkMode(this)) {
             mainFrame.setBackgroundColor(resources.getColor(R.color.black))
