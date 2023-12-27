@@ -822,6 +822,26 @@
                     android:textSize="15sp" />
             </LinearLayout>
 
+            <!-- 布米米影视 -->
+            <LinearLayout
+                android:id="@+id/search_bumimi_anime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:paddingLeft="20dp"
+                android:paddingTop="15dp"
+                android:paddingRight="20dp"
+                android:orientation="vertical"
+                android:paddingBottom="15dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/search_bumimi_anime_text"
+                    android:text="布米米影视"
+                    android:textColor="@color/black"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

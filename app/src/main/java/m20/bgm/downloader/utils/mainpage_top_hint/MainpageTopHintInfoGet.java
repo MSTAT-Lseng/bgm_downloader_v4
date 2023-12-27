@@ -42,21 +42,25 @@ public class MainpageTopHintInfoGet {
                         activity.runOnUiThread(new Runnable() {
                             @Override
                             public void run() {
-                                Gson gson = new Gson();
-                                MainpageTopHintJSONUtils mainpageTopHintJSONUtils = gson.fromJson(data, MainpageTopHintJSONUtils.class); // 解析 JSON
-                                String hintId = mainpageTopHintJSONUtils.getHint_id();
-                                String hintMsg = mainpageTopHintJSONUtils.getHint_msg();
-                                if (!Objects.equals(hintMsg, "")) {
-                                    // 读取获取的通知是否已读
-                                    SharedPreferences sharedPreferences = activity.getSharedPreferences("mainpage_tophint_sp", activity.MODE_PRIVATE);
-                                    final boolean[] ifReaded = {sharedPreferences.getBoolean("read_" + hintId, false)}; // 搜索已读记录
+                                try {
+                                    Gson gson = new Gson();
+                                    MainpageTopHintJSONUtils mainpageTopHintJSONUtils = gson.fromJson(data, MainpageTopHintJSONUtils.class); // 解析 JSON
+                                    String hintId = mainpageTopHintJSONUtils.getHint_id();
+                                    String hintMsg = mainpageTopHintJSONUtils.getHint_msg();
+                                    if (!Objects.equals(hintMsg, "")) {
+                                        // 读取获取的通知是否已读
+                                        SharedPreferences sharedPreferences = activity.getSharedPreferences("mainpage_tophint_sp", activity.MODE_PRIVATE);
+                                        final boolean[] ifReaded = {sharedPreferences.getBoolean("read_" + hintId, false)}; // 搜索已读记录
 
-                                    // 通知未读
-                                    if (!ifReaded[0]) {
-                                        ((TextView) activity.findViewById(R.id.mainpage_top_hint_msg_id)).setText(hintId);
-                                        ((TextView) activity.findViewById(R.id.mainpage_top_hint_msg)).setText(hintMsg);
-                                        ((LinearLayout) activity.findViewById(R.id.mainpage_top_hint_msg_frame)).setVisibility(View.VISIBLE);
+                                        // 通知未读
+                                        if (!ifReaded[0]) {
+                                            ((TextView) activity.findViewById(R.id.mainpage_top_hint_msg_id)).setText(hintId);
+                                            ((TextView) activity.findViewById(R.id.mainpage_top_hint_msg)).setText(hintMsg);
+                                            ((LinearLayout) activity.findViewById(R.id.mainpage_top_hint_msg_frame)).setVisibility(View.VISIBLE);
+                                        }
                                     }
+                                } catch (Exception e) {
+
                                 }
                             }
                         });

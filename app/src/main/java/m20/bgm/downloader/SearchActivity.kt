@@ -25,6 +25,7 @@ import m20.bgm.downloader.searchlist.halihali.HaliHaliActivity
 import m20.bgm.downloader.searchlist.MikanActivity
 import m20.bgm.downloader.searchlist.MioBTActivity
 import m20.bgm.downloader.searchlist.MyselfActivity
+import m20.bgm.downloader.searchlist.bumimi3.Bumimi3Activity
 import m20.bgm.downloader.searchlist.edd_anime.EddSearchActivity
 import m20.bgm.downloader.searchlist.module_scriptor.ModuleOpener
 import m20.bgm.downloader.settings.MainSettingsActivity
@@ -72,7 +73,7 @@ class SearchActivity : Activity() {
         if (!isInitSearchlistStatus) {
             isInitSearchlistStatus = true
             searchlistStatus = intArrayOf(
-                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
             )
         }
         val searchlistStatusUrl = arrayOf(
@@ -101,7 +102,8 @@ class SearchActivity : Activity() {
             "https://www.52gu.com/",
             "http://www.yinghuavideo.com/",
             "http://b.mstat.top/",
-            "http://edddh3.com/"
+            "http://edddh3.com/",
+            "http://m.bumimi3.com/"
         )
 
         // 搜索源绑定
@@ -316,6 +318,15 @@ class SearchActivity : Activity() {
             25,
             searchlistStatusUrl[25],
             findViewById(R.id.search_edd_anime_text),
+            this
+        )
+
+        // 布米米影视
+        runSearchlistCode(this, findViewById(R.id.search_bumimi_anime), 32)
+        configSearchlistStatus(
+            26,
+            searchlistStatusUrl[26],
+            findViewById(R.id.search_bumimi_anime_text),
             this
         )
 
@@ -593,6 +604,11 @@ class SearchActivity : Activity() {
             }
             if (searchlistStatus[25] == 0) {
                 (findViewById<View>(R.id.search_edd_anime_text) as TextView).setTextColor(
+                    resources.getColor(R.color.grey_400)
+                )
+            }
+            if (searchlistStatus[26] == 0) {
+                (findViewById<View>(R.id.search_bumimi_anime_text) as TextView).setTextColor(
                     resources.getColor(R.color.grey_400)
                 )
             }
@@ -993,6 +1009,12 @@ class SearchActivity : Activity() {
                         31-> {
                             // EDD 动漫
                             activity.startActivity(Intent(activity, EddSearchActivity::class.java)
+                                .putExtra("keyword", keyword))
+                        }
+
+                        32 -> {
+                            // 布米米影视
+                            activity.startActivity(Intent(activity, Bumimi3Activity::class.java)
                                 .putExtra("keyword", keyword))
                         }
                     }

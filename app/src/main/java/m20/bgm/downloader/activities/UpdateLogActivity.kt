@@ -56,7 +56,10 @@ class UpdateLogActivity : Activity() {
             appVer.text = "版本：" + Config.appVersion + "；平台：Android";
         }
 
-        updateLog.text = "1. 新版纯白样式适配更多页面；";
+        updateLog.text = "1. 新版纯白样式适配更多页面；\n" +
+                "2. 新增 布米米影视 搜索源；\n" +
+                "3. 修复部分搜索源的卡顿问题；\n" +
+                "4. 优化 1.5K 屏幕的番剧日历排列。";
 
         if (UIUtils.isDarkMode(this)) {
             mainFrame.setBackgroundColor(resources.getColor(R.color.black))
@@ -78,7 +81,6 @@ class UpdateLogActivity : Activity() {
             (findViewById<View>(R.id.main_toolbar) as RelativeLayout).setBackgroundColor(
                 resources.getColor(R.color.black)
             )
-
 
         }
 

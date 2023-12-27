@@ -53,6 +53,9 @@
         <activity android:name=".searchlist.module_scriptor.common_onlinevideo.CookieIdentityActivity"/>
 
         <activity android:name=".searchlist.edd_anime.EddSearchActivity"/>
+        <activity android:name=".searchlist.bumimi3.Bumimi3Activity"
+            android:hardwareAccelerated="true"
+            android:configChanges="orientation|screenSize"/>
 
         <activity android:name=".searchlist.buding520.BrowseActivity"/>
 

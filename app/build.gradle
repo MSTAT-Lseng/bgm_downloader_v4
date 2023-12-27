@@ -11,8 +11,8 @@ android {
         applicationId "m20.bgm.downloader"
         minSdkVersion 23
         targetSdkVersion 30
-        versionCode 3110
-        versionName "3.1.1"
+        versionCode 3120
+        versionName "3.1.2"
 
         renderscriptSupportModeEnabled true    // Enable RS support
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
