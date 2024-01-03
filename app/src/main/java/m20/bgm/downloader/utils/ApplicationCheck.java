@@ -42,7 +42,17 @@ public class ApplicationCheck {
                         @Override
                         public void run() {
                             Gson gson = new Gson();
-                            ApplicationCheckJSONUtils applicationCheckJSONUtils = gson.fromJson(data, ApplicationCheckJSONUtils.class); // 解析 JSON
+                            ApplicationCheckJSONUtils applicationCheckJSONUtils;
+                            try {
+                                applicationCheckJSONUtils = gson.fromJson(data, ApplicationCheckJSONUtils.class); // 解析 JSON
+                            } catch (Exception e) {
+                                Log.e("main_check_err", "配置解析失败，跳过检查: " + e);
+                                return;
+                            }
+                            if (applicationCheckJSONUtils == null) {
+                                Log.e("main_check_err", "配置为空，跳过检查");
+                                return;
+                            }
 
                             //判断应用是否可用
                             if (!applicationCheckJSONUtils.getAvailable()) {
@@ -84,7 +94,17 @@ public class ApplicationCheck {
                                             @Override
                                             public void run() {
                                                 Gson gson = new Gson();
-                                                ApplicationCheckBetaJSONUtils applicationCheckBetaJSONUtils = gson.fromJson(data, ApplicationCheckBetaJSONUtils.class); // 解析 JSON
+                                                ApplicationCheckBetaJSONUtils applicationCheckBetaJSONUtils;
+                                                try {
+                                                    applicationCheckBetaJSONUtils = gson.fromJson(data, ApplicationCheckBetaJSONUtils.class); // 解析 JSON
+                                                } catch (Exception e) {
+                                                    Log.e("main_check_err", "配置解析失败，跳过检查: " + e);
+                                                    return;
+                                                }
+                                                if (applicationCheckBetaJSONUtils == null) {
+                                                    Log.e("main_check_err", "配置为空，跳过检查");
+                                                    return;
+                                                }
 
                                                 // 判断是否有更新
                                                 if (applicationCheckBetaJSONUtils.getVersion_code() != Config.appVersionCode) {
@@ -142,7 +162,17 @@ public class ApplicationCheck {
                         @Override
                         public void run() {
                             Gson gson = new Gson();
-                            ApplicationCheckBetaJSONUtils applicationCheckBetaJSONUtils = gson.fromJson(data, ApplicationCheckBetaJSONUtils.class); // 解析 JSON
+                            ApplicationCheckBetaJSONUtils applicationCheckBetaJSONUtils;
+                            try {
+                                applicationCheckBetaJSONUtils = gson.fromJson(data, ApplicationCheckBetaJSONUtils.class); // 解析 JSON
+                            } catch (Exception e) {
+                                Log.e("main_check_err", "配置解析失败，跳过检查: " + e);
+                                return;
+                            }
+                            if (applicationCheckBetaJSONUtils == null) {
+                                Log.e("main_check_err", "配置为空，跳过检查");
+                                return;
+                            }
 
                             // 判断是否有更新
                             if (applicationCheckBetaJSONUtils.getVersion_code() != Config.appVersionCode) {
@@ -188,7 +218,17 @@ public class ApplicationCheck {
                     @Override
                     public void run() {
                         Gson gson = new Gson();
-                        ApplicationCheckJSONUtils applicationCheckJSONUtils = gson.fromJson(data, ApplicationCheckJSONUtils.class); // 解析 JSON
+                        ApplicationCheckJSONUtils applicationCheckJSONUtils;
+                        try {
+                            applicationCheckJSONUtils = gson.fromJson(data, ApplicationCheckJSONUtils.class); // 解析 JSON
+                        } catch (Exception e) {
+                            Log.e("main_check_err", "配置解析失败，跳过检查: " + e);
+                            return;
+                        }
+                        if (applicationCheckJSONUtils == null) {
+                            Log.e("main_check_err", "配置为空，跳过检查");
+                            return;
+                        }
 
                         // 判断是否有更新
                         if (!applicationCheckJSONUtils.getLatest_version().equals(Config.appVersion)) {
