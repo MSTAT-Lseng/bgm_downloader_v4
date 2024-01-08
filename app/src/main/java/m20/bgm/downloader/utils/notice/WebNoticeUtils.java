@@ -165,9 +165,14 @@ public class WebNoticeUtils {
                     activity.runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
-                            String info = Jsoup.parse("<p>" + data.substring(data.indexOf("<title>") + "<title>".length(), data.indexOf("</title>")) + "</p>").getElementsByTag("p").first().text();
-                            if (!info.equals("备用通知关闭中...")) {
-                                Toast.makeText(activity, info, Toast.LENGTH_LONG).show();
+                            try {
+                                if (data.indexOf("<title>") < 0 || data.indexOf("</title>") < 0) return;
+                                String info = Jsoup.parse("<p>" + data.substring(data.indexOf("<title>") + "<title>".length(), data.indexOf("</title>")) + "</p>").getElementsByTag("p").first().text();
+                                if (!info.equals("备用通知关闭中...")) {
+                                    Toast.makeText(activity, info, Toast.LENGTH_LONG).show();
+                                }
+                            } catch (Exception e) {
+                                Log.e("bak_notice_err", e.toString());
                             }
                         }
                     });

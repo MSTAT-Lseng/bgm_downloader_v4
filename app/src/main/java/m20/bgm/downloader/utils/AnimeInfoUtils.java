@@ -51,6 +51,9 @@ public class AnimeInfoUtils {
                     activity.runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
+                            try {
+                                // 远程资讯地址失效时会返回 HTML，无有效 <url> 标签则直接跳过，避免解析崩溃
+                                if (!data.contains("<url>")) return;
 
                             ((LinearLayout) activity.findViewById(R.id.main_anime_info)).setVisibility(View.VISIBLE);
 
@@ -143,6 +146,9 @@ public class AnimeInfoUtils {
                                 ((LinearLayout) activity.findViewById(R.id.main_anime_info)).addView(linearLayout);
                                 ((LinearLayout) activity.findViewById(R.id.main_anime_info)).addView(hr);
 
+                            }
+                            } catch (Exception e) {
+                                Log.e("anime_info_err", e.toString());
                             }
 
                         }
