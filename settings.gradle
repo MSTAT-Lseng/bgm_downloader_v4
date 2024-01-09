@@ -1,2 +1,3 @@
 include ':app'
+include ':app-v4'
 rootProject.name = "番剧下载"

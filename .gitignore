@@ -13,3 +13,5 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+app-v4/build/
