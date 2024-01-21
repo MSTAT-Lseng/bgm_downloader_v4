@@ -35,6 +35,12 @@ android {
             jniLibs.srcDirs = ['libs']
         }
     }
+    buildFeatures {
+        viewBinding true
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
 }
 
 repositories {
@@ -60,6 +66,10 @@ dependencies {
     // Glide
     implementation 'com.github.bumptech.glide:glide:4.14.2'
     implementation files('libs\\androlua.jar')
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.4.1'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.4.1'
+    implementation 'androidx.navigation:navigation-fragment-ktx:2.5.2'
+    implementation 'androidx.navigation:navigation-ui-ktx:2.5.2'
     annotationProcessor 'com.github.bumptech.glide:compiler:4.14.2'
 
     implementation fileTree(include: ['*.jar', '*.aar'], dir: 'libs')

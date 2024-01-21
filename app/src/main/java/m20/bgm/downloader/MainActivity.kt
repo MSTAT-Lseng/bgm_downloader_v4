@@ -161,7 +161,7 @@ class MainActivity : AppCompatActivity() {
             findViewById<View>(R.id.mainpage_top_hint_msg_frame).visibility = View.GONE
         }
 
-        // 配置 searchlist
+        // 配置 searchlist 搜索源列表
         MainSearchlistUtils.configSearchlist(this)
 
         // 使用教程
