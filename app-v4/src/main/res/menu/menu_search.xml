@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_item_agefans"
+        android:title="@string/agefans"/>
+    <item
+        android:id="@+id/action_item_dmxq"
+        android:title="@string/dmxq"/>
+    <item
+        android:id="@+id/action_item_ysjdm"
+        android:title="@string/ysjdm"/>
+    <item
+        android:id="@+id/action_item_libvio"
+        android:title="@string/libvio"/>
+    <item
+        android:id="@+id/action_item_mikan"
+        android:title="@string/mikan_project"/>
+    <item
+        android:id="@+id/action_item_acgrip"
+        android:title="@string/acgrip"/>
+</menu>

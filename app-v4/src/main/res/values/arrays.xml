@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="reply_entries">
+        <item>@string/agefans</item>
+        <item>@string/dmxq</item>
+        <item>@string/ysjdm</item>
+        <item>@string/libvio</item>
+        <item>@string/mikan_project</item>
+        <item>@string/acgrip</item>
+    </array>
+    <array name="reply_values">
+        <item>agefans</item>
+        <item>dmxq</item>
+        <item>ysjdm</item>
+        <item>libvio</item>
+        <item>mikan</item>
+        <item>acgrip</item>
+    </array>
+</resources>
