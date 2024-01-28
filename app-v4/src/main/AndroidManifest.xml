@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    android:versionCode="4010"
-    android:versionName="4.0.1"
+    android:versionCode="4025"
+    android:versionName="4.0.2.5"
     android:compileSdkVersion="34"
     android:compileSdkVersionCodename="14"
     package="m20.bgm.downloader.v4"
@@ -22,6 +22,8 @@
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
     <application
         android:theme="@style/Theme.番剧下载"
         android:label="@string/app_name"
@@ -35,10 +37,16 @@
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
         android:dataExtractionRules="@xml/data_extraction_rules">
         <activity
+            android:theme="@style/Theme.番剧下载.Material3StatusBar"
+            android:name="m20.bgm.downloader.v4.CalendarActivity"
+            android:exported="false"/>
+        <activity
+            android:theme="@style/Theme.番剧下载.Material3StatusBar"
             android:name="m20.bgm.downloader.v4.SearchHistoryActivity"
             android:exported="false"/>
         <activity
             android:label="@string/title_activity_settings"
+            android:theme="@style/Theme.番剧下载.Material3StatusBar"
             android:name="m20.bgm.downloader.v4.SettingsActivity"
             android:exported="false"/>
         <activity
@@ -56,6 +64,7 @@
             android:configChanges="screenSize|orientation"
             android:hardwareAccelerated="true"/>
         <activity
+            android:theme="@style/Theme.番剧下载.MD3"
             android:name="m20.bgm.downloader.v4.MainActivity"
             android:exported="true">
             <intent-filter>
