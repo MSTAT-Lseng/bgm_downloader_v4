@@ -1,9 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.番剧下载" parent="@style/Theme.MaterialComponents.DayNight.DarkActionBar"> <item name="android:statusBarColor">@color/background_color</item> <item name="colorAccent">@color/grey_600</item> <item name="colorOnPrimary">@color/white</item> <item name="colorOnSecondary">@color/black</item> <item name="colorPrimary">@color/blue_500</item> <item name="colorPrimaryVariant">@color/blue_700</item> <item name="colorSecondary">@color/orange_200</item> <item name="colorSecondaryVariant">@color/orange_700</item> </style>
-    <style name="Theme.番剧下载.AppBarOverlay" parent="@style/ThemeOverlay.AppCompat.Dark.ActionBar"> </style>
-    <style name="Theme.番剧下载.NoActionBar" parent="@style/Theme.番剧下载"> <item name="windowActionBar">false</item> <item name="windowNoTitle">true</item> </style>
-    <style name="Theme.番剧下载.PopupOverlay" parent="@style/ThemeOverlay.AppCompat.Light"> </style>
-    <style name="CollapsingToolbarTitleStyle"> <item name="android:textSize">24sp</item> </style>
-    <style name="PreferenceSummaryTextStyle"> <item name="android:textAppearance">?android:attr/textAppearanceListItemSecondary</item> </style>
+    <style name="Theme.番剧下载" parent="@style/Theme.MaterialComponents.DayNight">
+        <item name="android:statusBarColor">@color/background_color</item>
+        <item name="colorAccent">@color/grey_600</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <item name="colorPrimary">@color/blue_500</item>
+        <item name="colorPrimaryVariant">@color/blue_700</item>
+        <item name="colorSecondary">@color/orange_200</item>
+        <item name="colorSecondaryVariant">@color/orange_700</item>
+    </style>
+    <style name="Theme.番剧下载.AppBarOverlay" parent="@style/ThemeOverlay.AppCompat.Dark.ActionBar" />
+    <style name="Theme.番剧下载.NoActionBar" parent="@style/Theme.番剧下载">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+    <style name="Theme.番剧下载.PopupOverlay" parent="@style/ThemeOverlay.AppCompat.Light" />
+    <!-- 4.0.2.5 新增：底部导航激活指示条颜色 -->
+    <style name="Theme.番剧下载.MD3.Indicator" parent="@style/Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">#d8e3f7</item>
+    </style>
+    <!-- 4.0.2.5 新增：Material3 主主题（MainActivity 使用） -->
+    <style name="Theme.番剧下载.MD3" parent="@style/Theme.Material3.DayNight" />
+    <!-- 4.0.2.5 新增：状态栏使用 bar_background_color 的子主题 -->
+    <style name="Theme.番剧下载.Material3StatusBar" parent="@style/Theme.番剧下载">
+        <item name="android:statusBarColor">@color/bar_background_color</item>
+    </style>
+    <style name="CollapsingToolbarTitleStyle">
+        <item name="android:textSize">24sp</item>
+    </style>
+    <style name="PreferenceSummaryTextStyle">
+        <item name="android:textAppearance">?android:attr/textAppearanceListItemSecondary</item>
+    </style>
 </resources>

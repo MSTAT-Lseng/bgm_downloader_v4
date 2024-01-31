@@ -13,7 +13,6 @@ import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 import java.io.IOException;
-import java.util.Objects;
 import m20.bgm.downloader.v4.component.AnnouncementUtils;
 import m20.bgm.downloader.v4.component.UI;
 import m20.bgm.downloader.v4.component.URL;
@@ -42,7 +41,11 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupActionBarWithNavController(this, navControllerFindNavController, appBarConfigurationBuild);
         NavigationUI.setupWithNavController(this.binding.navView, navControllerFindNavController);
         // 使用底部导航，顶栏由各 Fragment 自己提供，这里整体隐藏默认 ActionBar
-        ((ActionBar) Objects.requireNonNull(getSupportActionBar())).hide();
+        // 空安全检查：MD3 主题默认无 ActionBar，直接 requireNonNull 会 NPE 闪退
+        ActionBar supportActionBar = getSupportActionBar();
+        if (supportActionBar != null) {
+            supportActionBar.hide();
+        }
         if (!UI.isNightMode(this)) {
             getWindow().getDecorView().setSystemUiVisibility(8192);
         }

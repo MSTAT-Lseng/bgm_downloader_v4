@@ -63,4 +63,20 @@
     <string name="use_guide">使用教程</string>
     <string name="view_info">查看详情</string>
     <string name="ysjdm">异世界动漫</string>
+    <!-- 4.0.2.5 新增字符串 -->
+    <string name="application">程序</string>
+    <string name="back">返回</string>
+    <string name="basic">基础</string>
+    <string name="bgm_calendar">番剧日历</string>
+    <string name="cookie_save_hint">当网页验证完成后按下返回按钮即可</string>
+    <string name="donation">捐赠萌新</string>
+    <string name="email_contact">邮箱联系</string>
+    <string name="follow">关注</string>
+    <string name="open_in_new_browser">在浏览器中打开</string>
+    <string name="qq_group">QQ 群组</string>
+    <string name="select_dashboard_hint">请点击右上角的菜单选择一个检索网站</string>
+    <string name="select_email_application">选择邮件客户端</string>
+    <string name="updates">更新</string>
+    <string name="verified">已验证</string>
+    <string name="verified_dashboard">已经验证了 6 个可信的检索网站</string>
 </resources>
