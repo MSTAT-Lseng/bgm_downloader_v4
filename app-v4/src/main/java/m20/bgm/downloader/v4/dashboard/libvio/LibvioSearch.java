@@ -5,26 +5,30 @@ import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.webkit.ValueCallback;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebView;
 import android.widget.AdapterView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
-import java.io.IOException;
+
+import com.just.agentweb.AgentWeb;
+import com.just.agentweb.WebViewClient;
+
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
+import java.util.HashMap;
+import java.util.Map;
+
 import m20.bgm.downloader.v4.AnthologyPageActivity;
 import m20.bgm.downloader.v4.BrowserActivity;
 import m20.bgm.downloader.v4.R;
 import m20.bgm.downloader.v4.component.Search;
-import m20.bgm.downloader.v4.component.URL;
 import m20.bgm.downloader.v4.manager.SettingsManager;
-import okhttp3.Call;
-import okhttp3.Callback;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.Response;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.xutils.common.util.DensityUtil;
@@ -32,115 +36,232 @@ import org.xutils.image.ImageOptions;
 import org.xutils.x;
 
 public class LibvioSearch {
-    // 搜索域名；分集页播放地址拼接也依赖此字段
-    public static String domain = "https://www.libvio.me";
+    // 搜索域名；分集页播放地址拼接也依赖此字段（4.0.2.5 站点域名由 .me 换为 .vip）
+    public static String domain = "https://www.libvio.vip";
 
-    public static void search(Activity activity, String keyword, int page, SettingsManager settingsManager) throws UnsupportedEncodingException {
-        // 路径占位横线同 Dmxq 系；必须带用户保存的 libvio_cookie，且用 baseUrl 记住完整请求地址供校验回跳
-        String str = domain + "/search/" + URLEncoder.encode(keyword, "UTF-8") + "----------" + page + "---.html";
-        new OkHttpClient().newCall(new Request.Builder().url(str).removeHeader("User-Agent").addHeader("User-Agent", URL.commonUA).addHeader("Cookie", settingsManager.getValue("libvio_cookie", "")).build()).enqueue(new LibvioSearchCallback(activity, str, settingsManager, page, keyword));
-    }
+    public static void search(final Activity activity, String keyword, final int page, final SettingsManager settingsManager) throws UnsupportedEncodingException {
+        final String url = domain + "/search/" + URLEncoder.encode(keyword, "UTF-8") + "----------" + page + "---.html";
+        final String finalKeyword = keyword;
+        // 新版改用 WebView 渲染搜索页（站点对纯 HTTP 请求返回安全检测页），加载完成后注入 JS 取回 HTML
+        try {
+            AgentWeb.with(activity)
+                    .setAgentWebParent(new LinearLayout(activity), new LinearLayout.LayoutParams(-1, -1))
+                    .useDefaultIndicator()
+                    .setWebViewClient(new WebViewClient() {
+                        private boolean err = false;
 
-    static class LibvioSearchCallback implements Callback {
-        final Activity val$activity;
-        final String val$baseUrl;
-        final String val$keyword;
-        final int val$page;
-        final SettingsManager val$settingsManager;
-
-        LibvioSearchCallback(final Activity val$activity, final String val$baseUrl, final SettingsManager val$settingsManager, final int val$page, final String val$keyword) {
-            this.val$activity = val$activity;
-            this.val$baseUrl = val$baseUrl;
-            this.val$settingsManager = val$settingsManager;
-            this.val$page = val$page;
-            this.val$keyword = val$keyword;
-        }
-
-        @Override
-        public void onFailure(Call call, final IOException e) {
-            this.val$activity.runOnUiThread(new Runnable() {
-                @Override
-                public void run() {
-                    Search.loadSearchEmpty(LibvioSearchCallback.this.val$activity, ((String) LibvioSearchCallback.this.val$activity.getResources().getText(R.string.load_failed)) + e);
-                }
-            });
-        }
-
-        @Override
-        public void onResponse(Call call, Response response) throws IOException {
-            try {
-                final String strString = response.body().string();
-                this.val$activity.runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
-                        LinearLayout linearLayout = (LinearLayout) LibvioSearchCallback.this.val$activity.findViewById(R.id.search_linear);
-                        // 反爬：命中安全检测页就跳浏览器过验证，再回跳本搜索地址
-                        if (strString.contains("正在进行浏览器安全检测")) {
-                            Toast.makeText(LibvioSearchCallback.this.val$activity, LibvioSearchCallback.this.val$activity.getResources().getText(R.string.request_security_check), 0).show();
-                            LibvioSearchCallback.this.val$activity.startActivity(new Intent(LibvioSearchCallback.this.val$activity, (Class<?>) BrowserActivity.class).putExtra("url", LibvioSearchCallback.this.val$baseUrl).putExtra("title", "Check").putExtra("libvio_cookie_check", true));
-                            LibvioSearchCallback.this.val$activity.finish();
-                            return;
-                        }
-                        // 站点对搜索频率有限制，命中提示直接报错
-                        if (strString.contains("请不要频繁操作，搜索时间")) {
-                            Search.loadSearchEmpty(LibvioSearchCallback.this.val$activity, (String) LibvioSearchCallback.this.val$activity.getResources().getText(R.string.search_interval_too_short));
-                            return;
-                        }
-                        // 结果卡片按 stui-vodlist__box 切分，不足两段即无结果
-                        String[] strArrSplit = strString.split("<div class=\"stui-vodlist__box\">");
-                        if (strArrSplit.length < 2) {
-                            Search.loadSearchEmpty(LibvioSearchCallback.this.val$activity, (String) LibvioSearchCallback.this.val$activity.getResources().getText(R.string.no_search_results));
-                        } else {
-                            linearLayout.removeAllViews();
-                            for (int i = 1; i < strArrSplit.length; i++) {
-                                Document document = Jsoup.parse(strArrSplit[i]);
-                                String strText = document.getElementsByClass("title text-overflow").get(0).text();
-                                // 副标题用右上角角标（如"更新至第X集"）
-                                String strText2 = document.getElementsByClass("pic-text text-right").get(0).text();
-                                String str = strArrSplit[i];
-                                // 封面取 data-original，而非 src
-                                String strSubstring = str.substring(str.indexOf("data-original=\"") + 15);
-                                String strSubstring2 = strSubstring.substring(0, strSubstring.indexOf("\""));
-                                final String strAttr = document.getElementsByTag("a").get(0).attr("href");
-                                View viewInflate = LayoutInflater.from(LibvioSearchCallback.this.val$activity).inflate(R.layout.dashboard_anime_item, (ViewGroup) null);
-                                ((TextView) viewInflate.findViewById(R.id.bigTitleTextView)).setText(strText);
-                                ((TextView) viewInflate.findViewById(R.id.smallTitleTextView)).setText(strText2);
-                                x.image().bind((ImageView) viewInflate.findViewById(R.id.imageView), strSubstring2, new ImageOptions.Builder().setRadius(DensityUtil.dip2px(5.0f)).build());
-                                ((RelativeLayout) viewInflate.findViewById(R.id.relativeLayout)).setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onReceivedError(WebView webView, WebResourceRequest request, WebResourceError error) {
+                            super.onReceivedError(webView, request, error);
+                            err = true;
+                            if (error != null) {
+                                activity.runOnUiThread(new Runnable() {
                                     @Override
-                                    public void onClick(View v) {
-                                        LibvioSearchCallback.this.val$activity.startActivity(new Intent(LibvioSearchCallback.this.val$activity, (Class<?>) AnthologyPageActivity.class).putExtra("use_dashboard", LibvioSearchCallback.this.val$settingsManager.getValue("use_dashboard", "")).putExtra("url", LibvioSearch.domain + strAttr));
+                                    public void run() {
+                                        Search.loadSearchEmpty(activity, String.valueOf(activity.getResources().getText(R.string.load_failed)) + error.getErrorCode());
                                     }
                                 });
-                                int i2 = (int) ((1 * LibvioSearchCallback.this.val$activity.getResources().getDisplayMetrics().density) + 0.5f);
-                                LinearLayout linearLayout2 = new LinearLayout(LibvioSearchCallback.this.val$activity);
-                                linearLayout2.setLayoutParams(new LinearLayout.LayoutParams(-1, i2));
-                                linearLayout2.setBackgroundColor(LibvioSearchCallback.this.val$activity.getResources().getColor(R.color.dividing_line_deep_color));
-                                linearLayout.addView(viewInflate);
-                                linearLayout.addView(linearLayout2);
                             }
                         }
-                        // 末页页码从"尾页"链接的 URL 里取 ---.html 前的三位数字并去掉占位横线
-                        if (strString.contains("\">尾页</a></li>")) {
-                            String str2 = strString;
-                            Search.showPageSpinner(LibvioSearchCallback.this.val$activity, Integer.parseInt(str2.substring(str2.indexOf("---.html\">尾页</a></li>") - 3, strString.indexOf("---.html\">尾页</a></li>")).replaceAll("-", "")), LibvioSearchCallback.this.val$page).setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-                                @Override
-                                public void onNothingSelected(AdapterView<?> parent) {
-                                }
 
+                        @Override
+                        public void onPageFinished(WebView webView, String s) {
+                            super.onPageFinished(webView, s);
+                            if (err || webView == null) {
+                                return;
+                            }
+                            final WebView finishedWebView = webView;
+                            activity.runOnUiThread(new Runnable() {
                                 @Override
-                                public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                                    int iIntValue = ((Integer) parent.getItemAtPosition(position)).intValue();
-                                    if (iIntValue != LibvioSearchCallback.this.val$page) {
-                                        Search.loadSearch(LibvioSearchCallback.this.val$activity, LibvioSearchCallback.this.val$keyword, LibvioSearchCallback.this.val$settingsManager.getValue("use_dashboard", ""), LibvioSearchCallback.this.val$settingsManager, iIntValue);
-                                    }
+                                public void run() {
+                                    checkAndParse(activity, finishedWebView, settingsManager, page, finalKeyword);
                                 }
                             });
                         }
+                    })
+                    .createAgentWeb()
+                    .ready()
+                    .go(url);
+        } catch (Exception e) {
+            Search.loadSearchEmpty(activity, String.valueOf(activity.getResources().getText(R.string.load_failed)) + e);
+        }
+    }
+
+    // 根据页面标题区分：正常结果 / 搜索频率提示 / 安全验证页
+    private static void checkAndParse(final Activity activity, WebView webView, final SettingsManager settingsManager, final int page, final String keyword) {
+        try {
+            String title = webView.getTitle();
+            if (title != null && title.endsWith("LIBVIO")) {
+                // 取渲染后的完整 HTML（JS 注入返回的是转义字符串，需反转义）
+                webView.evaluateJavascript("(function() {\n    var content = document.getElementsByTagName('html')[0].innerHTML;\n    return '<html>' + content + '</html>';\n})();", new ValueCallback<String>() {
+                    @Override
+                    public void onReceiveValue(String value) {
+                        if (value == null) {
+                            return;
+                        }
+                        final String data = unescapeEcmaScript(value);
+                        activity.runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                try {
+                                    parseAndDisplay(activity, data, settingsManager, page, keyword);
+                                } catch (Exception ignored) {
+                                }
+                            }
+                        });
                     }
                 });
-            } catch (Exception unused) {
+                return;
+            }
+            if (title != null && title.contains("系统提示")) {
+                Search.loadSearchEmpty(activity, String.valueOf(activity.getResources().getText(R.string.search_interval_too_short)));
+                return;
+            }
+            Toast.makeText(activity, activity.getResources().getText(R.string.request_security_check), 0).show();
+            activity.startActivity(new Intent(activity, BrowserActivity.class)
+                    .putExtra("url", webView.getUrl())
+                    .putExtra("title", "Check")
+                    .putExtra("libvio_cookie_check", true));
+            activity.finish();
+        } catch (Exception ignored) {
+        }
+    }
+
+    private static void parseAndDisplay(Activity activity, String data, SettingsManager settingsManager, int page, String keyword) {
+        LinearLayout linearLayout = (LinearLayout) activity.findViewById(R.id.search_linear);
+        if (linearLayout == null) {
+            return;
+        }
+        String[] strArrSplit = data.split("<div class=\"stui-vodlist__box\">");
+        if (strArrSplit.length < 2) {
+            Search.loadSearchEmpty(activity, String.valueOf(activity.getResources().getText(R.string.no_search_results)));
+            return;
+        }
+        linearLayout.removeAllViews();
+        for (int i = 1; i < strArrSplit.length; i++) {
+            try {
+                Document document = Jsoup.parse(strArrSplit[i]);
+                String title = document.getElementsByClass("title text-overflow").get(0).text();
+                String subtitle = document.getElementsByClass("pic-text text-right").get(0).text();
+                String str = strArrSplit[i];
+                int imageStart = str.indexOf("data-original=\"");
+                int imageEnd = imageStart < 0 ? -1 : str.indexOf("\"", imageStart + 15);
+                if (imageEnd < 0) {
+                    continue;
+                }
+                final String imageUrl = str.substring(imageStart + 15, imageEnd);
+                final String link = domain + document.getElementsByTag("a").get(0).attr("href");
+                View view = LayoutInflater.from(activity).inflate(R.layout.dashboard_anime_item, null);
+                ((TextView) view.findViewById(R.id.bigTitleTextView)).setText(title);
+                ((TextView) view.findViewById(R.id.smallTitleTextView)).setText(subtitle);
+                x.image().bind((ImageView) view.findViewById(R.id.imageView), imageUrl,
+                        new ImageOptions.Builder().setRadius(DensityUtil.dip2px(5.0f)).build());
+                ((RelativeLayout) view.findViewById(R.id.relativeLayout)).setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        activity.startActivity(new Intent(activity, AnthologyPageActivity.class)
+                                .putExtra("use_dashboard", settingsManager.getValue("use_dashboard", ""))
+                                .putExtra("url", link));
+                    }
+                });
+                int dividerHeight = (int) ((1 * activity.getResources().getDisplayMetrics().density) + 0.5f);
+                LinearLayout divider = new LinearLayout(activity);
+                divider.setLayoutParams(new LinearLayout.LayoutParams(-1, dividerHeight));
+                divider.setBackgroundColor(activity.getResources().getColor(R.color.dividing_line_deep_color));
+                linearLayout.addView(view);
+                linearLayout.addView(divider);
+            } catch (Exception ignored) {
+                // 单个卡片解析失败不影响其它结果
             }
         }
+        // 末页页码从“尾页”链接的 URL 里取，保持与基线一致
+        int marker = data.indexOf("---.html\">尾页</a></li>");
+        if (marker >= 3) {
+            try {
+                String pageText = data.substring(marker - 3, marker).replaceAll("-", "");
+                Search.showPageSpinner(activity, Integer.parseInt(pageText), page).setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                    @Override
+                    public void onNothingSelected(AdapterView<?> parent) {
+                    }
+
+                    @Override
+                    public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                        try {
+                            int selected = (Integer) parent.getItemAtPosition(position);
+                            if (selected != page) {
+                                Search.loadSearch(activity, keyword, settingsManager.getValue("use_dashboard", ""), settingsManager, selected);
+                            }
+                        } catch (Exception ignored) {
+                        }
+                    }
+                });
+            } catch (Exception ignored) {
+            }
+        }
+    }
+
+    // JS evaluateJavascript 返回的是 JSON 转义字符串（commons-text unescapeEcmaScript 的等价实现）
+    private static final Map<Character, String> ECMA_UNESCAPE = buildEcmaUnescapeMap();
+
+    private static Map<Character, String> buildEcmaUnescapeMap() {
+        Map<Character, String> map = new HashMap<Character, String>();
+        map.put('\'', "'");
+        map.put('"', "\"");
+        map.put('\\', "\\");
+        return map;
+    }
+
+    private static String unescapeEcmaScript(String input) {
+        if (input == null) {
+            return null;
+        }
+        StringBuilder out = new StringBuilder(input.length());
+        int i = 0;
+        while (i < input.length()) {
+            char c = input.charAt(i);
+            if (c != '\\' || i + 1 >= input.length()) {
+                out.append(c);
+                i++;
+                continue;
+            }
+            char n = input.charAt(i + 1);
+            if (n == 'u' && i + 5 < input.length()) {
+                String hex = input.substring(i + 2, i + 6);
+                if (hex.matches("[0-9a-fA-F]{4}")) {
+                    out.append((char) Integer.parseInt(hex, 16));
+                    i += 6;
+                    continue;
+                }
+            }
+            if (n == 'x' && i + 3 < input.length()) {
+                String hex = input.substring(i + 2, i + 4);
+                if (hex.matches("[0-9a-fA-F]{2}")) {
+                    out.append((char) Integer.parseInt(hex, 16));
+                    i += 4;
+                    continue;
+                }
+            }
+            if (ECMA_UNESCAPE.containsKey(n)) {
+                out.append(ECMA_UNESCAPE.get(n));
+                i += 2;
+                continue;
+            }
+            if (n >= '0' && n <= '7') {
+                int j = i + 1;
+                int oct = 0;
+                int cnt = 0;
+                while (j < input.length() && cnt < 3 && input.charAt(j) >= '0' && input.charAt(j) <= '7') {
+                    oct = oct * 8 + (input.charAt(j) - '0');
+                    j++;
+                    cnt++;
+                }
+                out.append((char) oct);
+                i = j;
+                continue;
+            }
+            out.append(n);
+            i += 2;
+        }
+        return out.toString();
     }
 }
