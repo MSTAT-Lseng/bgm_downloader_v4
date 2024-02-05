@@ -23,7 +23,11 @@ import okhttp3.Response;
 public class DmxqAnthology {
     // 分集页按线路 tab 分组；线路名取 tab-item 的 <span>，分集列表按 play-list 区块分别提取
     public static void loadAnthology(Activity activity, String url) {
-        new OkHttpClient().newCall(new Request.Builder().url(url).removeHeader("User-Agent").addHeader("User-Agent", URL.commonUA).build()).enqueue(new DmxqAnthologyCallback(activity));
+        // 4.0.2.5：url 为空时不再抛 NPE，直接跳过请求
+        Request request = url != null ? new Request.Builder().url(url).removeHeader("User-Agent").addHeader("User-Agent", URL.commonUA).build() : null;
+        if (request != null) {
+            new OkHttpClient().newCall(request).enqueue(new DmxqAnthologyCallback(activity));
+        }
     }
 
     static class DmxqAnthologyCallback implements Callback {
@@ -57,8 +61,8 @@ public class DmxqAnthology {
                         ArrayList arrayList = new ArrayList();
                         for (int i = 1; i < strArrSplit.length; i++) {
                             String str = strArrSplit[i];
-                            String strSubstring = str.substring(str.indexOf("<span>") + 6);
-                            arrayList.add(strSubstring.substring(0, strSubstring.indexOf("</span>")));
+                            // 4.0.2.5 线路名：正则非贪婪截第一个 <span> 内容
+                            arrayList.add(Pattern.compile("(?s).*<span>(.*?)</span>.*").matcher(str).replaceAll("$1"));
                         }
                         ArrayList arrayList2 = new ArrayList();
                         final ArrayList arrayList3 = new ArrayList();
@@ -75,7 +79,8 @@ public class DmxqAnthology {
                             // href 取播放地址（相对路径），与分集名按下标对应
                             Matcher matcher2 = Pattern.compile("href=\"(.*?)\"").matcher(strArrSplit2[i2]);
                             while (matcher2.find()) {
-                                arrayList5.add(matcher2.group(1));
+                                // 4.0.2.5：解析期就拼上域名，点击时直接使用完整地址
+                                arrayList5.add(DmxqSearch.domain + matcher2.group(1));
                             }
                             arrayList2.add(arrayList4);
                             arrayList3.add(arrayList5);
@@ -91,8 +96,8 @@ public class DmxqAnthology {
                         expandableListView.setOnChildClickListener(new ExpandableListView.OnChildClickListener() {
                             @Override
                             public boolean onChildClick(ExpandableListView parent, View v, int groupPosition, int childPosition, long id) {
-                                // 相对地址需拼上搜索域名才是完整播放页
-                                DmxqAnthologyCallback.this.val$activity.startActivity(new Intent(DmxqAnthologyCallback.this.val$activity, (Class<?>) BrowserActivity.class).putExtra("url", DmxqSearch.domain + ((String) ((List) arrayList3.get(groupPosition)).get(childPosition))).putExtra("title", DmxqAnthologyCallback.this.val$activity.getResources().getString(R.string.play_online)));
+                                // 地址已在解析期拼好域名，点击直接打开
+                                DmxqAnthologyCallback.this.val$activity.startActivity(new Intent(DmxqAnthologyCallback.this.val$activity, (Class<?>) BrowserActivity.class).putExtra("url", (String) ((List) arrayList3.get(groupPosition)).get(childPosition)).putExtra("title", DmxqAnthologyCallback.this.val$activity.getResources().getString(R.string.play_online)));
                                 return true;
                             }
                         });

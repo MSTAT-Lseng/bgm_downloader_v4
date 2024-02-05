@@ -82,11 +82,8 @@ public class DmxqSearch {
                                 // 标题在 <strong>，副标题取第一条 module-info-item-content
                                 String strText = document.getElementsByTag("strong").get(0).text();
                                 String strText2 = document.getElementsByClass("module-info-item-content").get(0).text();
-                                // 部分条目有第二条简介，取不到就忽略（try/catch 做边界容错）
-                                try {
-                                    strText2 = strText2 + document.getElementsByClass("module-info-item-content").get(1).text();
-                                } catch (Exception unused) {
-                                }
+                                // 4.0.2.5：直接拼接两条简介，移除旧的单一元素 try/catch 容错
+                                strText2 = document.getElementsByClass("module-info-item-content").get(0).text() + document.getElementsByClass("module-info-item-content").get(1).text();
                                 String str = strArrSplit[i];
                                 // 封面在 data-original 属性，手工截到下一个引号
                                 String strSubstring = str.substring(str.indexOf("data-original=\"") + 15);

@@ -17,6 +17,8 @@ import com.google.android.material.snackbar.Snackbar;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import m20.bgm.downloader.v4.BrowserActivity;
 import m20.bgm.downloader.v4.R;
 import m20.bgm.downloader.v4.component.Download;
@@ -58,142 +60,158 @@ public class MikanSearch {
         @Override
         public void onResponse(Call call, Response response) throws IOException {
             try {
-                this.val$activity.runOnUiThread(new MikanResultUiRunnable(response.body().string()));
-            } catch (Exception unused) {
-            }
-        }
-
-        class MikanResultUiRunnable implements Runnable {
-            final String val$data;
-
-            MikanResultUiRunnable(final String val$data) {
-                this.val$data = val$data;
-            }
-
-            @Override
-            public void run() {
-                LinearLayout linearLayout = (LinearLayout) MikanSearchCallback.this.val$activity.findViewById(R.id.search_linear);
-                // 站点以"找不到对应结果"文案表示空结果
-                if (this.val$data.contains("找不到对应结果")) {
-                    Search.loadSearchEmpty(MikanSearchCallback.this.val$activity, (String) MikanSearchCallback.this.val$activity.getResources().getText(R.string.no_search_results));
-                    return;
-                }
-                linearLayout.removeAllViews();
-                String str = "<a href=\"";
-                String str2 = "\"";
-                int r9 = 0;
-                // 第一段：番剧卡片区。按 <li> 切分，依次取 title 作标题、data-src 作封面、href 作详情链接
-                if (this.val$data.contains("<ul class=\"list-inline an-ul\" style=\"margin-top:20px;\">")) {
-                    String str3 = this.val$data;
-                    String strSubstring = str3.substring(str3.indexOf("<ul class=\"list-inline an-ul\" style=\"margin-top:20px;\">"));
-                    String strSubstring2 = strSubstring.substring(0, strSubstring.indexOf("</ul>"));
-                    FlexboxLayout flexboxLayout = new FlexboxLayout(MikanSearchCallback.this.val$activity);
-                    flexboxLayout.setLayoutParams(new ViewGroup.LayoutParams(-1, -2));
-                    flexboxLayout.setFlexDirection(0);
-                    flexboxLayout.setJustifyContent(0);
-                    flexboxLayout.setAlignItems(2);
-                    flexboxLayout.setFlexWrap(1);
-                    String[] strArrSplit = strSubstring2.split("<li>");
-                    int i = 1;
-                    while (i < strArrSplit.length) {
-                        String str4 = strArrSplit[i];
-                        String strSubstring3 = str4.substring(str4.indexOf(" title=\"") + 8);
-                        String strValueOf = String.valueOf(Html.fromHtml(strSubstring3.substring(r9, strSubstring3.indexOf("\""))));
-                        String str5 = strArrSplit[i];
-                        String strSubstring4 = str5.substring(str5.indexOf("<span data-src=\"") + 16);
-                        String strSubstring5 = strSubstring4.substring(r9, strSubstring4.indexOf("\""));
-                        String str6 = strArrSplit[i];
-                        String strSubstring6 = str6.substring(str6.indexOf("<a href=\"") + 9);
-                        final String strSubstring7 = strSubstring6.substring(r9, strSubstring6.indexOf("\""));
-                        View viewInflate = LayoutInflater.from(MikanSearchCallback.this.val$activity).inflate(R.layout.dashboard_anime_card, flexboxLayout, false);
-                        ImageView imageView = (ImageView) viewInflate.findViewById(R.id.imageView);
-                        TextView textView = (TextView) viewInflate.findViewById(R.id.descriptionTextView);
-                        x.image().bind(imageView, MikanSearch.domain + strSubstring5);
-                        textView.setText(strValueOf);
-                        viewInflate.findViewById(R.id.relativeLayout).setOnClickListener(new View.OnClickListener() {
-                            @Override
-                            public void onClick(View v) {
-                                MikanSearchCallback.this.val$activity.startActivity(new Intent(MikanSearchCallback.this.val$activity, (Class<?>) BrowserActivity.class).putExtra("url", MikanSearch.domain + strSubstring7).putExtra("title", MikanSearchCallback.this.val$activity.getResources().getString(R.string.mikan_project)));
-                            }
-                        });
-                        flexboxLayout.addView(viewInflate);
-                        i++;
-                        r9 = 0;
-                    }
-                    linearLayout.addView(flexboxLayout);
-                }
-                // 第二段：种子结果区。按 <tr class=js-search-results-row> 切分，取磁力标题、详情链接、td 元信息
-                String[] strArrSplit2 = this.val$data.split("<tr class=\"js-search-results-row\"");
-                int i2 = 1;
-                while (i2 < strArrSplit2.length) {
-                    String str7 = strArrSplit2[i2];
-                    String strSubstring8 = str7.substring(str7.indexOf("class=\"magnet-link-wrap\">") + 25);
-                    final String strValueOf2 = String.valueOf(Html.fromHtml(strSubstring8.substring(0, strSubstring8.indexOf("</a>"))));
-                    String str8 = strArrSplit2[i2];
-                    String strSubstring9 = str8.substring(str8.indexOf(str) + 9);
-                    final String strSubstring10 = strSubstring9.substring(0, strSubstring9.indexOf(str2));
-                    String str9 = strArrSplit2[i2].split("<td>")[2];
-                    String strSubstring11 = str9.substring(0, str9.indexOf("</td>"));
-                    String str10 = strArrSplit2[i2].split("<td>")[3];
-                    String strSubstring12 = str10.substring(0, str10.indexOf("</td>"));
-                    String str11 = strArrSplit2[i2].split("<td>")[4];
-                    final String strSubstring13 = str11.substring(str11.indexOf(str) + 9, str11.indexOf("\">"));
-                    TextView textView2 = new TextView(MikanSearchCallback.this.val$activity);
-                    textView2.setTextColor(MikanSearchCallback.this.val$activity.getResources().getColor(R.color.textcolor));
-                    textView2.setText(strValueOf2);
-                    TextView textView3 = new TextView(MikanSearchCallback.this.val$activity);
-                    textView3.setPadding(0, 15, 0, 0);
-                    textView3.setTextColor(MikanSearchCallback.this.val$activity.getResources().getColor(R.color.summary_textcolor));
-                    textView3.setText(strSubstring11 + "    " + strSubstring12);
-                    LinearLayout linearLayout2 = new LinearLayout(MikanSearchCallback.this.val$activity);
-                    float f = MikanSearchCallback.this.val$activity.getResources().getDisplayMetrics().density;
-                    int i3 = (int) ((15 * f) + 0.5f);
-                    int i4 = (int) ((20 * f) + 0.5f);
-                    String[] strArr = strArrSplit2;
-                    int i5 = (int) ((1 * f) + 0.5f);
-                    TypedValue typedValue = new TypedValue();
-                    String str12 = str;
-                    MikanSearchCallback.this.val$activity.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, typedValue, true);
-                    int i6 = typedValue.resourceId;
-                    linearLayout2.setPadding(i4, i3, i4, i3);
-                    linearLayout2.setOrientation(1);
-                    linearLayout2.addView(textView2);
-                    linearLayout2.setBackgroundResource(i6);
-                    linearLayout2.addView(textView3);
-                    linearLayout2.setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public void onClick(View v) {
-                            AlertDialog.Builder builder = new AlertDialog.Builder(MikanSearchCallback.this.val$activity);
-                            builder.setTitle(MikanSearchCallback.this.val$activity.getResources().getText(R.string.select_action)).setMessage(MikanSearchCallback.this.val$activity.getResources().getText(R.string.select_action_summary)).setNegativeButton(MikanSearchCallback.this.val$activity.getResources().getText(R.string.view_info), new DialogInterface.OnClickListener() {
-                                @Override
-                                public void onClick(DialogInterface dialog, int which) {
-                                    // 查看信息：详情链接去掉 .torrent 后缀交给浏览器
-                                    MikanSearchCallback.this.val$activity.startActivity(new Intent(MikanSearchCallback.this.val$activity, (Class<?>) BrowserActivity.class).putExtra("url", (MikanSearch.domain + strSubstring10).replace(".torrent", "")).putExtra("title", MikanSearchCallback.this.val$activity.getResources().getString(R.string.mikan_project)));
-                                    dialog.dismiss();
-                                }
-                            }).setPositiveButton(MikanSearchCallback.this.val$activity.getResources().getText(R.string.download_torrent), new DialogInterface.OnClickListener() {
-                                @Override
-                                public void onClick(DialogInterface dialog, int which) {
-                                    // 下载种子：以磁力标题命名 .torrent 文件
-                                    Download.downloadFile(MikanSearchCallback.this.val$activity, MikanSearch.domain + strSubstring13, strValueOf2 + ".torrent", MikanSearch.domain + strSubstring13);
-                                    Snackbar.make(MikanSearchCallback.this.val$activity.getWindow().getDecorView(), MikanSearchCallback.this.val$activity.getResources().getString(R.string.torrent_download_is_starting), -1).show();
-                                    dialog.dismiss();
-                                }
-                            });
-                            builder.create().show();
+                final String data = response.body().string();
+                this.val$activity.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        // 4.0.2.5 解析规则重写；整段包 try/catch 防止异常页面导致崩溃
+                        try {
+                            searchTask(MikanSearchCallback.this.val$activity, data);
+                        } catch (Exception ignored) {
                         }
-                    });
-                    LinearLayout linearLayout3 = new LinearLayout(MikanSearchCallback.this.val$activity);
-                    linearLayout3.setLayoutParams(new LinearLayout.LayoutParams(-1, i5));
-                    linearLayout3.setBackgroundColor(MikanSearchCallback.this.val$activity.getResources().getColor(R.color.dividing_line_deep_color));
-                    linearLayout.addView(linearLayout2);
-                    linearLayout.addView(linearLayout3);
-                    i2++;
-                    strArrSplit2 = strArr;
-                    str = str12;
-                    str2 = str2;
-                }
+                    }
+                });
+            } catch (Exception ignored) {
             }
         }
+    }
+
+    // 4.0.2.5：用正则逐段提取，取代旧版按下标 substring 的易碎解析
+    private static void searchTask(Activity activity, String data) {
+        LinearLayout content = (LinearLayout) activity.findViewById(R.id.search_linear);
+        // 站点以"找不到对应结果"文案表示空结果
+        if (data.contains("找不到对应结果")) {
+            Search.loadSearchEmpty(activity, (String) activity.getResources().getText(R.string.no_search_results));
+            return;
+        }
+        content.removeAllViews();
+        searchCard(activity, content, data);
+
+        // 种子结果区：4.0.2.5 先按 <tr class=js-search-results-row 切行，再按 </td> 切单元格
+        String[] rows = data.split("<tr class=\"js-search-results-row\"");
+        for (int i = 1; i < rows.length; i++) {
+            String row = rows[i];
+            if (row.isEmpty()) {
+                continue;
+            }
+            try {
+                final String title = String.valueOf(Html.fromHtml(extract(row, "class=\"magnet-link-wrap\">(.*?)</a>")));
+                final String itemLink = extract(row, "<a href=\"(.*?)\" target=\"_blank\" class=\"magnet-link-wrap\">");
+                String[] cells = row.split("</td>");
+                // 单元格已按 </td> 切开，取 <td> 之后的文本（新版用正则去掉 <td> 前缀）
+                String subtitle1 = cells.length > 1 ? extract(cells[1], "<td>(.*)") : "";
+                String subtitle2 = cells.length > 2 ? extract(cells[2], "<td>(.*)") : "";
+                final String torrentLink = extract(row, "<td><a href=\"(.*?)\"><img src=\"");
+
+                TextView titleView = new TextView(activity);
+                titleView.setTextColor(activity.getResources().getColor(R.color.textcolor));
+                titleView.setText(title);
+
+                TextView subtitleView = new TextView(activity);
+                subtitleView.setPadding(0, 15, 0, 0);
+                subtitleView.setTextColor(activity.getResources().getColor(R.color.summary_textcolor));
+                subtitleView.setText(subtitle1 + "    " + subtitle2);
+
+                LinearLayout item = new LinearLayout(activity);
+                float density = activity.getResources().getDisplayMetrics().density;
+                int padV = (int) ((15 * density) + 0.5f);
+                int padH = (int) ((20 * density) + 0.5f);
+                int divider = (int) ((1 * density) + 0.5f);
+                TypedValue typedValue = new TypedValue();
+                activity.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, typedValue, true);
+                item.setPadding(padH, padV, padH, padV);
+                item.setOrientation(LinearLayout.VERTICAL);
+                item.setBackgroundResource(typedValue.resourceId);
+                item.addView(titleView);
+                item.addView(subtitleView);
+                item.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+                        builder.setTitle(activity.getResources().getText(R.string.select_action))
+                                .setMessage(activity.getResources().getText(R.string.select_action_summary))
+                                .setNegativeButton(activity.getResources().getText(R.string.view_info), new DialogInterface.OnClickListener() {
+                                    @Override
+                                    public void onClick(DialogInterface dialog, int which) {
+                                        // 查看信息：详情链接去掉 .torrent 后缀交给浏览器
+                                        activity.startActivity(new Intent(activity, BrowserActivity.class).putExtra("url", (domain + itemLink).replace(".torrent", "")).putExtra("title", activity.getResources().getString(R.string.mikan_project)));
+                                        dialog.dismiss();
+                                    }
+                                })
+                                .setPositiveButton(activity.getResources().getText(R.string.download_torrent), new DialogInterface.OnClickListener() {
+                                    @Override
+                                    public void onClick(DialogInterface dialog, int which) {
+                                        // 下载种子：以磁力标题命名 .torrent 文件
+                                        Download.downloadFile(activity, domain + torrentLink, title + ".torrent", domain + torrentLink);
+                                        Snackbar.make(activity.getWindow().getDecorView(), activity.getResources().getString(R.string.torrent_download_is_starting), -1).show();
+                                        dialog.dismiss();
+                                    }
+                                });
+                        builder.create().show();
+                    }
+                });
+
+                LinearLayout dividerView = new LinearLayout(activity);
+                dividerView.setLayoutParams(new LinearLayout.LayoutParams(-1, divider));
+                dividerView.setBackgroundColor(activity.getResources().getColor(R.color.dividing_line_deep_color));
+                content.addView(item);
+                content.addView(dividerView);
+            } catch (Exception ignored) {
+            }
+        }
+    }
+
+    // 4.0.2.5：头部番剧卡片区，改用 an-ul / an-text title / data-src 新规则
+    private static void searchCard(Activity activity, LinearLayout content, String data) {
+        String marker = "<ul class=\"list-inline an-ul\" style=\"margin-top:20px;\">";
+        if (!data.contains(marker)) {
+            return;
+        }
+        String block = extract(data, Pattern.quote(marker) + "(.*?)</ul>");
+        if (block.isEmpty()) {
+            return;
+        }
+        FlexboxLayout flexboxLayout = new FlexboxLayout(activity);
+        flexboxLayout.setLayoutParams(new ViewGroup.LayoutParams(-1, -2));
+        flexboxLayout.setFlexDirection(0);
+        flexboxLayout.setJustifyContent(0);
+        flexboxLayout.setAlignItems(2);
+        flexboxLayout.setFlexWrap(1);
+        String[] items = block.split("<li>");
+        for (int i = 1; i < items.length; i++) {
+            String item = items[i];
+            if (item.isEmpty()) {
+                continue;
+            }
+            try {
+                final String imageUrl = domain + extract(item, "(?s).*data-src=\"([^\"]*)\".*");
+                final String link = domain + extract(item, "(?s).*href=\"([^\"]*)\".*");
+                String title = String.valueOf(Html.fromHtml(extract(item, "(?s).*<div class=\"an-text\" title=\"([^\"]*)\".*")));
+                View view = LayoutInflater.from(activity).inflate(R.layout.dashboard_anime_card, flexboxLayout, false);
+                x.image().bind((ImageView) view.findViewById(R.id.imageView), imageUrl);
+                ((TextView) view.findViewById(R.id.descriptionTextView)).setText(title);
+                view.findViewById(R.id.relativeLayout).setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        activity.startActivity(new Intent(activity, BrowserActivity.class).putExtra("url", link).putExtra("title", activity.getResources().getString(R.string.mikan_project)));
+                    }
+                });
+                flexboxLayout.addView(view);
+            } catch (Exception ignored) {
+            }
+        }
+        content.addView(flexboxLayout);
+    }
+
+    // 取第一个正则捕获组；用 find() 避免贪婪前缀吞掉同段中的多个匹配
+    private static String extract(String input, String regex) {
+        if (input == null) {
+            return "";
+        }
+        Matcher matcher = Pattern.compile(regex, Pattern.DOTALL).matcher(input);
+        if (matcher.find() && matcher.group(1) != null) {
+            return matcher.group(1);
+        }
+        return "";
     }
 }
