@@ -23,7 +23,11 @@ import okhttp3.Response;
 public class YsjdmAnthology {
     // 分集页按 content_playlist 区块切分；每块内分别提取标题和 href，按下标对应
     public static void loadAnthology(Activity activity, String url) {
-        new OkHttpClient().newCall(new Request.Builder().url(url).removeHeader("User-Agent").addHeader("User-Agent", URL.commonUA).build()).enqueue(new YsjdmAnthologyCallback(activity));
+        // 4.0.2.5：url 为空时不再抛 NPE，直接跳过请求
+        Request request = url != null ? new Request.Builder().url(url).removeHeader("User-Agent").addHeader("User-Agent", URL.commonUA).build() : null;
+        if (request != null) {
+            new OkHttpClient().newCall(request).enqueue(new YsjdmAnthologyCallback(activity));
+        }
     }
 
     static class YsjdmAnthologyCallback implements Callback {
@@ -72,7 +76,8 @@ public class YsjdmAnthology {
                             // 第二遍：href 取相对播放地址，与分集名按下标对应
                             Matcher matcher2 = Pattern.compile("href=\"(.*?)\"").matcher(strArrSplit[i]);
                             while (matcher2.find()) {
-                                arrayList5.add(matcher2.group(1));
+                                // 4.0.2.5：解析期就拼上域名，点击时直接使用完整地址
+                                arrayList5.add(YsjdmSearch.domain + matcher2.group(1));
                             }
                             arrayList2.add(arrayList4);
                             arrayList3.add(arrayList5);
@@ -88,8 +93,8 @@ public class YsjdmAnthology {
                         expandableListView.setOnChildClickListener(new ExpandableListView.OnChildClickListener() {
                             @Override
                             public boolean onChildClick(ExpandableListView parent, View v, int groupPosition, int childPosition, long id) {
-                                // 相对地址拼上 YsjdmSearch.domain 再交给浏览器；禁止新页加载
-                                YsjdmAnthologyCallback.this.val$activity.startActivity(new Intent(YsjdmAnthologyCallback.this.val$activity, (Class<?>) BrowserActivity.class).putExtra("url", YsjdmSearch.domain + ((String) ((List) arrayList3.get(groupPosition)).get(childPosition))).putExtra("title", YsjdmAnthologyCallback.this.val$activity.getResources().getString(R.string.play_online)).putExtra("allow_new_page_loading", false));
+                                // 地址已在解析期拼好域名；4.0.2.5 不再设置 allow_new_page_loading=false
+                                YsjdmAnthologyCallback.this.val$activity.startActivity(new Intent(YsjdmAnthologyCallback.this.val$activity, (Class<?>) BrowserActivity.class).putExtra("url", (String) ((List) arrayList3.get(groupPosition)).get(childPosition)).putExtra("title", YsjdmAnthologyCallback.this.val$activity.getResources().getString(R.string.play_online)));
                                 return true;
                             }
                         });

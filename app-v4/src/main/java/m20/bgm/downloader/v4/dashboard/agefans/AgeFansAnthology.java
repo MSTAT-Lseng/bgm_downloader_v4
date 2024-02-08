@@ -27,7 +27,11 @@ import org.jsoup.select.Elements;
 public class AgeFansAnthology {
     // 分集页按线路分 tab：标题取自 nav-pills，分集列表按 tab-pane 分段后分别提取
     public static void loadAnthology(Activity activity, String url) {
-        new OkHttpClient().newCall(new Request.Builder().url(url).removeHeader("User-Agent").addHeader("User-Agent", URL.commonUA).build()).enqueue(new AgeFansAnthologyCallback(activity));
+        // 4.0.2.5：url 为空时不再抛 NPE，直接跳过请求
+        Request request = url != null ? new Request.Builder().url(url).removeHeader("User-Agent").addHeader("User-Agent", URL.commonUA).build() : null;
+        if (request != null) {
+            new OkHttpClient().newCall(request).enqueue(new AgeFansAnthologyCallback(activity));
+        }
     }
 
     static class AgeFansAnthologyCallback implements Callback {
@@ -56,10 +60,9 @@ public class AgeFansAnthology {
                     public void run() {
                         AgeFansAnthologyCallback.this.val$activity.findViewById(R.id.progressBar).setVisibility(8);
                         ExpandableListView expandableListView = (ExpandableListView) AgeFansAnthologyCallback.this.val$activity.findViewById(R.id.expandableListView);
-                        // 线路名：截取第一个 nav-pills 的 <li> 文本作为分组标题
-                        String str = strString;
-                        String strSubstring = str.substring(str.indexOf("<ul class=\"nav nav-pills\">"));
-                        Elements elementsSelect = Jsoup.parse(strSubstring.substring(0, strSubstring.indexOf("</ul>") + 5)).select("ul.nav.nav-pills > li");
+                        // 4.0.2.5 线路名：用非贪婪正则截出 nav-pills 区块后取其中 <li>
+                        String navBlock = Pattern.compile("(?s).*<ul class=\"nav nav-pills\">(.*?)</ul>.*").matcher(strString).replaceAll("$1");
+                        Elements elementsSelect = Jsoup.parse(navBlock).select("li");
                         ArrayList arrayList = new ArrayList();
                         Iterator<Element> it = elementsSelect.iterator();
                         while (it.hasNext()) {
