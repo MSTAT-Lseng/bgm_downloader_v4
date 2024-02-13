@@ -19,6 +19,7 @@ import android.widget.TextView;
 import androidx.appcompat.widget.SearchView;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.gson.Gson;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -26,6 +27,7 @@ import java.util.Calendar;
 import java.util.List;
 import m20.bgm.downloader.v4.SearchActivity;
 import m20.bgm.downloader.v4.SettingsActivity;
+import m20.bgm.downloader.v4.CalendarActivity;
 import m20.bgm.downloader.v4.calendar.CalendarJSON;
 import m20.bgm.downloader.v4.calendar.Items;
 import m20.bgm.downloader.v4.calendar.ListItem;
@@ -114,6 +116,16 @@ public class HomeFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 HomeFragment.this.startActivity(new Intent(HomeFragment.this.getActivity(), (Class<?>) SettingsActivity.class));
+            }
+        });
+        // 番剧日历入口：把已抓取的日历 JSON 写入缓存，CalendarActivity 只从缓存读取展示
+        ((ExtendedFloatingActionButton) view.findViewById(m20.bgm.downloader.v4.R.id.float_button)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (HomeFragment.this.anime_calendar_data != null) {
+                    new SettingsManager(HomeFragment.this.getActivity()).saveValue("calendar_json", HomeFragment.this.anime_calendar_data);
+                }
+                HomeFragment.this.startActivity(new Intent(HomeFragment.this.getActivity(), (Class<?>) CalendarActivity.class));
             }
         });
         loadReleasedToday(view);
