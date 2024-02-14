@@ -15,6 +15,7 @@ import m20.bgm.downloader.v4.component.UI;
 import m20.bgm.downloader.v4.dashboard.agefans.AgeFansAnthology;
 import m20.bgm.downloader.v4.dashboard.dmxq.DmxqAnthology;
 import m20.bgm.downloader.v4.dashboard.libvio.LibvioAnthology;
+import m20.bgm.downloader.v4.dashboard.qimiqmi.QimiqimiAnthology;
 import m20.bgm.downloader.v4.dashboard.ysjdm.YsjdmAnthology;
 
 // 合集/剧集列表页容器：本页不解析网页，只按来源站点把加载交给对应 dashboard
@@ -46,6 +47,8 @@ public class AnthologyPageActivity extends AppCompatActivity {
             YsjdmAnthology.loadAnthology(this, stringExtra2);
         } else if (stringExtra.equals("libvio")) {
             LibvioAnthology.loadAnthology(this, stringExtra2);
+        } else if (stringExtra.equals("qimiqimi")) {
+            QimiqimiAnthology.loadAnthology(this, stringExtra2);
         }
         // 8192 = LIGHT_STATUS_BAR，仅日间模式设置，让状态栏图标变深色
         if (UI.isNightMode(this)) {

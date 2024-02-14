@@ -15,6 +15,7 @@ import m20.bgm.downloader.v4.dashboard.agefans.AgeFansSearch;
 import m20.bgm.downloader.v4.dashboard.dmxq.DmxqSearch;
 import m20.bgm.downloader.v4.dashboard.libvio.LibvioSearch;
 import m20.bgm.downloader.v4.dashboard.mikan.MikanSearch;
+import m20.bgm.downloader.v4.dashboard.qimiqmi.QimiqimiSearch;
 import m20.bgm.downloader.v4.dashboard.ysjdm.YsjdmSearch;
 import m20.bgm.downloader.v4.manager.SettingsManager;
 
@@ -45,6 +46,8 @@ public class Search {
                 YsjdmSearch.search(activity, keyword, page, settingsManager);
             } else if (dashboard.equals("libvio")) {
                 LibvioSearch.search(activity, keyword, page, settingsManager);
+            } else if (dashboard.equals("qimiqimi")) {
+                QimiqimiSearch.search(activity, keyword, page, settingsManager);
             }
         // 各站点搜索抛出的异常一律吞掉，失败时界面只留下无结果的转圈
         } catch (Exception unused) {
