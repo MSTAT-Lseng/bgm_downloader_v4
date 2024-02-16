@@ -5,6 +5,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
+import android.view.Menu;
 import android.view.MenuItem;
 import android.view.OrientationEventListener;
 import android.view.View;
@@ -13,12 +14,20 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.widget.LinearLayout;
+import android.widget.Toast;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.InputDeviceCompat;
 import androidx.navigation.ui.AppBarConfiguration;
 import com.just.agentweb.AgentWeb;
 import com.just.agentweb.WebViewClient;
+import java.io.Serializable;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import m20.bgm.downloader.v4.component.UI;
 import m20.bgm.downloader.v4.databinding.ActivityBrowserBinding;
@@ -26,6 +35,13 @@ import m20.bgm.downloader.v4.manager.SettingsManager;
 
 // 通用网页容器（AgentWeb）：站内链接与各 dashboard 官网共用，内容解析不在本页
 public class BrowserActivity extends AppCompatActivity {
+    public static final String KEY_ALLOW_REDIRECT = "allow_redirect";
+    public static final String KEY_BUNDLE = "bundle";
+    public static final String KEY_LIBVIO_COOKIE_CHECK = "libvio_cookie_check";
+    public static final String KEY_PAIR_LIST = "pairList";
+    public static final String KEY_TITLE = "title";
+    public static final String KEY_URL = "url";
+
     private AppBarConfiguration appBarConfiguration;
     private ActivityBrowserBinding binding;
     private int currentOrientation;
@@ -33,13 +49,61 @@ public class BrowserActivity extends AppCompatActivity {
     private AgentWeb mAgentWeb;
     private boolean isAllowNewPageLoading = true;
     private boolean isLibvioCookieCheck = false;
+    private boolean isHintedVideoCapture;
+    private MenuItem videoMenuItem;
+    // 捕获到的视频资源：(url, 捕获时间)。用可序列化的静态内部类代替 android.util.Pair，
+    // 后者没有实现 Serializable，不能直接放进 Bundle.putSerializable。
+    private final List<CapturedVideo> capturedVideoList = new ArrayList<>();
+    // 需要直接吞掉的广告/追踪域名（4.0.3.1 的四个域名）
+    private final List<String> urls = Arrays.asList(
+            "xn--jvrp4x1zyfta.net", "g01.xn--qrq171dxpq.com",
+            "4vgyjja.cn:8005", "p.sda1.dev");
+
+    // Bundle 传输用的二元组，字段顺序与 4.0.3.1 的 kotlin.Pair(url, time) 一致
+    public static final class CapturedVideo implements Serializable {
+        private static final long serialVersionUID = 1L;
+        public final String first;
+        public final String second;
+
+        public CapturedVideo(String first, String second) {
+            this.first = first;
+            this.second = second;
+        }
+    }
+
     // 三条拦截规则：吞掉广告请求、按需禁止跳新页、抓取 libvio cookie
     private WebViewClient mWebViewClient = new WebViewClient() {
         @Override
         public WebResourceResponse shouldInterceptRequest(WebView webView, WebResourceRequest webResourceRequest) {
-            // punycode 域名的广告/追踪请求，用空文本响应直接吞掉
-            if (webResourceRequest.getUrl().toString().contains("xn--jvrp4x1zyfta.net")) {
+            String url = webResourceRequest.getUrl().toString();
+            // 广告/追踪域名：用空文本响应直接吞掉
+            if (shouldInterceptUrl(url)) {
                 return new WebResourceResponse("text/plain", "utf-8", null);
+            }
+            // 视频资源（含 toutiaovod 源）：记录 url + 捕获时间，首次捕获时提示用户
+            if (isVideoUrl(url) || url.contains("toutiaovod.com")) {
+                boolean captured = false;
+                for (CapturedVideo item : capturedVideoList) {
+                    if (url.equals(item.first)) {
+                        captured = true;
+                        break;
+                    }
+                }
+                if (!captured) {
+                    capturedVideoList.add(new CapturedVideo(url, getCurrentTime()));
+                }
+                if (!isHintedVideoCapture) {
+                    isHintedVideoCapture = true;
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (videoMenuItem != null) {
+                                videoMenuItem.setVisible(true);
+                            }
+                            Toast.makeText(BrowserActivity.this, R.string.captured_video_hint, Toast.LENGTH_LONG).show();
+                        }
+                    });
+                }
             }
             return super.shouldInterceptRequest(webView, webResourceRequest);
         }
@@ -76,14 +140,41 @@ public class BrowserActivity extends AppCompatActivity {
         }
     };
 
+    // 是否命中需要吞掉的广告/追踪域名
+    private boolean shouldInterceptUrl(String url) {
+        for (String domain : urls) {
+            if (url.contains(domain)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // 常见视频文件/流媒体后缀，忽略大小写
+    private boolean isVideoUrl(String url) {
+        String lower = url.toLowerCase(Locale.getDefault());
+        String[] suffixes = {".mp4", ".avi", ".mov", ".wmv", ".flv", ".mkv", ".m3u8", ".m3u", ".ts"};
+        for (String suffix : suffixes) {
+            if (lower.endsWith(suffix)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private String getCurrentTime() {
+        return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(new Date());
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         // url/标题为必传；后两个开关决定是否允许跳新页、是否抓取 libvio cookie
-        String stringExtra = getIntent().getStringExtra("url");
-        String stringExtra2 = getIntent().getStringExtra("title");
+        String stringExtra = getIntent().getStringExtra(KEY_URL);
+        String stringExtra2 = getIntent().getStringExtra(KEY_TITLE);
+        // 保留 4.0.2.5 的 key 值 allow_new_page_loading，避免破坏已有调用方
         this.isAllowNewPageLoading = getIntent().getBooleanExtra("allow_new_page_loading", true);
-        this.isLibvioCookieCheck = getIntent().getBooleanExtra("libvio_cookie_check", false);
+        this.isLibvioCookieCheck = getIntent().getBooleanExtra(KEY_LIBVIO_COOKIE_CHECK, false);
         this.defaultSystemUiVisibility = getWindow().getDecorView().getSystemUiVisibility();
         ActivityBrowserBinding activityBrowserBindingInflate = ActivityBrowserBinding.inflate(getLayoutInflater());
         this.binding = activityBrowserBindingInflate;
@@ -145,10 +236,39 @@ public class BrowserActivity extends AppCompatActivity {
     }
 
     @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_browser, menu);
+        videoMenuItem = menu.findItem(R.id.item_capture_video);
+        // 捕获可能早于菜单创建：此时一次性提示已消费，图标仍需按已有结果置为可见
+        if (!capturedVideoList.isEmpty()) {
+            videoMenuItem.setVisible(true);
+        }
+        return true;
+    }
+
+    @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         // 16908332 = android.R.id.home
         if (item.getItemId() == 16908332) {
             finish();
+            return true;
+        }
+        if (item.getItemId() == R.id.item_open) {
+            // 菜单里的“在浏览器中打开”与 FAB 等价；4.0.3.1 菜单已包含该项，补上处理避免点了没反应
+            String currentUrl = mAgentWeb != null && mAgentWeb.getWebCreator() != null
+                    && mAgentWeb.getWebCreator().getWebView() != null
+                    ? mAgentWeb.getWebCreator().getWebView().getUrl() : null;
+            if (currentUrl != null) {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(currentUrl)));
+            }
+            return true;
+        }
+        if (item.getItemId() == R.id.item_capture_video) {
+            Intent intent = new Intent(this, VideoCapturedActivity.class);
+            Bundle bundle = new Bundle();
+            bundle.putSerializable(KEY_PAIR_LIST, new ArrayList<>(capturedVideoList));
+            intent.putExtra(KEY_BUNDLE, bundle);
+            startActivity(intent);
             return true;
         }
         return super.onOptionsItemSelected(item);
