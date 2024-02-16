@@ -13,6 +13,9 @@
         android:id="@+id/action_item_libvio"
         android:title="@string/libvio"/>
     <item
+        android:id="@+id/action_item_qimiqimi"
+        android:title="@string/qimiqimi"/>
+    <item
         android:id="@+id/action_item_mikan"
         android:title="@string/mikan_project"/>
     <item
