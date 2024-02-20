@@ -19,12 +19,13 @@ import android.widget.TextView;
 import androidx.appcompat.widget.SearchView;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
-import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.gson.Gson;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
+import m20.bgm.downloader.v4.BrowserActivity;
 import m20.bgm.downloader.v4.SearchActivity;
 import m20.bgm.downloader.v4.SettingsActivity;
 import m20.bgm.downloader.v4.CalendarActivity;
@@ -118,8 +119,15 @@ public class HomeFragment extends Fragment {
                 HomeFragment.this.startActivity(new Intent(HomeFragment.this.getActivity(), (Class<?>) SettingsActivity.class));
             }
         });
+        // 以图搜番入口：选择 trace.moe / ai.animedb.cn 后在浏览器打开
+        ((LinearLayout) view.findViewById(m20.bgm.downloader.v4.R.id.image_search_anime)).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                HomeFragment.this.selectImageSearchAnime();
+            }
+        });
         // 番剧日历入口：把已抓取的日历 JSON 写入缓存，CalendarActivity 只从缓存读取展示
-        ((ExtendedFloatingActionButton) view.findViewById(m20.bgm.downloader.v4.R.id.float_button)).setOnClickListener(new View.OnClickListener() {
+        ((LinearLayout) view.findViewById(m20.bgm.downloader.v4.R.id.anime_calendar)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 if (HomeFragment.this.anime_calendar_data != null) {
@@ -129,6 +137,22 @@ public class HomeFragment extends Fragment {
             }
         });
         loadReleasedToday(view);
+    }
+
+    /** 以图搜番：弹出站点选择，选定后在浏览器打开对应站点。 */
+    private void selectImageSearchAnime() {
+        String[] arr = {"trace.moe", "ai.animedb.cn"};
+        new MaterialAlertDialogBuilder(getActivity())
+                .setTitle(getText(m20.bgm.downloader.v4.R.string.image_search_anime))
+                .setItems(arr, (dialog, which) -> {
+                    String url = which == 0 ? "https://trace.moe/" : "https://ai.animedb.cn/";
+                    Intent intent = new Intent(getActivity(), BrowserActivity.class);
+                    intent.putExtra("url", url);
+                    intent.putExtra("title", getText(m20.bgm.downloader.v4.R.string.image_search_anime));
+                    intent.putExtra("allow_new_page_loading", true);
+                    startActivity(intent);
+                })
+                .show();
     }
 
     @Override
@@ -325,5 +349,8 @@ public class HomeFragment extends Fragment {
         } catch (Exception unused3) {
             // 适配器构造/设置失败静默容错，首页其余功能不受影响
         }
+        // 日历数据加载完成后才显示“番剧日历 / 以图搜番”两个入口（与 4.0.3.1 一致）
+        view.findViewById(m20.bgm.downloader.v4.R.id.anime_calendar).setVisibility(View.VISIBLE);
+        view.findViewById(m20.bgm.downloader.v4.R.id.image_search_anime).setVisibility(View.VISIBLE);
     }
 }
