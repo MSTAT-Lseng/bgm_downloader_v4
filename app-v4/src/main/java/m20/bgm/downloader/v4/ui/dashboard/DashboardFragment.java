@@ -15,6 +15,7 @@ import java.util.List;
 import m20.bgm.downloader.v4.BrowserActivity;
 import m20.bgm.downloader.v4.R;
 import m20.bgm.downloader.v4.databinding.FragmentDashboardBinding;
+import m20.bgm.downloader.v4.manager.SettingsManager;
 
 /** 番剧来源聚合页：九宫格列出各站点，点击在内嵌浏览器中打开对应站点。 */
 public class DashboardFragment extends Fragment {
@@ -39,7 +40,7 @@ public class DashboardFragment extends Fragment {
         RecyclerView recyclerView = (RecyclerView) view.findViewById(R.id.gridRecyclerView);
         this.gridRecyclerView = recyclerView;
         recyclerView.setLayoutManager(new GridLayoutManager(getActivity(), 3));
-        // 固定 3 列；下列 6 个入口的 addItem 顺序即 position，需与 onItemClick 分支保持一致
+        // 固定 3 列；下列 7 个入口的 addItem 顺序即 position，需与 onItemClick 分支保持一致
         GridAdapter gridAdapter = new GridAdapter();
         this.gridAdapter = gridAdapter;
         this.gridRecyclerView.setAdapter(gridAdapter);
@@ -49,10 +50,16 @@ public class DashboardFragment extends Fragment {
         this.gridAdapter.addItem(new GridItem(R.drawable.dashboard_ysjdm, getResources().getString(R.string.ysjdm), getResources().getString(R.string.online_video)));
         this.gridAdapter.addItem(new GridItem(R.drawable.dashboard_dmxq, getResources().getString(R.string.dmxq), getResources().getString(R.string.online_video)));
         this.gridAdapter.addItem(new GridItem(R.drawable.dashboard_libvio, getResources().getString(R.string.libvio), getResources().getString(R.string.online_video)));
+        this.gridAdapter.addItem(new GridItem(R.drawable.dashboard_qimiqimi, getResources().getString(R.string.qimiqimi), getResources().getString(R.string.online_video)));
         this.gridAdapter.setOnItemClickListener(new OnItemClickListener() {
             @Override
             public void onItemClick(int position) {
-                // position 与 addItem 顺序强耦合：0=mikan/1=agefans/2=acgrip/3=ysjdm/4=dmxq/5=libvio
+                // position 与 addItem 顺序强耦合：0=mikan/1=agefans/2=acgrip/3=ysjdm/4=dmxq/5=libvio/6=qimiqimi
+                if (position == 6) {
+                    new SettingsManager(DashboardFragment.this.getActivity()).saveValue("use_dashboard", "qimiqimi");
+                    DashboardFragment.this.startActivity(new Intent(DashboardFragment.this.getActivity(), (Class<?>) BrowserActivity.class).putExtra("url", "http://www.qimiqimi.net/").putExtra("title", DashboardFragment.this.getResources().getString(R.string.qimiqimi)));
+                    return;
+                }
                 if (position == 0) {
                     DashboardFragment.this.startActivity(new Intent(DashboardFragment.this.getActivity(), (Class<?>) BrowserActivity.class).putExtra("url", "https://mikanani.me/").putExtra("title", DashboardFragment.this.getResources().getString(R.string.mikan_project)));
                     return;
@@ -122,7 +129,7 @@ public class DashboardFragment extends Fragment {
             this.items = new ArrayList();
         }
 
-        // 每次 addItem 都触发全量刷新；入口仅 6 个固定项，无性能问题
+        // 每次 addItem 都触发全量刷新；入口仅 7 个固定项，无性能问题
         public void addItem(GridItem item) {
             this.items.add(item);
             notifyDataSetChanged();

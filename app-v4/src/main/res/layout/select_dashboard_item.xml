@@ -52,6 +52,13 @@
             android:text="@string/libvio"/>
         <RadioButton
             android:textSize="16sp"
+            android:id="@+id/item_qimiqimi"
+            android:paddingLeft="16dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/qimiqimi"/>
+        <RadioButton
+            android:textSize="16sp"
             android:id="@+id/item_mikan"
             android:paddingLeft="16dp"
             android:layout_width="wrap_content"
