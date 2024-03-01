@@ -78,5 +78,10 @@
     <string name="select_email_application">选择邮件客户端</string>
     <string name="updates">更新</string>
     <string name="verified">已验证</string>
-    <string name="verified_dashboard">已经验证了 6 个可信的检索网站</string>
+    <string name="verified_dashboard">已经验证了 7 个可信的检索网站</string>
+    <!-- 4.0.3.1 新增字符串 -->
+    <string name="captured_video_hint">截取到视频资源，点击标题栏摄像机图标即可查看资源链接。</string>
+    <string name="image_search_anime">以图搜番</string>
+    <string name="qimiqimi">奇米奇米</string>
+    <string name="video_resources">视频资源</string>
 </resources>

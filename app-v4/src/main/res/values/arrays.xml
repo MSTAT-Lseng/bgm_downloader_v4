@@ -5,6 +5,7 @@
         <item>@string/dmxq</item>
         <item>@string/ysjdm</item>
         <item>@string/libvio</item>
+        <item>@string/qimiqimi</item>
         <item>@string/mikan_project</item>
         <item>@string/acgrip</item>
     </array>
@@ -13,6 +14,7 @@
         <item>dmxq</item>
         <item>ysjdm</item>
         <item>libvio</item>
+        <item>qimiqimi</item>
         <item>mikan</item>
         <item>acgrip</item>
     </array>
