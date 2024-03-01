@@ -133,7 +133,7 @@ public class NotificationsFragment extends Fragment {
     // 更新日志为硬编码文案，仅随版本名展示，无网络请求
     public void showUpdateLog(Context context, String version) {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
-        builder.setTitle(version + " Update Log").setMessage("\n1. 应用重新设计，新版界面更轻盈。\n2. 优化搜索步骤，更易用、更便捷。\n3. 重新设计搜索源，体验更统一。\n");
+        builder.setTitle(version + " Update Log").setMessage("\n1. 适配了奇米奇米检索网站；\n2. 优化了细节。");
         builder.setPositiveButton(getResources().getText(R.string.okay), new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {

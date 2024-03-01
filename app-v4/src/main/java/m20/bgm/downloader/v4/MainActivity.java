@@ -8,6 +8,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
@@ -48,6 +50,12 @@ public class MainActivity extends AppCompatActivity {
         }
         if (!UI.isNightMode(this)) {
             getWindow().getDecorView().setSystemUiVisibility(8192);
+        }
+        // 状态栏/导航栏图标明暗随主题切换：深色主题用浅色图标，浅色主题用深色图标
+        WindowInsetsControllerCompat insetsController = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        if (insetsController != null) {
+            insetsController.setAppearanceLightStatusBars(!UI.isNightMode(this));
+            insetsController.setAppearanceLightNavigationBars(!UI.isNightMode(this));
         }
         SettingsManager settingsManager = new SettingsManager(this);
         // 自动更新开关默认开；检查失败仅 Toast，不阻断进入应用
