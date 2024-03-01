@@ -117,6 +117,8 @@ public class SearchActivity extends AppCompatActivity {
             this.settingsManager.saveValue("use_dashboard", "mikan");
         } else if (itemId == R.id.action_item_acgrip) {
             this.settingsManager.saveValue("use_dashboard", "acgrip");
+        } else if (itemId == R.id.action_item_qimiqimi) {
+            this.settingsManager.saveValue("use_dashboard", "qimiqimi");
         }
         startActivity(new Intent(this, (Class<?>) SearchActivity.class).putExtra("keyword", keyword));
         finish();
@@ -146,6 +148,8 @@ public class SearchActivity extends AppCompatActivity {
                         SearchActivity.this.settingsManager.saveValue("use_dashboard", "mikan");
                     } else if (id == R.id.item_acgrip) {
                         SearchActivity.this.settingsManager.saveValue("use_dashboard", "acgrip");
+                    } else if (id == R.id.item_qimiqimi) {
+                        SearchActivity.this.settingsManager.saveValue("use_dashboard", "qimiqimi");
                     }
                     SearchActivity searchActivity = SearchActivity.this;
                     Toast.makeText(searchActivity, searchActivity.getResources().getText(R.string.hint_change_dashboard_position), 0).show();

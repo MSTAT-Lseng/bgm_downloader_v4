@@ -68,6 +68,8 @@ public class SettingsActivity extends AppCompatActivity {
                 listPreference.setValue("ysjdm");
             } else if (settingsManager.getValue("use_dashboard", "").equals("libvio")) {
                 listPreference.setValue("libvio");
+            } else if (settingsManager.getValue("use_dashboard", "").equals("qimiqimi")) {
+                listPreference.setValue("qimiqimi");
             } else {
                 listPreference.setValue("");
             }
