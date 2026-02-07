@@ -1,0 +1,16 @@
+appname="番剧下载"
+appver="1.0"
+appcode="1"
+appsdk="23"
+path_pattern=""
+packagename="m20.bgm.downloader"
+theme="Theme_Material_Light_DarkActionBar"
+app_key=""
+app_channel=""
+developer=""
+description=""
+debugmode=true
+user_permission={
+  "INTERNET",
+  "WRITE_EXTERNAL_STORAGE"
+}
